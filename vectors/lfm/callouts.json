@@ -1,0 +1,1709 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "callouts",
+  "title": "Callouts: 11 kinds, aliases, folding, nesting",
+  "div": {
+    "tui": "callouts are found only on top-level lines (splitProse); fold markers are ignored; kinds are not canonicalised (colour only)"
+  },
+  "cases": [
+    {
+      "id": "callout-kind-note",
+      "desc": "kind note with the default title",
+      "md": "> [!note]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Note"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-abstract",
+      "desc": "kind abstract with the default title",
+      "md": "> [!abstract]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "abstract",
+            "title": [
+              {
+                "t": "text",
+                "v": "Abstract"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-info",
+      "desc": "kind info with the default title",
+      "md": "> [!info]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "info",
+            "title": [
+              {
+                "t": "text",
+                "v": "Info"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-todo",
+      "desc": "kind todo with the default title",
+      "md": "> [!todo]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "todo",
+            "title": [
+              {
+                "t": "text",
+                "v": "Todo"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-tip",
+      "desc": "kind tip with the default title",
+      "md": "> [!tip]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "tip",
+            "title": [
+              {
+                "t": "text",
+                "v": "Tip"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-success",
+      "desc": "kind success with the default title",
+      "md": "> [!success]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "success",
+            "title": [
+              {
+                "t": "text",
+                "v": "Success"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-question",
+      "desc": "kind question with the default title",
+      "md": "> [!question]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "question",
+            "title": [
+              {
+                "t": "text",
+                "v": "Question"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-warning",
+      "desc": "kind warning with the default title",
+      "md": "> [!warning]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "warning",
+            "title": [
+              {
+                "t": "text",
+                "v": "Warning"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-danger",
+      "desc": "kind danger with the default title",
+      "md": "> [!danger]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "danger",
+            "title": [
+              {
+                "t": "text",
+                "v": "Danger"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-example",
+      "desc": "kind example with the default title",
+      "md": "> [!example]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "example",
+            "title": [
+              {
+                "t": "text",
+                "v": "Example"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-kind-quote",
+      "desc": "kind quote with the default title",
+      "md": "> [!quote]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "quote",
+            "title": [
+              {
+                "t": "text",
+                "v": "Quote"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-summary",
+      "desc": "alias summary maps to abstract; the default title keeps the written kind",
+      "md": "> [!summary]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "abstract",
+            "title": [
+              {
+                "t": "text",
+                "v": "Summary"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-tldr",
+      "desc": "alias tldr maps to abstract; the default title keeps the written kind",
+      "md": "> [!tldr]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "abstract",
+            "title": [
+              {
+                "t": "text",
+                "v": "Tldr"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-hint",
+      "desc": "alias hint maps to tip; the default title keeps the written kind",
+      "md": "> [!hint]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "tip",
+            "title": [
+              {
+                "t": "text",
+                "v": "Hint"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-important",
+      "desc": "alias important maps to tip; the default title keeps the written kind",
+      "md": "> [!important]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "tip",
+            "title": [
+              {
+                "t": "text",
+                "v": "Important"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-check",
+      "desc": "alias check maps to success; the default title keeps the written kind",
+      "md": "> [!check]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "success",
+            "title": [
+              {
+                "t": "text",
+                "v": "Check"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-done",
+      "desc": "alias done maps to success; the default title keeps the written kind",
+      "md": "> [!done]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "success",
+            "title": [
+              {
+                "t": "text",
+                "v": "Done"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-help",
+      "desc": "alias help maps to question; the default title keeps the written kind",
+      "md": "> [!help]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "question",
+            "title": [
+              {
+                "t": "text",
+                "v": "Help"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-faq",
+      "desc": "alias faq maps to question; the default title keeps the written kind",
+      "md": "> [!faq]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "question",
+            "title": [
+              {
+                "t": "text",
+                "v": "Faq"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-caution",
+      "desc": "alias caution maps to warning; the default title keeps the written kind",
+      "md": "> [!caution]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "warning",
+            "title": [
+              {
+                "t": "text",
+                "v": "Caution"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-attention",
+      "desc": "alias attention maps to warning; the default title keeps the written kind",
+      "md": "> [!attention]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "warning",
+            "title": [
+              {
+                "t": "text",
+                "v": "Attention"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-fail",
+      "desc": "alias fail maps to danger; the default title keeps the written kind",
+      "md": "> [!fail]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "danger",
+            "title": [
+              {
+                "t": "text",
+                "v": "Fail"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-failure",
+      "desc": "alias failure maps to danger; the default title keeps the written kind",
+      "md": "> [!failure]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "danger",
+            "title": [
+              {
+                "t": "text",
+                "v": "Failure"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-missing",
+      "desc": "alias missing maps to danger; the default title keeps the written kind",
+      "md": "> [!missing]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "danger",
+            "title": [
+              {
+                "t": "text",
+                "v": "Missing"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-error",
+      "desc": "alias error maps to danger; the default title keeps the written kind",
+      "md": "> [!error]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "danger",
+            "title": [
+              {
+                "t": "text",
+                "v": "Error"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-bug",
+      "desc": "alias bug maps to danger; the default title keeps the written kind",
+      "md": "> [!bug]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "danger",
+            "title": [
+              {
+                "t": "text",
+                "v": "Bug"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-alias-cite",
+      "desc": "alias cite maps to quote; the default title keeps the written kind",
+      "md": "> [!cite]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "quote",
+            "title": [
+              {
+                "t": "text",
+                "v": "Cite"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-unknown",
+      "desc": "unknown kind renders as note, title is the written kind",
+      "md": "> [!custom]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Custom"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-uppercase",
+      "desc": "kind is case-insensitive; default title is the lowercased kind capitalised",
+      "md": "> [!WARNING]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "warning",
+            "title": [
+              {
+                "t": "text",
+                "v": "Warning"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-title",
+      "desc": "custom title with inline formatting",
+      "md": "> [!tip] **Bold** and `code`\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "tip",
+            "title": [
+              {
+                "t": "strong",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Bold"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "codespan",
+                "v": "code"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-fold-open",
+      "desc": "foldable, open",
+      "md": "> [!faq]+ Why?\n> Because.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "open",
+            "kind": "question",
+            "title": [
+              {
+                "t": "text",
+                "v": "Why?"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Because."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-fold-closed",
+      "desc": "foldable, closed",
+      "md": "> [!faq]- Why?\n> Because.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "closed",
+            "kind": "question",
+            "title": [
+              {
+                "t": "text",
+                "v": "Why?"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Because."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-fold-default-title",
+      "desc": "foldable with the default title",
+      "md": "> [!note]-\n> hidden",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "closed",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Note"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "hidden"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-empty",
+      "desc": "title only, no body",
+      "md": "> [!info] Just a title",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "info",
+            "title": [
+              {
+                "t": "text",
+                "v": "Just a title"
+              }
+            ],
+            "c": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-multi-para",
+      "desc": "body with two paragraphs",
+      "md": "> [!note]\n> one\n>\n> two",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Note"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "one"
+                  }
+                ]
+              },
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-nested",
+      "desc": "callout nested in a callout",
+      "md": "> [!note] Outer\n> > [!tip]\n> > inner\n>\n> after",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Outer"
+              }
+            ],
+            "c": [
+              {
+                "t": "callout",
+                "fold": "none",
+                "kind": "tip",
+                "title": [
+                  {
+                    "t": "text",
+                    "v": "Tip"
+                  }
+                ],
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "inner"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "after"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "nested callout not detected (prints [!tip] in a quote)"
+      }
+    },
+    {
+      "id": "callout-tasks",
+      "desc": "task list inside a callout",
+      "md": "> [!todo] Hoje\n> - [ ] a\n> - [x] b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "todo",
+            "title": [
+              {
+                "t": "text",
+                "v": "Hoje"
+              }
+            ],
+            "c": [
+              {
+                "t": "list",
+                "ordered": false,
+                "tight": true,
+                "items": [
+                  {
+                    "t": "item",
+                    "checked": false,
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "t": "item",
+                    "checked": true,
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-code",
+      "desc": "fenced code inside a callout",
+      "md": "> [!example]\n> ```go\n> x := 1\n> ```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "example",
+            "title": [
+              {
+                "t": "text",
+                "v": "Example"
+              }
+            ],
+            "c": [
+              {
+                "t": "code",
+                "lang": "go",
+                "text": "x := 1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-in-list",
+      "desc": "callout inside a list item",
+      "md": "- item\n\n  > [!note]\n  > inside",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": false,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "item"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "callout",
+                    "fold": "none",
+                    "kind": "note",
+                    "title": [
+                      {
+                        "t": "text",
+                        "v": "Note"
+                      }
+                    ],
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "inside"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "splitProse lifts the callout out of the list"
+      }
+    },
+    {
+      "id": "callout-no-space",
+      "desc": "no space after >",
+      "md": ">[!note] T\n>x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "T"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-not-first",
+      "desc": "marker on the second line: a plain quote",
+      "md": "> text\n> [!note]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "text"
+                  },
+                  {
+                    "t": "br"
+                  },
+                  {
+                    "t": "text",
+                    "v": "[!note]"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-outside-quote",
+      "desc": "marker outside a blockquote is text",
+      "md": "[!note] hi",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[!note] hi"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-dash-kind",
+      "desc": "kind with a dash and digits",
+      "md": "> [!my-kind2]\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "My-kind2"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "callout head regex only accepts letters"
+      }
+    },
+    {
+      "id": "callout-title-no-space",
+      "desc": "title glued to the marker",
+      "md": "> [!note]Title\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Title"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-lazy",
+      "desc": "lazy continuation after the title line joins the body",
+      "md": "> [!note] T\nlazy",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "T"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "lazy"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-two",
+      "desc": "two callouts separated by a blank line",
+      "md": "> [!tip]\n> a\n\n> [!warning]\n> b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "tip",
+            "title": [
+              {
+                "t": "text",
+                "v": "Tip"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "warning",
+            "title": [
+              {
+                "t": "text",
+                "v": "Warning"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-title-tag-mark",
+      "desc": "tag and mark in the title",
+      "md": "> [!note] ==hot== #urgent\n> x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "mark",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "hot"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "tag",
+                "v": "urgent"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "callout-quote-inside",
+      "desc": "plain quote inside a callout",
+      "md": "> [!quote]\n> > cited",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "quote",
+            "title": [
+              {
+                "t": "text",
+                "v": "Quote"
+              }
+            ],
+            "c": [
+              {
+                "t": "quote",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "cited"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

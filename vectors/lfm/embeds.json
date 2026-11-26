@@ -1,0 +1,213 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "embeds",
+  "title": "Image and media embeds",
+  "cases": [
+    {
+      "id": "emb-image",
+      "desc": "an image alone in a paragraph is an image embed",
+      "md": "![alt](a.png)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "alt": "alt",
+            "kind": "image",
+            "src": "a.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-image-title",
+      "desc": "image embed with a title (caption)",
+      "md": "![alt](a.png \"Legenda\")",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "alt": "alt",
+            "kind": "image",
+            "src": "a.png",
+            "title": "Legenda"
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-youtube-watch",
+      "desc": "YouTube watch URL alone",
+      "md": "![v](https://www.youtube.com/watch?v=abc123)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "id": "abc123",
+            "kind": "youtube"
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-youtu-be",
+      "desc": "youtu.be short URL",
+      "md": "![](https://youtu.be/xyz)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "id": "xyz",
+            "kind": "youtube"
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-vimeo",
+      "desc": "Vimeo URL",
+      "md": "![](https://vimeo.com/76979871)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "id": "76979871",
+            "kind": "vimeo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-youtube-inline",
+      "desc": "a YouTube image inside text stays an inline image",
+      "md": "veja ![v](https://youtu.be/xyz) aqui",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "veja "
+              },
+              {
+                "t": "img",
+                "alt": "v",
+                "src": "https://youtu.be/xyz"
+              },
+              {
+                "t": "text",
+                "v": " aqui"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-image-in-link",
+      "desc": "an image inside a link is not an embed",
+      "md": "[![a](i.png)](https://x.io)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "https://x.io",
+                "c": [
+                  {
+                    "t": "img",
+                    "alt": "a",
+                    "src": "i.png"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-youtube-in-fence",
+      "desc": "a YouTube image line inside fenced code stays code",
+      "md": "```\n![](https://youtu.be/abc)\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "![](https://youtu.be/abc)"
+          }
+        ]
+      },
+      "div": {
+        "web": "liftMediaEmbeds rewrites the line to an <iframe> before lexing, even inside fences"
+      }
+    },
+    {
+      "id": "emb-two-images",
+      "desc": "two images in one paragraph stay inline",
+      "md": "![a](1.png) ![b](2.png)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "img",
+                "alt": "a",
+                "src": "1.png"
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "img",
+                "alt": "b",
+                "src": "2.png"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "emb-pdf",
+      "desc": "a non-image file is still an image-kind embed in the tree (renderers may specialise)",
+      "md": "![doc](file.pdf)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "alt": "doc",
+            "kind": "image",
+            "src": "file.pdf"
+          }
+        ]
+      }
+    }
+  ]
+}

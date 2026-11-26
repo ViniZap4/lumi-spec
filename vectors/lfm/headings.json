@@ -1,0 +1,303 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "headings",
+  "title": "ATX and setext headings",
+  "cases": [
+    {
+      "id": "heading-levels",
+      "desc": "levels 1–6",
+      "md": "# 1\n## 2\n### 3\n#### 4\n##### 5\n###### 6",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "1"
+              }
+            ]
+          },
+          {
+            "t": "heading",
+            "level": 2,
+            "c": [
+              {
+                "t": "text",
+                "v": "2"
+              }
+            ]
+          },
+          {
+            "t": "heading",
+            "level": 3,
+            "c": [
+              {
+                "t": "text",
+                "v": "3"
+              }
+            ]
+          },
+          {
+            "t": "heading",
+            "level": 4,
+            "c": [
+              {
+                "t": "text",
+                "v": "4"
+              }
+            ]
+          },
+          {
+            "t": "heading",
+            "level": 5,
+            "c": [
+              {
+                "t": "text",
+                "v": "5"
+              }
+            ]
+          },
+          {
+            "t": "heading",
+            "level": 6,
+            "c": [
+              {
+                "t": "text",
+                "v": "6"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-closing",
+      "desc": "closing hashes",
+      "md": "## Title ##",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 2,
+            "c": [
+              {
+                "t": "text",
+                "v": "Title"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-no-space",
+      "desc": "#5 is not a heading",
+      "md": "#5 bolt",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "#5 bolt"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-seven",
+      "desc": "seven hashes is not a heading",
+      "md": "####### x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "####### x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-empty",
+      "desc": "empty heading",
+      "md": "#",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-setext",
+      "desc": "setext levels",
+      "md": "Title\n=====\n\nSub\n---",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "Title"
+              }
+            ]
+          },
+          {
+            "t": "heading",
+            "level": 2,
+            "c": [
+              {
+                "t": "text",
+                "v": "Sub"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-inline",
+      "desc": "inline formatting",
+      "md": "# *a* **b** `c`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "strong",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "codespan",
+                "v": "c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-indent-3",
+      "desc": "up to three spaces of indent",
+      "md": "   # ok",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "ok"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-indent-4",
+      "desc": "four spaces is code",
+      "md": "    # code",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "# code"
+          }
+        ]
+      }
+    },
+    {
+      "id": "heading-setext-multiline",
+      "desc": "multi-line setext content keeps its break",
+      "md": "a\nb\n===",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    }
+  ]
+}

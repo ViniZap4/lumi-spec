@@ -1,0 +1,890 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "tasks",
+  "title": "GFM task list items and their variants",
+  "cases": [
+    {
+      "id": "task-open",
+      "desc": "open task",
+      "md": "- [ ] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-done-lower",
+      "desc": "done task, x",
+      "md": "- [x] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-done-upper",
+      "desc": "done task, X",
+      "md": "- [X] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-star",
+      "desc": "* bullet",
+      "md": "* [ ] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-plus",
+      "desc": "+ bullet",
+      "md": "+ [x] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-ordered",
+      "desc": "ordered task",
+      "md": "1. [ ] a\n2. [x] b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": true,
+            "start": 1,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-ordered-paren",
+      "desc": "ordered with )",
+      "md": "1) [x] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": true,
+            "start": 1,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-ordered-start",
+      "desc": "ordered task starting at 3",
+      "md": "3. [ ] c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": true,
+            "start": 3,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "c"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-nested",
+      "desc": "nested tasks",
+      "md": "- [ ] parent\n  - [x] child\n  - [ ] child 2",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "parent"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "list",
+                    "ordered": false,
+                    "tight": true,
+                    "items": [
+                      {
+                        "t": "item",
+                        "checked": true,
+                        "c": [
+                          {
+                            "t": "para",
+                            "c": [
+                              {
+                                "t": "text",
+                                "v": "child"
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "t": "item",
+                        "checked": false,
+                        "c": [
+                          {
+                            "t": "para",
+                            "c": [
+                              {
+                                "t": "text",
+                                "v": "child 2"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-mixed",
+      "desc": "tasks mixed with plain items",
+      "md": "- [ ] task\n- plain\n- [x] done",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "task"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "plain"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "done"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-empty",
+      "desc": "empty task (Obsidian): a task with no content",
+      "md": "- [ ]\n- [x] b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": []
+              },
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "marked renders '[ ]' as text when nothing follows; taskMarkers() still counts it, so toggling shifts by one",
+        "apple": "unverified (cmark-gfm)"
+      }
+    },
+    {
+      "id": "task-no-space",
+      "desc": "no space after the marker: not a task",
+      "md": "- [ ]foo",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[ ]foo"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "goldmark accepts it as a task"
+      }
+    },
+    {
+      "id": "task-dash-status",
+      "desc": "Obsidian custom status [-] is not a task in LFM 1.0",
+      "md": "- [-] cancelled",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[-] cancelled"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-slash-status",
+      "desc": "custom status [/] is not a task",
+      "md": "- [/] half",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[/] half"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-two-spaces",
+      "desc": "[  ] is not a task",
+      "md": "- [  ] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[  ] a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-tab",
+      "desc": "tab after the marker",
+      "md": "- [x]\tdone",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "done"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-loose",
+      "desc": "loose task list",
+      "md": "- [ ] a\n\n- [x] b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": false,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-inline",
+      "desc": "task text with formatting, link and tag",
+      "md": "- [ ] **ship** [docs](d.md) #p1",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "strong",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "ship"
+                          }
+                        ]
+                      },
+                      {
+                        "t": "text",
+                        "v": " "
+                      },
+                      {
+                        "t": "link",
+                        "href": "d.md",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "docs"
+                          }
+                        ]
+                      },
+                      {
+                        "t": "text",
+                        "v": " "
+                      },
+                      {
+                        "t": "tag",
+                        "v": "p1"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-quote",
+      "desc": "task inside a blockquote",
+      "md": "> - [x] quoted",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "list",
+                "ordered": false,
+                "tight": true,
+                "items": [
+                  {
+                    "t": "item",
+                    "checked": true,
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "quoted"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-no-bullet",
+      "desc": "[ ] without a list marker is text",
+      "md": "[ ] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[ ] a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-continuation",
+      "desc": "task with a continuation paragraph",
+      "md": "- [ ] a\n\n  more",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": false,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "more"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-indented-4",
+      "desc": "four-space nested task",
+      "md": "- a\n    - [ ] deep",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "list",
+                    "ordered": false,
+                    "tight": true,
+                    "items": [
+                      {
+                        "t": "item",
+                        "checked": false,
+                        "c": [
+                          {
+                            "t": "para",
+                            "c": [
+                              {
+                                "t": "text",
+                                "v": "deep"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

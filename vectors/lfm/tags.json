@@ -1,0 +1,440 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "tags",
+  "title": "#tags",
+  "div": {
+    "tui": "tags are plain text (no chip)"
+  },
+  "cases": [
+    {
+      "id": "tag-basic",
+      "desc": "basic",
+      "md": "a #tag b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a "
+              },
+              {
+                "t": "tag",
+                "v": "tag"
+              },
+              {
+                "t": "text",
+                "v": " b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-nested",
+      "desc": "nested with /",
+      "md": "#proj/lumi",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "proj/lumi"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-digits",
+      "desc": "digits after a letter",
+      "md": "#v2",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "v2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-all-digits",
+      "desc": "all digits is not a tag",
+      "md": "#123",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "#123"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-leading-digit",
+      "desc": "leading digit with a letter later is a tag (Obsidian)",
+      "md": "#2026q1",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "2026q1"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "requires a letter or _ first"
+      }
+    },
+    {
+      "id": "tag-intraword",
+      "desc": "no tag in the middle of a word",
+      "md": "a#b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a#b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the tag tokenizer has no left-boundary check once a text token ends right before #"
+      }
+    },
+    {
+      "id": "tag-heading",
+      "desc": "tag inside a heading",
+      "md": "# Title #tag",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "Title "
+              },
+              {
+                "t": "tag",
+                "v": "tag"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-line-start",
+      "desc": "#tag at line start is not a heading",
+      "md": "#tag at start",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "tag"
+              },
+              {
+                "t": "text",
+                "v": " at start"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-in-link",
+      "desc": "no tags inside link text",
+      "md": "[#tag](u)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "u",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "#tag"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the tag extension runs inside link text"
+      }
+    },
+    {
+      "id": "tag-in-code",
+      "desc": "no tags in code spans",
+      "md": "`#tag`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "#tag"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-punct",
+      "desc": "punctuation ends a tag",
+      "md": "#tag, #b.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "tag"
+              },
+              {
+                "t": "text",
+                "v": ", "
+              },
+              {
+                "t": "tag",
+                "v": "b"
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-accents",
+      "desc": "accented letters",
+      "md": "#ação #über",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "ação"
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "tag",
+                "v": "über"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-paren",
+      "desc": "after an opening parenthesis",
+      "md": "(#tag)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "("
+              },
+              {
+                "t": "tag",
+                "v": "tag"
+              },
+              {
+                "t": "text",
+                "v": ")"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "only whitespace may precede"
+      }
+    },
+    {
+      "id": "tag-dash-first",
+      "desc": "#- is not a tag",
+      "md": "#-x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "#-x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-underscore",
+      "desc": "underscore first",
+      "md": "#_x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "_x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-emoji",
+      "desc": "emoji is not a tag character",
+      "md": "#🎉",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "#🎉"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-nonbmp-letter",
+      "desc": "non-BMP letter",
+      "md": "#𝒜bc",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "𝒜bc"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-url-fragment",
+      "desc": "no tag in a bare URL fragment",
+      "md": "https://x.io/#frag",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "https://x.io/#frag",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "https://x.io/#frag"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

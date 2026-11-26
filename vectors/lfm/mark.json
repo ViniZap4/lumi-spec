@@ -1,0 +1,382 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "mark",
+  "title": "==mark== highlights",
+  "div": {
+    "tui": "glamour prints ==text== literally"
+  },
+  "cases": [
+    {
+      "id": "mark-basic",
+      "desc": "basic",
+      "md": "a ==b== c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a "
+              },
+              {
+                "t": "mark",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-inner-em",
+      "desc": "emphasis inside",
+      "md": "==a *b*==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "mark",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a "
+                  },
+                  {
+                    "t": "em",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-in-strong",
+      "desc": "mark inside strong",
+      "md": "**x ==y== z**",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "strong",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x "
+                  },
+                  {
+                    "t": "mark",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "y"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " z"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-unclosed",
+      "desc": "unclosed",
+      "md": "==a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "==a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-space-before-close",
+      "desc": "space before the closer: not a mark",
+      "md": "==a ==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "==a =="
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-space-after-open",
+      "desc": "space after the opener: not a mark",
+      "md": "== a==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "== a=="
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-intraword",
+      "desc": "intraword",
+      "md": "a==b==c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "mark",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": "c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-triple",
+      "desc": "=== runs are not marks",
+      "md": "===a===",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "===a==="
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the closing \\S may be '=', giving = + mark(a=)"
+      }
+    },
+    {
+      "id": "mark-equals-inside",
+      "desc": "an = inside ends the candidate",
+      "md": "==a=b==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "==a=b=="
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-multiline",
+      "desc": "a mark cannot span lines",
+      "md": "==a\nb==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "==a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b=="
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-in-code",
+      "desc": "inside a code span stays literal",
+      "md": "`==a==`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "==a=="
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-nonbmp",
+      "desc": "non-BMP inside",
+      "md": "==😀 ok==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "mark",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "😀 ok"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-escaped",
+      "desc": "escaped opener",
+      "md": "\\==a==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "==a=="
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mark-two",
+      "desc": "two marks on one line",
+      "md": "==a== and ==b==",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "mark",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " and "
+              },
+              {
+                "t": "mark",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

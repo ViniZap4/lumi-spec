@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.local/spec/lfm/1.0/vectors.schema.json",
+  "title": "LFM 1.0 conformance vector file",
+  "type": "object",
+  "required": [
+    "lfm",
+    "suite",
+    "title",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "lfm": {
+      "const": "1.0"
+    },
+    "suite": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "div": {
+      "$ref": "#/$defs/div"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "desc",
+          "md",
+          "tree"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "md": {
+            "type": "string"
+          },
+          "tree": {
+            "$ref": "render-tree.schema.json"
+          },
+          "div": {
+            "$ref": "#/$defs/div"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "div": {
+      "description": "Informative: how a client renders this today when it differs from the pinned tree.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "web": {
+          "type": "string"
+        },
+        "apple": {
+          "type": "string"
+        },
+        "tui": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

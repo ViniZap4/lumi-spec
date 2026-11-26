@@ -1,0 +1,335 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "normalise",
+  "title": "Input normalisation: CRLF, CR, BOM, tabs, trailing newlines",
+  "cases": [
+    {
+      "id": "norm-crlf-para",
+      "desc": "CRLF breaks",
+      "md": "a\r\nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "norm-crlf-paras",
+      "desc": "CRLF blank line",
+      "md": "a\r\n\r\nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "norm-cr",
+      "desc": "lone CR",
+      "md": "a\rb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "norm-crlf-list",
+      "desc": "CRLF list",
+      "md": "- a\r\n- b\r\n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "norm-mixed",
+      "desc": "mixed endings",
+      "md": "a\nb\r\nc\rd",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "c"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "d"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "norm-bom-heading",
+      "desc": "a leading BOM is stripped",
+      "md": "\ufeff# Title",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "Title"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the BOM stays, so the heading becomes a paragraph"
+      }
+    },
+    {
+      "id": "norm-bom-frontmatter",
+      "desc": "BOM before frontmatter",
+      "md": "\ufeff---\na: 1\n---\nx",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "a: 1",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "frontmatter not recognised after a BOM"
+      }
+    },
+    {
+      "id": "norm-trailing-newlines",
+      "desc": "trailing newlines do not matter",
+      "md": "a\n\n\n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "norm-tab-list",
+      "desc": "tab after a bullet",
+      "md": "-\tx",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "norm-tab-code",
+      "desc": "tab-indented code",
+      "md": "\tcode",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "code"
+          }
+        ]
+      }
+    },
+    {
+      "id": "norm-no-final-newline",
+      "desc": "no final newline",
+      "md": "# H\ntext",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "H"
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "text"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

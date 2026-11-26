@@ -1,0 +1,493 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "tables",
+  "title": "GFM tables",
+  "cases": [
+    {
+      "id": "table-basic",
+      "desc": "basic",
+      "md": "| a | b |\n|---|---|\n| 1 | 2 |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "b"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "2"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-align",
+      "desc": "alignment",
+      "md": "| l | c | r | n |\n|:--|:-:|--:|---|\n| 1 | 2 | 3 | 4 |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "left",
+              "center",
+              "right",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "l"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "c"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "r"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "n"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "2"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "3"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "4"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-inline",
+      "desc": "inline formatting in cells",
+      "md": "| **b** | `c` |\n|---|---|\n| [l](u) | ==m== |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "strong",
+                  "c": [
+                    {
+                      "t": "text",
+                      "v": "b"
+                    }
+                  ]
+                }
+              ],
+              [
+                {
+                  "t": "codespan",
+                  "v": "c"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "link",
+                    "href": "u",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "l"
+                      }
+                    ]
+                  }
+                ],
+                [
+                  {
+                    "t": "mark",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "m"
+                      }
+                    ]
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-escaped-pipe",
+      "desc": "escaped pipe inside a cell",
+      "md": "| a |\n|---|\n| x \\| y |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "x | y"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-ragged",
+      "desc": "rows are padded / truncated to the header",
+      "md": "| a | b |\n|---|---|\n| 1 |\n| 1 | 2 | 3 |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "b"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ],
+                []
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "2"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-no-body",
+      "desc": "header only",
+      "md": "| a | b |\n|---|---|",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "b"
+                }
+              ]
+            ],
+            "rows": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-no-outer-pipes",
+      "desc": "no leading or trailing pipes",
+      "md": "a | b\n--|--\n1 | 2",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "b"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "2"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-nonbmp",
+      "desc": "non-BMP in cells",
+      "md": "| 🇧🇷 | 👩\u200d💻 |\n|---|---|\n| 中文 | é |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "🇧🇷"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "👩\u200d💻"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "中文"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "é"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-tag",
+      "desc": "tag in a cell",
+      "md": "| t |\n|---|\n| #tag |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "t"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "tag",
+                    "v": "tag"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-empty-cell",
+      "desc": "empty cells",
+      "md": "| a | b |\n|---|---|\n|   | 2 |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "b"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [],
+                [
+                  {
+                    "t": "text",
+                    "v": "2"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
