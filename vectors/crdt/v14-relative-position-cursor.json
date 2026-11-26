@@ -1,0 +1,49 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V14",
+  "title": "Relative-position cursor",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "C",
+      "from": "S",
+      "client_id": 3
+    },
+    {
+      "op": "relpos",
+      "peer": "C",
+      "index": 6,
+      "as": "cur"
+    },
+    {
+      "op": "insert",
+      "peer": "S",
+      "index": 0,
+      "text": ">> "
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "C",
+        "S"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "C": ">> hello world"
+    },
+    "relpos": {
+      "cur": {
+        "peer": "C",
+        "index": 9
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V6",
+  "title": "Delete-all/insert-all vs concurrent insert (old Apple)",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "hazard": true,
+  "notes": "Documents the forbidden pattern: B's insert is displaced.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "A",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "fork",
+      "peer": "B",
+      "from": "S",
+      "client_id": 2
+    },
+    {
+      "op": "replace_all",
+      "peer": "A",
+      "text": "hello brave world"
+    },
+    {
+      "op": "insert",
+      "peer": "B",
+      "index": 5,
+      "text": "X"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "A": "Xhello brave world",
+      "B": "Xhello brave world"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V9a",
+  "title": "TUI today: text diffed against the current server text",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "hazard": true,
+  "notes": "Documents the LWW hazard that the 409 on /diff without base_state now prevents: web's '# ' is lost.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "snapshot",
+      "peer": "S",
+      "as": "base"
+    },
+    {
+      "op": "fork",
+      "peer": "W",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "insert",
+      "peer": "W",
+      "index": 0,
+      "text": "# "
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "W",
+        "S"
+      ]
+    },
+    {
+      "op": "set_text",
+      "peer": "S",
+      "text": "hello brave world"
+    }
+  ],
+  "expect": {
+    "text": {
+      "S": "hello brave world"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V11",
+  "title": "Offline edit + reconnect",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "empty",
+      "peer": "C",
+      "client_id": 3
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "C",
+        "S"
+      ]
+    },
+    {
+      "op": "insert",
+      "peer": "C",
+      "index": 11,
+      "text": "?"
+    },
+    {
+      "op": "insert",
+      "peer": "S",
+      "index": 0,
+      "text": "> "
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "C",
+        "S"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "C": "> hello world?",
+      "S": "> hello world?"
+    }
+  }
+}

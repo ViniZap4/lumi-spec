@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/crdt/textdiff.schema.json",
+  "title": "lumi whole-text diff cases (§3.2)",
+  "type": "object",
+  "required": ["source", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "source": { "type": "string" },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "from", "to", "edits"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "from": { "type": "string" },
+          "to": { "type": "string" },
+          "edits": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "oneOf": [
+                { "type": "object", "additionalProperties": false, "required": ["op", "index", "length"],
+                  "properties": { "op": { "const": "delete" }, "index": { "type": "integer", "minimum": 0 }, "length": { "type": "integer", "minimum": 1 } } },
+                { "type": "object", "additionalProperties": false, "required": ["op", "index", "text"],
+                  "properties": { "op": { "const": "insert" }, "index": { "type": "integer", "minimum": 0 }, "text": { "type": "string", "minLength": 1 } } }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

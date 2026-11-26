@@ -1,0 +1,3 @@
+# Vectors and fixtures are byte contracts (CRLF fixtures, no trailing
+# newline, tabs). Never let git normalise them.
+vectors/** -text

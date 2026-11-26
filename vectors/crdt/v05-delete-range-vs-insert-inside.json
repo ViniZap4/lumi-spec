@@ -1,0 +1,51 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V5",
+  "title": "Delete range vs insert inside it",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "notes": "The concurrent insert survives the deletion.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "A",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "fork",
+      "peer": "B",
+      "from": "S",
+      "client_id": 2
+    },
+    {
+      "op": "delete",
+      "peer": "A",
+      "index": 5,
+      "length": 6
+    },
+    {
+      "op": "insert",
+      "peer": "B",
+      "index": 8,
+      "text": "X"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "A": "helloX",
+      "B": "helloX"
+    }
+  }
+}

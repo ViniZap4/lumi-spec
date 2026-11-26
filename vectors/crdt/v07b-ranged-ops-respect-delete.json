@@ -1,0 +1,57 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V7b",
+  "title": "V7 with prefix/suffix ops",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "A",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "fork",
+      "peer": "B",
+      "from": "S",
+      "client_id": 2
+    },
+    {
+      "op": "set_text",
+      "peer": "A",
+      "text": "hello world!",
+      "before": "hello world",
+      "expect_edits": [
+        {
+          "op": "insert",
+          "index": 11,
+          "text": "!"
+        }
+      ]
+    },
+    {
+      "op": "delete",
+      "peer": "B",
+      "index": 0,
+      "length": 6
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "A": "world!",
+      "B": "world!"
+    }
+  }
+}

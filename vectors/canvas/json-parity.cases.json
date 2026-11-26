@@ -1,0 +1,30 @@
+{
+  "$schema": "./json-parity.schema.json",
+  "source": "Canvas serialisers must write numbers and strings exactly like JavaScript JSON.stringify so three clients produce identical bytes (apple-client Tests/LumiKitTests/Structured/CanvasTests.swift, OrderedJSONTests).",
+  "numbers": [
+    { "value": 0, "text": "0" },
+    { "value": -0.0, "text": "0", "note": "negative zero" },
+    { "value": 1, "text": "1" },
+    { "value": -380, "text": "-380" },
+    { "value": 0.5, "text": "0.5" },
+    { "value": 1e21, "text": "1e+21" },
+    { "value": 1e20, "text": "100000000000000000000" },
+    { "value": 123.456, "text": "123.456" },
+    { "value": 1e-7, "text": "1e-7" },
+    { "value": 0.000001, "text": "0.000001" },
+    { "value": 1.5e-10, "text": "1.5e-10" },
+    { "value": 2.5e25, "text": "2.5e+25" },
+    { "value": 0.30000000000000004, "text": "0.30000000000000004", "note": "0.1 + 0.2" }
+  ],
+  "rounding": [
+    { "value": -2.5, "round": -2, "note": "Math.round: half toward +infinity" },
+    { "value": 2.5, "round": 3 }
+  ],
+  "strings": [
+    { "value": "a\"b\\c\n\t\u0001é/😀", "text": "\"a\\\"b\\\\c\\n\\t\\u0001é/😀\"" }
+  ],
+  "objects": [
+    { "input": "{\"b\":1,\"2\":true,\"a\":[null,\"x\"],\"1\":{},\"b\":2}", "stringify": "{\"1\":{},\"2\":true,\"b\":2,\"a\":[null,\"x\"]}", "note": "integer-like keys first ascending, then insertion order; a duplicate key keeps its first position and last value" }
+  ],
+  "rejects": ["{'a':1}", "01"]
+}

@@ -1,0 +1,6 @@
+{
+  "family": "kanban",
+  "description": "Obsidian Kanban parse/serialize fixtures shared by web, Apple and TUI (docs/SPEC-PARTE2.md). Edit planning vectors belong to vectors/ops (lumi-ops/1).",
+  "rules": [{ "glob": "parse.cases.json", "schema": "parse.schema.json" }],
+  "assets": ["fixtures/*.md"]
+}

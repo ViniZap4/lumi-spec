@@ -1,0 +1,80 @@
+{
+  "$schema": "./parse.schema.json",
+  "source": "Obsidian Kanban format (docs/SPEC-PARTE2.md §Kanban). Gathered from web-client src/lib/kanban/kanban.test.ts, apple-client Tests/LumiKitTests/Structured/KanbanTests.swift and tui-client kanban/kanban_test.go. Card text joins continuation lines with \"\\n\" after removing the card's indent (web/Apple model); the TUI model exposes the same card as title + body lines.",
+  "cases": [
+    {
+      "name": "basic board: lanes, cards, flags and settings",
+      "fixture": "fixtures/basic.md",
+      "is_board": true,
+      "round_trip": true,
+      "format": "board",
+      "eol": "\n",
+      "lanes": [
+        {
+          "title": "Backlog",
+          "cards": [
+            { "text": "Draft the canvas spec", "checked": false },
+            { "text": "Review #design tokens @{2026-12-01}", "checked": false },
+            { "text": "Multi-line card\nwith a second line\nand a [[linked note]]", "checked": false, "indent": "\t" }
+          ]
+        },
+        { "title": "In progress", "cards": [{ "text": "Kanban parser", "checked": false }] },
+        { "title": "Done", "complete": true, "cards": [{ "text": "Ship v0.1.0", "checked": true }, { "text": "Write release notes", "checked": true }] }
+      ],
+      "settings": { "kanban-plugin": "board", "lane-width": 300 },
+      "footer_prefix": "%% kanban:settings"
+    },
+    {
+      "name": "archive and intro text stay out of the lanes",
+      "fixture": "fixtures/archive.md",
+      "is_board": true,
+      "round_trip": true,
+      "format": "basic",
+      "eol": "\n",
+      "lane_titles": ["To do", "Doing", "Done"],
+      "lane_card_counts": [2, 0, 1],
+      "preamble_contains": "Some intro text",
+      "footer_prefix": "***\n\n## Archive"
+    },
+    {
+      "name": "CRLF, plain items, other markers and no trailing newline",
+      "fixture": "fixtures/crlf.md",
+      "is_board": true,
+      "round_trip": true,
+      "format": "board",
+      "eol": "\r\n",
+      "trailing_newline": false,
+      "lanes": [
+        { "title": "A", "cards": [{ "text": "crlf card\nnested", "checked": false }, { "text": "done", "checked": true }] },
+        { "title": "B", "cards": [{ "text": "plain item", "marker": "-", "has_checkbox": false }, { "text": "star marker", "marker": "*", "has_checkbox": true }] }
+      ]
+    },
+    {
+      "name": "body without frontmatter: nested lists and blank-line continuations",
+      "fixture": "fixtures/body-only.md",
+      "round_trip": true,
+      "format": null,
+      "eol": "\n",
+      "lane_titles": ["Ideas", "Empty"],
+      "cards_at": [
+        { "lane": 0, "card": 1, "text": "card with\n  - [ ] nested subtask\n  - [x] another\n\n> quote after blank line" }
+      ]
+    },
+    {
+      "name": "TUI sample: pt-BR titles, unknown text after a lane, empty lane",
+      "fixture": "fixtures/tui-sample.md",
+      "is_board": true,
+      "format": "board",
+      "eol": "\n",
+      "lane_titles": ["A fazer", "Feito", "Vazio"],
+      "lane_card_counts": [2, 1, 0],
+      "cards_at": [
+        { "lane": 0, "card": 1, "first_line": "revisar ação", "continuation_lines": 2, "checked": false },
+        { "lane": 1, "card": 0, "first_line": "lançar o TUI", "checked": true }
+      ],
+      "footer_prefix": "%% kanban:settings"
+    },
+    { "name": "plain markdown is not a board", "inline": "# plain\n", "is_board": false },
+    { "name": "frontmatter without kanban-plugin is not a board", "inline": "---\ntitle: x\n---\n", "is_board": false }
+  ]
+}

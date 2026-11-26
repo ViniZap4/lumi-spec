@@ -1,0 +1,53 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V8",
+  "title": "Fresh-doc refetch + setText (old Apple)",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "hazard": true,
+  "notes": "Documents the forbidden pattern. Which copy goes left depends on client IDs (the lower one goes left; here C=3 < seed 1000); runtimes that cannot pin client IDs check text_unpinned_ids.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "empty",
+      "peer": "C",
+      "client_id": 3
+    },
+    {
+      "op": "insert",
+      "peer": "C",
+      "index": 0,
+      "text": "hello world!"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "C",
+        "S"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "C": "hello world!hello world",
+      "S": "hello world!hello world"
+    },
+    "text_unpinned_ids": {
+      "C": [
+        "hello world!hello world",
+        "hello worldhello world!"
+      ],
+      "S": [
+        "hello world!hello world",
+        "hello worldhello world!"
+      ]
+    },
+    "converged": [
+      "C",
+      "S"
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V4",
+  "title": "Concurrent inserts, same index",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "notes": "The lower clientID goes left; deterministic on all peers. Runtimes that cannot pin client IDs (yswift today) assert only convergence to one of text_unpinned_ids.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "A",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "fork",
+      "peer": "B",
+      "from": "S",
+      "client_id": 2
+    },
+    {
+      "op": "insert",
+      "peer": "A",
+      "index": 5,
+      "text": "A"
+    },
+    {
+      "op": "insert",
+      "peer": "B",
+      "index": 5,
+      "text": "B"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "A": "helloAB world",
+      "B": "helloAB world"
+    },
+    "text_unpinned_ids": {
+      "A": [
+        "helloAB world",
+        "helloBA world"
+      ],
+      "B": [
+        "helloAB world",
+        "helloBA world"
+      ]
+    },
+    "converged": [
+      "A",
+      "B"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V3",
+  "title": "Concurrent inserts, different places",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "A",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "fork",
+      "peer": "B",
+      "from": "S",
+      "client_id": 2
+    },
+    {
+      "op": "insert",
+      "peer": "A",
+      "index": 5,
+      "text": " brave"
+    },
+    {
+      "op": "insert",
+      "peer": "B",
+      "index": 11,
+      "text": "!"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "A": "hello brave world!",
+      "B": "hello brave world!"
+    }
+  }
+}

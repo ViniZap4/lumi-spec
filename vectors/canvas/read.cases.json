@@ -1,0 +1,86 @@
+{
+  "$schema": "./read.schema.json",
+  "source": "JSON Canvas 1.0 in a Y.Text, docs/CRDT-CLIENT-PROTOCOL.md §13 and §13.1. Gathered from web-client src/lib/canvas/{canvas,canvas-recover,canvas-merge}.test.ts, apple-client Tests/LumiKitTests/Structured/CanvasTests.swift and tui-client canvas/canvas_test.go.",
+  "cases": [
+    {
+      "name": "server empty canvas: exact bytes (multi-line, tabs, no trailing newline)",
+      "fixture": "fixtures/empty-server.canvas",
+      "exact": "{\n\t\"nodes\":[],\n\t\"edges\":[]\n}",
+      "strict_json": true,
+      "read": "ok",
+      "node_ids": [],
+      "edge_count": 0
+    },
+    {
+      "name": "pre-2026-11-25 single-line empty canvas is still read",
+      "fixture": "fixtures/empty-server-legacy.canvas",
+      "exact": "{\"nodes\":[],\"edges\":[]}\n",
+      "strict_json": true,
+      "read": "ok",
+      "node_ids": [],
+      "style": { "layout": "compact", "trailing_newline": true }
+    },
+    { "name": "{} reads as an empty canvas", "fixture": "fixtures/empty.canvas", "strict_json": true, "read": "ok", "node_ids": [] },
+    { "name": "empty text reads as an empty canvas", "inline": "", "strict_json": false, "read": "ok", "node_ids": [] },
+    { "name": "whitespace-only text reads as an empty canvas", "inline": "  ", "strict_json": false, "read": "ok", "node_ids": [] },
+    {
+      "name": "Obsidian layout round-trips byte for byte",
+      "fixture": "fixtures/obsidian.canvas",
+      "strict_json": true,
+      "read": "ok",
+      "round_trip": true,
+      "style": { "layout": "compact", "indent": "\t", "trailing_newline": false },
+      "node_types": ["group", "text", "file", "link", "text"],
+      "edge_count": 3
+    },
+    {
+      "name": "pretty JSON round-trips (2 spaces, key order, extra keys, trailing newline); dangling edges are reported, not dropped",
+      "fixture": "fixtures/pretty.canvas",
+      "strict_json": true,
+      "read": "ok",
+      "round_trip": true,
+      "style": { "layout": "pretty", "indent": "  ", "trailing_newline": true },
+      "top_level_key_order": ["edges", "nodes", "metadata"],
+      "edge_ids": ["f5a6b7c8d9e0f1a2"],
+      "dangling_edges": 2
+    },
+    {
+      "name": "§13.1 tolerated corruption: concurrent first cards on the multi-line empty canvas, no comma between them",
+      "inline": "{\n\t\"nodes\":[\n\t\t{\"id\":\"a\",\"type\":\"text\",\"text\":\"one\",\"x\":0,\"y\":0,\"width\":10,\"height\":10}\n\t\t{\"id\":\"b\",\"type\":\"text\",\"text\":\"two\",\"x\":0,\"y\":20,\"width\":10,\"height\":10}\n\t],\n\t\"edges\":[]\n}",
+      "strict_json": false,
+      "read": "ok",
+      "node_ids": ["a", "b"],
+      "writes_on_read": false
+    },
+    {
+      "name": "heal: comma between two array objects separated by a blank line",
+      "inline": "{\"nodes\":[\n\t\t{\"id\":\"a\"}\n\t\n\t\t{\"id\":\"b\"}\n\t]}",
+      "strict_json": false,
+      "heal": "{\"nodes\":[\n\t\t{\"id\":\"a\"},\n\t\n\t\t{\"id\":\"b\"}\n\t]}"
+    },
+    {
+      "name": "heal: three adjacent objects",
+      "inline": "{\"a\":[{\"x\":1}{\"y\":2}{\"z\":3}]}",
+      "strict_json": false,
+      "heal": "{\"a\":[{\"x\":1},{\"y\":2},{\"z\":3}]}"
+    },
+    { "name": "no heal: top-level concatenation", "inline": "{\"a\":1}{\"b\":2}", "strict_json": false, "heal": null },
+    { "name": "no heal: braces inside a string", "inline": "{\"t\":\"}{\"}", "strict_json": true, "heal": null },
+    { "name": "no heal: escaped quote then braces inside a string", "inline": "{\"t\":\"\\\"}{\\\"\"}", "strict_json": true, "heal": null },
+    { "name": "no heal: missing comma between numbers", "inline": "{\"a\":[1 2]}", "strict_json": false, "heal": null },
+    { "name": "no heal: valid nested object", "inline": "{\"a\":{\"b\":1}}", "strict_json": true, "heal": null },
+    { "name": "invalid: missing comma before a non-object", "inline": "{\"nodes\":[{\"id\":\"a\"} 7]}", "strict_json": false, "read": "invalid" },
+    { "name": "invalid: top-level concatenation of two canvases", "inline": "{\"nodes\":[]}{\"edges\":[]}", "strict_json": false, "read": "invalid", "split_documents": 2 },
+    { "name": "invalid: truncated", "inline": "{\"nodes\": [", "strict_json": false, "read": "invalid" },
+    { "name": "invalid: top-level array", "inline": "[]", "strict_json": true, "read": "invalid" },
+    {
+      "name": "tolerant read: bad nodes are skipped with issues, edges not an array",
+      "inline": "{\"nodes\":[{\"id\":\"a\",\"type\":\"text\",\"text\":\"x\"},{\"type\":\"text\"},{\"id\":\"b\",\"type\":\"weird\"},{\"id\":\"a\",\"type\":\"text\",\"x\":0,\"y\":0,\"width\":1,\"height\":1}],\"edges\":\"nope\"}",
+      "strict_json": true,
+      "read": "ok",
+      "node_ids": ["a"],
+      "node_geometry": [{ "id": "a", "x": 0, "width": 250, "height": 60 }],
+      "issue_count_min": 4
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V13",
+  "title": "Idempotent replay",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "C",
+      "from": "S",
+      "client_id": 3
+    },
+    {
+      "op": "insert",
+      "peer": "C",
+      "index": 0,
+      "text": "x"
+    },
+    {
+      "op": "capture",
+      "peer": "C",
+      "as": "u1"
+    },
+    {
+      "op": "apply",
+      "peer": "S",
+      "update": "u1"
+    },
+    {
+      "op": "apply",
+      "peer": "S",
+      "update": "u1",
+      "expect_changed": false
+    }
+  ],
+  "expect": {
+    "text": {
+      "S": "xhello world"
+    }
+  }
+}

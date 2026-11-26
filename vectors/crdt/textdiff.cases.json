@@ -1,0 +1,18 @@
+{
+  "$schema": "./textdiff.schema.json",
+  "source": "docs/CRDT-CLIENT-PROTOCOL.md §3.2 prefix/suffix diff (UTF-16, surrogate safe). Gathered from server internal/crdt/utf16_test.go, web-client src/lib/canvas/canvas.test.ts (diffRange) and apple-client Tests/LumiKitTests/Structured/CanvasTests.swift (RangedEdits.diff). Edits are in application order: delete before insert at the same index.",
+  "cases": [
+    { "name": "equal texts: no edit", "from": "abc", "to": "abc", "edits": [] },
+    { "name": "insert is prefix-maximal", "from": "hello world", "to": "hello brave world", "edits": [{ "op": "insert", "index": 6, "text": "brave " }] },
+    { "name": "delete at the end", "from": "aaa", "to": "aa", "edits": [{ "op": "delete", "index": 2, "length": 1 }] },
+    { "name": "append", "from": "hello world", "to": "hello world!", "edits": [{ "op": "insert", "index": 11, "text": "!" }] },
+    { "name": "delete everything", "from": "hello", "to": "", "edits": [{ "op": "delete", "index": 0, "length": 5 }] },
+    { "name": "fill an empty text", "from": "", "to": "hello", "edits": [{ "op": "insert", "index": 0, "text": "hello" }] },
+    { "name": "V12: shared high surrogate is never split", "from": "a😀b", "to": "a😁b", "edits": [{ "op": "delete", "index": 1, "length": 2 }, { "op": "insert", "index": 1, "text": "😁" }] },
+    { "name": "shared high surrogate between ASCII", "from": "x😀y", "to": "x😁y", "edits": [{ "op": "delete", "index": 1, "length": 2 }, { "op": "insert", "index": 1, "text": "😁" }] },
+    { "name": "surrogate pair at the start", "from": "😀x", "to": "😁x", "edits": [{ "op": "delete", "index": 0, "length": 2 }, { "op": "insert", "index": 0, "text": "😁" }] },
+    { "name": "insert a whole emoji after an emoji", "from": "a😀", "to": "a😀😀", "edits": [{ "op": "insert", "index": 3, "text": "😀" }] },
+    { "name": "replace in the middle", "from": "the big cat", "to": "the vast cat", "edits": [{ "op": "delete", "index": 4, "length": 3 }, { "op": "insert", "index": 4, "text": "vast" }] },
+    { "name": "repeated characters: prefix wins", "from": "aaaa", "to": "aaaaa", "edits": [{ "op": "insert", "index": 4, "text": "a" }] }
+  ]
+}
