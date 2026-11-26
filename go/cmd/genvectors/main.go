@@ -187,7 +187,11 @@ func build(c C) (any, error) {
 			if err == nil || err.Code != c.Err {
 				return nil, fmt.Errorf("want error %s, got %v", c.Err, err)
 			}
-			v["expect"] = map[string]any{"error": map[string]any{"code": err.Code}}
+			e := map[string]any{"code": err.Code}
+			if _, ok := err.Details["fresh"]; ok {
+				e["has_fresh"] = true
+			}
+			v["expect"] = map[string]any{"error": e}
 			return v, nil
 		}
 		if err != nil {

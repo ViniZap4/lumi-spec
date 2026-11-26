@@ -865,20 +865,23 @@ func planNoteEdit(text string, raw json.RawMessage, ctx *Ctx) (*Plan, *OpError) 
 			hits = append(hits, i+j)
 			i += j + 1
 		}
+		fresh := map[string]any{"hash": Hash(text), "length": Utf16Len(text)}
 		if len(hits) == 0 {
 			x := errf(ErrStaleAddress, "edit %d: old_text not found", k)
-			x.Details = map[string]any{"fresh": map[string]any{"hash": Hash(text), "length": Utf16Len(text)}}
+			x.Details = map[string]any{"fresh": fresh}
 			return nil, x
 		}
 		pos := hits[0]
 		if e.Occurrence > 0 {
 			if e.Occurrence > len(hits) {
-				return nil, errf(ErrStaleAddress, "edit %d: occurrence %d not found", k, e.Occurrence)
+				x := errf(ErrStaleAddress, "edit %d: occurrence %d not found", k, e.Occurrence)
+				x.Details = map[string]any{"fresh": fresh}
+				return nil, x
 			}
 			pos = hits[e.Occurrence-1]
 		} else if len(hits) > 1 {
 			return nil, &OpError{Code: ErrAmbiguous, Message: "old_text occurs more than once; pass occurrence",
-				Details: map[string]any{"edit": k, "occurrences": len(hits)}}
+				Details: map[string]any{"edit": k, "occurrences": len(hits), "fresh": fresh}}
 		}
 		if d, ok := DiffRange(e.Old, e.New, pos); ok {
 			es = append(es, d)

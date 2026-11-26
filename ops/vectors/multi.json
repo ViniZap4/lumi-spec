@@ -734,7 +734,8 @@
       },
       "expect": {
         "error": {
-          "code": "stale_address"
+          "code": "stale_address",
+          "has_fresh": true
         }
       },
       "name": "sprint.plan/stale-card",

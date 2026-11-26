@@ -170,11 +170,17 @@ func runMulti(t *testing.T, v vector) {
 	out, err := RunMulti(v.Op, MultiIn{Notes: v.Notes, Paths: v.Paths}, v.Args, v.Ctx)
 	if raw, ok := v.Expect["error"]; ok {
 		var e struct {
-			Code string `json:"code"`
+			Code     string `json:"code"`
+			HasFresh bool   `json:"has_fresh"`
 		}
 		_ = json.Unmarshal(raw, &e)
 		if err == nil || err.Code != e.Code {
 			t.Fatalf("want error %s, got %v", e.Code, err)
+		}
+		if e.HasFresh {
+			if _, ok := err.Details["fresh"]; !ok {
+				t.Errorf("error lacks details.fresh")
+			}
 		}
 		return
 	}

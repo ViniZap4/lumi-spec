@@ -380,7 +380,8 @@
       },
       "expect": {
         "error": {
-          "code": "ambiguous"
+          "code": "ambiguous",
+          "has_fresh": true
         }
       },
       "input": "# Projeto\n\nIntro com [[Outra nota]] e [link](https://exemplo.com).\n\n## Tarefas\n\n- [ ] Comprar café\n- [x] Ligar para Ana\n  - [ ] Subtarefa\n- [ ] Comprar café\n\n## Notas\n\n> [!note] Lembrete\n> texto\n\n```\n- [ ] não é tarefa\n```\n",
