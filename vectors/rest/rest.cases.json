@@ -1,0 +1,856 @@
+{
+  "source": "docs/DESIGN-LANGUAGE.md §8.3 (rest states) and §9.2 (zen reveal). key.kind: insert = a keystroke that inserts or deletes text in insert mode or Live; nav = any other key; esc = Esc. pointer.zone: corner = the zen top-left hot zone, page = anywhere else (default).",
+  "constants": {
+    "writeKeys": 3,
+    "writeWindowMs": 1200,
+    "idleAfterMs": 60000,
+    "ambientIdleMs": 30000,
+    "zenHideDelayMs": 600
+  },
+  "cases": [
+    {
+      "name": "starts awake",
+      "events": [],
+      "expect": [
+        {
+          "at": 0,
+          "state": "awake",
+          "chrome": "full",
+          "ambient": true,
+          "paused": false
+        }
+      ]
+    },
+    {
+      "name": "two inserting keys stay awake",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 200,
+          "state": "awake",
+          "chrome": "full"
+        }
+      ]
+    },
+    {
+      "name": "three inserting keys within 1.2 s enter writing",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 150,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 300,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 299,
+          "state": "awake"
+        },
+        {
+          "at": 300,
+          "state": "writing",
+          "chrome": "quiet",
+          "ambient": false
+        }
+      ]
+    },
+    {
+      "name": "the window is sliding",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 1000,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 1300,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 1500,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 1300,
+          "state": "awake"
+        },
+        {
+          "at": 1500,
+          "state": "writing"
+        }
+      ],
+      "note": "At 1300 only 1000 and 1300 are inside (100, 1300]; at 1500 three keys are inside (300, 1500]."
+    },
+    {
+      "name": "three keys spread over more than 1.2 s stay awake",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 700,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 1300,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 1400,
+          "state": "awake"
+        }
+      ]
+    },
+    {
+      "name": "exactly 1200 ms apart is outside the window",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 600,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 1200,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 1200,
+          "state": "awake"
+        }
+      ],
+      "note": "The window is (t − 1200, t]."
+    },
+    {
+      "name": "navigation keys never count",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "nav"
+        },
+        {
+          "t": 300,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 300,
+          "state": "awake"
+        }
+      ]
+    },
+    {
+      "name": "a pointer move wakes from writing at once",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 5000,
+          "type": "pointer"
+        }
+      ],
+      "expect": [
+        {
+          "at": 4999,
+          "state": "writing"
+        },
+        {
+          "at": 5000,
+          "state": "awake",
+          "chrome": "full"
+        }
+      ],
+      "note": "Back to awake in 0 ms: no fade-in on the way back."
+    },
+    {
+      "name": "Esc wakes from writing",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 300,
+          "type": "key",
+          "kind": "esc"
+        }
+      ],
+      "expect": [
+        {
+          "at": 300,
+          "state": "awake"
+        }
+      ]
+    },
+    {
+      "name": "a navigation key wakes from writing",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 300,
+          "type": "key",
+          "kind": "nav"
+        }
+      ],
+      "expect": [
+        {
+          "at": 300,
+          "state": "awake"
+        }
+      ]
+    },
+    {
+      "name": "opening an overlay wakes from writing",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 900,
+          "type": "overlay"
+        }
+      ],
+      "expect": [
+        {
+          "at": 900,
+          "state": "awake"
+        }
+      ]
+    },
+    {
+      "name": "after waking, three new inserts are needed",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 300,
+          "type": "key",
+          "kind": "esc"
+        },
+        {
+          "t": 400,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 500,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 500,
+          "state": "awake"
+        }
+      ]
+    },
+    {
+      "name": "writing keeps going while typing",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 5000,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 9000,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 9000,
+          "state": "writing"
+        }
+      ],
+      "note": "Slow typing inside writing never leaves it; only wake events do."
+    },
+    {
+      "name": "auto-hide off never enters writing",
+      "config": {
+        "autohide": false
+      },
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 50,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 150,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 200,
+          "state": "awake",
+          "chrome": "full"
+        }
+      ],
+      "note": "Setting \"Esconder interface ao escrever\" off."
+    },
+    {
+      "name": "60 s without input enters idle",
+      "events": [],
+      "expect": [
+        {
+          "at": 59999,
+          "state": "awake"
+        },
+        {
+          "at": 60000,
+          "state": "idle",
+          "ambient": true
+        }
+      ]
+    },
+    {
+      "name": "idle keeps the page glow for 30 s, then stills",
+      "events": [],
+      "expect": [
+        {
+          "at": 89999,
+          "state": "idle",
+          "ambient": true
+        },
+        {
+          "at": 90000,
+          "state": "idle",
+          "ambient": false
+        }
+      ]
+    },
+    {
+      "name": "idle from writing keeps the quiet chrome",
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 60200,
+          "state": "idle",
+          "chrome": "quiet"
+        }
+      ],
+      "note": "Nothing moves without a cause: chrome does not come back on its own."
+    },
+    {
+      "name": "any key wakes from idle",
+      "events": [
+        {
+          "t": 70000,
+          "type": "key",
+          "kind": "nav"
+        }
+      ],
+      "expect": [
+        {
+          "at": 70000,
+          "state": "awake",
+          "chrome": "full",
+          "ambient": true
+        }
+      ]
+    },
+    {
+      "name": "an inserting key wakes from idle and counts toward writing",
+      "events": [
+        {
+          "t": 70000,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 70100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 70200,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 70000,
+          "state": "awake"
+        },
+        {
+          "at": 70200,
+          "state": "writing"
+        }
+      ]
+    },
+    {
+      "name": "input restarts the idle clock",
+      "events": [
+        {
+          "t": 50000,
+          "type": "pointer"
+        }
+      ],
+      "expect": [
+        {
+          "at": 100000,
+          "state": "awake"
+        },
+        {
+          "at": 110000,
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "name": "a hidden window pauses everything",
+      "events": [
+        {
+          "t": 1000,
+          "type": "hidden"
+        }
+      ],
+      "expect": [
+        {
+          "at": 1000,
+          "paused": true,
+          "ambient": false
+        },
+        {
+          "at": 200000,
+          "state": "awake",
+          "paused": true
+        }
+      ],
+      "note": "Hidden time does not count toward idle."
+    },
+    {
+      "name": "visible again wakes",
+      "events": [
+        {
+          "t": 1000,
+          "type": "hidden"
+        },
+        {
+          "t": 5000,
+          "type": "visible"
+        }
+      ],
+      "expect": [
+        {
+          "at": 5000,
+          "state": "awake",
+          "paused": false
+        },
+        {
+          "at": 65000,
+          "state": "idle"
+        }
+      ]
+    },
+    {
+      "name": "a blurred window does not count toward idle",
+      "events": [
+        {
+          "t": 10000,
+          "type": "blur"
+        }
+      ],
+      "expect": [
+        {
+          "at": 120000,
+          "state": "awake"
+        }
+      ]
+    },
+    {
+      "name": "blur after some focused time keeps that time",
+      "events": [
+        {
+          "t": 50000,
+          "type": "blur"
+        },
+        {
+          "t": 90000,
+          "type": "focus"
+        }
+      ],
+      "expect": [
+        {
+          "at": 90000,
+          "state": "awake"
+        },
+        {
+          "at": 150000,
+          "state": "idle"
+        }
+      ],
+      "note": "Focus is a wake event, so the clock restarts at 90000."
+    },
+    {
+      "name": "zen starts with hidden chrome",
+      "config": {
+        "zen": true
+      },
+      "events": [],
+      "expect": [
+        {
+          "at": 0,
+          "state": "awake",
+          "chrome": "hidden"
+        }
+      ]
+    },
+    {
+      "name": "zen: the top-left corner reveals at once",
+      "config": {
+        "zen": true
+      },
+      "events": [
+        {
+          "t": 100,
+          "type": "pointer",
+          "zone": "corner"
+        }
+      ],
+      "expect": [
+        {
+          "at": 100,
+          "chrome": "revealed"
+        }
+      ]
+    },
+    {
+      "name": "zen: leaving the corner hides after 600 ms",
+      "config": {
+        "zen": true
+      },
+      "events": [
+        {
+          "t": 100,
+          "type": "pointer",
+          "zone": "corner"
+        },
+        {
+          "t": 1000,
+          "type": "pointer",
+          "zone": "page"
+        }
+      ],
+      "expect": [
+        {
+          "at": 1599,
+          "chrome": "revealed"
+        },
+        {
+          "at": 1600,
+          "chrome": "hidden"
+        }
+      ]
+    },
+    {
+      "name": "zen: coming back within 600 ms cancels the hide",
+      "config": {
+        "zen": true
+      },
+      "events": [
+        {
+          "t": 100,
+          "type": "pointer",
+          "zone": "corner"
+        },
+        {
+          "t": 1000,
+          "type": "pointer",
+          "zone": "page"
+        },
+        {
+          "t": 1400,
+          "type": "pointer",
+          "zone": "corner"
+        }
+      ],
+      "expect": [
+        {
+          "at": 2500,
+          "chrome": "revealed"
+        }
+      ]
+    },
+    {
+      "name": "zen: more page moves do not extend the hide",
+      "config": {
+        "zen": true
+      },
+      "events": [
+        {
+          "t": 100,
+          "type": "pointer",
+          "zone": "corner"
+        },
+        {
+          "t": 1000,
+          "type": "pointer",
+          "zone": "page"
+        },
+        {
+          "t": 1500,
+          "type": "pointer",
+          "zone": "page"
+        }
+      ],
+      "expect": [
+        {
+          "at": 1600,
+          "chrome": "hidden"
+        }
+      ],
+      "note": "The 600 ms run from the first move outside the corner."
+    },
+    {
+      "name": "zen: a page move without a reveal changes nothing",
+      "config": {
+        "zen": true
+      },
+      "events": [
+        {
+          "t": 100,
+          "type": "pointer",
+          "zone": "page"
+        }
+      ],
+      "expect": [
+        {
+          "at": 2000,
+          "chrome": "hidden"
+        }
+      ]
+    },
+    {
+      "name": "zen: writing keeps the chrome hidden",
+      "config": {
+        "zen": true
+      },
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        }
+      ],
+      "expect": [
+        {
+          "at": 200,
+          "state": "writing",
+          "chrome": "hidden"
+        }
+      ]
+    },
+    {
+      "name": "zen: waking from writing keeps the chrome hidden",
+      "config": {
+        "zen": true
+      },
+      "events": [
+        {
+          "t": 0,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 100,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 200,
+          "type": "key",
+          "kind": "insert"
+        },
+        {
+          "t": 300,
+          "type": "key",
+          "kind": "esc"
+        }
+      ],
+      "expect": [
+        {
+          "at": 300,
+          "state": "awake",
+          "chrome": "hidden"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,544 @@
+{
+  "source": "docs/DESIGN-LANGUAGE.md §8.5. status is the vectors/bookstatus reducer output (SPEC-LIVROS §4.1); text is pt-BR UI copy; tui is the status-line glyph (tui-client/books/status.go).",
+  "constants": {
+    "breatheMaxMs": 10000,
+    "pulseMinGapMs": 4000
+  },
+  "defaults": {
+    "pending": 0,
+    "conflict": false,
+    "in_flight_ms": 0,
+    "event": null,
+    "since_last_pulse_ms": null,
+    "motion_level": "completo",
+    "rest": "awake",
+    "zen": false
+  },
+  "cases": [
+    {
+      "name": "up to date is a quiet ink-4 dot with no text",
+      "input": {
+        "status": "up_to_date"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "local books show nothing in the margin line",
+      "input": {
+        "status": "not_bound"
+      },
+      "expect": {
+        "glyph": "none",
+        "tone": null,
+        "text": null,
+        "motion": "none",
+        "tui": "",
+        "visible_in_zen": false
+      },
+      "note": "Rows in the books level keep the folder icon (SPEC-LIVROS §4.1)."
+    },
+    {
+      "name": "needs login: amber dot and \"entrar\"",
+      "input": {
+        "status": "needs_login"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "warning",
+        "text": "entrar",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "error: red dot and \"erro\"",
+      "input": {
+        "status": "error"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "error",
+        "text": "erro",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      },
+      "note": "The reason lives in the gs panel, not in the margin line."
+    },
+    {
+      "name": "offline: hollow dot and \"offline\"",
+      "input": {
+        "status": "offline"
+      },
+      "expect": {
+        "glyph": "hollow",
+        "tone": "ink-3",
+        "text": "offline",
+        "motion": "none",
+        "tui": "◌",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "offline with pending edits",
+      "input": {
+        "status": "offline",
+        "pending": 3
+      },
+      "expect": {
+        "glyph": "hollow",
+        "tone": "ink-3",
+        "text": "offline · pendente 3",
+        "motion": "none",
+        "tui": "◌",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "syncing breathes while bytes are in flight",
+      "input": {
+        "status": "syncing",
+        "in_flight_ms": 400
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-3",
+        "text": null,
+        "motion": "breathe",
+        "tui": "↻",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "syncing without bytes in flight is static",
+      "input": {
+        "status": "syncing",
+        "in_flight_ms": 0
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-3",
+        "text": null,
+        "motion": "none",
+        "tui": "↻",
+        "visible_in_zen": false
+      },
+      "note": "For example head > cursor before the catch-up request starts."
+    },
+    {
+      "name": "syncing stops breathing after 10 s",
+      "input": {
+        "status": "syncing",
+        "in_flight_ms": 10001
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-3",
+        "text": null,
+        "motion": "none",
+        "tui": "↻",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "syncing at exactly 10 s still breathes",
+      "input": {
+        "status": "syncing",
+        "in_flight_ms": 10000
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-3",
+        "text": null,
+        "motion": "breathe",
+        "tui": "↻",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "read-only: a lock, no text",
+      "input": {
+        "status": "read_only"
+      },
+      "expect": {
+        "glyph": "lock",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "none",
+        "tui": "⊘",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "pending edits while online: warning ring and count",
+      "input": {
+        "status": "syncing",
+        "pending": 2,
+        "in_flight_ms": 300
+      },
+      "expect": {
+        "glyph": "ring",
+        "tone": "warning",
+        "text": "pendente 2",
+        "motion": "none",
+        "tui": "○",
+        "visible_in_zen": true
+      },
+      "note": "Unsent edits beat the breathing: the count is the information."
+    },
+    {
+      "name": "pending on an up-to-date book",
+      "input": {
+        "status": "up_to_date",
+        "pending": 1
+      },
+      "expect": {
+        "glyph": "ring",
+        "tone": "warning",
+        "text": "pendente 1",
+        "motion": "none",
+        "tui": "○",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "conflict: red dot and \"conflito\"",
+      "input": {
+        "status": "up_to_date",
+        "conflict": true
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "error",
+        "text": "conflito",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      },
+      "note": "A \"(conflito offline)\" copy was created (CRDT protocol §12)."
+    },
+    {
+      "name": "conflict beats pending",
+      "input": {
+        "status": "syncing",
+        "conflict": true,
+        "pending": 4
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "error",
+        "text": "conflito",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "offline with a conflict",
+      "input": {
+        "status": "offline",
+        "conflict": true
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "error",
+        "text": "offline · conflito",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "error beats conflict",
+      "input": {
+        "status": "error",
+        "conflict": true
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "error",
+        "text": "erro",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "needs login beats pending",
+      "input": {
+        "status": "needs_login",
+        "pending": 5
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "warning",
+        "text": "entrar",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "a remote change rings once",
+      "input": {
+        "status": "up_to_date",
+        "event": "remote_change"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "ring",
+        "tui": "●",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "a saved replica exhales once",
+      "input": {
+        "status": "up_to_date",
+        "event": "saved"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "exhale",
+        "tui": "●",
+        "visible_in_zen": false
+      },
+      "note": "Save breath: the only \"your work is safe\" signal; replaces the \"Saved live\" text."
+    },
+    {
+      "name": "a second pulse inside 4 s is coalesced",
+      "input": {
+        "status": "up_to_date",
+        "event": "remote_change",
+        "since_last_pulse_ms": 1500
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": false
+      },
+      "note": "Attention budget §6.11: at most one pulse per 4 s per source."
+    },
+    {
+      "name": "a pulse after 4 s plays",
+      "input": {
+        "status": "up_to_date",
+        "event": "remote_change",
+        "since_last_pulse_ms": 4000
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "ring",
+        "tui": "●",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "a remote change while syncing rings instead of breathing",
+      "input": {
+        "status": "syncing",
+        "in_flight_ms": 200,
+        "event": "remote_change"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-3",
+        "text": null,
+        "motion": "ring",
+        "tui": "↻",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "no pulse on a local book",
+      "input": {
+        "status": "not_bound",
+        "event": "saved"
+      },
+      "expect": {
+        "glyph": "none",
+        "tone": null,
+        "text": null,
+        "motion": "none",
+        "tui": "",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "idle: changes land without motion",
+      "input": {
+        "status": "up_to_date",
+        "event": "remote_change",
+        "rest": "idle"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": false
+      },
+      "note": "Idle targets 0 compositor frames; the glyph updates statically."
+    },
+    {
+      "name": "reduzido: breathing becomes a solid dot",
+      "input": {
+        "status": "syncing",
+        "in_flight_ms": 300,
+        "motion_level": "reduzido"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-3",
+        "text": null,
+        "motion": "none",
+        "tui": "↻",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "reduzido: a ring becomes a dissolve",
+      "input": {
+        "status": "up_to_date",
+        "event": "remote_change",
+        "motion_level": "reduzido"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "dissolve",
+        "tui": "●",
+        "visible_in_zen": false
+      },
+      "note": "Reduce Motion v2: no transforms, an opacity dissolve ≤ 100 ms."
+    },
+    {
+      "name": "reduzido: save breath becomes a dissolve",
+      "input": {
+        "status": "up_to_date",
+        "event": "saved",
+        "motion_level": "reduzido"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "dissolve",
+        "tui": "●",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "suave keeps the ring",
+      "input": {
+        "status": "up_to_date",
+        "event": "remote_change",
+        "motion_level": "suave"
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "ring",
+        "tui": "●",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "zen hides the calm states",
+      "input": {
+        "status": "up_to_date",
+        "zen": true
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-4",
+        "text": null,
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "zen shows offline",
+      "input": {
+        "status": "offline",
+        "zen": true
+      },
+      "expect": {
+        "glyph": "hollow",
+        "tone": "ink-3",
+        "text": "offline",
+        "motion": "none",
+        "tui": "◌",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "zen shows pending edits",
+      "input": {
+        "status": "syncing",
+        "pending": 1,
+        "zen": true
+      },
+      "expect": {
+        "glyph": "ring",
+        "tone": "warning",
+        "text": "pendente 1",
+        "motion": "none",
+        "tui": "○",
+        "visible_in_zen": true
+      }
+    },
+    {
+      "name": "zen hides syncing",
+      "input": {
+        "status": "syncing",
+        "in_flight_ms": 100,
+        "zen": true
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "ink-3",
+        "text": null,
+        "motion": "breathe",
+        "tui": "↻",
+        "visible_in_zen": false
+      }
+    },
+    {
+      "name": "zen shows needs login",
+      "input": {
+        "status": "needs_login",
+        "zen": true
+      },
+      "expect": {
+        "glyph": "dot",
+        "tone": "warning",
+        "text": "entrar",
+        "motion": "none",
+        "tui": "●",
+        "visible_in_zen": true
+      }
+    }
+  ]
+}

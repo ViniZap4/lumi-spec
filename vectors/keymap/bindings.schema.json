@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/keymap/bindings.schema.json",
+  "title": "lumi key bindings table (docs/SPEC-KEYMAP.md §4)",
+  "description": "The allocation table as data: help, legend, which-key and the palette keys column are generated from it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "commands",
+    "bindings"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z]+(\\.[a-z]+)*$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "description": "pt-BR label for help, legend and palette."
+          }
+        }
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "contexts",
+          "keys",
+          "command",
+          "label",
+          "group"
+        ],
+        "properties": {
+          "contexts": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "reader",
+                "preview",
+                "explorer",
+                "books",
+                "editor.normal",
+                "editor.visual",
+                "board.read",
+                "board.edit",
+                "canvas.read",
+                "canvas.edit",
+                "hover",
+                "palette",
+                "ai.proposal"
+              ]
+            }
+          },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(.|<(wait:[0-9]+|([CSAD]-)*(Space|CR|Esc|Tab|BS|Del|Up|Down|Left|Right|PageUp|PageDown|Home|End|F[0-9]{1,2}|.))>)$"
+            }
+          },
+          "command": {
+            "enum": [
+              "cursor.down",
+              "cursor.up",
+              "cursor.top",
+              "cursor.bottom",
+              "cursor.left",
+              "cursor.right",
+              "scroll.line",
+              "scroll.half",
+              "scroll.page",
+              "heading.next",
+              "heading.prev",
+              "find.open",
+              "find.next",
+              "find.prev",
+              "explorer.open",
+              "explorer.parent",
+              "explorer.enter",
+              "explorer.back",
+              "explorer.root",
+              "explorer.history.back",
+              "explorer.history.forward",
+              "explorer.filter",
+              "explorer.match.next",
+              "explorer.match.prev",
+              "explorer.hidden.toggle",
+              "explorer.preview.toggle",
+              "explorer.refresh",
+              "explorer.open.split",
+              "file.create",
+              "file.rename",
+              "file.delete",
+              "file.duplicate",
+              "file.paste",
+              "note.edit",
+              "note.close",
+              "note.yank",
+              "note.history.back",
+              "note.history.forward",
+              "palette.open",
+              "cmdline.open",
+              "help.open",
+              "settings.open",
+              "books.open",
+              "books.prev",
+              "books.next",
+              "books.goto",
+              "hints.start",
+              "hover.open",
+              "link.follow",
+              "menu.open",
+              "sync.details",
+              "zen.toggle",
+              "leader.tree",
+              "whichkey.show",
+              "ai.operator",
+              "ai.ask",
+              "pane.split",
+              "pane.close",
+              "pane.only",
+              "pane.equalize",
+              "pane.zoom",
+              "pane.focus",
+              "pane.next",
+              "pane.prev",
+              "board.card.move",
+              "board.card.new",
+              "board.lane.new",
+              "board.card.edit",
+              "board.card.toggle",
+              "board.card.delete",
+              "board.filter",
+              "board.lane.rename",
+              "board.lane.move",
+              "board.swimlanes",
+              "board.card.meta",
+              "canvas.pan",
+              "canvas.focus",
+              "canvas.nudge",
+              "canvas.zoom",
+              "canvas.fit",
+              "canvas.cycle",
+              "canvas.node.add",
+              "canvas.node.delete",
+              "canvas.node.cut",
+              "canvas.node.activate",
+              "canvas.node.color",
+              "canvas.file.open",
+              "task.toggle",
+              "widget.source",
+              "history.undo",
+              "history.redo",
+              "mode.reading",
+              "mode.escape",
+              "proposal.accept",
+              "proposal.hunk.accept",
+              "proposal.hunk.reject",
+              "proposal.hunk.next",
+              "proposal.hunk.prev",
+              "proposal.retry",
+              "proposal.edit",
+              "proposal.reject",
+              "hover.close",
+              "hover.scroll",
+              "palette.next",
+              "palette.prev",
+              "palette.run",
+              "palette.close",
+              "accounts.open",
+              "pending",
+              null
+            ]
+          },
+          "args": {
+            "type": "object",
+            "description": "Command arguments; must match exactly when present."
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "group": {
+            "enum": [
+              "global",
+              "hints",
+              "reading",
+              "explorer",
+              "books",
+              "panes",
+              "editor",
+              "board",
+              "canvas",
+              "overlay"
+            ]
+          },
+          "clients": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "web",
+                "apple",
+                "tui"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "state": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "selection": {
+                "type": "boolean"
+              },
+              "whichkey": {
+                "type": "boolean"
+              }
+            }
+          },
+          "change": {
+            "enum": [
+              "Q7",
+              "parity"
+            ]
+          },
+          "changes_for": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "web",
+                "apple",
+                "tui"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "transitional": {
+            "const": true
+          },
+          "notice": {
+            "type": "string",
+            "minLength": 1,
+            "description": "One-time transition notice shown in the margin line (pt-BR)."
+          },
+          "was": {
+            "type": "object",
+            "description": "Previous meaning per context, for the transition notice and the changelog."
+          }
+        }
+      }
+    }
+  }
+}

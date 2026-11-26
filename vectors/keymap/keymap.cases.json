@@ -1,0 +1,5611 @@
+{
+  "source": "docs/SPEC-KEYMAP.md (normative). Derived from the current web (shell-keymap.ts, preview-keys.ts, kanban-keys.ts, canvas-keys.ts), Apple (ShellKeymap.swift, KanbanKeys.swift, CanvasKeys.swift) and TUI (ui/keymap.go, keys_*.go) keymaps where they agree; change: \"Q7\" marks the accepted keyboard package, change: \"parity\" a client catching up.",
+  "timing": {
+    "whichkey_ms": 400,
+    "chord_timeout_ms": 800,
+    "space_palette_transition_ms": 1000,
+    "max_count": 9999
+  },
+  "cases": [
+    {
+      "id": "km.reader._3c_Space_3e3c_Space_3e_",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.preview._3c_Space_3e3c_Space_3e_",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e3c_Space_3e_",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e3c_Space_3e_",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e3c_Space_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e3c_Space_3e_",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e3c_Space_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.books._3c_Space_3e3c_Space_3e_",
+      "context": "books",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e3c_Space_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.editor.visual._3c_Space_3e3c_Space_3e_",
+      "context": "editor.visual",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.reader._3c_D_2d_k_3e_",
+      "context": "reader",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.preview._3c_D_2d_k_3e_",
+      "context": "preview",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.explorer._3c_D_2d_k_3e_",
+      "context": "explorer",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.board.read._3c_D_2d_k_3e_",
+      "context": "board.read",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.board.edit._3c_D_2d_k_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.canvas.read._3c_D_2d_k_3e_",
+      "context": "canvas.read",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.canvas.edit._3c_D_2d_k_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.editor.normal._3c_D_2d_k_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<D-k>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘K on Mac and web (Ctrl-K elsewhere on web); the TUI has no ⌘."
+    },
+    {
+      "id": "km.reader._3a_",
+      "context": "reader",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      }
+    },
+    {
+      "id": "km.preview._3a_",
+      "context": "preview",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      }
+    },
+    {
+      "id": "km.explorer._3a_",
+      "context": "explorer",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      }
+    },
+    {
+      "id": "km.board.read._3a_",
+      "context": "board.read",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      }
+    },
+    {
+      "id": "km.board.edit._3a_",
+      "context": "board.edit",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      }
+    },
+    {
+      "id": "km.canvas.read._3a_",
+      "context": "canvas.read",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3a_",
+      "context": "canvas.edit",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      }
+    },
+    {
+      "id": "km.reader._3f_",
+      "context": "reader",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.preview._3f_",
+      "context": "preview",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.explorer._3f_",
+      "context": "explorer",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.board.read._3f_",
+      "context": "board.read",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.board.edit._3f_",
+      "context": "board.edit",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.canvas.read._3f_",
+      "context": "canvas.read",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3f_",
+      "context": "canvas.edit",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.reader._2c_",
+      "context": "reader",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      }
+    },
+    {
+      "id": "km.preview._2c_",
+      "context": "preview",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      }
+    },
+    {
+      "id": "km.explorer._2c_",
+      "context": "explorer",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      }
+    },
+    {
+      "id": "km.board.read._2c_",
+      "context": "board.read",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      }
+    },
+    {
+      "id": "km.canvas.read._2c_",
+      "context": "canvas.read",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      }
+    },
+    {
+      "id": "km.reader._2d_",
+      "context": "reader",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "note": "`-` opens the floating explorer from any note view and mode (SPEC-PARTE2 §5b)."
+    },
+    {
+      "id": "km.preview._2d_",
+      "context": "preview",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "note": "`-` opens the floating explorer from any note view and mode (SPEC-PARTE2 §5b)."
+    },
+    {
+      "id": "km.board.read._2d_",
+      "context": "board.read",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "note": "`-` opens the floating explorer from any note view and mode (SPEC-PARTE2 §5b)."
+    },
+    {
+      "id": "km.board.edit._2d_",
+      "context": "board.edit",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "note": "`-` opens the floating explorer from any note view and mode (SPEC-PARTE2 §5b)."
+    },
+    {
+      "id": "km.canvas.read._2d_",
+      "context": "canvas.read",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "note": "`-` opens the floating explorer from any note view and mode (SPEC-PARTE2 §5b)."
+    },
+    {
+      "id": "km.canvas.edit._2d_",
+      "context": "canvas.edit",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "note": "`-` opens the floating explorer from any note view and mode (SPEC-PARTE2 §5b)."
+    },
+    {
+      "id": "km.editor.normal._2d_",
+      "context": "editor.normal",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      }
+    },
+    {
+      "id": "km.reader._3c_Space_3e_e",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "note": "<leader>e"
+    },
+    {
+      "id": "km.preview._3c_Space_3e_e",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "note": "<leader>e"
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_e",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "note": "<leader>e"
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_e",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "note": "<leader>e"
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_e",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "note": "<leader>e"
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_e",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "note": "<leader>e"
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_e",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "note": "<leader>e"
+    },
+    {
+      "id": "km.reader.gb",
+      "context": "reader",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.preview.gb",
+      "context": "preview",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.editor.normal.gb",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.board.read.gb",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.board.edit.gb",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.canvas.read.gb",
+      "context": "canvas.read",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.canvas.edit.gb",
+      "context": "canvas.edit",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.explorer.gb",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.reader._5b_",
+      "context": "reader",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": "books.prev"
+      }
+    },
+    {
+      "id": "km.explorer._5b_",
+      "context": "explorer",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": "books.prev"
+      }
+    },
+    {
+      "id": "km.reader._5d_",
+      "context": "reader",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "books.next"
+      }
+    },
+    {
+      "id": "km.explorer._5d_",
+      "context": "explorer",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "books.next"
+      }
+    },
+    {
+      "id": "km.explorer.g1",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "1"
+      ],
+      "expect": {
+        "command": "books.goto",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.explorer.g9",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "9"
+      ],
+      "expect": {
+        "command": "books.goto",
+        "args": {
+          "n": 9
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_D_2d_1_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-D-1>"
+      ],
+      "expect": {
+        "command": "books.goto",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌃⌘1–9 (macOS)."
+    },
+    {
+      "id": "km.explorer._3c_C_2d_D_2d_1_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-D-1>"
+      ],
+      "expect": {
+        "command": "books.goto",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌃⌘1–9 (macOS)."
+    },
+    {
+      "id": "km.reader.gs",
+      "context": "reader",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.preview.gs",
+      "context": "preview",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.editor.normal.gs",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.board.read.gs",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.board.edit.gs",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.canvas.read.gs",
+      "context": "canvas.read",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.canvas.edit.gs",
+      "context": "canvas.edit",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.explorer.gs",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: already the book details panel; Phase 3 adds the agent activity list."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_z",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_z",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_z",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_z",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_z",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_z",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_z",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_z",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>z. Also `:zen`, palette \"Modo zen\", Mac ⌃⌘Z."
+    },
+    {
+      "id": "km.reader._3c_C_2d_D_2d_z_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-D-z>"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "View menu item \"Modo zen\"."
+    },
+    {
+      "id": "km.preview._3c_C_2d_D_2d_z_3e_",
+      "context": "preview",
+      "keys": [
+        "<C-D-z>"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "View menu item \"Modo zen\"."
+    },
+    {
+      "id": "km.explorer._3c_C_2d_D_2d_z_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-D-z>"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "View menu item \"Modo zen\"."
+    },
+    {
+      "id": "km.board.read._3c_C_2d_D_2d_z_3e_",
+      "context": "board.read",
+      "keys": [
+        "<C-D-z>"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "View menu item \"Modo zen\"."
+    },
+    {
+      "id": "km.board.edit._3c_C_2d_D_2d_z_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<C-D-z>"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "View menu item \"Modo zen\"."
+    },
+    {
+      "id": "km.canvas.read._3c_C_2d_D_2d_z_3e_",
+      "context": "canvas.read",
+      "keys": [
+        "<C-D-z>"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "View menu item \"Modo zen\"."
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_D_2d_z_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-D-z>"
+      ],
+      "expect": {
+        "command": "zen.toggle"
+      },
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "View menu item \"Modo zen\"."
+    },
+    {
+      "id": "km.explorer.f",
+      "context": "explorer",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Web and Mac already use f here; the TUI gains hint mode."
+    },
+    {
+      "id": "km.preview.f",
+      "context": "preview",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Web and Mac already use f here; the TUI gains hint mode."
+    },
+    {
+      "id": "km.reader.f",
+      "context": "reader",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start",
+        "notice": "f agora é dicas · Ctrl-f desce"
+      },
+      "change": "Q7",
+      "note": "The reader moves page down to Ctrl-f."
+    },
+    {
+      "id": "km.board.read.f",
+      "context": "board.read",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start",
+        "notice": "f agora é dicas · Ctrl-f desce"
+      },
+      "change": "Q7",
+      "note": "The reader moves page down to Ctrl-f."
+    },
+    {
+      "id": "km.canvas.read.f",
+      "context": "canvas.read",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start",
+        "notice": "f agora é dicas · Ctrl-f desce"
+      },
+      "change": "Q7",
+      "note": "The reader moves page down to Ctrl-f."
+    },
+    {
+      "id": "km.reader.F",
+      "context": "reader",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      }
+    },
+    {
+      "id": "km.preview.F",
+      "context": "preview",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      }
+    },
+    {
+      "id": "km.explorer.F",
+      "context": "explorer",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      }
+    },
+    {
+      "id": "km.board.read.F",
+      "context": "board.read",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      }
+    },
+    {
+      "id": "km.canvas.read.F",
+      "context": "canvas.read",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      }
+    },
+    {
+      "id": "km.canvas.edit.f",
+      "context": "canvas.edit",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start",
+        "notice": "f agora é dicas · af adiciona arquivo"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.board.edit.f",
+      "context": "board.edit",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.reader.j",
+      "context": "reader",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": 1
+        }
+      },
+      "note": "TUI reader/preview: a read-only vim buffer, so j/k move the cursor line (deliberate exception E3)."
+    },
+    {
+      "id": "km.preview.j",
+      "context": "preview",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": 1
+        }
+      },
+      "note": "TUI reader/preview: a read-only vim buffer, so j/k move the cursor line (deliberate exception E3)."
+    },
+    {
+      "id": "km.reader.k",
+      "context": "reader",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.preview.k",
+      "context": "preview",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.reader.3j",
+      "context": "reader",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "km.preview.3j",
+      "context": "preview",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": 3
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_Down_3e_",
+      "context": "reader",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_Down_3e_",
+      "context": "preview",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "scroll.line",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.reader.gg",
+      "context": "reader",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      }
+    },
+    {
+      "id": "km.preview.gg",
+      "context": "preview",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      }
+    },
+    {
+      "id": "km.reader.G",
+      "context": "reader",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      }
+    },
+    {
+      "id": "km.preview.G",
+      "context": "preview",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_d_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-d>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_C_2d_d_3e_",
+      "context": "preview",
+      "keys": [
+        "<C-d>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_u_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-u>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_C_2d_u_3e_",
+      "context": "preview",
+      "keys": [
+        "<C-u>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.reader.d",
+      "context": "reader",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.preview.d",
+      "context": "preview",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.reader.u",
+      "context": "reader",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.preview.u",
+      "context": "preview",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_f_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-f>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web"
+      ],
+      "note": "Web intercepts Ctrl-f only in reading contexts; browser find stays on ⌘F / the browser menu."
+    },
+    {
+      "id": "km.preview._3c_C_2d_f_3e_",
+      "context": "preview",
+      "keys": [
+        "<C-f>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web"
+      ],
+      "note": "Web intercepts Ctrl-f only in reading contexts; browser find stays on ⌘F / the browser menu."
+    },
+    {
+      "id": "km.reader._3c_C_2d_b_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-b>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "id": "km.preview._3c_C_2d_b_3e_",
+      "context": "preview",
+      "keys": [
+        "<C-b>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "id": "km.reader._3c_PageDown_3e_",
+      "context": "reader",
+      "keys": [
+        "<PageDown>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_PageDown_3e_",
+      "context": "preview",
+      "keys": [
+        "<PageDown>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_PageUp_3e_",
+      "context": "reader",
+      "keys": [
+        "<PageUp>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_PageUp_3e_",
+      "context": "preview",
+      "keys": [
+        "<PageUp>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.reader.K",
+      "context": "reader",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "hover.open"
+      }
+    },
+    {
+      "id": "km.preview.K",
+      "context": "preview",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "hover.open"
+      }
+    },
+    {
+      "id": "km.reader.gf",
+      "context": "reader",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      }
+    },
+    {
+      "id": "km.preview.gf",
+      "context": "preview",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_CR_3e_",
+      "context": "reader",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      },
+      "note": "On a focused link; with no link focused it is a no-op."
+    },
+    {
+      "id": "km.preview._3c_CR_3e_",
+      "context": "preview",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      },
+      "note": "On a focused link; with no link focused it is a no-op."
+    },
+    {
+      "id": "km.reader.y",
+      "context": "reader",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": "note.yank"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: y is the vim yank operator in its prose buffer (E3)."
+    },
+    {
+      "id": "km.preview.y",
+      "context": "preview",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": "note.yank"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI: y is the vim yank operator in its prose buffer (E3)."
+    },
+    {
+      "id": "km.reader.q",
+      "context": "reader",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "note.close"
+      }
+    },
+    {
+      "id": "km.reader.H",
+      "context": "reader",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "note.history.back"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "TUI reader: H is the vim screen-top motion (E3)."
+    },
+    {
+      "id": "km.reader.L",
+      "context": "reader",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "note.history.forward"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.reader.i",
+      "context": "reader",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "note.edit"
+      }
+    },
+    {
+      "id": "km.reader.e",
+      "context": "reader",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "note.edit"
+      }
+    },
+    {
+      "id": "km.reader.r",
+      "context": "reader",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "file.rename"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.reader.a",
+      "context": "reader",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "file.create"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.preview._2f_",
+      "context": "preview",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "find.open"
+      }
+    },
+    {
+      "id": "km.preview.n",
+      "context": "preview",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "find.next"
+      }
+    },
+    {
+      "id": "km.preview.N",
+      "context": "preview",
+      "keys": [
+        "N"
+      ],
+      "expect": {
+        "command": "find.prev"
+      }
+    },
+    {
+      "id": "km.preview.q",
+      "context": "preview",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "mode.escape"
+      },
+      "note": "Back to the editor side of the split."
+    },
+    {
+      "id": "km.preview._3c_Esc_3e_",
+      "context": "preview",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "mode.escape"
+      }
+    },
+    {
+      "id": "km.preview._5d5d_",
+      "context": "preview",
+      "keys": [
+        "]",
+        "]"
+      ],
+      "expect": {
+        "command": "heading.next",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.preview._5b5b_",
+      "context": "preview",
+      "keys": [
+        "[",
+        "["
+      ],
+      "expect": {
+        "command": "heading.prev",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.preview._7d_",
+      "context": "preview",
+      "keys": [
+        "}"
+      ],
+      "expect": {
+        "command": "heading.next",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.preview._3c_Space_3e_",
+      "context": "preview",
+      "keys": [
+        "<Space>"
+      ],
+      "expect": {
+        "command": "leader.tree",
+        "notice": "Space agora é líder · Ctrl-f desce"
+      },
+      "change": "Q7",
+      "note": "A lone Space shows the which-key popup after 400 ms (see W cases)."
+    },
+    {
+      "id": "km.explorer.j",
+      "context": "explorer",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.explorer.k",
+      "context": "explorer",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.explorer.5j",
+      "context": "explorer",
+      "keys": [
+        "5",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 5
+        }
+      }
+    },
+    {
+      "id": "km.explorer.12k",
+      "context": "explorer",
+      "keys": [
+        "1",
+        "2",
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 12
+        }
+      }
+    },
+    {
+      "id": "km.explorer._3c_Down_3e_",
+      "context": "explorer",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.explorer._3c_C_2d_n_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-n>"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.explorer._3c_C_2d_p_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-p>"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.explorer.gg",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      }
+    },
+    {
+      "id": "km.explorer.G",
+      "context": "explorer",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      }
+    },
+    {
+      "id": "km.explorer.ge",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "e"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      }
+    },
+    {
+      "id": "km.explorer._3c_C_2d_d_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-d>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.explorer._3c_C_2d_u_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-u>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.explorer._3c_C_2d_f_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-f>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.explorer.h",
+      "context": "explorer",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "explorer.parent"
+      }
+    },
+    {
+      "id": "km.explorer._3c_Left_3e_",
+      "context": "explorer",
+      "keys": [
+        "<Left>"
+      ],
+      "expect": {
+        "command": "explorer.parent"
+      }
+    },
+    {
+      "id": "km.explorer._3c_BS_3e_",
+      "context": "explorer",
+      "keys": [
+        "<BS>"
+      ],
+      "expect": {
+        "command": "explorer.parent"
+      }
+    },
+    {
+      "id": "km.explorer._2d_",
+      "context": "explorer",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.parent"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "yazi: `-` goes up inside the explorer."
+    },
+    {
+      "id": "km.explorer.l",
+      "context": "explorer",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "explorer.enter"
+      }
+    },
+    {
+      "id": "km.explorer._3c_CR_3e_",
+      "context": "explorer",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "explorer.enter"
+      }
+    },
+    {
+      "id": "km.explorer._3c_Right_3e_",
+      "context": "explorer",
+      "keys": [
+        "<Right>"
+      ],
+      "expect": {
+        "command": "explorer.enter"
+      }
+    },
+    {
+      "id": "km.explorer._3c_C_2d_v_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-v>"
+      ],
+      "expect": {
+        "command": "explorer.open.split",
+        "args": {
+          "dir": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.explorer._3c_C_2d_s_3e_",
+      "context": "explorer",
+      "keys": [
+        "<C-s>"
+      ],
+      "expect": {
+        "command": "explorer.open.split",
+        "args": {
+          "dir": "horizontal"
+        }
+      }
+    },
+    {
+      "id": "km.explorer.H",
+      "context": "explorer",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "explorer.history.back"
+      }
+    },
+    {
+      "id": "km.explorer.L",
+      "context": "explorer",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "explorer.history.forward"
+      }
+    },
+    {
+      "id": "km.explorer._7e_",
+      "context": "explorer",
+      "keys": [
+        "~"
+      ],
+      "expect": {
+        "command": "explorer.root"
+      }
+    },
+    {
+      "id": "km.explorer.gh",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "explorer.root"
+      }
+    },
+    {
+      "id": "km.explorer.zh",
+      "context": "explorer",
+      "keys": [
+        "z",
+        "h"
+      ],
+      "expect": {
+        "command": "explorer.root"
+      }
+    },
+    {
+      "id": "km.explorer._2f_",
+      "context": "explorer",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "explorer.filter"
+      }
+    },
+    {
+      "id": "km.explorer.n",
+      "context": "explorer",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "explorer.match.next"
+      }
+    },
+    {
+      "id": "km.explorer.N",
+      "context": "explorer",
+      "keys": [
+        "N"
+      ],
+      "expect": {
+        "command": "explorer.match.prev"
+      }
+    },
+    {
+      "id": "km.explorer.a",
+      "context": "explorer",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "file.create"
+      }
+    },
+    {
+      "id": "km.explorer.r",
+      "context": "explorer",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "file.rename"
+      }
+    },
+    {
+      "id": "km.explorer.d",
+      "context": "explorer",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "file.delete"
+      },
+      "note": "Opens the inline confirm; nothing is deleted on one key."
+    },
+    {
+      "id": "km.explorer.y",
+      "context": "explorer",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": "file.duplicate"
+      },
+      "note": "yazi convention: y marks for duplicate, p pastes (listed exception E5)."
+    },
+    {
+      "id": "km.explorer.p",
+      "context": "explorer",
+      "keys": [
+        "p"
+      ],
+      "expect": {
+        "command": "file.paste"
+      }
+    },
+    {
+      "id": "km.explorer._2e_",
+      "context": "explorer",
+      "keys": [
+        "."
+      ],
+      "expect": {
+        "command": "explorer.hidden.toggle"
+      }
+    },
+    {
+      "id": "km.explorer.zp",
+      "context": "explorer",
+      "keys": [
+        "z",
+        "p"
+      ],
+      "expect": {
+        "command": "explorer.preview.toggle"
+      }
+    },
+    {
+      "id": "km.explorer.R",
+      "context": "explorer",
+      "keys": [
+        "R"
+      ],
+      "expect": {
+        "command": "explorer.refresh"
+      }
+    },
+    {
+      "id": "km.explorer.i",
+      "context": "explorer",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "note.edit"
+      }
+    },
+    {
+      "id": "km.explorer.e",
+      "context": "explorer",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "note.edit"
+      }
+    },
+    {
+      "id": "km.explorer.q",
+      "context": "explorer",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "explorer.back"
+      },
+      "note": "Same as Esc: clears an active filter first, then closes."
+    },
+    {
+      "id": "km.reader._3c_S_2d_F10_3e_",
+      "context": "reader",
+      "keys": [
+        "<S-F10>"
+      ],
+      "expect": {
+        "command": "menu.open"
+      },
+      "clients": [
+        "web"
+      ],
+      "note": "Also the ContextMenu key. Mac and TUI use right-click / their own menus."
+    },
+    {
+      "id": "km.explorer._3c_S_2d_F10_3e_",
+      "context": "explorer",
+      "keys": [
+        "<S-F10>"
+      ],
+      "expect": {
+        "command": "menu.open"
+      },
+      "clients": [
+        "web"
+      ],
+      "note": "Also the ContextMenu key. Mac and TUI use right-click / their own menus."
+    },
+    {
+      "id": "km.explorer._3c_Esc_3e_",
+      "context": "explorer",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "explorer.back"
+      },
+      "note": "Clears an active filter first, then closes."
+    },
+    {
+      "id": "km.explorer.ga",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expect": {
+        "command": "accounts.open",
+        "notice": "contas agora em gb"
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "Q7",
+      "transitional": true,
+      "note": "Transition release only, then unbound: accounts are the first level of gb."
+    },
+    {
+      "id": "km.books.j",
+      "context": "books",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.books.k",
+      "context": "books",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.books.l",
+      "context": "books",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "explorer.enter"
+      }
+    },
+    {
+      "id": "km.books._3c_CR_3e_",
+      "context": "books",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "explorer.enter"
+      }
+    },
+    {
+      "id": "km.books.h",
+      "context": "books",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "explorer.parent"
+      },
+      "note": "From books to the accounts level."
+    },
+    {
+      "id": "km.books._3c_Esc_3e_",
+      "context": "books",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "explorer.back"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_v",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "v"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_v",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "v"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_v",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "v"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_s",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "s"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "horizontal"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_s",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "s"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "horizontal"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_s",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "s"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "horizontal"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_q",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "q"
+      ],
+      "expect": {
+        "command": "pane.close"
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_q",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "q"
+      ],
+      "expect": {
+        "command": "pane.close"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_q",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "q"
+      ],
+      "expect": {
+        "command": "pane.close"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_o",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "o"
+      ],
+      "expect": {
+        "command": "pane.only"
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_o",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "o"
+      ],
+      "expect": {
+        "command": "pane.only"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_o",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "o"
+      ],
+      "expect": {
+        "command": "pane.only"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e3d_",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "="
+      ],
+      "expect": {
+        "command": "pane.equalize"
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e3d_",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "="
+      ],
+      "expect": {
+        "command": "pane.equalize"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e3d_",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "="
+      ],
+      "expect": {
+        "command": "pane.equalize"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_z",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "z"
+      ],
+      "expect": {
+        "command": "pane.zoom"
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_z",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "z"
+      ],
+      "expect": {
+        "command": "pane.zoom"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_z",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "z"
+      ],
+      "expect": {
+        "command": "pane.zoom"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_w",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "w"
+      ],
+      "expect": {
+        "command": "pane.next"
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_w",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "w"
+      ],
+      "expect": {
+        "command": "pane.next"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_w",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "w"
+      ],
+      "expect": {
+        "command": "pane.next"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_p",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "p"
+      ],
+      "expect": {
+        "command": "pane.prev"
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_p",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "p"
+      ],
+      "expect": {
+        "command": "pane.prev"
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_p",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "p"
+      ],
+      "expect": {
+        "command": "pane.prev"
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_h",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "left"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_h",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "left"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_h",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "left"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_l",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_l",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_l",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_h_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-h>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "left"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_h_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<C-h>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "left"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_h_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-h>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "left"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_j_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-j>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "down"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_j_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<C-j>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "down"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_j_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-j>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "down"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_k_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-k>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "up"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_k_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<C-k>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "up"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_k_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-k>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "up"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_l_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-l>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_l_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<C-l>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_l_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-l>"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_f",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_C_2d_w_3e_f",
+      "context": "preview",
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_f",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e3c_CR_3e_",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_C_2d_w_3e3c_CR_3e_",
+      "context": "preview",
+      "keys": [
+        "<C-w>",
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e3c_CR_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.reader._3c_C_2d_w_3e_F",
+      "context": "reader",
+      "keys": [
+        "<C-w>",
+        "F"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "horizontal"
+        }
+      }
+    },
+    {
+      "id": "km.preview._3c_C_2d_w_3e_F",
+      "context": "preview",
+      "keys": [
+        "<C-w>",
+        "F"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "horizontal"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e_F",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "F"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "horizontal"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal.K",
+      "context": "editor.normal",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "hover.open"
+      }
+    },
+    {
+      "id": "km.editor.normal.gf",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      }
+    },
+    {
+      "id": "km.editor.normal.gt",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "task.toggle"
+      },
+      "change": "Q7",
+      "note": "On a task line; elsewhere a no-op. vim.cases.json pins the edit."
+    },
+    {
+      "id": "km.editor.normal.gaiw",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "a",
+        "i",
+        "w"
+      ],
+      "expect": {
+        "command": "ai.operator",
+        "args": {
+          "motion": "iw"
+        }
+      },
+      "change": "Q7",
+      "note": "ga{motion}. AI unconfigured: legend line once per session, no edit."
+    },
+    {
+      "id": "km.editor.normal.gaa",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "a",
+        "a"
+      ],
+      "expect": {
+        "command": "ai.operator",
+        "args": {
+          "motion": "line"
+        }
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.editor.visual.ga",
+      "context": "editor.visual",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expect": {
+        "command": "ai.operator",
+        "args": {
+          "motion": "selection"
+        }
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.editor.normal.gA",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "A"
+      ],
+      "expect": {
+        "command": "ai.ask"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_aa",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "a",
+        "a"
+      ],
+      "expect": {
+        "command": "ai.ask"
+      },
+      "change": "Q7",
+      "note": "<leader>aa"
+    },
+    {
+      "id": "km.editor.normal.gc",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "c"
+      ],
+      "expect": {
+        "command": "widget.source"
+      },
+      "change": "Q7",
+      "note": "Inside a rendered ```lumi widget (wave 4): jump to its source fence."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_ff",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "f",
+        "f"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "args": {
+          "scope": "notes"
+        }
+      },
+      "change": "Q7",
+      "note": "<leader>ff find note"
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_tt",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "t",
+        "t"
+      ],
+      "expect": {
+        "command": "task.toggle"
+      },
+      "change": "Q7",
+      "note": "<leader>tt"
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_p",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "p"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "vertical",
+          "kind": "preview"
+        }
+      },
+      "note": "<leader>p split preview (exists)."
+    },
+    {
+      "id": "km.board.read.j",
+      "context": "board.read",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.board.read.k",
+      "context": "board.read",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.board.read._3c_Tab_3e_",
+      "context": "board.read",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.board.read.K",
+      "context": "board.read",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "hover.open"
+      }
+    },
+    {
+      "id": "km.board.read._3c_CR_3e_",
+      "context": "board.read",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      }
+    },
+    {
+      "id": "km.board.read.i",
+      "context": "board.read",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "note.edit"
+      },
+      "note": "Reading → Edit."
+    },
+    {
+      "id": "km.board.read.e",
+      "context": "board.read",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "note.edit"
+      }
+    },
+    {
+      "id": "km.board.read.x",
+      "context": "board.read",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "Reading never changes the board: x shows \"leitura: nada muda aqui — i edita o quadro\"."
+    },
+    {
+      "id": "km.board.edit.h",
+      "context": "board.edit",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "cursor.left"
+      }
+    },
+    {
+      "id": "km.board.edit.l",
+      "context": "board.edit",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right"
+      }
+    },
+    {
+      "id": "km.board.edit.j",
+      "context": "board.edit",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.board.edit.k",
+      "context": "board.edit",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.board.edit.3j",
+      "context": "board.edit",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 3
+        }
+      },
+      "change": "Q7",
+      "note": "Counts on structured views (items grammar)."
+    },
+    {
+      "id": "km.board.edit.G",
+      "context": "board.edit",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit.gg",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit.H",
+      "context": "board.edit",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "left"
+        }
+      }
+    },
+    {
+      "id": "km.board.edit.L",
+      "context": "board.edit",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "right"
+        }
+      }
+    },
+    {
+      "id": "km.board.edit.J",
+      "context": "board.edit",
+      "keys": [
+        "J"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "down"
+        }
+      }
+    },
+    {
+      "id": "km.board.edit.K",
+      "context": "board.edit",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "up"
+        }
+      },
+      "note": "Exception E1: in Edit the capitals move; hover is gh."
+    },
+    {
+      "id": "km.board.edit.gh",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "hover.open"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.board.edit.a",
+      "context": "board.edit",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "board.card.new",
+        "args": {
+          "where": "end"
+        }
+      }
+    },
+    {
+      "id": "km.board.edit.o",
+      "context": "board.edit",
+      "keys": [
+        "o"
+      ],
+      "expect": {
+        "command": "board.card.new",
+        "args": {
+          "where": "below"
+        }
+      }
+    },
+    {
+      "id": "km.board.edit.O",
+      "context": "board.edit",
+      "keys": [
+        "O"
+      ],
+      "expect": {
+        "command": "board.card.new",
+        "args": {
+          "where": "above"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit.A",
+      "context": "board.edit",
+      "keys": [
+        "A"
+      ],
+      "expect": {
+        "command": "board.lane.new"
+      }
+    },
+    {
+      "id": "km.board.edit._3c_CR_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "board.card.edit"
+      }
+    },
+    {
+      "id": "km.board.edit.i",
+      "context": "board.edit",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "board.card.edit"
+      }
+    },
+    {
+      "id": "km.board.edit.x",
+      "context": "board.edit",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "board.card.toggle"
+      }
+    },
+    {
+      "id": "km.board.edit.gt",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "board.card.toggle"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.board.edit.dd",
+      "context": "board.edit",
+      "keys": [
+        "d",
+        "d"
+      ],
+      "expect": {
+        "command": "board.card.delete"
+      }
+    },
+    {
+      "id": "km.board.edit._2f_",
+      "context": "board.edit",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "board.filter"
+      }
+    },
+    {
+      "id": "km.board.edit.r",
+      "context": "board.edit",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "board.lane.rename"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit._3c_",
+      "context": "board.edit",
+      "keys": [
+        "<"
+      ],
+      "expect": {
+        "command": "board.lane.move",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit._3e_",
+      "context": "board.edit",
+      "keys": [
+        ">"
+      ],
+      "expect": {
+        "command": "board.lane.move",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit.u",
+      "context": "board.edit",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      }
+    },
+    {
+      "id": "km.board.edit._3c_C_2d_r_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<C-r>"
+      ],
+      "expect": {
+        "command": "history.redo"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit._3c_Esc_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "mode.reading"
+      }
+    },
+    {
+      "id": "km.board.edit.gw",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "w"
+      ],
+      "expect": {
+        "command": "board.swimlanes"
+      },
+      "change": "Q7",
+      "note": "Allocated now; the swimlane view itself is deferred (§6)."
+    },
+    {
+      "id": "km.board.edit.md",
+      "context": "board.edit",
+      "keys": [
+        "m",
+        "d"
+      ],
+      "expect": {
+        "command": "board.card.meta",
+        "args": {
+          "key": "due"
+        }
+      },
+      "change": "Q7",
+      "note": "Exception E2: m* is card metadata on boards (wave 2.5); marks exist only in text buffers."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<Space>"
+      ],
+      "expect": {
+        "command": "leader.tree",
+        "notice": "x conclui · Space é líder"
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.read._3c_Tab_3e_",
+      "context": "canvas.read",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "canvas.cycle",
+        "args": {
+          "dir": 1
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_Tab_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "canvas.cycle",
+        "args": {
+          "dir": 1
+        }
+      }
+    },
+    {
+      "id": "km.canvas.read._3c_S_2d_Tab_3e_",
+      "context": "canvas.read",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "canvas.cycle",
+        "args": {
+          "dir": -1
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit._3c_S_2d_Tab_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "canvas.cycle",
+        "args": {
+          "dir": -1
+        }
+      }
+    },
+    {
+      "id": "km.canvas.read.gf",
+      "context": "canvas.read",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "canvas.file.open",
+        "args": {
+          "split": "none"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.edit.gf",
+      "context": "canvas.edit",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "canvas.file.open",
+        "args": {
+          "split": "none"
+        }
+      }
+    },
+    {
+      "id": "km.canvas.read._3c_C_2d_w_3e_f",
+      "context": "canvas.read",
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "expect": {
+        "command": "canvas.file.open",
+        "args": {
+          "split": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_w_3e_f",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "expect": {
+        "command": "canvas.file.open",
+        "args": {
+          "split": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read._2b_",
+      "context": "canvas.read",
+      "keys": [
+        "+"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "in"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._2b_",
+      "context": "canvas.edit",
+      "keys": [
+        "+"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "in"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read._5f_",
+      "context": "canvas.read",
+      "keys": [
+        "_"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "out"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._5f_",
+      "context": "canvas.edit",
+      "keys": [
+        "_"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "out"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read.zi",
+      "context": "canvas.read",
+      "keys": [
+        "z",
+        "i"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "in"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.zi",
+      "context": "canvas.edit",
+      "keys": [
+        "z",
+        "i"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "in"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read.zo",
+      "context": "canvas.read",
+      "keys": [
+        "z",
+        "o"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "out"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.zo",
+      "context": "canvas.edit",
+      "keys": [
+        "z",
+        "o"
+      ],
+      "expect": {
+        "command": "canvas.zoom",
+        "args": {
+          "dir": "out"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read.0",
+      "context": "canvas.read",
+      "keys": [
+        "0"
+      ],
+      "expect": {
+        "command": "canvas.fit"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.0",
+      "context": "canvas.edit",
+      "keys": [
+        "0"
+      ],
+      "expect": {
+        "command": "canvas.fit"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read.zf",
+      "context": "canvas.read",
+      "keys": [
+        "z",
+        "f"
+      ],
+      "expect": {
+        "command": "canvas.fit"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.zf",
+      "context": "canvas.edit",
+      "keys": [
+        "z",
+        "f"
+      ],
+      "expect": {
+        "command": "canvas.fit"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read._3c_Left_3e_",
+      "context": "canvas.read",
+      "keys": [
+        "<Left>"
+      ],
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Arrows always pan."
+    },
+    {
+      "id": "km.canvas.edit._3c_Left_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<Left>"
+      ],
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Arrows always pan."
+    },
+    {
+      "id": "km.canvas.read.h",
+      "context": "canvas.read",
+      "keys": [
+        "h"
+      ],
+      "state": {
+        "selection": false
+      },
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Nothing selected: hjkl pan."
+    },
+    {
+      "id": "km.canvas.edit.h",
+      "context": "canvas.edit",
+      "keys": [
+        "h"
+      ],
+      "state": {
+        "selection": false
+      },
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Nothing selected: hjkl pan."
+    },
+    {
+      "id": "km.canvas.read.l",
+      "context": "canvas.read",
+      "keys": [
+        "l"
+      ],
+      "state": {
+        "selection": false
+      },
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.l",
+      "context": "canvas.edit",
+      "keys": [
+        "l"
+      ],
+      "state": {
+        "selection": false
+      },
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read.h.2",
+      "context": "canvas.read",
+      "keys": [
+        "h"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.focus",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "A node selected: hjkl move spatial focus to the nearest node that way (angle + distance score)."
+    },
+    {
+      "id": "km.canvas.edit.h.2",
+      "context": "canvas.edit",
+      "keys": [
+        "h"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.focus",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "note": "A node selected: hjkl move spatial focus to the nearest node that way (angle + distance score)."
+    },
+    {
+      "id": "km.canvas.read.j",
+      "context": "canvas.read",
+      "keys": [
+        "j"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.focus",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit.j",
+      "context": "canvas.edit",
+      "keys": [
+        "j"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.focus",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.read.j.2",
+      "context": "canvas.read",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "canvas.cycle",
+        "args": {
+          "dir": 1
+        }
+      },
+      "clients": [
+        "tui"
+      ],
+      "note": "TUI canvas is an outline: j/k walk the rows (E4)."
+    },
+    {
+      "id": "km.canvas.read.K",
+      "context": "canvas.read",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "hover.open"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.read.i",
+      "context": "canvas.read",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "note.edit"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.H",
+      "context": "canvas.edit",
+      "keys": [
+        "H"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.nudge",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3c_S_2d_Left_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<S-Left>"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.nudge",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.at",
+      "context": "canvas.edit",
+      "keys": [
+        "a",
+        "t"
+      ],
+      "expect": {
+        "command": "canvas.node.add",
+        "args": {
+          "kind": "text"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit.af",
+      "context": "canvas.edit",
+      "keys": [
+        "a",
+        "f"
+      ],
+      "expect": {
+        "command": "canvas.node.add",
+        "args": {
+          "kind": "file"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit.al",
+      "context": "canvas.edit",
+      "keys": [
+        "a",
+        "l"
+      ],
+      "expect": {
+        "command": "canvas.node.add",
+        "args": {
+          "kind": "link"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit.ag",
+      "context": "canvas.edit",
+      "keys": [
+        "a",
+        "g"
+      ],
+      "expect": {
+        "command": "canvas.node.add",
+        "args": {
+          "kind": "group"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit.dd",
+      "context": "canvas.edit",
+      "keys": [
+        "d",
+        "d"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.node.delete"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit.x",
+      "context": "canvas.edit",
+      "keys": [
+        "x"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.node.cut"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit._3c_Del_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<Del>"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.node.delete"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Backspace/Delete keep deleting at once (mouse habit); undo restores it."
+    },
+    {
+      "id": "km.canvas.edit._3c_BS_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<BS>"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.node.delete"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.c3",
+      "context": "canvas.edit",
+      "keys": [
+        "c",
+        "3"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.node.color",
+        "args": {
+          "color": "3"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3c_CR_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<CR>"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.node.activate"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.u",
+      "context": "canvas.edit",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3c_C_2d_r_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<C-r>"
+      ],
+      "expect": {
+        "command": "history.redo"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3c_Esc_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "mode.escape"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Clears the selection; with nothing selected returns to Reading."
+    },
+    {
+      "id": "km.hover.j",
+      "context": "hover",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "hover.scroll",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.hover.k",
+      "context": "hover",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "hover.scroll",
+        "args": {
+          "n": -1
+        }
+      }
+    },
+    {
+      "id": "km.hover._3c_CR_3e_",
+      "context": "hover",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      }
+    },
+    {
+      "id": "km.hover._3c_C_2d_w_3e_f",
+      "context": "hover",
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      }
+    },
+    {
+      "id": "km.hover._3c_Esc_3e_",
+      "context": "hover",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "hover.close"
+      }
+    },
+    {
+      "id": "km.palette._3c_C_2d_n_3e_",
+      "context": "palette",
+      "keys": [
+        "<C-n>"
+      ],
+      "expect": {
+        "command": "palette.next"
+      }
+    },
+    {
+      "id": "km.palette._3c_C_2d_p_3e_",
+      "context": "palette",
+      "keys": [
+        "<C-p>"
+      ],
+      "expect": {
+        "command": "palette.prev"
+      }
+    },
+    {
+      "id": "km.palette._3c_Down_3e_",
+      "context": "palette",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "palette.next"
+      }
+    },
+    {
+      "id": "km.palette._3c_CR_3e_",
+      "context": "palette",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "palette.run"
+      }
+    },
+    {
+      "id": "km.palette._3c_Esc_3e_",
+      "context": "palette",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "palette.close"
+      }
+    },
+    {
+      "id": "km.ai.proposal._3c_CR_3e_",
+      "context": "ai.proposal",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "proposal.accept"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal.a",
+      "context": "ai.proposal",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "proposal.accept"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal.s",
+      "context": "ai.proposal",
+      "keys": [
+        "s"
+      ],
+      "expect": {
+        "command": "proposal.hunk.accept"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal.X",
+      "context": "ai.proposal",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "proposal.hunk.reject"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal._5d_h",
+      "context": "ai.proposal",
+      "keys": [
+        "]",
+        "h"
+      ],
+      "expect": {
+        "command": "proposal.hunk.next"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal._5b_h",
+      "context": "ai.proposal",
+      "keys": [
+        "[",
+        "h"
+      ],
+      "expect": {
+        "command": "proposal.hunk.prev"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal.r",
+      "context": "ai.proposal",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "proposal.retry"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal.e",
+      "context": "ai.proposal",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "proposal.edit"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.ai.proposal._3c_Esc_3e_",
+      "context": "ai.proposal",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "proposal.reject"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.explorer.g",
+      "context": "explorer",
+      "keys": [
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      }
+    },
+    {
+      "id": "km.explorer.3",
+      "context": "explorer",
+      "keys": [
+        "3"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "3"
+      }
+    },
+    {
+      "id": "km.explorer.3g",
+      "context": "explorer",
+      "keys": [
+        "3",
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "3g"
+      }
+    },
+    {
+      "id": "km.explorer.0",
+      "context": "explorer",
+      "keys": [
+        "0"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "0 alone is not a count."
+    },
+    {
+      "id": "km.explorer.10j",
+      "context": "explorer",
+      "keys": [
+        "1",
+        "0",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 10
+        }
+      }
+    },
+    {
+      "id": "km.explorer.99999j",
+      "context": "explorer",
+      "keys": [
+        "9",
+        "9",
+        "9",
+        "9",
+        "9",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 9999
+        }
+      },
+      "note": "Counts cap at 9999."
+    },
+    {
+      "id": "km.explorer.g_3c_wait_3a_800_3e_g",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "<wait:800>",
+        "g"
+      ],
+      "state": {
+        "whichkey": false
+      },
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      },
+      "note": "With the which-key popup turned off, a prefix expires after 800 ms and the second g starts a new chord."
+    },
+    {
+      "id": "km.explorer.g_3c_wait_3a_800_3e_g.2",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "<wait:800>",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "change": "Q7",
+      "note": "Default (popup on): the popup opened at 400 ms, so the chord is still armed."
+    },
+    {
+      "id": "km.explorer.g_3c_wait_3a_799_3e_g",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "<wait:799>",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      }
+    },
+    {
+      "id": "km.explorer.gx",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "Unknown second key: the prefix is dropped and x is handled alone (unbound here)."
+    },
+    {
+      "id": "km.explorer.gj",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "note": "Unknown second key falls through as a key of its own."
+    },
+    {
+      "id": "km.explorer._3c_D_2d_c_3e_",
+      "context": "explorer",
+      "keys": [
+        "<D-c>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "⌘/Alt keys belong to the app or browser."
+    },
+    {
+      "id": "km.reader._3c_A_2d_j_3e_",
+      "context": "reader",
+      "keys": [
+        "<A-j>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.reader.g_3c_wait_3a_400_3e_",
+      "context": "reader",
+      "keys": [
+        "g",
+        "<wait:400>"
+      ],
+      "expect": {
+        "command": "whichkey.show",
+        "args": {
+          "prefix": "g"
+        }
+      },
+      "change": "Q7",
+      "note": "Hesitating 400 ms after a prefix shows the grouped which-key popup."
+    },
+    {
+      "id": "km.reader.g_3c_wait_3a_399_3e_",
+      "context": "reader",
+      "keys": [
+        "g",
+        "<wait:399>"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.reader._3c_Space_3e3c_wait_3a_400_3e_",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "<wait:400>"
+      ],
+      "expect": {
+        "command": "whichkey.show",
+        "args": {
+          "prefix": "<Space>"
+        }
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e3c_wait_3a_400_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "<wait:400>"
+      ],
+      "expect": {
+        "command": "whichkey.show",
+        "args": {
+          "prefix": "<Space>"
+        }
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.editor.normal._3c_C_2d_w_3e3c_wait_3a_400_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "<wait:400>"
+      ],
+      "expect": {
+        "command": "whichkey.show",
+        "args": {
+          "prefix": "<C-w>"
+        }
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.canvas.edit.a_3c_wait_3a_400_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "a",
+        "<wait:400>"
+      ],
+      "expect": {
+        "command": "whichkey.show",
+        "args": {
+          "prefix": "a"
+        }
+      },
+      "change": "Q7",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.reader.g_3c_wait_3a_400_3e3c_wait_3a_2000_3e_b",
+      "context": "reader",
+      "keys": [
+        "g",
+        "<wait:400>",
+        "<wait:2000>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      },
+      "change": "Q7",
+      "note": "While the which-key popup is open the chord never times out."
+    },
+    {
+      "id": "km.reader._3c_Space_3e3c_wait_3a_1000_3e_",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "<wait:1000>"
+      ],
+      "expect": {
+        "command": "palette.open",
+        "notice": "Space Space abre comandos"
+      },
+      "change": "Q7",
+      "transitional": true,
+      "note": "Transition release only."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_q",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "q"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "Q7",
+      "note": "An unknown leader key does nothing (no fallthrough into q)."
+    },
+    {
+      "id": "km.editor.normal._5c_e",
+      "context": "editor.normal",
+      "keys": [
+        "\\",
+        "e"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "Q7",
+      "transitional": true,
+      "note": "The old \\ leader keeps working for one release unless a vimrc sets mapleader."
+    },
+    {
+      "id": "km.board.edit.d",
+      "context": "board.edit",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "d"
+      }
+    },
+    {
+      "id": "km.board.edit.dx",
+      "context": "board.edit",
+      "keys": [
+        "d",
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "d then anything but d cancels."
+    },
+    {
+      "id": "km.canvas.edit.d",
+      "context": "canvas.edit",
+      "keys": [
+        "d"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "pending",
+        "pending": "d",
+        "notice": "dd apaga · x recorta"
+      },
+      "change": "Q7",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "The notice shows on the first d per device during the transition."
+    },
+    {
+      "id": "km.canvas.edit.a",
+      "context": "canvas.edit",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "a",
+        "notice": "at texto · af arquivo · al link · ag grupo"
+      },
+      "change": "Q7",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "The notice shows on the first a per device during the transition."
+    },
+    {
+      "id": "km.canvas.edit.x.2",
+      "context": "canvas.edit",
+      "keys": [
+        "x"
+      ],
+      "state": {
+        "selection": false
+      },
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._2d_.2",
+      "context": "canvas.edit",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      }
+    },
+    {
+      "id": "km.canvas.edit.k",
+      "context": "canvas.edit",
+      "keys": [
+        "k"
+      ],
+      "state": {
+        "selection": false
+      },
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "up"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit.l.2",
+      "context": "canvas.edit",
+      "keys": [
+        "l"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.focus",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "change": "Q7",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3c_Right_3e_",
+      "context": "canvas.edit",
+      "keys": [
+        "<Right>"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.pan",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Arrows pan even with a selection."
+    },
+    {
+      "id": "km.canvas.edit.3l",
+      "context": "canvas.edit",
+      "keys": [
+        "3",
+        "l"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.focus",
+        "args": {
+          "dir": "right",
+          "n": 3
+        }
+      },
+      "change": "Q7",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.board.edit.2L",
+      "context": "board.edit",
+      "keys": [
+        "2",
+        "L"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "right",
+          "n": 2
+        }
+      },
+      "change": "Q7"
+    },
+    {
+      "id": "km.board.read.H",
+      "context": "board.read",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "Nothing moves in Reading."
+    },
+    {
+      "id": "km.board.read._2d_.2",
+      "context": "board.read",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      }
+    },
+    {
+      "id": "km.preview._3c_S_2d_Space_3e_",
+      "context": "preview",
+      "keys": [
+        "<S-Space>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "Q7",
+      "note": "Shift-Space page up leaves with Space; use Ctrl-b / PageUp."
+    },
+    {
+      "id": "km.reader.b",
+      "context": "reader",
+      "keys": [
+        "b"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Kept on web and Mac; the TUI prose buffer keeps vim b (E3)."
+    },
+    {
+      "id": "km.reader.f.2",
+      "context": "reader",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start",
+        "notice": "f agora é dicas · Ctrl-f desce"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Duplicate of the hints row with the transition notice pinned."
+    },
+    {
+      "id": "km.editor.normal.fx",
+      "context": "editor.normal",
+      "keys": [
+        "f",
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "In the text editor f stays the vim find-char motion (owned by the vim engine, see vim.cases.json)."
+    },
+    {
+      "id": "km.editor.normal.ga_3c_wait_3a_400_3e_",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "a",
+        "<wait:400>"
+      ],
+      "expect": {
+        "command": "whichkey.show",
+        "args": {
+          "prefix": "ga"
+        }
+      },
+      "change": "Q7",
+      "note": "ga waits for a motion; the popup lists the AI verbs."
+    },
+    {
+      "id": "km.explorer.gs.2",
+      "context": "explorer",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "sync.details"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.reader.ga",
+      "context": "reader",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expect": {
+        "command": "accounts.open",
+        "notice": "contas agora em gb"
+      },
+      "change": "Q7",
+      "clients": [
+        "tui"
+      ],
+      "transitional": true
+    },
+    {
+      "id": "km.palette.j",
+      "context": "palette",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "Typed text filters the palette; j is a character."
+    },
+    {
+      "id": "km.ai.proposal.u",
+      "context": "ai.proposal",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "Q7",
+      "note": "Nothing is in the document while a proposal streams, so there is nothing to undo."
+    }
+  ]
+}

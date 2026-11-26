@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/syncglyph/syncglyph.schema.json",
+  "title": "lumi sync glyph (docs/DESIGN-LANGUAGE.md §8.5)",
+  "description": "Maps the bookstatus reducer output (vectors/bookstatus) plus pending edits, conflicts and events to the one glyph shown in the margin line and books rows.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "constants",
+    "defaults",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "constants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "breatheMaxMs",
+        "pulseMinGapMs"
+      ],
+      "properties": {
+        "breatheMaxMs": {
+          "const": 10000
+        },
+        "pulseMinGapMs": {
+          "const": 4000
+        }
+      }
+    },
+    "defaults": {
+      "type": "object"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "not_bound",
+                  "needs_login",
+                  "error",
+                  "offline",
+                  "syncing",
+                  "read_only",
+                  "up_to_date"
+                ]
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "conflict": {
+                "type": "boolean"
+              },
+              "in_flight_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "event": {
+                "enum": [
+                  null,
+                  "remote_change",
+                  "saved"
+                ]
+              },
+              "since_last_pulse_ms": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "motion_level": {
+                "enum": [
+                  "completo",
+                  "suave",
+                  "reduzido"
+                ]
+              },
+              "rest": {
+                "enum": [
+                  "awake",
+                  "writing",
+                  "idle"
+                ]
+              },
+              "zen": {
+                "type": "boolean"
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "glyph",
+              "tone",
+              "text",
+              "motion",
+              "tui",
+              "visible_in_zen"
+            ],
+            "properties": {
+              "glyph": {
+                "enum": [
+                  "none",
+                  "dot",
+                  "hollow",
+                  "ring",
+                  "lock"
+                ]
+              },
+              "tone": {
+                "enum": [
+                  null,
+                  "ink-4",
+                  "ink-3",
+                  "warning",
+                  "error"
+                ]
+              },
+              "text": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "motion": {
+                "enum": [
+                  "none",
+                  "breathe",
+                  "ring",
+                  "exhale",
+                  "dissolve"
+                ]
+              },
+              "tui": {
+                "type": "string"
+              },
+              "visible_in_zen": {
+                "type": "boolean"
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

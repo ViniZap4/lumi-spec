@@ -1,0 +1,10 @@
+{
+  "family": "rest",
+  "description": "Rest-state machine (awake/writing/idle), interface auto-hide and the zen-mode hot-corner reveal, shared by web, Apple and TUI.",
+  "rules": [
+    {
+      "glob": "rest.cases.json",
+      "schema": "rest.schema.json"
+    }
+  ]
+}

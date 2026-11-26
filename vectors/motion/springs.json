@@ -1,0 +1,90 @@
+{
+  "source": "docs/DESIGN-LANGUAGE.md §6.1 (Q6). One table for web motion.ts SPRING, Mac LumiSpring.swift and TUI springParams. rise90_ms and settle_ms (last time outside ±0.1 %) come from integrating a unit step; settle_ms rounded up to 10 ms is the CSS linear() duration.",
+  "tolerance": {
+    "zeta": 0.001,
+    "omega0": 0.01,
+    "overshoot_pct": 0.05,
+    "time_ms": 2
+  },
+  "springs": {
+    "snappy": {
+      "stiffness": 700,
+      "damping": 42,
+      "mass": 1,
+      "zeta": 0.794,
+      "omega0": 26.46,
+      "overshoot_pct": 1.66,
+      "rise90_ms": 112,
+      "settle_ms": 318,
+      "swiftui": {
+        "response": 0.237,
+        "dampingFraction": 0.794
+      }
+    },
+    "glide": {
+      "stiffness": 420,
+      "damping": 30,
+      "mass": 1,
+      "zeta": 0.732,
+      "omega0": 20.49,
+      "overshoot_pct": 3.42,
+      "rise90_ms": 133,
+      "settle_ms": 480,
+      "swiftui": {
+        "response": 0.307,
+        "dampingFraction": 0.732
+      }
+    },
+    "gentle": {
+      "stiffness": 260,
+      "damping": 30,
+      "mass": 1,
+      "zeta": 0.93,
+      "omega0": 16.12,
+      "overshoot_pct": 0.03,
+      "rise90_ms": 220,
+      "settle_ms": 430,
+      "swiftui": {
+        "response": 0.39,
+        "dampingFraction": 0.93
+      }
+    },
+    "bouncy": {
+      "stiffness": 420,
+      "damping": 26,
+      "mass": 1,
+      "zeta": 0.634,
+      "omega0": 20.49,
+      "overshoot_pct": 7.59,
+      "rise90_ms": 119,
+      "settle_ms": 503,
+      "swiftui": {
+        "response": 0.307,
+        "dampingFraction": 0.634
+      }
+    },
+    "soft": {
+      "stiffness": 150,
+      "damping": 22,
+      "mass": 1,
+      "zeta": 0.898,
+      "omega0": 12.25,
+      "overshoot_pct": 0.16,
+      "rise90_ms": 277,
+      "settle_ms": 687,
+      "swiftui": {
+        "response": 0.513,
+        "dampingFraction": 0.898
+      }
+    }
+  },
+  "durations_ms": {
+    "tap": 90,
+    "fade": 140,
+    "exit": 120,
+    "dissolve": 100,
+    "flash": 700,
+    "breath": 1600,
+    "glow": 1667
+  }
+}

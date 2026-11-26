@@ -1,0 +1,14 @@
+{
+  "family": "keymap",
+  "description": "Key allocation table and keymap conformance cases for every surface and client (docs/SPEC-KEYMAP.md).",
+  "rules": [
+    {
+      "glob": "keymap.cases.json",
+      "schema": "keymap.schema.json"
+    },
+    {
+      "glob": "bindings.json",
+      "schema": "bindings.schema.json"
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/rest/rest.schema.json",
+  "title": "lumi rest states, auto-hide and zen reveal (docs/DESIGN-LANGUAGE.md §8.3, §9)",
+  "description": "Feed events in time order to a fresh machine (t in ms from 0, window focused and visible, state awake), then read the outputs at each checkpoint: every event with t <= at is applied, then the clock is advanced to at.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "constants",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "constants": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "writeKeys",
+        "writeWindowMs",
+        "idleAfterMs",
+        "ambientIdleMs",
+        "zenHideDelayMs"
+      ],
+      "properties": {
+        "writeKeys": {
+          "const": 3
+        },
+        "writeWindowMs": {
+          "const": 1200
+        },
+        "idleAfterMs": {
+          "const": 60000
+        },
+        "ambientIdleMs": {
+          "const": 30000
+        },
+        "zenHideDelayMs": {
+          "const": 600
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "events",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "config": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "autohide": {
+                "type": "boolean"
+              },
+              "zen": {
+                "type": "boolean"
+              }
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "t",
+                "type"
+              ],
+              "properties": {
+                "t": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "type": {
+                  "enum": [
+                    "key",
+                    "pointer",
+                    "overlay",
+                    "blur",
+                    "focus",
+                    "hidden",
+                    "visible"
+                  ]
+                },
+                "kind": {
+                  "enum": [
+                    "insert",
+                    "nav",
+                    "esc"
+                  ]
+                },
+                "zone": {
+                  "enum": [
+                    "corner",
+                    "page"
+                  ]
+                }
+              }
+            }
+          },
+          "expect": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "at"
+              ],
+              "properties": {
+                "at": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "state": {
+                  "enum": [
+                    "awake",
+                    "writing",
+                    "idle"
+                  ]
+                },
+                "chrome": {
+                  "enum": [
+                    "full",
+                    "quiet",
+                    "hidden",
+                    "revealed"
+                  ]
+                },
+                "ambient": {
+                  "type": "boolean"
+                },
+                "paused": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "family": "syncglyph",
+  "description": "Sync glyph (margin line, books rows, TUI status line) per book status, pending edits, conflicts and events.",
+  "rules": [
+    {
+      "glob": "syncglyph.cases.json",
+      "schema": "syncglyph.schema.json"
+    }
+  ]
+}
