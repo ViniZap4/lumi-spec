@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/ops/registry.schema.json",
+  "title": "lumi-ops/1 registry",
+  "description": "Meta-schema of ops/registry.json (docs/SPEC-OPS.md §3). Every surface (MCP tools, CLI verbs, ex/palette commands, App Intents, the server validator, TS/Swift types) is generated from the registry.",
+  "type": "object",
+  "required": ["contract", "version", "spec", "$defs", "ops"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {"type": "string"},
+    "contract": {"const": "lumi-ops/1"},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "spec": {"type": "string"},
+    "$defs": {"type": "object", "additionalProperties": {"type": "object"}},
+    "ops": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/op"}}
+  },
+  "$defs": {
+    "op": {
+      "type": "object",
+      "required": ["name", "version", "summary", "summary_pt", "caps", "read", "destructive", "idempotent", "kinds", "scope", "executor", "aliases", "args"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z]+(\\.[a-z][A-Za-z]*)+$|^[a-z]+$"},
+        "version": {"type": "integer", "minimum": 1},
+        "summary": {"type": "string", "minLength": 1},
+        "summary_pt": {"type": "string", "minLength": 1},
+        "caps": {"type": "array", "minItems": 1, "items": {"enum": ["note.read", "note.edit", "note.create", "note.delete", "note.move"]}},
+        "read": {"type": "boolean"},
+        "destructive": {"type": "boolean"},
+        "idempotent": {"type": "boolean"},
+        "kinds": {"type": "array", "items": {"enum": ["markdown", "board", "canvas"]}},
+        "scope": {"enum": ["note", "multi", "vault"]},
+        "executor": {"enum": ["planner", "server"]},
+        "aliases": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mcp": {"type": "string", "pattern": "^lumi_[a-z_]+$"},
+            "cli": {"type": "string", "minLength": 1},
+            "ex": {"type": "string", "minLength": 1}
+          }
+        },
+        "args": {"type": "object"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}

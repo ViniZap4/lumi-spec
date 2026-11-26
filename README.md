@@ -16,9 +16,15 @@ vectors/<family>/
   *.json               vectors / case tables
   fixtures/            raw byte fixtures the cases point at (never normalised, see .gitattributes)
   README.md            what the family proves and how a client runs it
+ops/
+  registry.json        the lumi-ops/1 registry: args (JSON Schema), caps, flags, kinds, MCP/CLI/ex aliases (SPEC-OPS §3)
+  registry.schema.json meta-schema of the registry
+  vectors/*.json       op conformance vectors (vectors/vector.schema.json)
 go/                    Go module github.com/ViniZap4/lumi-spec/go (stdlib only, no cgo)
   vectors/             validator: schemas + cross-file semantic checks
   cmd/lumi-vectors/    CLI wrapper for CI
+  ops/                 reference op planners shared by the server and the TUI
+  cmd/genvectors/      writes ops/vectors from hand-written cases; refuses when a planner disagrees
 tools/crdt-ref/run.mjs reference executor of vectors/crdt on yjs 13.6
 scripts/check-copies.sh compares the in-repo copies in the client repos with this repo
 ```
@@ -29,9 +35,19 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/bookstatus`](vectors/bookstatus) | the seven-state sync status reducer (SPEC-LIVROS §4) | web, Apple, TUI |
 | [`vectors/kanban`](vectors/kanban) | Obsidian Kanban parse/serialize | web, Apple, TUI |
 | [`vectors/canvas`](vectors/canvas) | JSON Canvas byte contracts, tolerant reads, comma healing, JSON.stringify parity | web, Apple, TUI, server (empty canvas) |
+| [`vectors/keymap`](vectors/keymap) | the key allocation table (`bindings.json`) and keymap conformance cases (SPEC-KEYMAP) | web, Apple, TUI |
+| [`vectors/vim`](vectors/vim) | the three vim engines agree (Vim 9.1 behaviour plus the lumi markdown objects and motions) | web, Apple, TUI |
+| [`vectors/rest`](vectors/rest) | the rest-state machine and zen reveal timing (DESIGN-LANGUAGE §8.3, §9.2) | web, Apple, TUI |
+| [`vectors/syncglyph`](vectors/syncglyph) | the sync glyph per book status, pending edits, conflicts and events (DESIGN-LANGUAGE §8.5) | web, Apple, TUI |
+| [`vectors/motion`](vectors/motion) | the canonical spring table (DESIGN-LANGUAGE §6.1) | web, Apple, TUI |
+| [`vectors/lfm`](vectors/lfm) | LFM 1.0 render tree: markdown text to the pinned render tree (SPEC-LFM) | web, Apple, TUI |
+| [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps, concurrency pairs (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
 
-Other families (`keymap`, `vim`, `rest`, `syncglyph`, `lfm`) and `ops/` are owned by their own work
-packages. A family is validated by `go/vectors` as soon as it ships a `family.json`.
+A family under `vectors/` is validated by `go/vectors` through its `family.json`. `ops/` has its own
+schemas and is checked by `go/ops` (see [ops](#ops) below).
+
+The CRDT Writing Tools vector is **V18** (`v18-*.json`); earlier drafts called it V10, an alias kept
+only in the vector metadata. It is unrelated to `v10-three-way-insert-inside-deletion.json`.
 
 ## Validate
 
@@ -40,6 +56,16 @@ cd go && go test ./...                 # schemas, semantic checks, validator sel
 cd go && go run ./cmd/lumi-vectors     # same checks as a CLI (exit 1 on any problem)
 YJS=<path>/node_modules/yjs/dist/yjs.mjs node tools/crdt-ref/run.mjs   # execute the CRDT vectors on yjs
 scripts/check-copies.sh [umbrella]     # drift between client copies and this repo
+```
+
+### ops
+
+```bash
+cd go
+go test ./...                                   # registry <-> planners, every vector, schemas
+go run ./cmd/genvectors ../ops/vectors          # regenerate vectors after changing cases
+go test -run '^$' -fuzz FuzzBoardOps -fuzztime 60s ./ops
+go test -run '^$' -bench . ./ops                # planner budgets
 ```
 
 ### `family.json`
