@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/kanban/parse.schema.json",
+  "title": "lumi Kanban parse cases (Obsidian Kanban format)",
+  "description": "Every expectation is optional so a case can pin only what the three parsers already agree on. Card text joins continuation lines with \\n after removing the card indent. Offsets and lengths, where present, are UTF-16 units.",
+  "type": "object",
+  "required": ["source", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "source": { "type": "string" },
+    "cases": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name"],
+        "oneOf": [{ "required": ["fixture"] }, { "required": ["inline"] }],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "fixture": { "type": "string", "pattern": "^fixtures/[A-Za-z0-9._-]+\\.md$" },
+          "inline": { "type": "string" },
+          "is_board": { "type": "boolean", "description": "Board detection (frontmatter kanban-plugin)." },
+          "round_trip": { "type": "boolean", "description": "parse then serialize returns the input byte for byte; segments tile the text." },
+          "format": { "enum": ["board", "basic", null] },
+          "eol": { "enum": ["\n", "\r\n"] },
+          "trailing_newline": { "type": "boolean" },
+          "lane_titles": { "type": "array", "items": { "type": "string" } },
+          "lane_card_counts": { "type": "array", "items": { "type": "integer", "minimum": 0 } },
+          "lanes": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["title", "cards"],
+              "properties": {
+                "title": { "type": "string" },
+                "complete": { "type": "boolean" },
+                "cards": { "type": "array", "items": { "$ref": "#/$defs/card" } }
+              }
+            }
+          },
+          "cards_at": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["lane", "card"],
+              "properties": {
+                "lane": { "type": "integer", "minimum": 0 },
+                "card": { "type": "integer", "minimum": 0 },
+                "text": { "type": "string" },
+                "first_line": { "type": "string" },
+                "continuation_lines": { "type": "integer", "minimum": 0 },
+                "checked": { "type": "boolean" }
+              }
+            }
+          },
+          "settings": { "type": "object", "description": "Subset the parsed kanban:settings JSON must contain." },
+          "preamble_contains": { "type": "string" },
+          "footer_prefix": { "type": "string", "description": "The text from the footer start begins with this (written with \\n; compare with the file's eol)." }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "card": {
+      "type": "object", "additionalProperties": false, "required": ["text"],
+      "properties": {
+        "text": { "type": "string" },
+        "checked": { "type": "boolean" },
+        "marker": { "enum": ["-", "*", "+"] },
+        "has_checkbox": { "type": "boolean" },
+        "indent": { "type": "string", "pattern": "^[ \t]*$" }
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V15",
+  "title": "User types before SyncStep2",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "session",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world",
+    "note": "n1"
+  },
+  "steps": [
+    {
+      "op": "open",
+      "note": "n1"
+    },
+    {
+      "op": "expect_state",
+      "state": "SYNCING"
+    },
+    {
+      "op": "type",
+      "note": "n1",
+      "text": "zzz"
+    },
+    {
+      "op": "server_step2",
+      "note": "n1"
+    }
+  ],
+  "expect": {
+    "editor_read_only_until_step2": true,
+    "frames_sent_before_step2": {
+      "doc_updates": 0
+    },
+    "server_text": {
+      "n1": "hello world"
+    },
+    "client_text": {
+      "n1": "hello world"
+    }
+  }
+}

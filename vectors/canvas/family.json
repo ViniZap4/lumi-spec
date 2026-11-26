@@ -1,0 +1,9 @@
+{
+  "family": "canvas",
+  "description": "JSON Canvas 1.0 in a Y.Text: byte contracts, tolerant reads, comma healing (docs/CRDT-CLIENT-PROTOCOL.md §13.1) and JSON.stringify parity. Commit/edit vectors belong to vectors/ops (lumi-ops/1).",
+  "rules": [
+    { "glob": "read.cases.json", "schema": "read.schema.json" },
+    { "glob": "json-parity.cases.json", "schema": "json-parity.schema.json" }
+  ],
+  "assets": ["fixtures/*.canvas"]
+}

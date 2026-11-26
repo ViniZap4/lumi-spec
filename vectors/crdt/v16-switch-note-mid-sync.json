@@ -1,0 +1,46 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V16",
+  "title": "Switch note mid-sync",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "session",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world",
+    "note": "n1",
+    "notes": {
+      "n2": "second note"
+    }
+  },
+  "steps": [
+    {
+      "op": "open",
+      "note": "n1"
+    },
+    {
+      "op": "switch",
+      "note": "n2"
+    },
+    {
+      "op": "server_step2",
+      "note": "n1"
+    },
+    {
+      "op": "server_step2",
+      "note": "n2"
+    }
+  ],
+  "expect": {
+    "destroyed": [
+      "n1"
+    ],
+    "client_text": {
+      "n2": "second note"
+    },
+    "server_text": {
+      "n1": "hello world",
+      "n2": "second note"
+    },
+    "doc_updates_emitted": 0
+  }
+}

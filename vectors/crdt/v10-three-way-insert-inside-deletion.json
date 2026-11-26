@@ -1,0 +1,50 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V10",
+  "title": "TUI 3-way, concurrent insert inside a TUI deletion",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "snapshot",
+      "peer": "S",
+      "as": "base"
+    },
+    {
+      "op": "fork",
+      "peer": "W",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "insert",
+      "peer": "W",
+      "index": 8,
+      "text": "X"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "W",
+        "S"
+      ]
+    },
+    {
+      "op": "three_way",
+      "base": "base",
+      "text": "hello",
+      "to": "S",
+      "client_id": 4,
+      "expect_base_text": "hello world"
+    }
+  ],
+  "expect": {
+    "text": {
+      "S": "helloX"
+    }
+  }
+}

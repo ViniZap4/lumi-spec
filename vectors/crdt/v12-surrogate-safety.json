@@ -1,0 +1,40 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V12",
+  "title": "Surrogate safety in whole-text diffs",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "notes": "Prefix backs off from 2 to 1 so the op replaces the whole pair; no lone surrogate is ever inserted. Result length is 4 UTF-16 units.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "a😀b"
+  },
+  "steps": [
+    {
+      "op": "set_text",
+      "peer": "S",
+      "text": "a😁b",
+      "before": "a😀b",
+      "expect_edits": [
+        {
+          "op": "delete",
+          "index": 1,
+          "length": 2
+        },
+        {
+          "op": "insert",
+          "index": 1,
+          "text": "😁"
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "S": "a😁b"
+    },
+    "utf16_length": {
+      "S": 4
+    }
+  }
+}

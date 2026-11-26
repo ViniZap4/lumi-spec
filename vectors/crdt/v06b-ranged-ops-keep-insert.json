@@ -1,0 +1,58 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V6b",
+  "title": "V6 with prefix/suffix ops",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "notes": "The protocol table lists A as insert(5,\" brave\"). A prefix-maximal diff (§3.2) computes insert(6,\"brave \") instead; both give the same result.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "fork",
+      "peer": "A",
+      "from": "S",
+      "client_id": 1
+    },
+    {
+      "op": "fork",
+      "peer": "B",
+      "from": "S",
+      "client_id": 2
+    },
+    {
+      "op": "set_text",
+      "peer": "A",
+      "text": "hello brave world",
+      "before": "hello world",
+      "expect_edits": [
+        {
+          "op": "insert",
+          "index": 6,
+          "text": "brave "
+        }
+      ]
+    },
+    {
+      "op": "insert",
+      "peer": "B",
+      "index": 5,
+      "text": "X"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "A",
+        "B"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "A": "helloX brave world",
+      "B": "helloX brave world"
+    }
+  }
+}

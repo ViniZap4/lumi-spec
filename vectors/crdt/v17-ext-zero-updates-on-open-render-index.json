@@ -1,0 +1,121 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V17-ext",
+  "title": "Zero CRDT updates on open, render or index",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "session",
+  "notes": "Phase 3 (WP 0.3). Opening a note, rendering it in any view (Reading, Live Preview, Source + split preview, Board, Canvas, hover card) and indexing it (search, backlinks, outline) MUST NOT emit a Yjs update, write the file or add a server log row. Includes a canvas that needs the tolerated missing comma (§13.1): reading it MUST NOT write the healed text.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world",
+    "note": "n1",
+    "notes": {
+      "board": "---\n\nkanban-plugin: board\n\n---\n\n## A\n\n- [ ] one\n\n## B\n\n- [x] two\n",
+      "merged.canvas": "{\n\t\"nodes\":[\n\t\t{\"id\":\"a\",\"type\":\"text\",\"text\":\"A\",\"x\":0,\"y\":0,\"width\":250,\"height\":60}\n\t\t{\"id\":\"b\",\"type\":\"text\",\"text\":\"B\",\"x\":0,\"y\":80,\"width\":250,\"height\":60}\n\t],\n\t\"edges\":[]\n}"
+    }
+  },
+  "steps": [
+    {
+      "op": "open",
+      "note": "n1"
+    },
+    {
+      "op": "server_step2",
+      "note": "n1"
+    },
+    {
+      "op": "render",
+      "note": "n1",
+      "view": "reading"
+    },
+    {
+      "op": "render",
+      "note": "n1",
+      "view": "live"
+    },
+    {
+      "op": "render",
+      "note": "n1",
+      "view": "source"
+    },
+    {
+      "op": "render",
+      "note": "n1",
+      "view": "preview"
+    },
+    {
+      "op": "render",
+      "note": "n1",
+      "view": "hover"
+    },
+    {
+      "op": "index",
+      "note": "n1",
+      "kind": "search"
+    },
+    {
+      "op": "index",
+      "note": "n1",
+      "kind": "backlinks"
+    },
+    {
+      "op": "index",
+      "note": "n1",
+      "kind": "outline"
+    },
+    {
+      "op": "open",
+      "note": "board"
+    },
+    {
+      "op": "server_step2",
+      "note": "board"
+    },
+    {
+      "op": "render",
+      "note": "board",
+      "view": "board"
+    },
+    {
+      "op": "index",
+      "note": "board",
+      "kind": "search"
+    },
+    {
+      "op": "open",
+      "note": "merged.canvas"
+    },
+    {
+      "op": "server_step2",
+      "note": "merged.canvas"
+    },
+    {
+      "op": "render",
+      "note": "merged.canvas",
+      "view": "canvas"
+    },
+    {
+      "op": "index",
+      "note": "merged.canvas",
+      "kind": "search"
+    },
+    {
+      "op": "close",
+      "note": "n1"
+    },
+    {
+      "op": "close",
+      "note": "board"
+    },
+    {
+      "op": "close",
+      "note": "merged.canvas"
+    }
+  ],
+  "expect": {
+    "doc_updates_emitted": 0,
+    "server_log_rows_added": 0,
+    "state_vector_unchanged": true,
+    "file_bytes_unchanged": true
+  }
+}

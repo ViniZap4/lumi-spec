@@ -1,0 +1,45 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V17",
+  "title": "Up-to-date client reconnect",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "session",
+  "notes": "The server receives Step2 [0,0] (an empty update), which MUST NOT create a log row (§10 S3).",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world",
+    "note": "n1"
+  },
+  "steps": [
+    {
+      "op": "open",
+      "note": "n1"
+    },
+    {
+      "op": "server_step2",
+      "note": "n1"
+    },
+    {
+      "op": "disconnect",
+      "note": "n1"
+    },
+    {
+      "op": "reconnect",
+      "note": "n1"
+    },
+    {
+      "op": "server_step2",
+      "note": "n1"
+    }
+  ],
+  "expect": {
+    "server_log_rows_added": 0,
+    "doc_updates_emitted": 0,
+    "client_text": {
+      "n1": "hello world"
+    },
+    "server_text": {
+      "n1": "hello world"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/bookstatus/bookstatus.schema.json",
+  "title": "lumi book sync status cases (SPEC-LIVROS §4)",
+  "description": "Each case overrides the file's defaults one level deep (a case's object replaces fields of the default object; null removes the input, e.g. no account feed). The reducer maps the inputs to one of the seven states.",
+  "type": "object",
+  "required": ["source", "precedence", "defaults", "cases"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "source": { "type": "string" },
+    "precedence": { "type": "string" },
+    "spec_table": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["estado", "condicao", "indicador"],
+        "properties": { "estado": { "type": "string" }, "condicao": { "type": "string" }, "indicador": { "type": "string" } }
+      }
+    },
+    "defaults": {
+      "type": "object", "additionalProperties": false,
+      "required": ["book", "accountFeed", "catchUp", "editor", "restHealth"],
+      "properties": {
+        "book": { "$ref": "#/$defs/bookFull" },
+        "accountFeed": { "$ref": "#/$defs/feed" },
+        "catchUp": { "$ref": "#/$defs/catchUp" },
+        "editor": { "$ref": "#/$defs/editor" },
+        "restHealth": { "$ref": "#/$defs/restHealth" }
+      }
+    },
+    "cases": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "expect"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "book": { "$ref": "#/$defs/bookPartial" },
+          "accountFeed": { "anyOf": [{ "type": "null" }, { "$ref": "#/$defs/feed" }] },
+          "catchUp": { "$ref": "#/$defs/catchUp" },
+          "editor": { "$ref": "#/$defs/editor" },
+          "restHealth": { "$ref": "#/$defs/restHealth" },
+          "expect": { "enum": ["not_bound", "needs_login", "error", "offline", "syncing", "read_only", "up_to_date"] }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "kind": { "enum": ["local", "bound"] },
+    "vaultId": { "type": ["string", "null"] },
+    "revoked": { "enum": [null, "removed", "deleted"] },
+    "bookFull": {
+      "type": "object", "additionalProperties": false, "required": ["kind", "vault_id", "can_edit", "revoked"],
+      "properties": { "kind": { "$ref": "#/$defs/kind" }, "vault_id": { "$ref": "#/$defs/vaultId" }, "can_edit": { "type": "boolean" }, "revoked": { "$ref": "#/$defs/revoked" } }
+    },
+    "bookPartial": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "kind": { "$ref": "#/$defs/kind" }, "vault_id": { "$ref": "#/$defs/vaultId" }, "can_edit": { "type": "boolean" }, "revoked": { "$ref": "#/$defs/revoked" } }
+    },
+    "feed": {
+      "type": "object", "additionalProperties": false, "required": ["state"],
+      "properties": { "state": { "enum": ["connecting", "open", "backoff", "auth_dead", "disabled"] } }
+    },
+    "catchUp": {
+      "type": "object", "additionalProperties": false, "required": ["state", "failures", "cursor", "head"],
+      "properties": {
+        "state": { "enum": ["idle", "running", "failed"] },
+        "failures": { "type": "integer", "minimum": 0 },
+        "cursor": { "type": "integer", "minimum": 0 },
+        "head": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "editor": {
+      "type": "object", "additionalProperties": false, "required": ["state", "pending"],
+      "properties": {
+        "state": { "enum": ["closed", "CONNECTING", "SYNCING", "LIVE", "OFFLINE", "CLOSED"] },
+        "pending": { "type": "boolean" }
+      }
+    },
+    "restHealth": {
+      "type": "object", "additionalProperties": false, "required": ["last", "nonTransientFailures"],
+      "properties": {
+        "last": { "enum": ["ok", "auth", "network", "server", "parse"] },
+        "nonTransientFailures": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "family": "crdt",
+  "description": "CRDT client protocol conformance (docs/CRDT-CLIENT-PROTOCOL.md §9) and the §3.2 whole-text diff.",
+  "rules": [
+    { "glob": "v*.json", "schema": "vector.schema.json" },
+    { "glob": "textdiff.cases.json", "schema": "textdiff.schema.json" }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "family": "bookstatus",
+  "description": "Seven-state book sync status reducer (docs/SPEC-LIVROS.md §4.1/§4.2), shared by web, Apple and TUI.",
+  "rules": [
+    { "glob": "bookstatus.cases.json", "schema": "bookstatus.schema.json" },
+    { "glob": "legacy/book-status.apple-v0.cases.json", "schema": "legacy/book-status.apple-v0.schema.json" }
+  ]
+}

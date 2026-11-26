@@ -1,0 +1,55 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V18b",
+  "title": "Writing Tools rewrite of two distant words lowers to two hunks",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "notes": "Prefix/suffix alone would delete and re-insert the ~160 words between the two changes. A Myers diff with per-hunk trimming is REQUIRED for system replacements; hunks are applied right to left in one transaction. Any edit set within the bounds that yields the text passes.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader red would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea big quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across sun old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into."
+  },
+  "steps": [
+    {
+      "op": "system_replace",
+      "peer": "S",
+      "index": 0,
+      "length": 1065,
+      "text": "the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader pink would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea big quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across tide old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into.",
+      "before": "the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader red would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea big quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across sun old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into.",
+      "expect_edits": [
+        {
+          "op": "delete",
+          "index": 957,
+          "length": 3
+        },
+        {
+          "op": "insert",
+          "index": 957,
+          "text": "tide"
+        },
+        {
+          "op": "delete",
+          "index": 113,
+          "length": 3
+        },
+        {
+          "op": "insert",
+          "index": 113,
+          "text": "pink"
+        }
+      ],
+      "exact": false,
+      "bounds": {
+        "max_hunks": 2,
+        "max_deleted": 6,
+        "max_inserted": 8
+      }
+    }
+  ],
+  "expect": {
+    "text": {
+      "S": "the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader pink would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea big quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across the old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into books and give each idea a quiet place to grow the morning light fell across tide old wooden desk where notes from many seasons lay waiting for a patient reader who would sort them into."
+    }
+  }
+}

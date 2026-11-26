@@ -1,0 +1,47 @@
+{
+  "$schema": "./vector.schema.json",
+  "id": "V2",
+  "title": "Seeding bug (old web): client seeds its empty doc before syncing",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §9",
+  "level": "crdt",
+  "hazard": true,
+  "notes": "Documents the forbidden pattern. The text also lands on disk through the FS mirror.",
+  "setup": {
+    "seed_client_id": 1000,
+    "seed": "hello world"
+  },
+  "steps": [
+    {
+      "op": "empty",
+      "peer": "C",
+      "client_id": 3
+    },
+    {
+      "op": "insert",
+      "peer": "C",
+      "index": 0,
+      "text": "hello world"
+    },
+    {
+      "op": "sync",
+      "peers": [
+        "C",
+        "S"
+      ]
+    }
+  ],
+  "expect": {
+    "text": {
+      "C": "hello worldhello world",
+      "S": "hello worldhello world"
+    },
+    "text_unpinned_ids": {
+      "C": [
+        "hello worldhello world"
+      ],
+      "S": [
+        "hello worldhello world"
+      ]
+    }
+  }
+}
