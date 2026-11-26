@@ -1,0 +1,781 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "breaks",
+  "title": "Soft and hard line breaks (Q8 = breaks: true)",
+  "div": {
+    "apple": "soft breaks render as spaces",
+    "tui": "glamour reflows paragraphs: soft and hard breaks both become spaces"
+  },
+  "cases": [
+    {
+      "id": "break-001",
+      "desc": "single newline inside a paragraph is a line break",
+      "md": "a\nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-002",
+      "desc": "continuation indentation is stripped",
+      "md": "a\n   b\n\tc",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "c"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-003",
+      "desc": "one trailing space before the newline is not a hard break, but still a break under Q8",
+      "md": "a \nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-004",
+      "desc": "two trailing spaces: hard break",
+      "md": "a  \nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "glamour reflows hard breaks into spaces"
+      }
+    },
+    {
+      "id": "break-005",
+      "desc": "backslash hard break",
+      "md": "a\\\nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "glamour reflows hard breaks into spaces"
+      }
+    },
+    {
+      "id": "break-006",
+      "desc": "break inside emphasis",
+      "md": "*a\nb*",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  },
+                  {
+                    "t": "br"
+                  },
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-007",
+      "desc": "break inside a tight list item",
+      "md": "- a\n  b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      },
+                      {
+                        "t": "br"
+                      },
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-008",
+      "desc": "lazy continuation line in a list item",
+      "md": "- a\nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      },
+                      {
+                        "t": "br"
+                      },
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-009",
+      "desc": "break inside a blockquote",
+      "md": "> a\n> b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  },
+                  {
+                    "t": "br"
+                  },
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-010",
+      "desc": "break inside a callout body",
+      "md": "> [!note]\n> a\n> b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Note"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  },
+                  {
+                    "t": "br"
+                  },
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-011",
+      "desc": "a blank line separates paragraphs",
+      "md": "a\n\nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-012",
+      "desc": "an ATX heading interrupts a paragraph",
+      "md": "a\n# b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          },
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-013",
+      "desc": "a bullet list interrupts a paragraph",
+      "md": "a\n- b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          },
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-014",
+      "desc": "an ordered list starting at 1 interrupts a paragraph",
+      "md": "a\n1. b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          },
+          {
+            "t": "list",
+            "ordered": true,
+            "start": 1,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-015",
+      "desc": "an ordered list not starting at 1 cannot interrupt: break + literal text",
+      "md": "a\n2. b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "2. b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-016",
+      "desc": "a hard break at the end of a block is dropped",
+      "md": "a  ",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-017",
+      "desc": "break inside link text",
+      "md": "[a\nb](u)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "u",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  },
+                  {
+                    "t": "br"
+                  },
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-018",
+      "desc": "newline inside a code span becomes a space",
+      "md": "`a\nb`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "a b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-019",
+      "desc": "three lines, three rows",
+      "md": "one\ntwo\nthree",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "one"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "two"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "three"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-020",
+      "desc": "break before an inline element",
+      "md": "a\n**b**",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "strong",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    },
+    {
+      "id": "break-021",
+      "desc": "a thematic break line interrupts a paragraph",
+      "md": "a\n***\nb",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          },
+          {
+            "t": "hr"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "break-022",
+      "desc": "break inside a footnote-referencing line",
+      "md": "a[^1]\nb\n\n[^1]: n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "soft break renders as a space (cmark-gfm default)",
+        "tui": "glamour reflows the paragraph: soft break becomes a space"
+      }
+    }
+  ]
+}

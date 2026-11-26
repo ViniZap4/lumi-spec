@@ -1,0 +1,219 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "frontmatter",
+  "title": "YAML frontmatter split (server rule)",
+  "cases": [
+    {
+      "id": "fm-basic",
+      "desc": "basic",
+      "md": "---\ntitle: X\ntags:\n  - a\n---\n# H",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "title: X\ntags:\n  - a",
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "H"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm-only",
+      "desc": "frontmatter only",
+      "md": "---\nid: x\n---\n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "id: x",
+        "c": []
+      }
+    },
+    {
+      "id": "fm-not-first",
+      "desc": "a blank line first: not frontmatter",
+      "md": "\n---\na: 1\n---\nx",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "hr"
+          },
+          {
+            "t": "heading",
+            "level": 2,
+            "c": [
+              {
+                "t": "text",
+                "v": "a: 1"
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm-unclosed",
+      "desc": "unclosed: the whole file is body",
+      "md": "---\na: 1\nno close",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "hr"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a: 1"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "no close"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm-dots",
+      "desc": "'...' does not close frontmatter (server rule)",
+      "md": "---\na: 1\n...\nx",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "hr"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a: 1"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "..."
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "hover-preview stripFrontmatter accepts '...'",
+        "apple": "HoverPreview accepts '...'"
+      }
+    },
+    {
+      "id": "fm-hr-later",
+      "desc": "a later --- is a rule in the body",
+      "md": "---\na: 1\n---\nx\n\n---\n\ny",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "a: 1",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          },
+          {
+            "t": "hr"
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "y"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm-empty",
+      "desc": "empty frontmatter",
+      "md": "---\n---\nbody",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "body"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "stripFrontmatter needs a line between the fences",
+        "apple": "Frontmatter.split needs a line between the fences"
+      }
+    },
+    {
+      "id": "fm-crlf",
+      "desc": "CRLF frontmatter",
+      "md": "---\r\na: 1\r\n---\r\nbody",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "a: 1",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "body"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

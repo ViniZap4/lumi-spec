@@ -1,0 +1,557 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "footnotes",
+  "title": "Footnotes: single-line definitions, first-reference numbering",
+  "div": {
+    "tui": "numbers by definition order, numbers undefined refs, joins indented continuation lines"
+  },
+  "cases": [
+    {
+      "id": "fn-basic",
+      "desc": "one footnote",
+      "md": "Text[^1].\n\n[^1]: The note.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "Text"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "The note."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-order",
+      "desc": "numbered by first reference, not by definition",
+      "md": "b[^b] a[^a]\n\n[^a]: A\n[^b]: B",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "b"
+              },
+              {
+                "t": "fnref",
+                "id": "b",
+                "n": 1
+              },
+              {
+                "t": "text",
+                "v": " a"
+              },
+              {
+                "t": "fnref",
+                "id": "a",
+                "n": 2
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "b",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "B"
+                  }
+                ]
+              },
+              {
+                "id": "a",
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "A"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "numbers by definition order"
+      }
+    },
+    {
+      "id": "fn-undefined",
+      "desc": "a reference without a definition stays literal",
+      "md": "x[^nope]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x[^nope]"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "numbers undefined refs"
+      }
+    },
+    {
+      "id": "fn-unreferenced",
+      "desc": "a definition without a reference is dropped",
+      "md": "x\n\n[^1]: orphan",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-duplicate-def",
+      "desc": "the first definition wins",
+      "md": "x[^1]\n\n[^1]: first\n[^1]: second",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "first"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "last definition wins"
+      }
+    },
+    {
+      "id": "fn-twice",
+      "desc": "a footnote referenced twice keeps one number",
+      "md": "a[^1] b[^1]\n\n[^1]: n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              },
+              {
+                "t": "text",
+                "v": " b"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-inline-def",
+      "desc": "definition with inline formatting",
+      "md": "x[^1]\n\n[^1]: **bold** and [link](u)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "strong",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "bold"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "v": " and "
+                  },
+                  {
+                    "t": "link",
+                    "href": "u",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "link"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-def-in-code",
+      "desc": "a definition inside fenced code is code",
+      "md": "x[^1]\n\n```\n[^1]: not a def\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x[^1]"
+              }
+            ]
+          },
+          {
+            "t": "code",
+            "lang": "",
+            "text": "[^1]: not a def"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-word-id",
+      "desc": "word id",
+      "md": "x[^note-a]\n\n[^note-a]: named",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              },
+              {
+                "t": "fnref",
+                "id": "note-a",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "note-a",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "named"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-in-list",
+      "desc": "reference inside a list item",
+      "md": "- a[^1]\n\n[^1]: n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      },
+                      {
+                        "t": "fnref",
+                        "id": "1",
+                        "n": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-in-heading",
+      "desc": "reference inside a heading",
+      "md": "# T[^1]\n\n[^1]: n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "T"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-continuation",
+      "desc": "an indented line after a definition is not part of it",
+      "md": "x[^1]\n\n[^1]: first\n    second",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "code",
+            "lang": "",
+            "text": "second"
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "first"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "tui": "joins indented continuation lines into the definition"
+      }
+    },
+    {
+      "id": "fn-nonbmp-id",
+      "desc": "non-BMP id",
+      "md": "x[^🎉]\n\n[^🎉]: party",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              },
+              {
+                "t": "fnref",
+                "id": "🎉",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "🎉",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "party"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

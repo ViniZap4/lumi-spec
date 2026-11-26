@@ -1,0 +1,275 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "reserved",
+  "title": "Reserved syntax (inline fields, ^anchors, lumi fence, = expr): renders as plain text/code in 1.0",
+  "cases": [
+    {
+      "id": "res-field-line",
+      "desc": "key:: value line",
+      "md": "status:: em andamento",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "status:: em andamento"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-field-bracket",
+      "desc": "[key:: value] in a task",
+      "md": "- [ ] Revisar [due:: 2026-12-03] [pts:: 3]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "Revisar [due:: 2026-12-03] [pts:: 3]"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-field-paren",
+      "desc": "(key:: value) hidden form",
+      "md": "texto (owner:: ana)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "texto (owner:: ana)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-anchor-para",
+      "desc": "^anchor at the end of a paragraph",
+      "md": "Um parágrafo ^p1",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "Um parágrafo ^p1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-anchor-task",
+      "desc": "^anchor at the end of a task",
+      "md": "- [ ] tarefa ^rev-contrato",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "tarefa ^rev-contrato"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-anchor-line",
+      "desc": "^anchor on its own line after a list",
+      "md": "- a\n\n^lista",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "^lista"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-expr",
+      "desc": "inline = expr",
+      "md": "Progresso: `= progress(this.tasks)`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "Progresso: "
+              },
+              {
+                "t": "codespan",
+                "v": "= progress(this.tasks)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-expr-nospace",
+      "desc": "`=expr` without a space is just code too",
+      "md": "`=1+1`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "=1+1"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-kanban-date",
+      "desc": "kanban @{date} and @user",
+      "md": "card @{2026-12-01} @ana",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "card @{2026-12-01} @ana"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-dataview-fence",
+      "desc": "a dataview fence is plain code",
+      "md": "```dataview\nLIST\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "dataview",
+            "text": "LIST"
+          }
+        ]
+      }
+    },
+    {
+      "id": "res-field-multiple-colons",
+      "desc": "key::: is still text",
+      "md": "a::: b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a::: b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

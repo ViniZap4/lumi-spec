@@ -1,0 +1,510 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "wikilinks",
+  "title": "Wikilinks and wiki embeds (Obsidian syntax)",
+  "div": {
+    "web": "the reader renders [[…]] as literal text",
+    "tui": "glamour prints [[…]] literally (navigation still finds them)",
+    "apple": "rewritten to [label](target.md): heading dropped, image embeds become .md links"
+  },
+  "cases": [
+    {
+      "id": "wiki-basic",
+      "desc": "plain wikilink",
+      "md": "see [[Note]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "see "
+              },
+              {
+                "t": "wikilink",
+                "target": "Note"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)",
+        "tui": "printed literally by glamour; navigable via findLinks"
+      }
+    },
+    {
+      "id": "wiki-alias",
+      "desc": "alias",
+      "md": "[[Note|the note]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "alias": "the note",
+                "target": "Note"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "wiki-heading",
+      "desc": "heading",
+      "md": "[[Note#Part]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "heading": "Part",
+                "target": "Note"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)",
+        "apple": "drops the heading part"
+      }
+    },
+    {
+      "id": "wiki-heading-alias",
+      "desc": "heading and alias",
+      "md": "[[Note#Part|p]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "alias": "p",
+                "heading": "Part",
+                "target": "Note"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "wiki-folder",
+      "desc": "folder path",
+      "md": "[[projetos/Plano]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "target": "projetos/Plano"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "wiki-md-ext",
+      "desc": "explicit .md",
+      "md": "[[Note.md]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "target": "Note.md"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "wiki-trim",
+      "desc": "target and alias are trimmed",
+      "md": "[[ Note | x ]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "alias": "x",
+                "target": "Note"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "wiki-in-code",
+      "desc": "inside a code span stays code",
+      "md": "`[[Note]]`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "[[Note]]"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wiki-in-fence",
+      "desc": "inside fenced code stays code",
+      "md": "```\n[[Note]]\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "[[Note]]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wiki-unclosed",
+      "desc": "unclosed is text",
+      "md": "[[Note",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[[Note"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wiki-multiline",
+      "desc": "cannot span lines",
+      "md": "[[No\nte]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[[No"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "te]]"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wiki-empty",
+      "desc": "empty target is text",
+      "md": "[[]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[[]]"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "wiki-escaped",
+      "desc": "escaped opener is text",
+      "md": "\\[[Note]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[[Note]]"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "the wikilink pre-pass ignores the escape"
+      }
+    },
+    {
+      "id": "wiki-nonbmp",
+      "desc": "non-BMP and CJK target",
+      "md": "[[日記 🎉]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "target": "日記 🎉"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "wiki-two",
+      "desc": "two on a line",
+      "md": "[[a]] e [[b|B]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "target": "a"
+              },
+              {
+                "t": "text",
+                "v": " e "
+              },
+              {
+                "t": "wikilink",
+                "alias": "B",
+                "target": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "wiki-in-field",
+      "desc": "wikilink inside a reserved inline field",
+      "md": "[sprint:: [[Sprint 12]]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[sprint:: "
+              },
+              {
+                "t": "wikilink",
+                "target": "Sprint 12"
+              },
+              {
+                "t": "text",
+                "v": "]"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "embed-note",
+      "desc": "![[note]] alone: note embed block",
+      "md": "![[Plano]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "note",
+            "target": "Plano"
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)",
+        "tui": "literal"
+      }
+    },
+    {
+      "id": "embed-note-heading",
+      "desc": "note embed with heading",
+      "md": "![[Plano#Riscos]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "heading": "Riscos",
+            "kind": "note",
+            "target": "Plano"
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "embed-image",
+      "desc": "![[img.png]] alone: image embed",
+      "md": "![[foto.png]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)",
+        "apple": "rewrites to foto.png.md and treats it as a markdown embed"
+      }
+    },
+    {
+      "id": "embed-image-alias",
+      "desc": "image embed with alt",
+      "md": "![[foto da praia.jpg|praia]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "alt": "praia",
+            "kind": "image",
+            "src": "foto%20da%20praia.jpg"
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "embed-inline",
+      "desc": "an embed inside text stays inline",
+      "md": "veja ![[Plano]] aqui",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "veja "
+              },
+              {
+                "t": "wikilink",
+                "embed": true,
+                "target": "Plano"
+              },
+              {
+                "t": "text",
+                "v": " aqui"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "code",
+  "title": "Code blocks and special fences (mermaid, math, reserved lumi)",
+  "cases": [
+    {
+      "id": "code-fence-lang",
+      "desc": "fence with a language",
+      "md": "```go\nx := 1\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "go",
+            "text": "x := 1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-lang-case",
+      "desc": "language is lowercased",
+      "md": "```Go\nx\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "go",
+            "text": "x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-info-words",
+      "desc": "only the first word of the info string",
+      "md": "```js title=\"a.js\"\nx\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "js",
+            "text": "x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-tilde",
+      "desc": "tilde fence",
+      "md": "~~~\nx\n~~~",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-longer-fence",
+      "desc": "a longer fence contains a shorter one",
+      "md": "````\n```\ninner\n```\n````",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "```\ninner\n```"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-unclosed",
+      "desc": "an unclosed fence runs to the end",
+      "md": "```\nx\n\ny",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "x\n\ny"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-indented",
+      "desc": "indented code",
+      "md": "    a\n    b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "a\nb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-in-list",
+      "desc": "fence inside a list item",
+      "md": "- a\n\n  ```\n  b\n  ```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": false,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "code",
+                    "lang": "",
+                    "text": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-empty",
+      "desc": "empty fence",
+      "md": "```\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-mermaid",
+      "desc": "mermaid fence",
+      "md": "```mermaid\ngraph TD\nA-->B\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "mermaid",
+            "text": "graph TD\nA-->B"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-mermaid-tilde",
+      "desc": "mermaid with tildes",
+      "md": "~~~mermaid\npie\n~~~",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "mermaid",
+            "text": "pie"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-math",
+      "desc": "math fence",
+      "md": "```math\nx^2\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "math",
+            "text": "x^2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-latex",
+      "desc": "latex fence is a math fence",
+      "md": "```latex\n\\frac{a}{b}\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "math",
+            "text": "\\frac{a}{b}"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-tex",
+      "desc": "tex fence is a math fence",
+      "md": "```tex\ny\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "math",
+            "text": "y"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-lumi",
+      "desc": "reserved lumi fence renders as plain code in 1.0",
+      "md": "```lumi\ntasks from #sprint-12\nwhere !done\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "lumi",
+            "text": "tasks from #sprint-12\nwhere !done"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-cpp",
+      "desc": "c++ keeps its symbols",
+      "md": "```c++\nint x;\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "c++",
+            "text": "int x;"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-html-escaped",
+      "desc": "html in code is text",
+      "md": "```html\n<script>x</script>\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "html",
+            "text": "<script>x</script>"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-blank-lines",
+      "desc": "inner blank lines kept",
+      "md": "```\na\n\nb\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "a\n\nb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-crlf",
+      "desc": "CRLF inside a fence becomes LF",
+      "md": "```\r\na\r\nb\r\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "a\nb"
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-tabs",
+      "desc": "tabs in code are kept",
+      "md": "```\n\tx\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "\tx"
+          }
+        ]
+      }
+    }
+  ]
+}

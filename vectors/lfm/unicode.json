@@ -1,0 +1,286 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "unicode",
+  "title": "Non-BMP, combining marks, scripts",
+  "cases": [
+    {
+      "id": "uni-emoji",
+      "desc": "emoji text",
+      "md": "Olá 😀 mundo",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "Olá 😀 mundo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-zwj",
+      "desc": "ZWJ sequence",
+      "md": "dev 👩\u200d💻",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "dev 👩\u200d💻"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-flag",
+      "desc": "flag",
+      "md": "🇧🇷 Brasil",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "🇧🇷 Brasil"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-cjk",
+      "desc": "CJK paragraph",
+      "md": "日本語のテキスト",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "日本語のテキスト"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-combining",
+      "desc": "combining marks stay as written",
+      "md": "e\u0301 a\u0303",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "e\u0301 a\u0303"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-heading",
+      "desc": "non-BMP in a heading",
+      "md": "# 🎉 Festa",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "🎉 Festa"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-emphasis",
+      "desc": "non-BMP inside emphasis",
+      "md": "*😀* **𝒜**",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "😀"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "strong",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "𝒜"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-rtl",
+      "desc": "RTL text",
+      "md": "مرحبا بالعالم",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "مرحبا بالعالم"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-math-letters",
+      "desc": "mathematical alphanumerics",
+      "md": "𝐀𝐁𝐂 𝟙𝟚",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "𝐀𝐁𝐂 𝟙𝟚"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-list",
+      "desc": "non-BMP in a task",
+      "md": "- [ ] 🚀 lançar",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "🚀 lançar"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-link-text",
+      "desc": "non-BMP link text",
+      "md": "[🔗 link](u)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "u",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "🔗 link"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "uni-nbsp",
+      "desc": "no-break space is not whitespace for trimming",
+      "md": "\u00a0a\u00a0",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "\u00a0a\u00a0"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

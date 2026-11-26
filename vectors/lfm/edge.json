@@ -1,0 +1,466 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "edge",
+  "title": "Edge cases where renderers tend to disagree",
+  "cases": [
+    {
+      "id": "edge-callout-task-index",
+      "desc": "tasks inside and outside a callout keep document order",
+      "md": "- [ ] a\n> [!todo]\n> - [x] b\n- [ ] c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "todo",
+            "title": [
+              {
+                "t": "text",
+                "v": "Todo"
+              }
+            ],
+            "c": [
+              {
+                "t": "list",
+                "ordered": false,
+                "tight": true,
+                "items": [
+                  {
+                    "t": "item",
+                    "checked": true,
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "c"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-fence-in-quote-callout-marker",
+      "desc": "a callout marker inside fenced code is code",
+      "md": "```\n> [!note]\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "> [!note]"
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-footnote-in-callout",
+      "desc": "footnote reference inside a callout",
+      "md": "> [!note]\n> x[^1]\n\n[^1]: n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "Note"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  },
+                  {
+                    "t": "fnref",
+                    "id": "1",
+                    "n": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-mark-in-link",
+      "desc": "mark inside link text",
+      "md": "[==a==](u)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "u",
+                "c": [
+                  {
+                    "t": "mark",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-tag-in-wikilink-alias",
+      "desc": "no tag inside a wikilink alias",
+      "md": "[[n|#x]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "alias": "#x",
+                "target": "n"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the reader prints [[…]] literally (links.ts only uses [[ as an editor trigger)"
+      }
+    },
+    {
+      "id": "edge-html-in-table",
+      "desc": "kbd in a table cell",
+      "md": "| k |\n|---|\n| <kbd>K</kbd> |",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "k"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "kbd",
+                    "v": "K"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-heading-tag-only",
+      "desc": "a heading that is only a tag",
+      "md": "# #tag",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "tag",
+                "v": "tag"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-list-after-para-tight",
+      "desc": "paragraph then list, no blank line",
+      "md": "Tarefas:\n- [ ] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "Tarefas:"
+              }
+            ]
+          },
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-callout-empty-quote-line",
+      "desc": "a bare > line ends the title paragraph",
+      "md": "> [!note] T\n>\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "note",
+            "title": [
+              {
+                "t": "text",
+                "v": "T"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-emphasis-underscore-nonbmp",
+      "desc": "underscore emphasis next to non-BMP",
+      "md": "_😀_",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "😀"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-code-span-unclosed",
+      "desc": "unclosed code span is literal",
+      "md": "`a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "`a"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-long-tag",
+      "desc": "long nested tag",
+      "md": "#a/b/c/d-e_f",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "tag",
+                "v": "a/b/c/d-e_f"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-autolink-in-code",
+      "desc": "no autolink in code",
+      "md": "`https://x.io`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "https://x.io"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "edge-image-alt-formatting",
+      "desc": "image alt is the plain text of its content",
+      "md": "x ![*a* b](i.png)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x "
+              },
+              {
+                "t": "img",
+                "alt": "a b",
+                "src": "i.png"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "marked keeps the raw markdown in alt"
+      }
+    }
+  ]
+}

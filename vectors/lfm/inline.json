@@ -1,0 +1,774 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "inline",
+  "title": "CommonMark/GFM inline syntax",
+  "cases": [
+    {
+      "id": "inl-emphasis",
+      "desc": "emphasis, strong, both",
+      "md": "*a* **b** ***c*** _d_ __e__",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "strong",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "strong",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "c"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "d"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "strong",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "e"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-intraword-underscore",
+      "desc": "intraword underscores are literal",
+      "md": "snake_case_word",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "snake_case_word"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-intraword-star",
+      "desc": "intraword star emphasis",
+      "md": "a*b*c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "em",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": "c"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-codespan-backticks",
+      "desc": "code span containing a backtick",
+      "md": "`` a`b ``",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "a`b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-escapes",
+      "desc": "backslash escapes",
+      "md": "\\*x\\* \\# \\[y\\]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "*x* # [y]"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-entities",
+      "desc": "named and numeric entities",
+      "md": "&copy; &amp; &#35; &#x41;",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "© & # A"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-entity-nonbmp",
+      "desc": "numeric entity outside the BMP",
+      "md": "&#128512;",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "😀"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-link-title",
+      "desc": "link with a title",
+      "md": "[a](https://x.io \"T\")",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "https://x.io",
+                "title": "T",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-link-ref",
+      "desc": "reference link",
+      "md": "[a][r]\n\n[r]: https://x.io",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "https://x.io",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-autolink",
+      "desc": "angle autolink",
+      "md": "<https://x.io/a>",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "https://x.io/a",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "https://x.io/a"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-bare-url",
+      "desc": "GFM bare URL",
+      "md": "see https://x.io/a.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "see "
+              },
+              {
+                "t": "link",
+                "href": "https://x.io/a",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "https://x.io/a"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": "."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-www",
+      "desc": "GFM www autolink",
+      "md": "www.example.com",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "http://www.example.com",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "www.example.com"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-email",
+      "desc": "GFM email autolink",
+      "md": "mail a@b.co",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "mail "
+              },
+              {
+                "t": "link",
+                "href": "mailto:a@b.co",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a@b.co"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-strike",
+      "desc": "strikethrough, double and single tilde",
+      "md": "~~a~~ ~b~",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "del",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              },
+              {
+                "t": "text",
+                "v": " "
+              },
+              {
+                "t": "del",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-image-inline",
+      "desc": "image inside text",
+      "md": "x ![i](a.png) y",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x "
+              },
+              {
+                "t": "img",
+                "alt": "i",
+                "src": "a.png"
+              },
+              {
+                "t": "text",
+                "v": " y"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-link-angle-dest",
+      "desc": "destination with spaces in angle brackets",
+      "md": "[n](<a b.md>)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "a%20b.md",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-link-relative",
+      "desc": "relative note link",
+      "md": "[Plano](../projetos/plano.md)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "../projetos/plano.md",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Plano"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-link-unicode",
+      "desc": "non-ASCII destination is percent-encoded",
+      "md": "[x](notas/ação.md)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "link",
+                "href": "notas/a%C3%A7%C3%A3o.md",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-kbd",
+      "desc": "<kbd> survives",
+      "md": "press <kbd>Ctrl</kbd>+<kbd>K</kbd>",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "press "
+              },
+              {
+                "t": "kbd",
+                "v": "Ctrl"
+              },
+              {
+                "t": "text",
+                "v": "+"
+              },
+              {
+                "t": "kbd",
+                "v": "K"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-br-tag",
+      "desc": "<br> is a break",
+      "md": "a<br>b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-unknown-tag",
+      "desc": "unknown inline tags are unwrapped",
+      "md": "H<sub>2</sub>O",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "H2O"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-script-inline",
+      "desc": "inline script content is dropped",
+      "md": "a <script>alert(1)</script> b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a  b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "drops the tags but keeps the text alert(1)"
+      }
+    },
+    {
+      "id": "inl-math",
+      "desc": "inline $math$ (Obsidian rules)",
+      "md": "Área $a^2$ ok",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "Área "
+              },
+              {
+                "t": "math",
+                "v": "a^2"
+              },
+              {
+                "t": "text",
+                "v": " ok"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "no $ math (prints literally)",
+        "tui": "no $ math"
+      }
+    },
+    {
+      "id": "inl-math-dollars",
+      "desc": "prices are not math",
+      "md": "custa $5 e $10",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "custa $5 e $10"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "apple": "pairs any two $ on a line ($5 e $ becomes math)"
+      }
+    },
+    {
+      "id": "inl-math-space",
+      "desc": "a space after the opening $ is not math",
+      "md": "$ x$",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "$ x$"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-math-display",
+      "desc": "$$display$$ alone is a math block",
+      "md": "$$\nx^2\n$$",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "math",
+            "text": "x^2"
+          }
+        ]
+      },
+      "div": {
+        "web": "no $ math",
+        "tui": "no $ math"
+      }
+    },
+    {
+      "id": "inl-math-escaped",
+      "desc": "escaped dollar",
+      "md": "\\$x\\$",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "$x$"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inl-hard-break-html-entity",
+      "desc": "&nbsp; is a character",
+      "md": "a&nbsp;b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a\u00a0b"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

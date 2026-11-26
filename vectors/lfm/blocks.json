@@ -1,0 +1,540 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.0",
+  "suite": "blocks",
+  "title": "Block structure: rules, quotes, lists, raw HTML",
+  "cases": [
+    {
+      "id": "blk-hr-variants",
+      "desc": "thematic break variants",
+      "md": "***\n\n___\n\n- - -",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "hr"
+          },
+          {
+            "t": "hr"
+          },
+          {
+            "t": "hr"
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-quote-nested",
+      "desc": "nested quotes",
+      "md": "> a\n> > b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  }
+                ]
+              },
+              {
+                "t": "quote",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-quote-list",
+      "desc": "list inside a quote",
+      "md": "> - a\n> - b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "list",
+                "ordered": false,
+                "tight": true,
+                "items": [
+                  {
+                    "t": "item",
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "a"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "t": "item",
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "b"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-ol-start",
+      "desc": "ordered list start",
+      "md": "7. a\n8. b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": true,
+            "start": 7,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-ol-paren",
+      "desc": "ordered list with )",
+      "md": "1) a\n2) b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": true,
+            "start": 1,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-bullet-change",
+      "desc": "changing the bullet starts a new list",
+      "md": "- a\n* b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-loose",
+      "desc": "a blank line between items makes the list loose",
+      "md": "- a\n\n- b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": false,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-nested-3",
+      "desc": "three nesting levels",
+      "md": "- a\n  - b\n    - c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "list",
+                    "ordered": false,
+                    "tight": true,
+                    "items": [
+                      {
+                        "t": "item",
+                        "c": [
+                          {
+                            "t": "para",
+                            "c": [
+                              {
+                                "t": "text",
+                                "v": "b"
+                              }
+                            ]
+                          },
+                          {
+                            "t": "list",
+                            "ordered": false,
+                            "tight": true,
+                            "items": [
+                              {
+                                "t": "item",
+                                "c": [
+                                  {
+                                    "t": "para",
+                                    "c": [
+                                      {
+                                        "t": "text",
+                                        "v": "c"
+                                      }
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-item-code",
+      "desc": "indented code inside an item",
+      "md": "- a\n\n      code",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": false,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "code",
+                    "lang": "",
+                    "text": "code"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-html-script",
+      "desc": "a raw <script> block renders nothing",
+      "md": "<script>alert(1)</script>",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": []
+      }
+    },
+    {
+      "id": "blk-html-comment",
+      "desc": "an HTML comment renders nothing",
+      "md": "<!-- hidden -->\n\nshown",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "shown"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-refdef-only",
+      "desc": "a lone reference definition renders nothing",
+      "md": "[r]: https://x.io",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": []
+      }
+    },
+    {
+      "id": "blk-empty",
+      "desc": "empty document",
+      "md": "",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": []
+      }
+    },
+    {
+      "id": "blk-whitespace",
+      "desc": "whitespace-only document",
+      "md": "  \n\n\t\n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": []
+      }
+    },
+    {
+      "id": "blk-quote-deep",
+      "desc": "three-level quote",
+      "md": "> > > deep",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "quote",
+                "c": [
+                  {
+                    "t": "quote",
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "deep"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "blk-hr-not-setext",
+      "desc": "--- after a blank line is a rule",
+      "md": "a\n\n---",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a"
+              }
+            ]
+          },
+          {
+            "t": "hr"
+          }
+        ]
+      }
+    }
+  ]
+}
