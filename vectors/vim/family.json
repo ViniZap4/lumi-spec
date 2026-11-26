@@ -1,0 +1,10 @@
+{
+  "family": "vim",
+  "description": "Vim engine behaviour shared by replit-vim + lumi glue (web), LumiKit/Vim (Apple) and tui-client/vim (TUI), plus the lumi markdown objects and motions.",
+  "rules": [
+    {
+      "glob": "vim.cases.json",
+      "schema": "vim.schema.json"
+    }
+  ]
+}

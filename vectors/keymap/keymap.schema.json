@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/keymap/keymap.schema.json",
+  "title": "lumi keymap conformance cases (docs/SPEC-KEYMAP.md §8.1)",
+  "description": "context + key sequence → expected command. Keys use Vim notation; <wait:N> means N ms pass with no key.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "timing",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "whichkey_ms",
+        "chord_timeout_ms",
+        "space_palette_transition_ms",
+        "max_count"
+      ],
+      "properties": {
+        "whichkey_ms": {
+          "const": 400
+        },
+        "chord_timeout_ms": {
+          "const": 800
+        },
+        "space_palette_transition_ms": {
+          "const": 1000
+        },
+        "max_count": {
+          "const": 9999
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "context",
+          "keys",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^km\\.[a-z.]+\\.[A-Za-z0-9_.]+$"
+          },
+          "context": {
+            "enum": [
+              "reader",
+              "preview",
+              "explorer",
+              "books",
+              "editor.normal",
+              "editor.visual",
+              "board.read",
+              "board.edit",
+              "canvas.read",
+              "canvas.edit",
+              "hover",
+              "palette",
+              "ai.proposal"
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^(.|<(wait:[0-9]+|([CSAD]-)*(Space|CR|Esc|Tab|BS|Del|Up|Down|Left|Right|PageUp|PageDown|Home|End|F[0-9]{1,2}|.))>)$"
+            }
+          },
+          "state": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "selection": {
+                "type": "boolean"
+              },
+              "whichkey": {
+                "type": "boolean"
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "command"
+            ],
+            "properties": {
+              "command": {
+                "enum": [
+                  "cursor.down",
+                  "cursor.up",
+                  "cursor.top",
+                  "cursor.bottom",
+                  "cursor.left",
+                  "cursor.right",
+                  "scroll.line",
+                  "scroll.half",
+                  "scroll.page",
+                  "heading.next",
+                  "heading.prev",
+                  "find.open",
+                  "find.next",
+                  "find.prev",
+                  "explorer.open",
+                  "explorer.parent",
+                  "explorer.enter",
+                  "explorer.back",
+                  "explorer.root",
+                  "explorer.history.back",
+                  "explorer.history.forward",
+                  "explorer.filter",
+                  "explorer.match.next",
+                  "explorer.match.prev",
+                  "explorer.hidden.toggle",
+                  "explorer.preview.toggle",
+                  "explorer.refresh",
+                  "explorer.open.split",
+                  "file.create",
+                  "file.rename",
+                  "file.delete",
+                  "file.duplicate",
+                  "file.paste",
+                  "note.edit",
+                  "note.close",
+                  "note.yank",
+                  "note.history.back",
+                  "note.history.forward",
+                  "palette.open",
+                  "cmdline.open",
+                  "help.open",
+                  "settings.open",
+                  "books.open",
+                  "books.prev",
+                  "books.next",
+                  "books.goto",
+                  "hints.start",
+                  "hover.open",
+                  "link.follow",
+                  "menu.open",
+                  "sync.details",
+                  "zen.toggle",
+                  "leader.tree",
+                  "whichkey.show",
+                  "ai.operator",
+                  "ai.ask",
+                  "pane.split",
+                  "pane.close",
+                  "pane.only",
+                  "pane.equalize",
+                  "pane.zoom",
+                  "pane.focus",
+                  "pane.next",
+                  "pane.prev",
+                  "board.card.move",
+                  "board.card.new",
+                  "board.lane.new",
+                  "board.card.edit",
+                  "board.card.toggle",
+                  "board.card.delete",
+                  "board.filter",
+                  "board.lane.rename",
+                  "board.lane.move",
+                  "board.swimlanes",
+                  "board.card.meta",
+                  "canvas.pan",
+                  "canvas.focus",
+                  "canvas.nudge",
+                  "canvas.zoom",
+                  "canvas.fit",
+                  "canvas.cycle",
+                  "canvas.node.add",
+                  "canvas.node.delete",
+                  "canvas.node.cut",
+                  "canvas.node.activate",
+                  "canvas.node.color",
+                  "canvas.file.open",
+                  "task.toggle",
+                  "widget.source",
+                  "history.undo",
+                  "history.redo",
+                  "mode.reading",
+                  "mode.escape",
+                  "proposal.accept",
+                  "proposal.hunk.accept",
+                  "proposal.hunk.reject",
+                  "proposal.hunk.next",
+                  "proposal.hunk.prev",
+                  "proposal.retry",
+                  "proposal.edit",
+                  "proposal.reject",
+                  "hover.close",
+                  "hover.scroll",
+                  "palette.next",
+                  "palette.prev",
+                  "palette.run",
+                  "palette.close",
+                  "accounts.open",
+                  "pending",
+                  null
+                ]
+              },
+              "args": {
+                "type": "object",
+                "description": "Command arguments; must match exactly when present."
+              },
+              "pending": {
+                "type": "string",
+                "minLength": 1
+              },
+              "notice": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "clients": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "web",
+                "apple",
+                "tui"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "change": {
+            "enum": [
+              "Q7",
+              "parity"
+            ]
+          },
+          "changes_for": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "web",
+                "apple",
+                "tui"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "transitional": {
+            "const": true
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

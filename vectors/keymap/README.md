@@ -1,0 +1,16 @@
+# keymap
+
+Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple and TUI.
+
+- `bindings.json`: the allocation table as data, with pt-BR labels. Clients generate `?` help, the legend, the which-key popup and the palette "teclas" column from it.
+- `keymap.cases.json`: 419 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
+
+## Running
+
+Each client feeds `keys` to its keymap for `context` (with `state` applied and a fake clock for `<wait:N>`), maps its own action to a command id through one table in the runner, and compares with `expect`.
+
+- Cases with `clients` run only on those clients.
+- Cases with `change` run in **report-only** mode on the clients in `changes_for` (all listed clients when absent) until the work package that implements them lands; that WP switches them to gating in the same PR. Some of them already pass (a no-op stays a no-op), so a pass is not a signal to remove the marker; the marker is removed once every client gates on the case.
+- `transitional: true` cases are deleted one release after Phase 3 wave 1 ships.
+
+Consumers: web (vitest), Apple (`swift test`), TUI (`go test`).

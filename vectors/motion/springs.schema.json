@@ -1,0 +1,436 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/motion/springs.schema.json",
+  "title": "lumi canonical spring table (docs/DESIGN-LANGUAGE.md §6.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "tolerance",
+    "springs",
+    "durations_ms"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "tolerance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zeta",
+        "omega0",
+        "overshoot_pct",
+        "time_ms"
+      ],
+      "properties": {
+        "zeta": {
+          "type": "number"
+        },
+        "omega0": {
+          "type": "number"
+        },
+        "overshoot_pct": {
+          "type": "number"
+        },
+        "time_ms": {
+          "type": "integer"
+        }
+      }
+    },
+    "springs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "snappy",
+        "glide",
+        "gentle",
+        "bouncy",
+        "soft"
+      ],
+      "properties": {
+        "snappy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stiffness",
+            "damping",
+            "mass",
+            "zeta",
+            "omega0",
+            "overshoot_pct",
+            "rise90_ms",
+            "settle_ms",
+            "swiftui"
+          ],
+          "properties": {
+            "stiffness": {
+              "type": "number",
+              "minimum": 1
+            },
+            "damping": {
+              "type": "number",
+              "minimum": 0
+            },
+            "mass": {
+              "const": 1
+            },
+            "zeta": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "omega0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "overshoot_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Q6: every spring overshoots at most 8 %."
+            },
+            "rise90_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "settle_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "swiftui": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "response",
+                "dampingFraction"
+              ],
+              "properties": {
+                "response": {
+                  "type": "number"
+                },
+                "dampingFraction": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "glide": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stiffness",
+            "damping",
+            "mass",
+            "zeta",
+            "omega0",
+            "overshoot_pct",
+            "rise90_ms",
+            "settle_ms",
+            "swiftui"
+          ],
+          "properties": {
+            "stiffness": {
+              "type": "number",
+              "minimum": 1
+            },
+            "damping": {
+              "type": "number",
+              "minimum": 0
+            },
+            "mass": {
+              "const": 1
+            },
+            "zeta": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "omega0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "overshoot_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Q6: every spring overshoots at most 8 %."
+            },
+            "rise90_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "settle_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "swiftui": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "response",
+                "dampingFraction"
+              ],
+              "properties": {
+                "response": {
+                  "type": "number"
+                },
+                "dampingFraction": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "gentle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stiffness",
+            "damping",
+            "mass",
+            "zeta",
+            "omega0",
+            "overshoot_pct",
+            "rise90_ms",
+            "settle_ms",
+            "swiftui"
+          ],
+          "properties": {
+            "stiffness": {
+              "type": "number",
+              "minimum": 1
+            },
+            "damping": {
+              "type": "number",
+              "minimum": 0
+            },
+            "mass": {
+              "const": 1
+            },
+            "zeta": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "omega0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "overshoot_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Q6: every spring overshoots at most 8 %."
+            },
+            "rise90_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "settle_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "swiftui": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "response",
+                "dampingFraction"
+              ],
+              "properties": {
+                "response": {
+                  "type": "number"
+                },
+                "dampingFraction": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "bouncy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stiffness",
+            "damping",
+            "mass",
+            "zeta",
+            "omega0",
+            "overshoot_pct",
+            "rise90_ms",
+            "settle_ms",
+            "swiftui"
+          ],
+          "properties": {
+            "stiffness": {
+              "type": "number",
+              "minimum": 1
+            },
+            "damping": {
+              "type": "number",
+              "minimum": 0
+            },
+            "mass": {
+              "const": 1
+            },
+            "zeta": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "omega0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "overshoot_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Q6: every spring overshoots at most 8 %."
+            },
+            "rise90_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "settle_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "swiftui": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "response",
+                "dampingFraction"
+              ],
+              "properties": {
+                "response": {
+                  "type": "number"
+                },
+                "dampingFraction": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "soft": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "stiffness",
+            "damping",
+            "mass",
+            "zeta",
+            "omega0",
+            "overshoot_pct",
+            "rise90_ms",
+            "settle_ms",
+            "swiftui"
+          ],
+          "properties": {
+            "stiffness": {
+              "type": "number",
+              "minimum": 1
+            },
+            "damping": {
+              "type": "number",
+              "minimum": 0
+            },
+            "mass": {
+              "const": 1
+            },
+            "zeta": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "omega0": {
+              "type": "number",
+              "minimum": 0
+            },
+            "overshoot_pct": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 8,
+              "description": "Q6: every spring overshoots at most 8 %."
+            },
+            "rise90_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "settle_ms": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "swiftui": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "response",
+                "dampingFraction"
+              ],
+              "properties": {
+                "response": {
+                  "type": "number"
+                },
+                "dampingFraction": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "durations_ms": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tap",
+        "fade",
+        "exit",
+        "dissolve",
+        "flash",
+        "breath",
+        "glow"
+      ],
+      "properties": {
+        "tap": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fade": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "exit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dissolve": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "flash": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "breath": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "glow": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

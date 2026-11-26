@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/vim/vim.schema.json",
+  "title": "lumi vim engine conformance cases (docs/SPEC-KEYMAP.md §8.2)",
+  "description": "buffer + cursor + keys → buffer + cursor + mode + unnamed register. Lines and columns are 0-based; columns count UTF-16 code units; in insert mode the cursor is the insertion point.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "options",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shiftwidth",
+        "tabstop",
+        "expandtab",
+        "autoindent",
+        "startofline",
+        "joinspaces",
+        "clipboard"
+      ],
+      "properties": {
+        "shiftwidth": {
+          "const": 4
+        },
+        "tabstop": {
+          "const": 4
+        },
+        "expandtab": {
+          "const": true
+        },
+        "autoindent": {
+          "const": true
+        },
+        "startofline": {
+          "const": true
+        },
+        "joinspaces": {
+          "const": false
+        },
+        "clipboard": {
+          "const": ""
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 250,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "group",
+          "name",
+          "buffer",
+          "cursor",
+          "keys",
+          "expect",
+          "source"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^vim\\.[a-z-]+\\.[0-9]{3}$"
+          },
+          "group": {
+            "enum": [
+              "motion",
+              "operator",
+              "textobject",
+              "insert",
+              "visual",
+              "repeat",
+              "ex",
+              "space",
+              "md-object",
+              "md-motion",
+              "md-indent",
+              "md-task"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "buffer": {
+            "type": "string"
+          },
+          "cursor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "line",
+              "col"
+            ],
+            "properties": {
+              "line": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "col": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "keys": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Vim key notation (<Esc>, <CR>, <BS>, <C-x>, <Space>)."
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "buffer",
+              "cursor",
+              "mode"
+            ],
+            "properties": {
+              "buffer": {
+                "type": "string"
+              },
+              "cursor": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "line",
+                  "col"
+                ],
+                "properties": {
+                  "line": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "col": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "mode": {
+                "enum": [
+                  "normal",
+                  "insert",
+                  "replace",
+                  "visual",
+                  "visual-line",
+                  "visual-block",
+                  "cmdline"
+                ]
+              },
+              "register": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "text",
+                  "linewise"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "linewise": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          },
+          "source": {
+            "enum": [
+              "vim-9.1",
+              "lumi"
+            ]
+          },
+          "change": {
+            "const": "Q7"
+          },
+          "xfail": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "web",
+                "apple",
+                "tui"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

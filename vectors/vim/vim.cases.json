@@ -1,0 +1,7127 @@
+{
+  "source": "docs/SPEC-KEYMAP.md §8.2–§8.3. source \"vim-9.1\": expectation produced by running Vim 9.1 with the options below and checked against tui-client/vim and @replit/codemirror-vim 6.3; source \"lumi\": lumi additions (Q7, WP 1.5) with hand-written expectations.",
+  "options": {
+    "shiftwidth": 4,
+    "tabstop": 4,
+    "expandtab": true,
+    "autoindent": true,
+    "startofline": true,
+    "joinspaces": false,
+    "clipboard": ""
+  },
+  "cases": [
+    {
+      "id": "vim.motion.001",
+      "group": "motion",
+      "name": "h moves left",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "h",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.002",
+      "group": "motion",
+      "name": "h stops at column 0",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "h",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.003",
+      "group": "motion",
+      "name": "l moves right",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "l",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.004",
+      "group": "motion",
+      "name": "l stops on the last character",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "l",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.005",
+      "group": "motion",
+      "name": "3l counts",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3l",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.006",
+      "group": "motion",
+      "name": "j keeps the column",
+      "buffer": "abcdef\nxyz123",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "j",
+      "expect": {
+        "buffer": "abcdef\nxyz123",
+        "cursor": {
+          "line": 1,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.007",
+      "group": "motion",
+      "name": "j clamps to a shorter line",
+      "buffer": "abcdef\nxy",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "j",
+      "expect": {
+        "buffer": "abcdef\nxy",
+        "cursor": {
+          "line": 1,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.008",
+      "group": "motion",
+      "name": "j remembers the wanted column",
+      "buffer": "abcdef\nxy\nlonger line",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "jj",
+      "expect": {
+        "buffer": "abcdef\nxy\nlonger line",
+        "cursor": {
+          "line": 2,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.009",
+      "group": "motion",
+      "name": "k moves up",
+      "buffer": "abc\ndef",
+      "cursor": {
+        "line": 1,
+        "col": 2
+      },
+      "keys": "k",
+      "expect": {
+        "buffer": "abc\ndef",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.010",
+      "group": "motion",
+      "name": "2j counts",
+      "buffer": "a\nb\nc\nd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2j",
+      "expect": {
+        "buffer": "a\nb\nc\nd",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.011",
+      "group": "motion",
+      "name": "w next word",
+      "buffer": "alpha beta gamma",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "w",
+      "expect": {
+        "buffer": "alpha beta gamma",
+        "cursor": {
+          "line": 0,
+          "col": 11
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.012",
+      "group": "motion",
+      "name": "w stops at punctuation",
+      "buffer": "foo.bar baz",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "w",
+      "expect": {
+        "buffer": "foo.bar baz",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.013",
+      "group": "motion",
+      "name": "w crosses lines",
+      "buffer": "one two\nthree",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "w",
+      "expect": {
+        "buffer": "one two\nthree",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.014",
+      "group": "motion",
+      "name": "3w counts",
+      "buffer": "alpha beta gamma\ndelta epsilon\nzeta eta theta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3w",
+      "expect": {
+        "buffer": "alpha beta gamma\ndelta epsilon\nzeta eta theta",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.015",
+      "group": "motion",
+      "name": "W skips punctuation",
+      "buffer": "foo.bar baz",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "W",
+      "expect": {
+        "buffer": "foo.bar baz",
+        "cursor": {
+          "line": 0,
+          "col": 8
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.016",
+      "group": "motion",
+      "name": "b previous word",
+      "buffer": "alpha beta gamma",
+      "cursor": {
+        "line": 0,
+        "col": 13
+      },
+      "keys": "b",
+      "expect": {
+        "buffer": "alpha beta gamma",
+        "cursor": {
+          "line": 0,
+          "col": 11
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.017",
+      "group": "motion",
+      "name": "b from word start",
+      "buffer": "alpha beta gamma",
+      "cursor": {
+        "line": 0,
+        "col": 11
+      },
+      "keys": "b",
+      "expect": {
+        "buffer": "alpha beta gamma",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.018",
+      "group": "motion",
+      "name": "B big word back",
+      "buffer": "x foo.bar",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "B",
+      "expect": {
+        "buffer": "x foo.bar",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.019",
+      "group": "motion",
+      "name": "e end of word",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "e",
+      "expect": {
+        "buffer": "alpha beta",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.020",
+      "group": "motion",
+      "name": "e from end goes to next end",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "e",
+      "expect": {
+        "buffer": "alpha beta",
+        "cursor": {
+          "line": 0,
+          "col": 9
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.021",
+      "group": "motion",
+      "name": "E end of big word",
+      "buffer": "foo.bar baz",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "E",
+      "expect": {
+        "buffer": "foo.bar baz",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.022",
+      "group": "motion",
+      "name": "ge end of previous word",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "ge",
+      "expect": {
+        "buffer": "alpha beta",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.023",
+      "group": "motion",
+      "name": "0 line start",
+      "buffer": "   abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "0",
+      "expect": {
+        "buffer": "   abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.024",
+      "group": "motion",
+      "name": "^ first non-blank",
+      "buffer": "   abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "^",
+      "expect": {
+        "buffer": "   abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.025",
+      "group": "motion",
+      "name": "$ line end",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "$",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.026",
+      "group": "motion",
+      "name": "2$ end of next line",
+      "buffer": "abc\ndefg",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2$",
+      "expect": {
+        "buffer": "abc\ndefg",
+        "cursor": {
+          "line": 1,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.027",
+      "group": "motion",
+      "name": "gg buffer start",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 2,
+        "col": 0
+      },
+      "keys": "gg",
+      "expect": {
+        "buffer": "a\nb\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.028",
+      "group": "motion",
+      "name": "G buffer end",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "G",
+      "expect": {
+        "buffer": "a\nb\nc",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.029",
+      "group": "motion",
+      "name": "3G goes to line 3",
+      "buffer": "a\nb\nc\nd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3G",
+      "expect": {
+        "buffer": "a\nb\nc\nd",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.030",
+      "group": "motion",
+      "name": "f finds a character",
+      "buffer": "abcabc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "fc",
+      "expect": {
+        "buffer": "abcabc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.031",
+      "group": "motion",
+      "name": "2f finds the second",
+      "buffer": "abcabc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2fc",
+      "expect": {
+        "buffer": "abcabc",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.032",
+      "group": "motion",
+      "name": "F finds backwards",
+      "buffer": "abcabc",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "Fa",
+      "expect": {
+        "buffer": "abcabc",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.033",
+      "group": "motion",
+      "name": "t stops before",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "te",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.034",
+      "group": "motion",
+      "name": "T stops after",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "Tb",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.035",
+      "group": "motion",
+      "name": "; repeats f",
+      "buffer": "a,b,c,d",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "f,;",
+      "expect": {
+        "buffer": "a,b,c,d",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.036",
+      "group": "motion",
+      "name": ", repeats f reversed",
+      "buffer": "a,b,c,d",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "f,;;,",
+      "expect": {
+        "buffer": "a,b,c,d",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.037",
+      "group": "motion",
+      "name": "f fails silently",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "fz",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.038",
+      "group": "motion",
+      "name": "% jumps to the matching bracket",
+      "buffer": "(a [b] c)",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "%",
+      "expect": {
+        "buffer": "(a [b] c)",
+        "cursor": {
+          "line": 0,
+          "col": 8
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.039",
+      "group": "motion",
+      "name": "% from closing bracket",
+      "buffer": "(a [b] c)",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "%",
+      "expect": {
+        "buffer": "(a [b] c)",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.040",
+      "group": "motion",
+      "name": "% finds the next bracket on the line",
+      "buffer": "x = f(a)",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "%",
+      "expect": {
+        "buffer": "x = f(a)",
+        "cursor": {
+          "line": 0,
+          "col": 7
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.041",
+      "group": "motion",
+      "name": "} next paragraph",
+      "buffer": "a\nb\n\nc\nd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "}",
+      "expect": {
+        "buffer": "a\nb\n\nc\nd",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.042",
+      "group": "motion",
+      "name": "{ previous paragraph",
+      "buffer": "a\nb\n\nc\nd",
+      "cursor": {
+        "line": 4,
+        "col": 0
+      },
+      "keys": "{",
+      "expect": {
+        "buffer": "a\nb\n\nc\nd",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.043",
+      "group": "motion",
+      "name": "w on accented text",
+      "buffer": "ação é ótima",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "w",
+      "expect": {
+        "buffer": "ação é ótima",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.044",
+      "group": "motion",
+      "name": "e on accented text",
+      "buffer": "ação é ótima",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "e",
+      "expect": {
+        "buffer": "ação é ótima",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.045",
+      "group": "motion",
+      "name": "$ on accented line",
+      "buffer": "você está aí",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "$",
+      "expect": {
+        "buffer": "você está aí",
+        "cursor": {
+          "line": 0,
+          "col": 11
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.046",
+      "group": "motion",
+      "name": "_ first non-blank of line",
+      "buffer": "  abc",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "_",
+      "expect": {
+        "buffer": "  abc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.047",
+      "group": "motion",
+      "name": "+ next line first non-blank",
+      "buffer": "ab\n   cd",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "+",
+      "expect": {
+        "buffer": "ab\n   cd",
+        "cursor": {
+          "line": 1,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.048",
+      "group": "motion",
+      "name": "- previous line first non-blank",
+      "buffer": "  ab\ncd",
+      "cursor": {
+        "line": 1,
+        "col": 1
+      },
+      "keys": "-",
+      "expect": {
+        "buffer": "  ab\ncd",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.049",
+      "group": "motion",
+      "name": "Enter next line first non-blank",
+      "buffer": "ab\n  cd",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "<CR>",
+      "expect": {
+        "buffer": "ab\n  cd",
+        "cursor": {
+          "line": 1,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.050",
+      "group": "motion",
+      "name": "gE end of previous big word",
+      "buffer": "foo.bar baz",
+      "cursor": {
+        "line": 0,
+        "col": 10
+      },
+      "keys": "gE",
+      "expect": {
+        "buffer": "foo.bar baz",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.051",
+      "group": "motion",
+      "name": "| goes to column",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "4|",
+      "expect": {
+        "buffer": "abcdef",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.052",
+      "group": "motion",
+      "name": "* searches the word under the cursor",
+      "buffer": "foo bar foo",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "*",
+      "expect": {
+        "buffer": "foo bar foo",
+        "cursor": {
+          "line": 0,
+          "col": 8
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.053",
+      "group": "motion",
+      "name": "# searches backwards",
+      "buffer": "foo bar foo",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "#",
+      "expect": {
+        "buffer": "foo bar foo",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.054",
+      "group": "motion",
+      "name": "n repeats search",
+      "buffer": "ab ab ab",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "/ab<CR>n",
+      "expect": {
+        "buffer": "ab ab ab",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.055",
+      "group": "motion",
+      "name": "N reverses search",
+      "buffer": "ab ab ab",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "/ab<CR>nN",
+      "expect": {
+        "buffer": "ab ab ab",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.motion.056",
+      "group": "motion",
+      "name": "? searches backwards",
+      "buffer": "ab ab ab",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "?ab<CR>",
+      "expect": {
+        "buffer": "ab ab ab",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.057",
+      "group": "operator",
+      "name": "x deletes the character",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "x",
+      "expect": {
+        "buffer": "abd",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "c",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.058",
+      "group": "operator",
+      "name": "3x deletes three",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3x",
+      "expect": {
+        "buffer": "def",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "abc",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.059",
+      "group": "operator",
+      "name": "x at line end moves left",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "x",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "d",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.060",
+      "group": "operator",
+      "name": "X deletes before",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "X",
+      "expect": {
+        "buffer": "acd",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "b",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.061",
+      "group": "operator",
+      "name": "dw deletes a word",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dw",
+      "expect": {
+        "buffer": "beta",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "alpha ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.062",
+      "group": "operator",
+      "name": "dw at the last word of a line",
+      "buffer": "alpha beta\ngamma",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "dw",
+      "expect": {
+        "buffer": "alpha \ngamma",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal",
+        "register": {
+          "text": "beta",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.063",
+      "group": "operator",
+      "name": "d2w",
+      "buffer": "a b c d",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "d2w",
+      "expect": {
+        "buffer": "c d",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a b ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.064",
+      "group": "operator",
+      "name": "2dw",
+      "buffer": "a b c d",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2dw",
+      "expect": {
+        "buffer": "c d",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a b ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.065",
+      "group": "operator",
+      "name": "de keeps the space",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "de",
+      "expect": {
+        "buffer": " beta",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "alpha",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.066",
+      "group": "operator",
+      "name": "db deletes back",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "db",
+      "expect": {
+        "buffer": "alpha ta",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal",
+        "register": {
+          "text": "be",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.067",
+      "group": "operator",
+      "name": "dd deletes the line",
+      "buffer": "one\ntwo\nthree",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dd",
+      "expect": {
+        "buffer": "one\nthree",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "two\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.068",
+      "group": "operator",
+      "name": "dd on the last line",
+      "buffer": "one\ntwo\nthree",
+      "cursor": {
+        "line": 2,
+        "col": 3
+      },
+      "keys": "dd",
+      "expect": {
+        "buffer": "one\ntwo",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "three\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "web"
+      ]
+    },
+    {
+      "id": "vim.operator.069",
+      "group": "operator",
+      "name": "3dd",
+      "buffer": "1\n2\n3\n4",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3dd",
+      "expect": {
+        "buffer": "4",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "1\n2\n3\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.070",
+      "group": "operator",
+      "name": "dj deletes two lines",
+      "buffer": "1\n2\n3",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dj",
+      "expect": {
+        "buffer": "3",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "1\n2\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.071",
+      "group": "operator",
+      "name": "dk deletes two lines up",
+      "buffer": "1\n2\n3",
+      "cursor": {
+        "line": 2,
+        "col": 0
+      },
+      "keys": "dk",
+      "expect": {
+        "buffer": "1",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "2\n3\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.072",
+      "group": "operator",
+      "name": "d$ deletes to end",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "d$",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "def",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.073",
+      "group": "operator",
+      "name": "D deletes to end",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "D",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "def",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.074",
+      "group": "operator",
+      "name": "d0 deletes to start",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "d0",
+      "expect": {
+        "buffer": "def",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "abc",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.075",
+      "group": "operator",
+      "name": "d^ deletes to first non-blank",
+      "buffer": "  abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "d^",
+      "expect": {
+        "buffer": "  def",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "abc",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.076",
+      "group": "operator",
+      "name": "dG deletes to the end of buffer",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dG",
+      "expect": {
+        "buffer": "a",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "b\nc\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.077",
+      "group": "operator",
+      "name": "dgg deletes to the start of buffer",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dgg",
+      "expect": {
+        "buffer": "c",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.078",
+      "group": "operator",
+      "name": "dfx deletes through x",
+      "buffer": "abxcd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dfx",
+      "expect": {
+        "buffer": "cd",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "abx",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.079",
+      "group": "operator",
+      "name": "dtx deletes until x",
+      "buffer": "abxcd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dtx",
+      "expect": {
+        "buffer": "xcd",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "ab",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.080",
+      "group": "operator",
+      "name": "d} deletes to paragraph end",
+      "buffer": "a\nb\n\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "d}",
+      "expect": {
+        "buffer": "\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "web"
+      ]
+    },
+    {
+      "id": "vim.operator.081",
+      "group": "operator",
+      "name": "d% deletes the bracket pair",
+      "buffer": "x (a b) y",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "d%",
+      "expect": {
+        "buffer": "x  y",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "(a b)",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.082",
+      "group": "operator",
+      "name": "cw changes a word",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "cwomega<Esc>",
+      "expect": {
+        "buffer": "omega beta",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal",
+        "register": {
+          "text": "alpha",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.083",
+      "group": "operator",
+      "name": "cw on whitespace",
+      "buffer": "a  b",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "cwX<Esc>",
+      "expect": {
+        "buffer": "aXb",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "  ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.084",
+      "group": "operator",
+      "name": "ce changes to end of word",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "ceX<Esc>",
+      "expect": {
+        "buffer": "X beta",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "alpha",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.085",
+      "group": "operator",
+      "name": "cc changes the line keeping indent",
+      "buffer": "    abc\nd",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "ccX<Esc>",
+      "expect": {
+        "buffer": "    X\nd",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal",
+        "register": {
+          "text": "    abc\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.086",
+      "group": "operator",
+      "name": "C changes to end",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "CX<Esc>",
+      "expect": {
+        "buffer": "abcX",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "def",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.087",
+      "group": "operator",
+      "name": "c$ stays in insert",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "c$",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "insert",
+        "register": {
+          "text": "def",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.088",
+      "group": "operator",
+      "name": "s substitutes a character",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "sX<Esc>",
+      "expect": {
+        "buffer": "abXd",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "c",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.089",
+      "group": "operator",
+      "name": "S substitutes the line",
+      "buffer": "abcd\nx",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "SX<Esc>",
+      "expect": {
+        "buffer": "X\nx",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "abcd\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.090",
+      "group": "operator",
+      "name": "r replaces a character",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "rX",
+      "expect": {
+        "buffer": "abXd",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.091",
+      "group": "operator",
+      "name": "3r replaces three",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3rX",
+      "expect": {
+        "buffer": "XXXd",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.092",
+      "group": "operator",
+      "name": "~ toggles case",
+      "buffer": "abC",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "~~~",
+      "expect": {
+        "buffer": "ABc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.093",
+      "group": "operator",
+      "name": "yw yanks a word",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "yw",
+      "expect": {
+        "buffer": "alpha beta",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "alpha ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.094",
+      "group": "operator",
+      "name": "yy yanks the line",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "yy",
+      "expect": {
+        "buffer": "one\ntwo",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "two\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.095",
+      "group": "operator",
+      "name": "Y yanks the line",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "Y",
+      "expect": {
+        "buffer": "one\ntwo",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "two\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.096",
+      "group": "operator",
+      "name": "y$ yanks to end",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "y$",
+      "expect": {
+        "buffer": "abcd",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "cd",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.097",
+      "group": "operator",
+      "name": "yiw then P pastes before",
+      "buffer": "foo bar",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "yiwwP",
+      "expect": {
+        "buffer": "foo foobar",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal",
+        "register": {
+          "text": "foo",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.098",
+      "group": "operator",
+      "name": "p pastes after (charwise)",
+      "buffer": "ab",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "ylp",
+      "expect": {
+        "buffer": "aab",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.099",
+      "group": "operator",
+      "name": "p pastes below (linewise)",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "yyp",
+      "expect": {
+        "buffer": "one\none\ntwo",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.100",
+      "group": "operator",
+      "name": "P pastes above (linewise)",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "yyP",
+      "expect": {
+        "buffer": "one\ntwo\ntwo",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "two\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.101",
+      "group": "operator",
+      "name": "3p pastes three times",
+      "buffer": "a",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "yl3p",
+      "expect": {
+        "buffer": "aaaa",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.102",
+      "group": "operator",
+      "name": "ddp swaps lines",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "ddp",
+      "expect": {
+        "buffer": "two\none",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.103",
+      "group": "operator",
+      "name": "xp swaps characters",
+      "buffer": "ab",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "xp",
+      "expect": {
+        "buffer": "ba",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.104",
+      "group": "operator",
+      "name": "J joins lines",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "J",
+      "expect": {
+        "buffer": "one two",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.105",
+      "group": "operator",
+      "name": "J removes indent",
+      "buffer": "one\n    two",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "J",
+      "expect": {
+        "buffer": "one two",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.106",
+      "group": "operator",
+      "name": "3J joins three",
+      "buffer": "a\nb\nc\nd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3J",
+      "expect": {
+        "buffer": "a b c\nd",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.107",
+      "group": "operator",
+      "name": "gJ joins without space",
+      "buffer": "one\n  two",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "gJ",
+      "expect": {
+        "buffer": "one  two",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.108",
+      "group": "operator",
+      "name": ">> indents",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ">>",
+      "expect": {
+        "buffer": "    abc",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.109",
+      "group": "operator",
+      "name": "<< outdents",
+      "buffer": "        abc",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "<<",
+      "expect": {
+        "buffer": "    abc",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.110",
+      "group": "operator",
+      "name": "3>> indents three lines",
+      "buffer": "a\nb\nc\nd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3>>",
+      "expect": {
+        "buffer": "    a\n    b\n    c\nd",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.111",
+      "group": "operator",
+      "name": ">j indents two lines",
+      "buffer": "a\nb",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ">j",
+      "expect": {
+        "buffer": "    a\n    b",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.112",
+      "group": "operator",
+      "name": "guu lowercases the line",
+      "buffer": "ABC Def",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "guu",
+      "expect": {
+        "buffer": "abc def",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui"
+      ]
+    },
+    {
+      "id": "vim.operator.113",
+      "group": "operator",
+      "name": "gUiw uppercases a word",
+      "buffer": "foo bar",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "gUiw",
+      "expect": {
+        "buffer": "foo BAR",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.114",
+      "group": "operator",
+      "name": "g~w toggles a word",
+      "buffer": "Foo bar",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "g~w",
+      "expect": {
+        "buffer": "fOO bar",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.115",
+      "group": "operator",
+      "name": "\"ayy then \"ap",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "\"ayyj\"ap",
+      "expect": {
+        "buffer": "one\ntwo\none",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.116",
+      "group": "operator",
+      "name": "\"_dd keeps the unnamed register",
+      "buffer": "one\ntwo\nthree",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "yyj\"_dd",
+      "expect": {
+        "buffer": "one\nthree",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.117",
+      "group": "operator",
+      "name": "\"Ayy appends to register a",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "\"ayyj\"Ayy",
+      "expect": {
+        "buffer": "one\ntwo",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one\ntwo\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.118",
+      "group": "operator",
+      "name": "dd fills register 1",
+      "buffer": "one\ntwo",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dd",
+      "expect": {
+        "buffer": "two",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.119",
+      "group": "operator",
+      "name": "x fills the unnamed register",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "x",
+      "expect": {
+        "buffer": "bc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.120",
+      "group": "operator",
+      "name": "dw then p",
+      "buffer": "one two",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dwwp",
+      "expect": {
+        "buffer": "twoone ",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.121",
+      "group": "operator",
+      "name": "d on accented text",
+      "buffer": "ação é",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dw",
+      "expect": {
+        "buffer": "é",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "ação ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.122",
+      "group": "operator",
+      "name": "x on an accented letter",
+      "buffer": "ação",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "x",
+      "expect": {
+        "buffer": "aão",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "ç",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.123",
+      "group": "operator",
+      "name": "ctrl-a increments a number",
+      "buffer": "x = 41",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "<C-a>",
+      "expect": {
+        "buffer": "x = 42",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.124",
+      "group": "operator",
+      "name": "ctrl-x decrements a number",
+      "buffer": "x = 10",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "<C-x>",
+      "expect": {
+        "buffer": "x = 9",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.operator.125",
+      "group": "operator",
+      "name": "5 ctrl-a jumps to the number",
+      "buffer": "n7",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "5<C-a>",
+      "expect": {
+        "buffer": "n12",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.126",
+      "group": "textobject",
+      "name": "diw",
+      "buffer": "alpha beta gamma",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "diw",
+      "expect": {
+        "buffer": "alpha  gamma",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal",
+        "register": {
+          "text": "beta",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.127",
+      "group": "textobject",
+      "name": "daw takes the trailing space",
+      "buffer": "alpha beta gamma",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "daw",
+      "expect": {
+        "buffer": "alpha gamma",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal",
+        "register": {
+          "text": "beta ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.128",
+      "group": "textobject",
+      "name": "daw at line end takes the leading space",
+      "buffer": "alpha gamma",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "daw",
+      "expect": {
+        "buffer": "alpha",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal",
+        "register": {
+          "text": " gamma",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.129",
+      "group": "textobject",
+      "name": "ciw",
+      "buffer": "alpha beta gamma",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "ciwX<Esc>",
+      "expect": {
+        "buffer": "alpha X gamma",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal",
+        "register": {
+          "text": "beta",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.130",
+      "group": "textobject",
+      "name": "yiw",
+      "buffer": "alpha beta gamma",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "yiw",
+      "expect": {
+        "buffer": "alpha beta gamma",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal",
+        "register": {
+          "text": "beta",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.131",
+      "group": "textobject",
+      "name": "diW",
+      "buffer": "x foo.bar y",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "diW",
+      "expect": {
+        "buffer": "x  y",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "foo.bar",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.132",
+      "group": "textobject",
+      "name": "daW",
+      "buffer": "x foo.bar y",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "daW",
+      "expect": {
+        "buffer": "x y",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "foo.bar ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.133",
+      "group": "textobject",
+      "name": "d2aw",
+      "buffer": "a b c d",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "d2aw",
+      "expect": {
+        "buffer": "c d",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a b ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.134",
+      "group": "textobject",
+      "name": "viw selects a word",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "viw",
+      "expect": {
+        "buffer": "alpha beta",
+        "cursor": {
+          "line": 0,
+          "col": 9
+        },
+        "mode": "visual"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.135",
+      "group": "textobject",
+      "name": "di\"",
+      "buffer": "say \"hello there\" ok",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "di\"",
+      "expect": {
+        "buffer": "say \"\" ok",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal",
+        "register": {
+          "text": "hello there",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.136",
+      "group": "textobject",
+      "name": "da\" takes the trailing space",
+      "buffer": "say \"hello\" ok",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "da\"",
+      "expect": {
+        "buffer": "say ok",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal",
+        "register": {
+          "text": "\"hello\" ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "web"
+      ]
+    },
+    {
+      "id": "vim.textobject.137",
+      "group": "textobject",
+      "name": "ci\" from before the quote",
+      "buffer": "x = \"abc\"",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "ci\"Y<Esc>",
+      "expect": {
+        "buffer": "x = \"Y\"",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal",
+        "register": {
+          "text": "abc",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.138",
+      "group": "textobject",
+      "name": "di'",
+      "buffer": "a 'bc' d",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "di'",
+      "expect": {
+        "buffer": "a '' d",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "bc",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.139",
+      "group": "textobject",
+      "name": "di`",
+      "buffer": "a `bc` d",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "di`",
+      "expect": {
+        "buffer": "a `` d",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "bc",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.140",
+      "group": "textobject",
+      "name": "di(",
+      "buffer": "f(a, b) c",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "di(",
+      "expect": {
+        "buffer": "f() c",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a, b",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.141",
+      "group": "textobject",
+      "name": "da(",
+      "buffer": "f(a, b) c",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "da(",
+      "expect": {
+        "buffer": "f c",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "(a, b)",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.142",
+      "group": "textobject",
+      "name": "dib",
+      "buffer": "f(a, b) c",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "dib",
+      "expect": {
+        "buffer": "f() c",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a, b",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.143",
+      "group": "textobject",
+      "name": "ci( on nested",
+      "buffer": "f(a, g(x), y)",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "ci(Z<Esc>",
+      "expect": {
+        "buffer": "f(a, g(Z), y)",
+        "cursor": {
+          "line": 0,
+          "col": 7
+        },
+        "mode": "normal",
+        "register": {
+          "text": "x",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.144",
+      "group": "textobject",
+      "name": "2di( reaches the outer pair",
+      "buffer": "f(a, g(x), y)",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "2di(",
+      "expect": {
+        "buffer": "f()",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a, g(x), y",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "web"
+      ]
+    },
+    {
+      "id": "vim.textobject.145",
+      "group": "textobject",
+      "name": "di[",
+      "buffer": "q[12] = 3",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "di[",
+      "expect": {
+        "buffer": "q[] = 3",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "12",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.146",
+      "group": "textobject",
+      "name": "da[",
+      "buffer": "q[12] = 3",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "da[",
+      "expect": {
+        "buffer": "q = 3",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "[12]",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.147",
+      "group": "textobject",
+      "name": "di{",
+      "buffer": "x {a b} y",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "di{",
+      "expect": {
+        "buffer": "x {} y",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a b",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.148",
+      "group": "textobject",
+      "name": "diB",
+      "buffer": "x {a b} y",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "diB",
+      "expect": {
+        "buffer": "x {} y",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a b",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.149",
+      "group": "textobject",
+      "name": "da{",
+      "buffer": "x {a b} y",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "da{",
+      "expect": {
+        "buffer": "x  y",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "{a b}",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.150",
+      "group": "textobject",
+      "name": "di{ on a multi-line block",
+      "buffer": "foo {\n    bar\n}",
+      "cursor": {
+        "line": 1,
+        "col": 4
+      },
+      "keys": "di{",
+      "expect": {
+        "buffer": "foo {\n}",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "    bar\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "web"
+      ]
+    },
+    {
+      "id": "vim.textobject.151",
+      "group": "textobject",
+      "name": "di<",
+      "buffer": "a <bc> d",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "di<",
+      "expect": {
+        "buffer": "a <> d",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "bc",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.152",
+      "group": "textobject",
+      "name": "dip",
+      "buffer": "a\nb\n\nc",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dip",
+      "expect": {
+        "buffer": "\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.153",
+      "group": "textobject",
+      "name": "dap takes the blank line",
+      "buffer": "a\nb\n\nc",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dap",
+      "expect": {
+        "buffer": "c",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui"
+      ]
+    },
+    {
+      "id": "vim.textobject.154",
+      "group": "textobject",
+      "name": "yip",
+      "buffer": "a\nb\n\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "yip",
+      "expect": {
+        "buffer": "a\nb\n\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.155",
+      "group": "textobject",
+      "name": "vip selects a paragraph",
+      "buffer": "x\n\na\nb\n\nc",
+      "cursor": {
+        "line": 2,
+        "col": 0
+      },
+      "keys": "vip",
+      "expect": {
+        "buffer": "x\n\na\nb\n\nc",
+        "cursor": {
+          "line": 3,
+          "col": 0
+        },
+        "mode": "visual-line"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.156",
+      "group": "textobject",
+      "name": "cip",
+      "buffer": "a\nb\n\nc",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "cipX<Esc>",
+      "expect": {
+        "buffer": "X\n\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.157",
+      "group": "textobject",
+      "name": "dis deletes a sentence",
+      "buffer": "One two. Three four. Five.",
+      "cursor": {
+        "line": 0,
+        "col": 12
+      },
+      "keys": "dis",
+      "expect": {
+        "buffer": "One two.  Five.",
+        "cursor": {
+          "line": 0,
+          "col": 9
+        },
+        "mode": "normal",
+        "register": {
+          "text": "Three four.",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui"
+      ]
+    },
+    {
+      "id": "vim.textobject.158",
+      "group": "textobject",
+      "name": "das deletes a sentence",
+      "buffer": "One two. Three four. Five.",
+      "cursor": {
+        "line": 0,
+        "col": 12
+      },
+      "keys": "das",
+      "expect": {
+        "buffer": "One two. Five.",
+        "cursor": {
+          "line": 0,
+          "col": 9
+        },
+        "mode": "normal",
+        "register": {
+          "text": "Three four. ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui"
+      ]
+    },
+    {
+      "id": "vim.textobject.159",
+      "group": "textobject",
+      "name": "dit deletes tag content",
+      "buffer": "<b>bold</b>",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "dit",
+      "expect": {
+        "buffer": "<b></b>",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "bold",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui",
+        "web"
+      ]
+    },
+    {
+      "id": "vim.textobject.160",
+      "group": "textobject",
+      "name": "dat deletes the tag",
+      "buffer": "x <b>bold</b> y",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "dat",
+      "expect": {
+        "buffer": "x  y",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "<b>bold</b>",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui",
+        "web"
+      ]
+    },
+    {
+      "id": "vim.textobject.161",
+      "group": "textobject",
+      "name": "di( with the cursor on the paren",
+      "buffer": "f(a) b",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "di(",
+      "expect": {
+        "buffer": "f() b",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.textobject.162",
+      "group": "textobject",
+      "name": "yi( then P",
+      "buffer": "f(ab) ",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "yi(P",
+      "expect": {
+        "buffer": "f(abab) ",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal",
+        "register": {
+          "text": "ab",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.163",
+      "group": "insert",
+      "name": "i enters insert before",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "i",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "insert"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.164",
+      "group": "insert",
+      "name": "i types text",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "iXY",
+      "expect": {
+        "buffer": "abXYc",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "insert"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.165",
+      "group": "insert",
+      "name": "i then Esc steps left",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "iX<Esc>",
+      "expect": {
+        "buffer": "abXc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.166",
+      "group": "insert",
+      "name": "a appends after",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "aX<Esc>",
+      "expect": {
+        "buffer": "abcX",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.167",
+      "group": "insert",
+      "name": "a at line end",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "aX",
+      "expect": {
+        "buffer": "abcX",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "insert"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.168",
+      "group": "insert",
+      "name": "I inserts at first non-blank",
+      "buffer": "  abc",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "IX<Esc>",
+      "expect": {
+        "buffer": "  Xabc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.169",
+      "group": "insert",
+      "name": "A appends at end",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "AX<Esc>",
+      "expect": {
+        "buffer": "abcX",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.170",
+      "group": "insert",
+      "name": "o opens below",
+      "buffer": "ab\ncd",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "oX<Esc>",
+      "expect": {
+        "buffer": "ab\nX\ncd",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.171",
+      "group": "insert",
+      "name": "O opens above",
+      "buffer": "ab\ncd",
+      "cursor": {
+        "line": 1,
+        "col": 1
+      },
+      "keys": "OX<Esc>",
+      "expect": {
+        "buffer": "ab\nX\ncd",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.172",
+      "group": "insert",
+      "name": "o keeps the indent (autoindent)",
+      "buffer": "    ab",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "oX<Esc>",
+      "expect": {
+        "buffer": "    ab\n    X",
+        "cursor": {
+          "line": 1,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.173",
+      "group": "insert",
+      "name": "3iab",
+      "buffer": "x",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "3iab<Esc>",
+      "expect": {
+        "buffer": "abababx",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.174",
+      "group": "insert",
+      "name": "Esc at column 0 stays",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "i<Esc>",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.175",
+      "group": "insert",
+      "name": "backspace in insert",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "A<BS><Esc>",
+      "expect": {
+        "buffer": "ab",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.176",
+      "group": "insert",
+      "name": "ctrl-w deletes a word in insert",
+      "buffer": "foo bar",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "A<C-w><Esc>",
+      "expect": {
+        "buffer": "foo ",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.177",
+      "group": "insert",
+      "name": "Enter splits the line",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "i<CR><Esc>",
+      "expect": {
+        "buffer": "ab\ncd",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.178",
+      "group": "insert",
+      "name": "gi resumes insert where it stopped",
+      "buffer": "abc\nxyz",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "iX<Esc>jgiY<Esc>",
+      "expect": {
+        "buffer": "abXYc\nxyz",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.179",
+      "group": "insert",
+      "name": "R replaces",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "RXY<Esc>",
+      "expect": {
+        "buffer": "abXYef",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.180",
+      "group": "insert",
+      "name": "typing accents",
+      "buffer": "",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "iação<Esc>",
+      "expect": {
+        "buffer": "ação",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.181",
+      "group": "insert",
+      "name": "insert with a count on o",
+      "buffer": "a",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2ox<Esc>",
+      "expect": {
+        "buffer": "a\nx\nx",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.insert.182",
+      "group": "insert",
+      "name": "A then Esc lands on the last character",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "A<Esc>",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.183",
+      "group": "visual",
+      "name": "v enters visual",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "v",
+      "expect": {
+        "buffer": "abcd",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "visual"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.184",
+      "group": "visual",
+      "name": "vl extends",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "vl",
+      "expect": {
+        "buffer": "abcd",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "visual"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.185",
+      "group": "visual",
+      "name": "vld deletes the selection",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vld",
+      "expect": {
+        "buffer": "cd",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "ab",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.186",
+      "group": "visual",
+      "name": "vey yanks",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vey",
+      "expect": {
+        "buffer": "alpha beta",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "alpha",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.187",
+      "group": "visual",
+      "name": "vc changes",
+      "buffer": "alpha beta",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vecX<Esc>",
+      "expect": {
+        "buffer": "X beta",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "alpha",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.188",
+      "group": "visual",
+      "name": "V selects lines",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "V",
+      "expect": {
+        "buffer": "a\nb\nc",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "visual-line"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.189",
+      "group": "visual",
+      "name": "Vjd deletes two lines",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "Vjd",
+      "expect": {
+        "buffer": "c",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.190",
+      "group": "visual",
+      "name": "Vy yanks linewise",
+      "buffer": "a\nb",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "Vy",
+      "expect": {
+        "buffer": "a\nb",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "b\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.191",
+      "group": "visual",
+      "name": "V> indents",
+      "buffer": "a\nb",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "Vj>",
+      "expect": {
+        "buffer": "    a\n    b",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.192",
+      "group": "visual",
+      "name": "vo swaps the end",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vllo",
+      "expect": {
+        "buffer": "abcd",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "visual"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.193",
+      "group": "visual",
+      "name": "v Esc leaves visual",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "vl<Esc>",
+      "expect": {
+        "buffer": "abcd",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.194",
+      "group": "visual",
+      "name": "gv reselects",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vl<Esc>gv",
+      "expect": {
+        "buffer": "abcd",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "visual"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.195",
+      "group": "visual",
+      "name": "ctrl-v block",
+      "buffer": "ab\ncd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "<C-v>j",
+      "expect": {
+        "buffer": "ab\ncd",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "visual-block"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.196",
+      "group": "visual",
+      "name": "ctrl-v block delete",
+      "buffer": "abc\ndef",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "<C-v>jld",
+      "expect": {
+        "buffer": "c\nf",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "ab\nde",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.197",
+      "group": "visual",
+      "name": "ctrl-v I inserts on every line",
+      "buffer": "ab\ncd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "<C-v>jIX<Esc>",
+      "expect": {
+        "buffer": "Xab\nXcd",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.198",
+      "group": "visual",
+      "name": "vU uppercases",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vlU",
+      "expect": {
+        "buffer": "ABc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.199",
+      "group": "visual",
+      "name": "vu lowercases",
+      "buffer": "ABC",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vlu",
+      "expect": {
+        "buffer": "abC",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.200",
+      "group": "visual",
+      "name": "v~ toggles",
+      "buffer": "aBc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vll~",
+      "expect": {
+        "buffer": "AbC",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.201",
+      "group": "visual",
+      "name": "vJ joins",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "VjjJ",
+      "expect": {
+        "buffer": "a b c",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.202",
+      "group": "visual",
+      "name": "viw then p replaces",
+      "buffer": "foo bar",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "yiw0viwp",
+      "expect": {
+        "buffer": "bar bar",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "foo",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.203",
+      "group": "visual",
+      "name": "vip d",
+      "buffer": "x\n\na\nb\n\ny",
+      "cursor": {
+        "line": 2,
+        "col": 0
+      },
+      "keys": "vipd",
+      "expect": {
+        "buffer": "x\n\n\ny",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a\nb\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.visual.204",
+      "group": "visual",
+      "name": "v$ includes the line end",
+      "buffer": "abc\nd",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "v$d",
+      "expect": {
+        "buffer": "ad",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "bc\n",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui",
+        "web"
+      ]
+    },
+    {
+      "id": "vim.repeat.205",
+      "group": "repeat",
+      "name": ". repeats x",
+      "buffer": "abcd",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "x.",
+      "expect": {
+        "buffer": "cd",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "b",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.206",
+      "group": "repeat",
+      "name": ". repeats dw",
+      "buffer": "a b c",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dw.",
+      "expect": {
+        "buffer": "c",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "b ",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.207",
+      "group": "repeat",
+      "name": ". repeats with a new count",
+      "buffer": "abcdef",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "x3.",
+      "expect": {
+        "buffer": "ef",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "bcd",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.208",
+      "group": "repeat",
+      "name": ". repeats an insert",
+      "buffer": "x",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "iab<Esc>.",
+      "expect": {
+        "buffer": "aabbx",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.209",
+      "group": "repeat",
+      "name": ". repeats cw",
+      "buffer": "one two",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "cwX<Esc>w.",
+      "expect": {
+        "buffer": "X X",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "two",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.210",
+      "group": "repeat",
+      "name": ". repeats A",
+      "buffer": "a\nb",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "A;<Esc>j.",
+      "expect": {
+        "buffer": "a;\nb;",
+        "cursor": {
+          "line": 1,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.211",
+      "group": "repeat",
+      "name": ". repeats dd",
+      "buffer": "1\n2\n3",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dd.",
+      "expect": {
+        "buffer": "3",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "2\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.212",
+      "group": "repeat",
+      "name": ". repeats >>",
+      "buffer": "a",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ">>.",
+      "expect": {
+        "buffer": "        a",
+        "cursor": {
+          "line": 0,
+          "col": 8
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.213",
+      "group": "repeat",
+      "name": "u undoes",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "xu",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "c",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.214",
+      "group": "repeat",
+      "name": "u undoes an insert as one step",
+      "buffer": "ab",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "iXYZ<Esc>u",
+      "expect": {
+        "buffer": "ab",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.215",
+      "group": "repeat",
+      "name": "ctrl-r redoes",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "xu<C-r>",
+      "expect": {
+        "buffer": "ab",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal",
+        "register": {
+          "text": "c",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.216",
+      "group": "repeat",
+      "name": "2u undoes two",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "xxx2u",
+      "expect": {
+        "buffer": "bc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "c",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.217",
+      "group": "repeat",
+      "name": "u after dd restores the line",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "ddu",
+      "expect": {
+        "buffer": "a\nb\nc",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "b\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.218",
+      "group": "repeat",
+      "name": "u restores a cw",
+      "buffer": "one two",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "cwX<Esc>u",
+      "expect": {
+        "buffer": "one two",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "one",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.219",
+      "group": "repeat",
+      "name": "u twice undoes two changes",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "xxuu",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "b",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.220",
+      "group": "repeat",
+      "name": "qa records a macro",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "qaA!<Esc>jq@a",
+      "expect": {
+        "buffer": "a!\nb!\nc",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.221",
+      "group": "repeat",
+      "name": "@@ repeats the macro",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "qaA!<Esc>jq@a@@",
+      "expect": {
+        "buffer": "a!\nb!\nc!",
+        "cursor": {
+          "line": 2,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.222",
+      "group": "repeat",
+      "name": "2@a",
+      "buffer": "1\n2\n3\n4",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "qaA.<Esc>jq2@a",
+      "expect": {
+        "buffer": "1.\n2.\n3.\n4",
+        "cursor": {
+          "line": 3,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.223",
+      "group": "repeat",
+      "name": "ma then `a",
+      "buffer": "abcd\nef",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "mawj`a",
+      "expect": {
+        "buffer": "abcd\nef",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.224",
+      "group": "repeat",
+      "name": "ma then 'a",
+      "buffer": "  abcd\nef",
+      "cursor": {
+        "line": 0,
+        "col": 4
+      },
+      "keys": "maj'a",
+      "expect": {
+        "buffer": "  abcd\nef",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.225",
+      "group": "repeat",
+      "name": "ctrl-o returns after a jump",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "G<C-o>",
+      "expect": {
+        "buffer": "a\nb\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui"
+      ]
+    },
+    {
+      "id": "vim.repeat.226",
+      "group": "repeat",
+      "name": "`` jumps back",
+      "buffer": "a\nb\nc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "G``",
+      "expect": {
+        "buffer": "a\nb\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui"
+      ]
+    },
+    {
+      "id": "vim.repeat.227",
+      "group": "repeat",
+      "name": ". repeats a visual delete size",
+      "buffer": "abcdefgh",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "vld.",
+      "expect": {
+        "buffer": "efgh",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "cd",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.228",
+      "group": "repeat",
+      "name": "count on dd then .",
+      "buffer": "1\n2\n3\n4\n5",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2dd.",
+      "expect": {
+        "buffer": "5",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "3\n4\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.repeat.229",
+      "group": "repeat",
+      "name": ". after p",
+      "buffer": "a",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "ylp.",
+      "expect": {
+        "buffer": "aaa",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "a",
+          "linewise": false
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.230",
+      "group": "ex",
+      "name": ":s substitutes on the line",
+      "buffer": "a a\na a",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":s/a/b/<CR>",
+      "expect": {
+        "buffer": "b a\na a",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.231",
+      "group": "ex",
+      "name": ":s with g",
+      "buffer": "a a\na a",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":s/a/b/g<CR>",
+      "expect": {
+        "buffer": "b b\na a",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.232",
+      "group": "ex",
+      "name": ":%s on every line",
+      "buffer": "a a\na a",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":%s/a/b/g<CR>",
+      "expect": {
+        "buffer": "b b\nb b",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.233",
+      "group": "ex",
+      "name": ":d deletes the line",
+      "buffer": "1\n2",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":d<CR>",
+      "expect": {
+        "buffer": "2",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "1\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.234",
+      "group": "ex",
+      "name": ":2 goes to line 2",
+      "buffer": "1\n2\n3",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":2<CR>",
+      "expect": {
+        "buffer": "1\n2\n3",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.235",
+      "group": "ex",
+      "name": ":g/re/d",
+      "buffer": "keep\ndrop x\nkeep\ndrop y",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":g/drop/d<CR>",
+      "expect": {
+        "buffer": "keep\nkeep",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "drop y\n",
+          "linewise": true
+        }
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui"
+      ]
+    },
+    {
+      "id": "vim.ex.236",
+      "group": "ex",
+      "name": ":normal runs keys",
+      "buffer": "a\nb",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":%norm A;<CR>",
+      "expect": {
+        "buffer": "a;\nb;",
+        "cursor": {
+          "line": 1,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.237",
+      "group": "ex",
+      "name": ":sort",
+      "buffer": "c\na\nb",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":sort<CR>",
+      "expect": {
+        "buffer": "a\nb\nc",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1"
+    },
+    {
+      "id": "vim.ex.238",
+      "group": "ex",
+      "name": ":m moves a line",
+      "buffer": "1\n2\n3",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":m$<CR>",
+      "expect": {
+        "buffer": "2\n3\n1",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui",
+        "web"
+      ]
+    },
+    {
+      "id": "vim.ex.239",
+      "group": "ex",
+      "name": ":t copies a line",
+      "buffer": "1\n2",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": ":t.<CR>",
+      "expect": {
+        "buffer": "1\n1\n2",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1",
+      "xfail": [
+        "tui",
+        "web"
+      ]
+    },
+    {
+      "id": "vim.space.240",
+      "group": "space",
+      "name": "Space moves right without a leader map",
+      "buffer": "abc",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "<Space>",
+      "expect": {
+        "buffer": "abc",
+        "cursor": {
+          "line": 0,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "vim-9.1",
+      "note": "With Space as the leader, an unmapped <Space> times out into the default l motion."
+    },
+    {
+      "id": "vim.md-object.241",
+      "group": "md-object",
+      "name": "dih deletes the section body",
+      "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+      "cursor": {
+        "line": 3,
+        "col": 6
+      },
+      "keys": "dih",
+      "expect": {
+        "buffer": "# Título\nintro\n## Seção A\n## Seção B\nlinha b1",
+        "cursor": {
+          "line": 3,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "linha a1\nlinha a2\n### Sub\nsub 1\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Inner heading section = the lines under the heading up to the next heading of the same or higher level (subsections included)."
+    },
+    {
+      "id": "vim.md-object.242",
+      "group": "md-object",
+      "name": "dah deletes heading and body",
+      "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+      "cursor": {
+        "line": 3,
+        "col": 6
+      },
+      "keys": "dah",
+      "expect": {
+        "buffer": "# Título\nintro\n## Seção B\nlinha b1",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.243",
+      "group": "md-object",
+      "name": "dih from the heading line",
+      "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+      "cursor": {
+        "line": 2,
+        "col": 5
+      },
+      "keys": "dih",
+      "expect": {
+        "buffer": "# Título\nintro\n## Seção A\n## Seção B\nlinha b1",
+        "cursor": {
+          "line": 3,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.244",
+      "group": "md-object",
+      "name": "dih on a subsection stops at the next heading of same or higher level",
+      "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+      "cursor": {
+        "line": 6,
+        "col": 2
+      },
+      "keys": "dih",
+      "expect": {
+        "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\n## Seção B\nlinha b1",
+        "cursor": {
+          "line": 6,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.245",
+      "group": "md-object",
+      "name": "dih in the last section runs to the end",
+      "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+      "cursor": {
+        "line": 8,
+        "col": 6
+      },
+      "keys": "dih",
+      "expect": {
+        "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B",
+        "cursor": {
+          "line": 7,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.246",
+      "group": "md-object",
+      "name": "yah yanks a section",
+      "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+      "cursor": {
+        "line": 6,
+        "col": 0
+      },
+      "keys": "yah",
+      "expect": {
+        "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+        "cursor": {
+          "line": 5,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "### Sub\nsub 1\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Yanking moves the cursor to the start of the object, as in Vim."
+    },
+    {
+      "id": "vim.md-object.247",
+      "group": "md-object",
+      "name": "vih selects the section body linewise",
+      "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+      "cursor": {
+        "line": 4,
+        "col": 6
+      },
+      "keys": "vih",
+      "expect": {
+        "buffer": "# Título\nintro\n## Seção A\nlinha a1\nlinha a2\n### Sub\nsub 1\n## Seção B\nlinha b1",
+        "cursor": {
+          "line": 6,
+          "col": 0
+        },
+        "mode": "visual-line"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.248",
+      "group": "md-object",
+      "name": "dih before the first heading is a no-op",
+      "buffer": "prefacio\n# A\nx",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "dih",
+      "expect": {
+        "buffer": "prefacio\n# A\nx",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.249",
+      "group": "md-object",
+      "name": "ih ignores # inside a code fence",
+      "buffer": "## A\na\n```\n# not a heading\n```\n## B\nb",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dih",
+      "expect": {
+        "buffer": "## A\n## B\nb",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.250",
+      "group": "md-object",
+      "name": "cih replaces the body",
+      "buffer": "## A\na\nb\n## B",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "cihnovo<Esc>",
+      "expect": {
+        "buffer": "## A\nnovo\n## B",
+        "cursor": {
+          "line": 1,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.251",
+      "group": "md-object",
+      "name": "dil deletes the item text",
+      "buffer": "- um\n- dois\n  - dois.1\n  - dois.2\n- três",
+      "cursor": {
+        "line": 1,
+        "col": 4
+      },
+      "keys": "dil",
+      "expect": {
+        "buffer": "- um\n- \n  - dois.1\n  - dois.2\n- três",
+        "cursor": {
+          "line": 1,
+          "col": 1
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Inner list item = the text after the marker on the item line (children excluded)."
+    },
+    {
+      "id": "vim.md-object.252",
+      "group": "md-object",
+      "name": "dal deletes the item with its children",
+      "buffer": "- um\n- dois\n  - dois.1\n  - dois.2\n- três",
+      "cursor": {
+        "line": 1,
+        "col": 4
+      },
+      "keys": "dal",
+      "expect": {
+        "buffer": "- um\n- três",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "- dois\n  - dois.1\n  - dois.2\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.253",
+      "group": "md-object",
+      "name": "dal on a nested item",
+      "buffer": "- um\n- dois\n  - dois.1\n  - dois.2\n- três",
+      "cursor": {
+        "line": 2,
+        "col": 8
+      },
+      "keys": "dal",
+      "expect": {
+        "buffer": "- um\n- dois\n  - dois.2\n- três",
+        "cursor": {
+          "line": 2,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.254",
+      "group": "md-object",
+      "name": "cil changes the item text",
+      "buffer": "- [ ] tarefa\n- outra",
+      "cursor": {
+        "line": 0,
+        "col": 10
+      },
+      "keys": "cilfeito<Esc>",
+      "expect": {
+        "buffer": "- [ ] feito\n- outra",
+        "cursor": {
+          "line": 0,
+          "col": 10
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "The task box is part of the marker."
+    },
+    {
+      "id": "vim.md-object.255",
+      "group": "md-object",
+      "name": "dil on an ordered item",
+      "buffer": "1. primeiro\n2. segundo",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "dil",
+      "expect": {
+        "buffer": "1. \n2. segundo",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.256",
+      "group": "md-object",
+      "name": "yal yanks the last item",
+      "buffer": "- um\n- dois\n  - dois.1\n  - dois.2\n- três",
+      "cursor": {
+        "line": 4,
+        "col": 4
+      },
+      "keys": "yal",
+      "expect": {
+        "buffer": "- um\n- dois\n  - dois.1\n  - dois.2\n- três",
+        "cursor": {
+          "line": 4,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "- três\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.257",
+      "group": "md-object",
+      "name": "il outside a list is a no-op",
+      "buffer": "texto solto",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "dil",
+      "expect": {
+        "buffer": "texto solto",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.258",
+      "group": "md-object",
+      "name": "dal with a * marker",
+      "buffer": "* a\n* b\n* c",
+      "cursor": {
+        "line": 1,
+        "col": 2
+      },
+      "keys": "dal",
+      "expect": {
+        "buffer": "* a\n* c",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.259",
+      "group": "md-object",
+      "name": "dic deletes the code",
+      "buffer": "antes\n```js\nconst a = 1;\nconst b = 2;\n```\ndepois",
+      "cursor": {
+        "line": 2,
+        "col": 6
+      },
+      "keys": "dic",
+      "expect": {
+        "buffer": "antes\n```js\n```\ndepois",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "const a = 1;\nconst b = 2;\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.260",
+      "group": "md-object",
+      "name": "dac deletes the whole fence",
+      "buffer": "antes\n```js\nconst a = 1;\nconst b = 2;\n```\ndepois",
+      "cursor": {
+        "line": 3,
+        "col": 0
+      },
+      "keys": "dac",
+      "expect": {
+        "buffer": "antes\ndepois",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.261",
+      "group": "md-object",
+      "name": "yic from the opening fence line",
+      "buffer": "antes\n```js\nconst a = 1;\nconst b = 2;\n```\ndepois",
+      "cursor": {
+        "line": 1,
+        "col": 2
+      },
+      "keys": "yic",
+      "expect": {
+        "buffer": "antes\n```js\nconst a = 1;\nconst b = 2;\n```\ndepois",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "const a = 1;\nconst b = 2;\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.262",
+      "group": "md-object",
+      "name": "dic with a tilde fence",
+      "buffer": "~~~\nx\n~~~",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dic",
+      "expect": {
+        "buffer": "~~~\n~~~",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.263",
+      "group": "md-object",
+      "name": "dic on an empty fence is a no-op",
+      "buffer": "```\n```",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "dic",
+      "expect": {
+        "buffer": "```\n```",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.264",
+      "group": "md-object",
+      "name": "ic outside a fence is a no-op",
+      "buffer": "texto",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "dic",
+      "expect": {
+        "buffer": "texto",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.265",
+      "group": "md-object",
+      "name": "dik deletes a wiki link text",
+      "buffer": "veja [[Nota A]] aqui",
+      "cursor": {
+        "line": 0,
+        "col": 9
+      },
+      "keys": "dik",
+      "expect": {
+        "buffer": "veja [[]] aqui",
+        "cursor": {
+          "line": 0,
+          "col": 7
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Inner link = the label (or the target when there is no label)."
+    },
+    {
+      "id": "vim.md-object.266",
+      "group": "md-object",
+      "name": "dak deletes the whole wiki link",
+      "buffer": "veja [[Nota A]] aqui",
+      "cursor": {
+        "line": 0,
+        "col": 9
+      },
+      "keys": "dak",
+      "expect": {
+        "buffer": "veja  aqui",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Unlike aw, ak never takes surrounding whitespace."
+    },
+    {
+      "id": "vim.md-object.267",
+      "group": "md-object",
+      "name": "dik on a markdown link deletes the label",
+      "buffer": "ver [texto](https://x.y) ok",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "dik",
+      "expect": {
+        "buffer": "ver [](https://x.y) ok",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.268",
+      "group": "md-object",
+      "name": "dak on a markdown link",
+      "buffer": "ver [texto](https://x.y) ok",
+      "cursor": {
+        "line": 0,
+        "col": 8
+      },
+      "keys": "dak",
+      "expect": {
+        "buffer": "ver  ok",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.269",
+      "group": "md-object",
+      "name": "dik from inside the URL",
+      "buffer": "ver [texto](https://x.y) ok",
+      "cursor": {
+        "line": 0,
+        "col": 22
+      },
+      "keys": "dik",
+      "expect": {
+        "buffer": "ver [](https://x.y) ok",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.270",
+      "group": "md-object",
+      "name": "dik on an aliased wiki link deletes the alias",
+      "buffer": "[[nota|apelido]]",
+      "cursor": {
+        "line": 0,
+        "col": 11
+      },
+      "keys": "dik",
+      "expect": {
+        "buffer": "[[nota|]]",
+        "cursor": {
+          "line": 0,
+          "col": 7
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.271",
+      "group": "md-object",
+      "name": "cik",
+      "buffer": "a [[xy]] b",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "cikz<Esc>",
+      "expect": {
+        "buffer": "a [[z]] b",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.272",
+      "group": "md-object",
+      "name": "yak",
+      "buffer": "a [[xy]] b",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "yak",
+      "expect": {
+        "buffer": "a [[xy]] b",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal",
+        "register": {
+          "text": "[[xy]]",
+          "linewise": false
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.273",
+      "group": "md-object",
+      "name": "diq deletes the callout body",
+      "buffer": "x\n> [!note] Título\n> corpo 1\n> corpo 2\ny",
+      "cursor": {
+        "line": 2,
+        "col": 5
+      },
+      "keys": "diq",
+      "expect": {
+        "buffer": "x\n> [!note] Título\ny",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "> corpo 1\n> corpo 2\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Inner callout = the body lines (title line kept); for a plain blockquote, every quoted line."
+    },
+    {
+      "id": "vim.md-object.274",
+      "group": "md-object",
+      "name": "daq deletes the callout",
+      "buffer": "x\n> [!note] Título\n> corpo 1\n> corpo 2\ny",
+      "cursor": {
+        "line": 3,
+        "col": 8
+      },
+      "keys": "daq",
+      "expect": {
+        "buffer": "x\ny",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.275",
+      "group": "md-object",
+      "name": "diq on a plain blockquote",
+      "buffer": "a\n> um\n> dois\nb",
+      "cursor": {
+        "line": 2,
+        "col": 4
+      },
+      "keys": "diq",
+      "expect": {
+        "buffer": "a\nb",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.276",
+      "group": "md-object",
+      "name": "yaq yanks a quote",
+      "buffer": "a\n> um\nb",
+      "cursor": {
+        "line": 1,
+        "col": 3
+      },
+      "keys": "yaq",
+      "expect": {
+        "buffer": "a\n> um\nb",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "> um\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.277",
+      "group": "md-object",
+      "name": "iq outside a quote is a no-op",
+      "buffer": "a\nb",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "diq",
+      "expect": {
+        "buffer": "a\nb",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.278",
+      "group": "md-object",
+      "name": "di| deletes the cell text",
+      "buffer": "| a | b |\n|---|---|\n| c1 | d1 |",
+      "cursor": {
+        "line": 2,
+        "col": 3
+      },
+      "keys": "di|",
+      "expect": {
+        "buffer": "| a | b |\n|---|---|\n|  | d1 |",
+        "cursor": {
+          "line": 2,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Inner cell = trimmed cell text; padding stays."
+    },
+    {
+      "id": "vim.md-object.279",
+      "group": "md-object",
+      "name": "da| deletes the cell with its pipe",
+      "buffer": "| a | b |\n|---|---|\n| c1 | d1 |",
+      "cursor": {
+        "line": 2,
+        "col": 7
+      },
+      "keys": "da|",
+      "expect": {
+        "buffer": "| a | b |\n|---|---|\n| c1 |",
+        "cursor": {
+          "line": 2,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.280",
+      "group": "md-object",
+      "name": "ci| changes a header cell",
+      "buffer": "| a | b |\n|---|---|\n| c1 | d1 |",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "ci|B<Esc>",
+      "expect": {
+        "buffer": "| a | B |\n|---|---|\n| c1 | d1 |",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.281",
+      "group": "md-object",
+      "name": "i| outside a table is a no-op",
+      "buffer": "a | b",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "di|",
+      "expect": {
+        "buffer": "a | b",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "A line counts as a table row only inside a block that has a delimiter row."
+    },
+    {
+      "id": "vim.md-object.282",
+      "group": "md-object",
+      "name": "dif deletes the frontmatter body",
+      "buffer": "---\ntitle: X\ntags:\n  - a\n---\n# X",
+      "cursor": {
+        "line": 1,
+        "col": 2
+      },
+      "keys": "dif",
+      "expect": {
+        "buffer": "---\n---\n# X",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "title: X\ntags:\n  - a\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.283",
+      "group": "md-object",
+      "name": "daf deletes the whole frontmatter",
+      "buffer": "---\ntitle: X\ntags:\n  - a\n---\n# X",
+      "cursor": {
+        "line": 5,
+        "col": 2
+      },
+      "keys": "daf",
+      "expect": {
+        "buffer": "# X",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "af works from anywhere in the note: there is one frontmatter."
+    },
+    {
+      "id": "vim.md-object.284",
+      "group": "md-object",
+      "name": "yif from the body",
+      "buffer": "---\ntitle: X\ntags:\n  - a\n---\n# X",
+      "cursor": {
+        "line": 5,
+        "col": 0
+      },
+      "keys": "yif",
+      "expect": {
+        "buffer": "---\ntitle: X\ntags:\n  - a\n---\n# X",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal",
+        "register": {
+          "text": "title: X\ntags:\n  - a\n",
+          "linewise": true
+        }
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-object.285",
+      "group": "md-object",
+      "name": "if without frontmatter is a no-op",
+      "buffer": "# X",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "dif",
+      "expect": {
+        "buffer": "# X",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.286",
+      "group": "md-motion",
+      "name": "]] next heading",
+      "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "]]",
+      "expect": {
+        "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.287",
+      "group": "md-motion",
+      "name": "2]] counts",
+      "buffer": "# A\na\n## B\nb\n### C",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2]]",
+      "expect": {
+        "buffer": "# A\na\n## B\nb\n### C",
+        "cursor": {
+          "line": 4,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.288",
+      "group": "md-motion",
+      "name": "[[ previous heading",
+      "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+      "cursor": {
+        "line": 5,
+        "col": 0
+      },
+      "keys": "[[",
+      "expect": {
+        "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+        "cursor": {
+          "line": 4,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.289",
+      "group": "md-motion",
+      "name": "]] at the last heading stays",
+      "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+      "cursor": {
+        "line": 6,
+        "col": 3
+      },
+      "keys": "]]",
+      "expect": {
+        "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+        "cursor": {
+          "line": 6,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.290",
+      "group": "md-motion",
+      "name": "]] skips # inside fences",
+      "buffer": "a\n```\n# no\n```\n## sim",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "]]",
+      "expect": {
+        "buffer": "a\n```\n# no\n```\n## sim",
+        "cursor": {
+          "line": 4,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.291",
+      "group": "md-motion",
+      "name": "]2 next level-2 heading",
+      "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "]2",
+      "expect": {
+        "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+        "cursor": {
+          "line": 2,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.292",
+      "group": "md-motion",
+      "name": "]3 next level-3 heading",
+      "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "]3",
+      "expect": {
+        "buffer": "# A\na\n## B\nb\n### C\nc\n## D",
+        "cursor": {
+          "line": 4,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.293",
+      "group": "md-motion",
+      "name": "d]] deletes to the next heading",
+      "buffer": "## A\na\nb\n## B",
+      "cursor": {
+        "line": 1,
+        "col": 0
+      },
+      "keys": "d]]",
+      "expect": {
+        "buffer": "## A\n## B",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "]] is linewise exclusive as an operator target."
+    },
+    {
+      "id": "vim.md-motion.294",
+      "group": "md-motion",
+      "name": "]t next open task",
+      "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "]t",
+      "expect": {
+        "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+        "cursor": {
+          "line": 3,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "Lands on the first character of the task text."
+    },
+    {
+      "id": "vim.md-motion.295",
+      "group": "md-motion",
+      "name": "[t previous open task",
+      "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+      "cursor": {
+        "line": 4,
+        "col": 9
+      },
+      "keys": "[t",
+      "expect": {
+        "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+        "cursor": {
+          "line": 3,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.296",
+      "group": "md-motion",
+      "name": "]x next done task",
+      "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "]x",
+      "expect": {
+        "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+        "cursor": {
+          "line": 1,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.297",
+      "group": "md-motion",
+      "name": "]t with no more open tasks stays",
+      "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+      "cursor": {
+        "line": 3,
+        "col": 9
+      },
+      "keys": "]t",
+      "expect": {
+        "buffer": "- [ ] um\n- [x] dois\ntexto\n- [ ] três\n- [X] quatro",
+        "cursor": {
+          "line": 3,
+          "col": 9
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.298",
+      "group": "md-motion",
+      "name": "]l next link",
+      "buffer": "a [[um]] b [dois](x) c https://t.co d",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "]l",
+      "expect": {
+        "buffer": "a [[um]] b [dois](x) c https://t.co d",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.299",
+      "group": "md-motion",
+      "name": "2]l",
+      "buffer": "a [[um]] b [dois](x) c https://t.co d",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "2]l",
+      "expect": {
+        "buffer": "a [[um]] b [dois](x) c https://t.co d",
+        "cursor": {
+          "line": 0,
+          "col": 11
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.300",
+      "group": "md-motion",
+      "name": "]l reaches a bare URL",
+      "buffer": "a [[um]] b [dois](x) c https://t.co d",
+      "cursor": {
+        "line": 0,
+        "col": 11
+      },
+      "keys": "]l",
+      "expect": {
+        "buffer": "a [[um]] b [dois](x) c https://t.co d",
+        "cursor": {
+          "line": 0,
+          "col": 23
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.301",
+      "group": "md-motion",
+      "name": "[l previous link",
+      "buffer": "a [[um]] b [dois](x) c https://t.co d",
+      "cursor": {
+        "line": 0,
+        "col": 36
+      },
+      "keys": "[l",
+      "expect": {
+        "buffer": "a [[um]] b [dois](x) c https://t.co d",
+        "cursor": {
+          "line": 0,
+          "col": 23
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.302",
+      "group": "md-motion",
+      "name": "]l crosses lines",
+      "buffer": "a b\nc [[d]]",
+      "cursor": {
+        "line": 0,
+        "col": 1
+      },
+      "keys": "]l",
+      "expect": {
+        "buffer": "a b\nc [[d]]",
+        "cursor": {
+          "line": 1,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.303",
+      "group": "md-motion",
+      "name": "]c next callout",
+      "buffer": "x\n> [!tip] T\n> b",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "]c",
+      "expect": {
+        "buffer": "x\n> [!tip] T\n> b",
+        "cursor": {
+          "line": 1,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-motion.304",
+      "group": "md-motion",
+      "name": "[c previous callout",
+      "buffer": "> [!tip] T\n> b\nx\ny",
+      "cursor": {
+        "line": 3,
+        "col": 0
+      },
+      "keys": "[c",
+      "expect": {
+        "buffer": "> [!tip] T\n> b\nx\ny",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.305",
+      "group": "md-indent",
+      "name": "g> demotes a heading",
+      "buffer": "## Título",
+      "cursor": {
+        "line": 0,
+        "col": 5
+      },
+      "keys": "g>",
+      "expect": {
+        "buffer": "### Título",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "g> pushes the outline one level deeper: one more # on a heading, one more indent on a list item. The cursor keeps its place in the text."
+    },
+    {
+      "id": "vim.md-indent.306",
+      "group": "md-indent",
+      "name": "g< promotes a heading",
+      "buffer": "### Título",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "g<",
+      "expect": {
+        "buffer": "## Título",
+        "cursor": {
+          "line": 0,
+          "col": 5
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.307",
+      "group": "md-indent",
+      "name": "g< on a level-1 heading is a no-op",
+      "buffer": "# A",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "g<",
+      "expect": {
+        "buffer": "# A",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.308",
+      "group": "md-indent",
+      "name": "g> on a level-6 heading is a no-op",
+      "buffer": "###### A",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "g>",
+      "expect": {
+        "buffer": "###### A",
+        "cursor": {
+          "line": 0,
+          "col": 7
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.309",
+      "group": "md-indent",
+      "name": "2g> demotes by two",
+      "buffer": "# A",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "2g>",
+      "expect": {
+        "buffer": "### A",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.310",
+      "group": "md-indent",
+      "name": "g> indents a list item with its children",
+      "buffer": "- a\n  - b\n- c",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "g>",
+      "expect": {
+        "buffer": "    - a\n      - b\n- c",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "List indent unit = shiftwidth (4 in lumi)."
+    },
+    {
+      "id": "vim.md-indent.311",
+      "group": "md-indent",
+      "name": "g< outdents a list item",
+      "buffer": "- a\n    - b",
+      "cursor": {
+        "line": 1,
+        "col": 6
+      },
+      "keys": "g<",
+      "expect": {
+        "buffer": "- a\n- b",
+        "cursor": {
+          "line": 1,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.312",
+      "group": "md-indent",
+      "name": "g> on plain text is a no-op",
+      "buffer": "texto",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "g>",
+      "expect": {
+        "buffer": "texto",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.313",
+      "group": "md-indent",
+      "name": ". repeats g>",
+      "buffer": "# A",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "g>.",
+      "expect": {
+        "buffer": "### A",
+        "cursor": {
+          "line": 0,
+          "col": 4
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-indent.314",
+      "group": "md-indent",
+      "name": "u undoes g> as one step",
+      "buffer": "## A",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "g>u",
+      "expect": {
+        "buffer": "## A",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-task.315",
+      "group": "md-task",
+      "name": "gt ticks an open task",
+      "buffer": "- [ ] tarefa",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "gt",
+      "expect": {
+        "buffer": "- [x] tarefa",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "One-character ranged edit (CLAUDE.md); the cursor does not move."
+    },
+    {
+      "id": "vim.md-task.316",
+      "group": "md-task",
+      "name": "gt unticks a done task",
+      "buffer": "- [x] tarefa",
+      "cursor": {
+        "line": 0,
+        "col": 10
+      },
+      "keys": "gt",
+      "expect": {
+        "buffer": "- [ ] tarefa",
+        "cursor": {
+          "line": 0,
+          "col": 10
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-task.317",
+      "group": "md-task",
+      "name": "gt unticks an uppercase X",
+      "buffer": "- [X] a",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "gt",
+      "expect": {
+        "buffer": "- [ ] a",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-task.318",
+      "group": "md-task",
+      "name": "gt on a non-task line is a no-op",
+      "buffer": "- item",
+      "cursor": {
+        "line": 0,
+        "col": 2
+      },
+      "keys": "gt",
+      "expect": {
+        "buffer": "- item",
+        "cursor": {
+          "line": 0,
+          "col": 2
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-task.319",
+      "group": "md-task",
+      "name": "gt on an ordered task",
+      "buffer": "1. [ ] a",
+      "cursor": {
+        "line": 0,
+        "col": 7
+      },
+      "keys": "gt",
+      "expect": {
+        "buffer": "1. [x] a",
+        "cursor": {
+          "line": 0,
+          "col": 7
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-task.320",
+      "group": "md-task",
+      "name": "u undoes gt",
+      "buffer": "- [ ] a",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "gtu",
+      "expect": {
+        "buffer": "- [ ] a",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    },
+    {
+      "id": "vim.md-task.321",
+      "group": "md-task",
+      "name": "3gt ticks three task lines",
+      "buffer": "- [ ] a\n- [ ] b\n- [x] c",
+      "cursor": {
+        "line": 0,
+        "col": 6
+      },
+      "keys": "3gt",
+      "expect": {
+        "buffer": "- [x] a\n- [x] b\n- [ ] c",
+        "cursor": {
+          "line": 0,
+          "col": 6
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "A count toggles that many lines from the cursor; non-task lines inside the range are skipped."
+    },
+    {
+      "id": "vim.md-task.322",
+      "group": "md-task",
+      "name": "ga with AI unconfigured leaves the buffer untouched",
+      "buffer": "um texto",
+      "cursor": {
+        "line": 0,
+        "col": 3
+      },
+      "keys": "gaiw",
+      "expect": {
+        "buffer": "um texto",
+        "cursor": {
+          "line": 0,
+          "col": 3
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7",
+      "note": "ga{motion} is the AI operator. Unconfigured, it shows the legend line \"IA não configurada · :settings ia\" once per session and changes nothing."
+    },
+    {
+      "id": "vim.md-task.323",
+      "group": "md-task",
+      "name": "gaa uses the line with AI unconfigured",
+      "buffer": "linha",
+      "cursor": {
+        "line": 0,
+        "col": 0
+      },
+      "keys": "gaa",
+      "expect": {
+        "buffer": "linha",
+        "cursor": {
+          "line": 0,
+          "col": 0
+        },
+        "mode": "normal"
+      },
+      "source": "lumi",
+      "change": "Q7"
+    }
+  ]
+}

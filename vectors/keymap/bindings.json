@@ -1,0 +1,3836 @@
+{
+  "source": "docs/SPEC-KEYMAP.md §4 (normative). Same data as the tables there.",
+  "commands": [
+    {
+      "id": "cursor.down",
+      "label": "descer"
+    },
+    {
+      "id": "cursor.up",
+      "label": "subir"
+    },
+    {
+      "id": "cursor.top",
+      "label": "início"
+    },
+    {
+      "id": "cursor.bottom",
+      "label": "fim"
+    },
+    {
+      "id": "cursor.left",
+      "label": "coluna à esquerda"
+    },
+    {
+      "id": "cursor.right",
+      "label": "coluna à direita"
+    },
+    {
+      "id": "scroll.line",
+      "label": "rolar linha"
+    },
+    {
+      "id": "scroll.half",
+      "label": "meia página"
+    },
+    {
+      "id": "scroll.page",
+      "label": "página"
+    },
+    {
+      "id": "heading.next",
+      "label": "próximo título"
+    },
+    {
+      "id": "heading.prev",
+      "label": "título anterior"
+    },
+    {
+      "id": "find.open",
+      "label": "buscar na nota"
+    },
+    {
+      "id": "find.next",
+      "label": "próxima ocorrência"
+    },
+    {
+      "id": "find.prev",
+      "label": "ocorrência anterior"
+    },
+    {
+      "id": "explorer.open",
+      "label": "explorar"
+    },
+    {
+      "id": "explorer.parent",
+      "label": "pasta acima"
+    },
+    {
+      "id": "explorer.enter",
+      "label": "abrir"
+    },
+    {
+      "id": "explorer.back",
+      "label": "voltar / fechar"
+    },
+    {
+      "id": "explorer.root",
+      "label": "raiz do livro"
+    },
+    {
+      "id": "explorer.history.back",
+      "label": "pasta anterior"
+    },
+    {
+      "id": "explorer.history.forward",
+      "label": "pasta seguinte"
+    },
+    {
+      "id": "explorer.filter",
+      "label": "filtrar"
+    },
+    {
+      "id": "explorer.match.next",
+      "label": "próximo resultado"
+    },
+    {
+      "id": "explorer.match.prev",
+      "label": "resultado anterior"
+    },
+    {
+      "id": "explorer.hidden.toggle",
+      "label": "mostrar ocultos"
+    },
+    {
+      "id": "explorer.preview.toggle",
+      "label": "prévia"
+    },
+    {
+      "id": "explorer.refresh",
+      "label": "atualizar"
+    },
+    {
+      "id": "explorer.open.split",
+      "label": "abrir em divisão"
+    },
+    {
+      "id": "file.create",
+      "label": "nova nota"
+    },
+    {
+      "id": "file.rename",
+      "label": "renomear"
+    },
+    {
+      "id": "file.delete",
+      "label": "apagar"
+    },
+    {
+      "id": "file.duplicate",
+      "label": "duplicar"
+    },
+    {
+      "id": "file.paste",
+      "label": "colar"
+    },
+    {
+      "id": "note.edit",
+      "label": "editar"
+    },
+    {
+      "id": "note.close",
+      "label": "fechar painel"
+    },
+    {
+      "id": "note.yank",
+      "label": "copiar nota"
+    },
+    {
+      "id": "note.history.back",
+      "label": "nota anterior"
+    },
+    {
+      "id": "note.history.forward",
+      "label": "nota seguinte"
+    },
+    {
+      "id": "palette.open",
+      "label": "comandos"
+    },
+    {
+      "id": "cmdline.open",
+      "label": "linha de comando"
+    },
+    {
+      "id": "help.open",
+      "label": "ajuda"
+    },
+    {
+      "id": "settings.open",
+      "label": "ajustes"
+    },
+    {
+      "id": "books.open",
+      "label": "livros"
+    },
+    {
+      "id": "books.prev",
+      "label": "livro anterior"
+    },
+    {
+      "id": "books.next",
+      "label": "próximo livro"
+    },
+    {
+      "id": "books.goto",
+      "label": "ir ao livro"
+    },
+    {
+      "id": "hints.start",
+      "label": "dicas"
+    },
+    {
+      "id": "hover.open",
+      "label": "prévia do link"
+    },
+    {
+      "id": "link.follow",
+      "label": "seguir link"
+    },
+    {
+      "id": "menu.open",
+      "label": "menu de contexto"
+    },
+    {
+      "id": "sync.details",
+      "label": "sincronização e atividade"
+    },
+    {
+      "id": "zen.toggle",
+      "label": "modo zen"
+    },
+    {
+      "id": "leader.tree",
+      "label": "líder"
+    },
+    {
+      "id": "whichkey.show",
+      "label": "mostrar teclas"
+    },
+    {
+      "id": "ai.operator",
+      "label": "IA no trecho"
+    },
+    {
+      "id": "ai.ask",
+      "label": "perguntar à IA"
+    },
+    {
+      "id": "pane.split",
+      "label": "dividir"
+    },
+    {
+      "id": "pane.close",
+      "label": "fechar painel"
+    },
+    {
+      "id": "pane.only",
+      "label": "só este painel"
+    },
+    {
+      "id": "pane.equalize",
+      "label": "igualar painéis"
+    },
+    {
+      "id": "pane.zoom",
+      "label": "zoom do painel"
+    },
+    {
+      "id": "pane.focus",
+      "label": "ir ao painel"
+    },
+    {
+      "id": "pane.next",
+      "label": "próximo painel"
+    },
+    {
+      "id": "pane.prev",
+      "label": "painel anterior"
+    },
+    {
+      "id": "board.card.move",
+      "label": "mover cartão"
+    },
+    {
+      "id": "board.card.new",
+      "label": "novo cartão"
+    },
+    {
+      "id": "board.lane.new",
+      "label": "nova coluna"
+    },
+    {
+      "id": "board.card.edit",
+      "label": "editar cartão"
+    },
+    {
+      "id": "board.card.toggle",
+      "label": "concluir"
+    },
+    {
+      "id": "board.card.delete",
+      "label": "apagar cartão"
+    },
+    {
+      "id": "board.filter",
+      "label": "filtrar quadro"
+    },
+    {
+      "id": "board.lane.rename",
+      "label": "renomear coluna"
+    },
+    {
+      "id": "board.lane.move",
+      "label": "mover coluna"
+    },
+    {
+      "id": "board.swimlanes",
+      "label": "raias"
+    },
+    {
+      "id": "board.card.meta",
+      "label": "metadados do cartão"
+    },
+    {
+      "id": "canvas.pan",
+      "label": "mover a vista"
+    },
+    {
+      "id": "canvas.focus",
+      "label": "ir ao nó"
+    },
+    {
+      "id": "canvas.nudge",
+      "label": "empurrar nó"
+    },
+    {
+      "id": "canvas.zoom",
+      "label": "zoom"
+    },
+    {
+      "id": "canvas.fit",
+      "label": "enquadrar"
+    },
+    {
+      "id": "canvas.cycle",
+      "label": "próximo nó"
+    },
+    {
+      "id": "canvas.node.add",
+      "label": "novo nó"
+    },
+    {
+      "id": "canvas.node.delete",
+      "label": "apagar nó"
+    },
+    {
+      "id": "canvas.node.cut",
+      "label": "recortar nó"
+    },
+    {
+      "id": "canvas.node.activate",
+      "label": "editar / abrir nó"
+    },
+    {
+      "id": "canvas.node.color",
+      "label": "cor do nó"
+    },
+    {
+      "id": "canvas.file.open",
+      "label": "abrir arquivo do nó"
+    },
+    {
+      "id": "task.toggle",
+      "label": "marcar tarefa"
+    },
+    {
+      "id": "widget.source",
+      "label": "ir ao bloco lumi"
+    },
+    {
+      "id": "history.undo",
+      "label": "desfazer"
+    },
+    {
+      "id": "history.redo",
+      "label": "refazer"
+    },
+    {
+      "id": "mode.reading",
+      "label": "voltar à leitura"
+    },
+    {
+      "id": "mode.escape",
+      "label": "cancelar"
+    },
+    {
+      "id": "proposal.accept",
+      "label": "aceitar tudo"
+    },
+    {
+      "id": "proposal.hunk.accept",
+      "label": "aceitar trecho"
+    },
+    {
+      "id": "proposal.hunk.reject",
+      "label": "rejeitar trecho"
+    },
+    {
+      "id": "proposal.hunk.next",
+      "label": "próximo trecho"
+    },
+    {
+      "id": "proposal.hunk.prev",
+      "label": "trecho anterior"
+    },
+    {
+      "id": "proposal.retry",
+      "label": "tentar de novo"
+    },
+    {
+      "id": "proposal.edit",
+      "label": "editar instrução"
+    },
+    {
+      "id": "proposal.reject",
+      "label": "rejeitar tudo"
+    },
+    {
+      "id": "hover.close",
+      "label": "fechar prévia"
+    },
+    {
+      "id": "hover.scroll",
+      "label": "rolar prévia"
+    },
+    {
+      "id": "palette.next",
+      "label": "próximo"
+    },
+    {
+      "id": "palette.prev",
+      "label": "anterior"
+    },
+    {
+      "id": "palette.run",
+      "label": "executar"
+    },
+    {
+      "id": "palette.close",
+      "label": "fechar"
+    },
+    {
+      "id": "accounts.open",
+      "label": "contas"
+    },
+    {
+      "id": "pending",
+      "label": "(prefixo)"
+    }
+  ],
+  "bindings": [
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "books"
+      ],
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "global",
+      "change": "Q7",
+      "notice": "Space Space abre comandos"
+    },
+    {
+      "contexts": [
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "global",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal"
+      ],
+      "keys": [
+        "<D-k>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        ":"
+      ],
+      "command": "cmdline.open",
+      "label": "linha de comando",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "?"
+      ],
+      "command": "help.open",
+      "label": "ajuda",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "canvas.read"
+      ],
+      "keys": [
+        ","
+      ],
+      "command": "settings.open",
+      "label": "ajustes",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "explorer.open",
+      "label": "explorar",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "explorer.open",
+      "label": "explorar",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "command": "explorer.open",
+      "label": "explorar",
+      "group": "global",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "g",
+        "b"
+      ],
+      "command": "books.open",
+      "label": "livros",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "b"
+      ],
+      "command": "books.open",
+      "label": "livros",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "["
+      ],
+      "command": "books.prev",
+      "label": "livro anterior",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "]"
+      ],
+      "command": "books.next",
+      "label": "próximo livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "1"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 1
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "9"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 9
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<C-D-1>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 1
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "s"
+      ],
+      "command": "sync.details",
+      "label": "sincronização e atividade",
+      "group": "global",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "explorer"
+      ],
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "command": "zen.toggle",
+      "label": "modo zen",
+      "group": "global",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-D-z>"
+      ],
+      "command": "zen.toggle",
+      "label": "modo zen",
+      "group": "global",
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "explorer",
+        "preview"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "change": "Q7",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "board.read",
+        "canvas.read"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "change": "Q7",
+      "notice": "f agora é dicas · Ctrl-f desce",
+      "was": {
+        "reader": "scroll.page"
+      }
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "canvas.read"
+      ],
+      "keys": [
+        "F"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints"
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "change": "Q7",
+      "notice": "f agora é dicas · af adiciona arquivo",
+      "was": {
+        "canvas.edit": "canvas.node.add"
+      }
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "scroll.line",
+      "args": {
+        "n": 1
+      },
+      "label": "rolar linha",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "scroll.line",
+      "args": {
+        "n": -1
+      },
+      "label": "rolar linha",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "3",
+        "j"
+      ],
+      "command": "scroll.line",
+      "args": {
+        "n": 3
+      },
+      "label": "rolar linha",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "scroll.line",
+      "args": {
+        "n": 1
+      },
+      "label": "rolar linha",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<C-d>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": 1
+      },
+      "label": "meia página",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<C-u>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": -1
+      },
+      "label": "meia página",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "d"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": 1
+      },
+      "label": "meia página",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": -1
+      },
+      "label": "meia página",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<C-f>"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": 1
+      },
+      "label": "página",
+      "group": "reading",
+      "change": "Q7",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<C-b>"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": -1
+      },
+      "label": "página",
+      "group": "reading",
+      "change": "Q7",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<PageDown>"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": 1
+      },
+      "label": "página",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<PageUp>"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": -1
+      },
+      "label": "página",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "hover.open",
+      "label": "prévia do link",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "g",
+        "f"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "none"
+      },
+      "label": "seguir link",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "none"
+      },
+      "label": "seguir link",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "y"
+      ],
+      "command": "note.yank",
+      "label": "copiar nota",
+      "group": "reading",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "note.close",
+      "label": "fechar painel",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "note.history.back",
+      "label": "nota anterior",
+      "group": "reading",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "note.history.forward",
+      "label": "nota seguinte",
+      "group": "reading",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "note.edit",
+      "label": "editar",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "note.edit",
+      "label": "editar",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "file.rename",
+      "label": "renomear",
+      "group": "reading",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "file.create",
+      "label": "nova nota",
+      "group": "reading",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "find.open",
+      "label": "buscar na nota",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "n"
+      ],
+      "command": "find.next",
+      "label": "próxima ocorrência",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "N"
+      ],
+      "command": "find.prev",
+      "label": "ocorrência anterior",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "mode.escape",
+      "label": "cancelar",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "mode.escape",
+      "label": "cancelar",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "]",
+        "]"
+      ],
+      "command": "heading.next",
+      "args": {
+        "n": 1
+      },
+      "label": "próximo título",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "[",
+        "["
+      ],
+      "command": "heading.prev",
+      "args": {
+        "n": 1
+      },
+      "label": "título anterior",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "}"
+      ],
+      "command": "heading.next",
+      "args": {
+        "n": 1
+      },
+      "label": "próximo título",
+      "group": "reading",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "preview"
+      ],
+      "keys": [
+        "<Space>"
+      ],
+      "command": "leader.tree",
+      "label": "líder",
+      "group": "reading",
+      "change": "Q7",
+      "notice": "Space agora é líder · Ctrl-f desce",
+      "was": {
+        "preview": "scroll.page"
+      }
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "5",
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 5
+      },
+      "label": "descer",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "1",
+        "2",
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 12
+      },
+      "label": "subir",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<C-n>"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "explorer",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<C-p>"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "explorer",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "e"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<C-d>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": 1
+      },
+      "label": "meia página",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<C-u>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": -1
+      },
+      "label": "meia página",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<C-f>"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": 1
+      },
+      "label": "página",
+      "group": "explorer",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "explorer.parent",
+      "label": "pasta acima",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<Left>"
+      ],
+      "command": "explorer.parent",
+      "label": "pasta acima",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<BS>"
+      ],
+      "command": "explorer.parent",
+      "label": "pasta acima",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "explorer.parent",
+      "label": "pasta acima",
+      "group": "explorer",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "explorer.enter",
+      "label": "abrir",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "explorer.enter",
+      "label": "abrir",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<Right>"
+      ],
+      "command": "explorer.enter",
+      "label": "abrir",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<C-v>"
+      ],
+      "command": "explorer.open.split",
+      "args": {
+        "dir": "vertical"
+      },
+      "label": "abrir em divisão",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<C-s>"
+      ],
+      "command": "explorer.open.split",
+      "args": {
+        "dir": "horizontal"
+      },
+      "label": "abrir em divisão",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "explorer.history.back",
+      "label": "pasta anterior",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "explorer.history.forward",
+      "label": "pasta seguinte",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "~"
+      ],
+      "command": "explorer.root",
+      "label": "raiz do livro",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "h"
+      ],
+      "command": "explorer.root",
+      "label": "raiz do livro",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "z",
+        "h"
+      ],
+      "command": "explorer.root",
+      "label": "raiz do livro",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "explorer.filter",
+      "label": "filtrar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "n"
+      ],
+      "command": "explorer.match.next",
+      "label": "próximo resultado",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "N"
+      ],
+      "command": "explorer.match.prev",
+      "label": "resultado anterior",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "file.create",
+      "label": "nova nota",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "file.rename",
+      "label": "renomear",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "d"
+      ],
+      "command": "file.delete",
+      "label": "apagar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "y"
+      ],
+      "command": "file.duplicate",
+      "label": "duplicar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "p"
+      ],
+      "command": "file.paste",
+      "label": "colar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "."
+      ],
+      "command": "explorer.hidden.toggle",
+      "label": "mostrar ocultos",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "z",
+        "p"
+      ],
+      "command": "explorer.preview.toggle",
+      "label": "prévia",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "R"
+      ],
+      "command": "explorer.refresh",
+      "label": "atualizar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "note.edit",
+      "label": "editar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "note.edit",
+      "label": "editar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "explorer.back",
+      "label": "voltar / fechar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<S-F10>"
+      ],
+      "command": "menu.open",
+      "label": "menu de contexto",
+      "group": "explorer",
+      "clients": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "explorer.back",
+      "label": "voltar / fechar",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "a"
+      ],
+      "command": "accounts.open",
+      "label": "contas",
+      "group": "explorer",
+      "clients": [
+        "tui"
+      ],
+      "change": "Q7",
+      "transitional": true,
+      "notice": "contas agora em gb"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "explorer.enter",
+      "label": "abrir",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "explorer.enter",
+      "label": "abrir",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "explorer.parent",
+      "label": "pasta acima",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "explorer.back",
+      "label": "voltar / fechar",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "v"
+      ],
+      "command": "pane.split",
+      "args": {
+        "dir": "vertical"
+      },
+      "label": "dividir",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "s"
+      ],
+      "command": "pane.split",
+      "args": {
+        "dir": "horizontal"
+      },
+      "label": "dividir",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "q"
+      ],
+      "command": "pane.close",
+      "label": "fechar painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "o"
+      ],
+      "command": "pane.only",
+      "label": "só este painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "="
+      ],
+      "command": "pane.equalize",
+      "label": "igualar painéis",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "z"
+      ],
+      "command": "pane.zoom",
+      "label": "zoom do painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "w"
+      ],
+      "command": "pane.next",
+      "label": "próximo painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "p"
+      ],
+      "command": "pane.prev",
+      "label": "painel anterior",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "left"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "right"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-h>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "left"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-j>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "down"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-k>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "up"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-l>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "right"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "vertical"
+      },
+      "label": "seguir link",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-w>",
+        "<CR>"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "vertical"
+      },
+      "label": "seguir link",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-w>",
+        "F"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "horizontal"
+      },
+      "label": "seguir link",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "hover.open",
+      "label": "prévia do link",
+      "group": "editor"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "f"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "none"
+      },
+      "label": "seguir link",
+      "group": "editor"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "t"
+      ],
+      "command": "task.toggle",
+      "label": "marcar tarefa",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "a",
+        "i",
+        "w"
+      ],
+      "command": "ai.operator",
+      "args": {
+        "motion": "iw"
+      },
+      "label": "IA no trecho",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "a",
+        "a"
+      ],
+      "command": "ai.operator",
+      "args": {
+        "motion": "line"
+      },
+      "label": "IA no trecho",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.visual"
+      ],
+      "keys": [
+        "g",
+        "a"
+      ],
+      "command": "ai.operator",
+      "args": {
+        "motion": "selection"
+      },
+      "label": "IA no trecho",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "A"
+      ],
+      "command": "ai.ask",
+      "label": "perguntar à IA",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "a",
+        "a"
+      ],
+      "command": "ai.ask",
+      "label": "perguntar à IA",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "c"
+      ],
+      "command": "widget.source",
+      "label": "ir ao bloco lumi",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "f",
+        "f"
+      ],
+      "command": "palette.open",
+      "args": {
+        "scope": "notes"
+      },
+      "label": "comandos",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "t",
+        "t"
+      ],
+      "command": "task.toggle",
+      "label": "marcar tarefa",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "p"
+      ],
+      "command": "pane.split",
+      "args": {
+        "dir": "vertical",
+        "kind": "preview"
+      },
+      "label": "dividir",
+      "group": "editor"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "hover.open",
+      "label": "prévia do link",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "none"
+      },
+      "label": "seguir link",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "note.edit",
+      "label": "editar",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "note.edit",
+      "label": "editar",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": null,
+      "label": "nada (leitura)",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "cursor.left",
+      "label": "coluna à esquerda",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "cursor.right",
+      "label": "coluna à direita",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "3",
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 3
+      },
+      "label": "descer",
+      "group": "board",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "mover cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "g",
+        "h"
+      ],
+      "command": "hover.open",
+      "label": "prévia do link",
+      "group": "board",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "board.card.new",
+      "args": {
+        "where": "end"
+      },
+      "label": "novo cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "o"
+      ],
+      "command": "board.card.new",
+      "args": {
+        "where": "below"
+      },
+      "label": "novo cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "O"
+      ],
+      "command": "board.card.new",
+      "args": {
+        "where": "above"
+      },
+      "label": "novo cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "A"
+      ],
+      "command": "board.lane.new",
+      "label": "nova coluna",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "board.card.edit",
+      "label": "editar cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "board.card.edit",
+      "label": "editar cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "board.card.toggle",
+      "label": "concluir",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "g",
+        "t"
+      ],
+      "command": "board.card.toggle",
+      "label": "concluir",
+      "group": "board",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "d",
+        "d"
+      ],
+      "command": "board.card.delete",
+      "label": "apagar cartão",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "board.filter",
+      "label": "filtrar quadro",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "board.lane.rename",
+      "label": "renomear coluna",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "<"
+      ],
+      "command": "board.lane.move",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover coluna",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        ">"
+      ],
+      "command": "board.lane.move",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover coluna",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "history.undo",
+      "label": "desfazer",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "<C-r>"
+      ],
+      "command": "history.redo",
+      "label": "refazer",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "mode.reading",
+      "label": "voltar à leitura",
+      "group": "board"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "g",
+        "w"
+      ],
+      "command": "board.swimlanes",
+      "label": "raias",
+      "group": "board",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "m",
+        "d"
+      ],
+      "command": "board.card.meta",
+      "args": {
+        "key": "due"
+      },
+      "label": "metadados do cartão",
+      "group": "board",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "<Space>"
+      ],
+      "command": "leader.tree",
+      "label": "líder",
+      "group": "board",
+      "clients": [
+        "tui"
+      ],
+      "change": "Q7",
+      "notice": "x conclui · Space é líder",
+      "was": {
+        "board.edit": "board.card.toggle"
+      }
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "canvas.cycle",
+      "args": {
+        "dir": 1
+      },
+      "label": "próximo nó",
+      "group": "canvas"
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": "canvas.cycle",
+      "args": {
+        "dir": -1
+      },
+      "label": "próximo nó",
+      "group": "canvas"
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "g",
+        "f"
+      ],
+      "command": "canvas.file.open",
+      "args": {
+        "split": "none"
+      },
+      "label": "abrir arquivo do nó",
+      "group": "canvas"
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "command": "canvas.file.open",
+      "args": {
+        "split": "vertical"
+      },
+      "label": "abrir arquivo do nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "+"
+      ],
+      "command": "canvas.zoom",
+      "args": {
+        "dir": "in"
+      },
+      "label": "zoom",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "_"
+      ],
+      "command": "canvas.zoom",
+      "args": {
+        "dir": "out"
+      },
+      "label": "zoom",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "z",
+        "i"
+      ],
+      "command": "canvas.zoom",
+      "args": {
+        "dir": "in"
+      },
+      "label": "zoom",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "z",
+        "o"
+      ],
+      "command": "canvas.zoom",
+      "args": {
+        "dir": "out"
+      },
+      "label": "zoom",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "0"
+      ],
+      "command": "canvas.fit",
+      "label": "enquadrar",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "z",
+        "f"
+      ],
+      "command": "canvas.fit",
+      "label": "enquadrar",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Left>"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover a vista",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover a vista",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": false
+      }
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover a vista",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": false
+      }
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "canvas.focus",
+      "args": {
+        "dir": "left"
+      },
+      "label": "ir ao nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      },
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "canvas.focus",
+      "args": {
+        "dir": "down"
+      },
+      "label": "ir ao nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      },
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "canvas.read"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "canvas.cycle",
+      "args": {
+        "dir": 1
+      },
+      "label": "próximo nó",
+      "group": "canvas",
+      "clients": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "hover.open",
+      "label": "prévia do link",
+      "group": "canvas",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "note.edit",
+      "label": "editar",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "left"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<S-Left>"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "left"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "a",
+        "t"
+      ],
+      "command": "canvas.node.add",
+      "args": {
+        "kind": "text"
+      },
+      "label": "novo nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "was": {
+        "canvas.edit": "canvas.node.add (single a)"
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "a",
+        "f"
+      ],
+      "command": "canvas.node.add",
+      "args": {
+        "kind": "file"
+      },
+      "label": "novo nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "a",
+        "l"
+      ],
+      "command": "canvas.node.add",
+      "args": {
+        "kind": "link"
+      },
+      "label": "novo nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "a",
+        "g"
+      ],
+      "command": "canvas.node.add",
+      "args": {
+        "kind": "group"
+      },
+      "label": "novo nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "d",
+        "d"
+      ],
+      "command": "canvas.node.delete",
+      "label": "apagar nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      },
+      "change": "Q7",
+      "was": {
+        "canvas.edit": "canvas.node.delete (single d)"
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "canvas.node.cut",
+      "label": "recortar nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      },
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Del>"
+      ],
+      "command": "canvas.node.delete",
+      "label": "apagar nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<BS>"
+      ],
+      "command": "canvas.node.delete",
+      "label": "apagar nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "c",
+        "3"
+      ],
+      "command": "canvas.node.color",
+      "args": {
+        "color": "3"
+      },
+      "label": "cor do nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "canvas.node.activate",
+      "label": "editar / abrir nó",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "selection": true
+      }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "history.undo",
+      "label": "desfazer",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-r>"
+      ],
+      "command": "history.redo",
+      "label": "refazer",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "mode.escape",
+      "label": "cancelar",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "hover"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "hover.scroll",
+      "args": {
+        "n": 1
+      },
+      "label": "rolar prévia",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "hover"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "hover.scroll",
+      "args": {
+        "n": -1
+      },
+      "label": "rolar prévia",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "hover"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "none"
+      },
+      "label": "seguir link",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "hover"
+      ],
+      "keys": [
+        "<C-w>",
+        "f"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "vertical"
+      },
+      "label": "seguir link",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "hover"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "hover.close",
+      "label": "fechar prévia",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "palette"
+      ],
+      "keys": [
+        "<C-n>"
+      ],
+      "command": "palette.next",
+      "label": "próximo",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "palette"
+      ],
+      "keys": [
+        "<C-p>"
+      ],
+      "command": "palette.prev",
+      "label": "anterior",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "palette"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "palette.next",
+      "label": "próximo",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "palette"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "palette.run",
+      "label": "executar",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "palette"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "palette.close",
+      "label": "fechar",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "proposal.accept",
+      "label": "aceitar tudo",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "proposal.accept",
+      "label": "aceitar tudo",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "s"
+      ],
+      "command": "proposal.hunk.accept",
+      "label": "aceitar trecho",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "X"
+      ],
+      "command": "proposal.hunk.reject",
+      "label": "rejeitar trecho",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "]",
+        "h"
+      ],
+      "command": "proposal.hunk.next",
+      "label": "próximo trecho",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "[",
+        "h"
+      ],
+      "command": "proposal.hunk.prev",
+      "label": "trecho anterior",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "proposal.retry",
+      "label": "tentar de novo",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "proposal.edit",
+      "label": "editar instrução",
+      "group": "overlay",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "ai.proposal"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "proposal.reject",
+      "label": "rejeitar tudo",
+      "group": "overlay",
+      "change": "Q7"
+    }
+  ]
+}

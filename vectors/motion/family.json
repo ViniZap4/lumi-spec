@@ -1,0 +1,10 @@
+{
+  "family": "motion",
+  "description": "Canonical spring table and motion durations shared by web, Apple and TUI.",
+  "rules": [
+    {
+      "glob": "springs.json",
+      "schema": "springs.schema.json"
+    }
+  ]
+}
