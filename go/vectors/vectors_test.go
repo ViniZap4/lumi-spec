@@ -21,13 +21,13 @@ func TestVectorsConform(t *testing.T) {
 	for _, p := range r.Problems {
 		t.Error(p)
 	}
-	for _, want := range []string{"bookstatus", "canvas", "crdt", "kanban"} {
+	for _, want := range []string{"bookstatus", "canvas", "crdt", "kanban", "keymap", "lfm", "motion", "rest", "syncglyph", "vim"} {
 		if !contains(r.Families, want) {
 			t.Errorf("family %s has no family.json", want)
 		}
 	}
 	if len(r.Unmanaged) > 0 {
-		t.Logf("families without family.json (not validated here): %s", strings.Join(r.Unmanaged, ", "))
+		t.Errorf("families without family.json (not validated): %s", strings.Join(r.Unmanaged, ", "))
 	}
 	t.Logf("%d files in %d families", r.Files, len(r.Families))
 }
@@ -125,8 +125,56 @@ func TestSchemaSubset(t *testing.T) {
 	}
 }
 
+func TestSchemaIfThenElse(t *testing.T) {
+	s, err := CompileSchema([]byte(`{
+		"if":{"properties":{"k":{"const":"n"}}},
+		"then":{"required":["n"]},
+		"else":{"required":["s"]}
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for in, wantErr := range map[string]bool{`{"k":"n","n":1}`: false, `{"k":"n"}`: true, `{"k":"x","s":1}`: false, `{"k":"x"}`: true} {
+		errs, err := s.ValidateJSON([]byte(in))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if (len(errs) > 0) != wantErr {
+			t.Errorf("%s: errors %v, want error=%v", in, errs, wantErr)
+		}
+	}
+}
+
+func TestLoadSchemaSiblingRef(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, body string) {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("a.schema.json", `{"type":"object","properties":{"tree":{"$ref":"b.schema.json"}}}`)
+	write("b.schema.json", `{"$ref":"#/$defs/n","$defs":{"n":{"type":"object","required":["t"],"properties":{"c":{"type":"array","items":{"$ref":"b.schema.json"}}}}}}`)
+	s, err := LoadSchema(filepath.Join(dir, "a.schema.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if errs, _ := s.ValidateJSON([]byte(`{"tree":{"t":1,"c":[{"t":2}]}}`)); len(errs) > 0 {
+		t.Errorf("unexpected %v", errs)
+	}
+	if errs, _ := s.ValidateJSON([]byte(`{"tree":{"t":1,"c":[{}]}}`)); len(errs) == 0 {
+		t.Error("nested missing t accepted")
+	}
+	if _, err := CompileSchema([]byte(`{"$ref":"b.schema.json"}`)); err == nil {
+		t.Error("CompileSchema accepted a sibling ref without a directory")
+	}
+	write("c.schema.json", `{"$ref":"missing.schema.json"}`)
+	if _, err := LoadSchema(filepath.Join(dir, "c.schema.json")); err == nil {
+		t.Error("missing sibling schema loaded")
+	}
+}
+
 func TestSchemaRejectsUnsupportedKeywords(t *testing.T) {
-	for _, s := range []string{`{"format":"date"}`, `{"$ref":"other.json"}`, `{"$ref":"#/$defs/missing"}`, `{"type":"strng"}`, `{"if":{}}`} {
+	for _, s := range []string{`{"format":"date"}`, `{"$ref":"other.json"}`, `{"$ref":"../x.schema.json"}`, `{"$ref":"#/$defs/missing"}`, `{"type":"strng"}`, `{"if":{}}`, `{"then":{}}`} {
 		if _, err := CompileSchema([]byte(s)); err == nil {
 			t.Errorf("%s compiled; want an error", s)
 		}

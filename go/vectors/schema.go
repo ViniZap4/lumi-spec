@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"path/filepath"
 	"reflect"
 	"regexp"
 	"sort"
@@ -16,20 +17,28 @@ import (
 // Schema is a compiled JSON Schema restricted to the subset lumi-spec uses.
 //
 // Supported keywords: $schema, $id, $comment, title, description, $defs,
-// $ref (local "#/$defs/<name>" only), type, enum, const, properties,
-// required, additionalProperties, propertyNames, items, minItems,
-// maxItems, uniqueItems, minLength, maxLength, pattern, minimum, maximum,
-// oneOf, anyOf, allOf, not. Any other keyword is a compile error, so a
+// $ref (local "#/$defs/<name>", or a whole sibling "<name>.schema.json" in
+// the same directory when loaded with LoadSchema), type, enum, const,
+// properties, required, additionalProperties, propertyNames, items,
+// minItems, maxItems, uniqueItems, minLength, maxLength, pattern, minimum,
+// maximum, oneOf, anyOf, allOf, not, if/then/else (if needs then or else).
+// Any other keyword is a compile error, so a
 // schema can never silently rely on something this validator ignores.
 // Keeping the subset small keeps the module dependency-free (no cgo, no
 // third-party packages), so the TUI and the server can import it.
 type Schema struct {
 	root *node
+	ext  map[string]*Schema // sibling-file refs, resolved by LoadSchema
 }
+
+// siblingRef is the only non-local $ref form: a whole schema file next to
+// the referring one (no directories, no fragment).
+var siblingRef = regexp.MustCompile(`^[A-Za-z0-9_-][A-Za-z0-9._-]*\.schema\.json$`)
 
 type node struct {
 	boolean   *bool // true/false schema
 	ref       string
+	extRef    string
 	types     []string
 	enum      []any
 	constVal  any
@@ -51,22 +60,58 @@ type node struct {
 	anyOf     []*node
 	allOf     []*node
 	not       *node
+	ifN       *node
+	thenN     *node
+	elseN     *node
 	defs      map[string]*node
 }
 
 var knownTypes = map[string]bool{"null": true, "boolean": true, "object": true, "array": true, "number": true, "string": true, "integer": true}
 
 // LoadSchema reads and compiles a schema file.
+// Sibling "<name>.schema.json" refs resolve against the file's directory;
+// reference cycles between files are allowed.
 func LoadSchema(path string) (*Schema, error) {
+	return loadSchema(filepath.Clean(path), map[string]*Schema{})
+}
+
+func loadSchema(path string, cache map[string]*Schema) (*Schema, error) {
+	if s, ok := cache[path]; ok {
+		return s, nil
+	}
 	data, err := os.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	return CompileSchema(data)
+	s, err := compileSchema(data)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", filepath.Base(path), err)
+	}
+	cache[path] = s
+	for _, name := range s.extRefs() {
+		dep, err := loadSchema(filepath.Join(filepath.Dir(path), name), cache)
+		if err != nil {
+			return nil, fmt.Errorf("%s: $ref %s: %w", filepath.Base(path), name, err)
+		}
+		s.ext[name] = dep
+	}
+	return s, nil
 }
 
-// CompileSchema compiles schema JSON.
+// CompileSchema compiles schema JSON. Sibling-file refs need a directory,
+// so they are rejected here; use LoadSchema.
 func CompileSchema(data []byte) (*Schema, error) {
+	s, err := compileSchema(data)
+	if err != nil {
+		return nil, err
+	}
+	if refs := s.extRefs(); len(refs) > 0 {
+		return nil, fmt.Errorf("$ref %s: sibling-file refs need LoadSchema", refs[0])
+	}
+	return s, nil
+}
+
+func compileSchema(data []byte) (*Schema, error) {
 	v, err := decodeJSON(data)
 	if err != nil {
 		return nil, fmt.Errorf("schema: %w", err)
@@ -75,11 +120,53 @@ func CompileSchema(data []byte) (*Schema, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := &Schema{root: n}
+	s := &Schema{root: n, ext: map[string]*Schema{}}
 	if err := s.checkRefs(n, map[*node]bool{}); err != nil {
 		return nil, err
 	}
 	return s, nil
+}
+
+// extRefs lists the distinct sibling files this schema refers to, sorted.
+func (s *Schema) extRefs() []string {
+	set := map[string]bool{}
+	s.walk(s.root, map[*node]bool{}, func(n *node) {
+		if n.extRef != "" {
+			set[n.extRef] = true
+		}
+	})
+	out := make([]string, 0, len(set))
+	for k := range set {
+		out = append(out, k)
+	}
+	sort.Strings(out)
+	return out
+}
+
+func (s *Schema) walk(n *node, seen map[*node]bool, f func(*node)) {
+	if n == nil || seen[n] {
+		return
+	}
+	seen[n] = true
+	f(n)
+	for _, c := range n.children() {
+		s.walk(c, seen, f)
+	}
+}
+
+func (n *node) children() []*node {
+	kids := []*node{n.addl, n.propNames, n.items, n.not, n.ifN, n.thenN, n.elseN}
+	for _, m := range []map[string]*node{n.props, n.defs} {
+		names := make([]string, 0, len(m))
+		for k := range m {
+			names = append(names, k)
+		}
+		sort.Strings(names)
+		for _, k := range names {
+			kids = append(kids, m[k])
+		}
+	}
+	return append(append(append(kids, n.oneOf...), n.anyOf...), n.allOf...)
 }
 
 func compile(v any, at string) (*node, error) {
@@ -104,10 +191,14 @@ func compile(v any, at string) (*node, error) {
 		case "$schema", "$id", "$comment", "title", "description", "examples":
 		case "$ref":
 			s, ok := val.(string)
-			if !ok || !strings.HasPrefix(s, "#/$defs/") {
-				return nil, fmt.Errorf("%s: only local #/$defs/<name> refs are supported", p)
+			switch {
+			case ok && strings.HasPrefix(s, "#/$defs/"):
+				n.ref = strings.TrimPrefix(s, "#/$defs/")
+			case ok && siblingRef.MatchString(s):
+				n.extRef = s
+			default:
+				return nil, fmt.Errorf("%s: only local #/$defs/<name> or sibling <name>.schema.json refs are supported", p)
 			}
-			n.ref = strings.TrimPrefix(s, "#/$defs/")
 		case "$defs":
 			dm, ok := val.(map[string]any)
 			if !ok {
@@ -178,6 +269,12 @@ func compile(v any, at string) (*node, error) {
 			n.items, err = compile(val, p)
 		case "not":
 			n.not, err = compile(val, p)
+		case "if":
+			n.ifN, err = compile(val, p)
+		case "then":
+			n.thenN, err = compile(val, p)
+		case "else":
+			n.elseN, err = compile(val, p)
 		case "minItems", "maxItems", "minLength", "maxLength":
 			f, ok := val.(float64)
 			if !ok || f < 0 || f != math.Trunc(f) {
@@ -246,6 +343,12 @@ func compile(v any, at string) (*node, error) {
 			return nil, err
 		}
 	}
+	if n.ifN != nil && n.thenN == nil && n.elseN == nil {
+		return nil, fmt.Errorf("%s: if without then or else has no effect", at)
+	}
+	if n.ifN == nil && (n.thenN != nil || n.elseN != nil) {
+		return nil, fmt.Errorf("%s: then/else without if", at)
+	}
 	return n, nil
 }
 
@@ -259,14 +362,7 @@ func (s *Schema) checkRefs(n *node, seen map[*node]bool) error {
 			return fmt.Errorf("unresolved $ref #/$defs/%s", n.ref)
 		}
 	}
-	kids := []*node{n.addl, n.propNames, n.items, n.not}
-	for _, m := range []map[string]*node{n.props, n.defs} {
-		for _, c := range m {
-			kids = append(kids, c)
-		}
-	}
-	kids = append(append(append(kids, n.oneOf...), n.anyOf...), n.allOf...)
-	for _, c := range kids {
+	for _, c := range n.children() {
 		if err := s.checkRefs(c, seen); err != nil {
 			return err
 		}
@@ -301,6 +397,10 @@ func (s *Schema) validate(n *node, v any, at string, out *[]string) {
 	}
 	if n.ref != "" {
 		s.validate(s.root.defs[n.ref], v, at, out)
+	}
+	if n.extRef != "" {
+		ext := s.ext[n.extRef]
+		ext.validate(ext.root, v, at, out)
 	}
 	if len(n.types) > 0 {
 		ok := false
@@ -443,6 +543,15 @@ func (s *Schema) validate(n *node, v any, at string, out *[]string) {
 		s.validate(n.not, v, at, &sub)
 		if len(sub) == 0 {
 			fail("matches a schema it must not match")
+		}
+	}
+	if n.ifN != nil {
+		var sub []string
+		s.validate(n.ifN, v, at, &sub)
+		if len(sub) == 0 && n.thenN != nil {
+			s.validate(n.thenN, v, at, out)
+		} else if len(sub) > 0 && n.elseN != nil {
+			s.validate(n.elseN, v, at, out)
 		}
 	}
 }
