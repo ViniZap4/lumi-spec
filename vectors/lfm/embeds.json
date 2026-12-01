@@ -1,6 +1,6 @@
 {
   "$schema": "./vectors.schema.json",
-  "lfm": "1.0",
+  "lfm": "1.1",
   "suite": "embeds",
   "title": "Image and media embeds",
   "cases": [
@@ -194,7 +194,7 @@
     },
     {
       "id": "emb-pdf",
-      "desc": "a non-image file is still an image-kind embed in the tree (renderers may specialise)",
+      "desc": "a PDF destination is a pdf embed (LFM 1.1; it was kind image in 1.0)",
       "md": "![doc](file.pdf)",
       "tree": {
         "t": "doc",
@@ -203,7 +203,7 @@
           {
             "t": "embed",
             "alt": "doc",
-            "kind": "image",
+            "kind": "pdf",
             "src": "file.pdf"
           }
         ]

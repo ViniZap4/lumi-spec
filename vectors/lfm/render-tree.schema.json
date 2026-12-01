@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lumi.local/spec/lfm/1.0/render-tree.schema.json",
-  "title": "LFM 1.0 render tree",
+  "title": "LFM 1.1 render tree",
   "description": "Normalised render tree every lumi markdown renderer maps to (docs/SPEC-LFM.md §5). Optional fields are omitted, never null, except doc.frontmatter.",
   "$ref": "#/$defs/doc",
   "$defs": {
@@ -403,7 +403,11 @@
               "const": "embed"
             },
             "kind": {
-              "const": "image"
+              "enum": [
+                "image",
+                "video",
+                "pdf"
+              ]
             },
             "src": {
               "type": "string"
@@ -413,6 +417,48 @@
             },
             "title": {
               "type": "string"
+            },
+            "width": {
+              "$ref": "#/$defs/size"
+            },
+            "height": {
+              "$ref": "#/$defs/size"
+            },
+            "align": {
+              "$ref": "#/$defs/align"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "t",
+            "kind",
+            "src",
+            "alt"
+          ],
+          "properties": {
+            "t": {
+              "const": "embed"
+            },
+            "kind": {
+              "const": "audio"
+            },
+            "src": {
+              "type": "string"
+            },
+            "alt": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "width": {
+              "$ref": "#/$defs/size"
+            },
+            "align": {
+              "$ref": "#/$defs/align"
             }
           },
           "additionalProperties": false
@@ -436,6 +482,15 @@
             },
             "id": {
               "type": "string"
+            },
+            "width": {
+              "$ref": "#/$defs/size"
+            },
+            "height": {
+              "$ref": "#/$defs/size"
+            },
+            "align": {
+              "$ref": "#/$defs/align"
             }
           },
           "additionalProperties": false
@@ -463,6 +518,15 @@
             },
             "alias": {
               "type": "string"
+            },
+            "width": {
+              "$ref": "#/$defs/size"
+            },
+            "height": {
+              "$ref": "#/$defs/size"
+            },
+            "align": {
+              "$ref": "#/$defs/align"
             }
           },
           "additionalProperties": false
@@ -689,6 +753,12 @@
         },
         "title": {
           "type": "string"
+        },
+        "width": {
+          "$ref": "#/$defs/size"
+        },
+        "height": {
+          "$ref": "#/$defs/size"
         }
       },
       "additionalProperties": false
@@ -754,6 +824,12 @@
         },
         "embed": {
           "const": true
+        },
+        "width": {
+          "$ref": "#/$defs/size"
+        },
+        "height": {
+          "$ref": "#/$defs/size"
         }
       },
       "additionalProperties": false
@@ -793,6 +869,33 @@
         }
       },
       "additionalProperties": false
+    },
+    "size": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unit": {
+          "enum": [
+            "px",
+            "%"
+          ]
+        }
+      }
+    },
+    "align": {
+      "enum": [
+        "left",
+        "center",
+        "right"
+      ]
     }
   }
 }

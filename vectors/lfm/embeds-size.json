@@ -1,0 +1,1054 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.1",
+  "suite": "embeds-size",
+  "title": "Embed size and alignment, media kinds (LFM 1.1, SPEC-LFM §3.14)",
+  "cases": [
+    {
+      "id": "es-wiki-width",
+      "desc": "a bare number is a width in px",
+      "md": "![[foto.png|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-width-center",
+      "desc": "size then alignment",
+      "md": "![[foto.png|400|center]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "center",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-align-first",
+      "desc": "the order inside the parameter run is free",
+      "md": "![[foto.png|center|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "center",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-only-align",
+      "desc": "alignment alone",
+      "md": "![[foto.png|right]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "right",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-left-kept",
+      "desc": "a written left is kept (no alignment = client default)",
+      "md": "![[foto.png|left]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "left",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-alias-size",
+      "desc": "the alias comes before the parameter run",
+      "md": "![[foto.png|praia|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "praia",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-size-middle",
+      "desc": "a size-looking field before a non-parameter stays alias text",
+      "md": "![[foto.png|400|praia]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "400|praia",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-double-size",
+      "desc": "a second size ends the run and stays alias text",
+      "md": "![[foto.png|300|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "300",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-two-aligns",
+      "desc": "a second alignment ends the run and stays alias text",
+      "md": "![[foto.png|left|right]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "right",
+            "alt": "left",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-align-case",
+      "desc": "alignment is case-insensitive and normalised",
+      "md": "![[foto.png|CENTER]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "center",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-spaces",
+      "desc": "fields are trimmed",
+      "md": "![[foto.png| 400 | center ]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "center",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-upper-ext",
+      "desc": "the extension is case-insensitive",
+      "md": "![[FOTO.PNG|200]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "FOTO.PNG",
+            "kind": "image",
+            "src": "FOTO.PNG",
+            "width": {
+              "unit": "px",
+              "value": 200
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-video",
+      "desc": "video with width x height and alignment",
+      "md": "![[aula.mp4|640x360|left]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "left",
+            "alt": "aula.mp4",
+            "height": {
+              "unit": "px",
+              "value": 360
+            },
+            "kind": "video",
+            "src": "aula.mp4",
+            "width": {
+              "unit": "px",
+              "value": 640
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-video-plain",
+      "desc": "a video extension is a video embed even without parameters",
+      "md": "![[aula.webm]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "aula.webm",
+            "kind": "video",
+            "src": "aula.webm"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-audio",
+      "desc": "audio keeps width and alignment, drops the height",
+      "md": "![[podcast.mp3|300x50|right]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "right",
+            "alt": "podcast.mp3",
+            "kind": "audio",
+            "src": "podcast.mp3",
+            "width": {
+              "unit": "px",
+              "value": 300
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-pdf-percent",
+      "desc": "percent width, px height",
+      "md": "![[manual.pdf|100%x800]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "manual.pdf",
+            "height": {
+              "unit": "px",
+              "value": 800
+            },
+            "kind": "pdf",
+            "src": "manual.pdf",
+            "width": {
+              "unit": "%",
+              "value": 100
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-pdf-page",
+      "desc": "a #fragment stays on a file embed's src; the alt drops it",
+      "md": "![[manual.pdf#page=3|80%]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "manual.pdf",
+            "kind": "pdf",
+            "src": "manual.pdf#page=3",
+            "width": {
+              "unit": "%",
+              "value": 80
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-wiki-encoded",
+      "desc": "the src is percent-encoded; alias and size both apply",
+      "md": "![[foto da praia.jpg|praia|50%]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "praia",
+            "kind": "image",
+            "src": "foto%20da%20praia.jpg",
+            "width": {
+              "unit": "%",
+              "value": 50
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-note-size",
+      "desc": "a note transclusion takes width and alignment (applied to the card)",
+      "md": "![[Plano|50%|center]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "center",
+            "kind": "note",
+            "target": "Plano",
+            "width": {
+              "unit": "%",
+              "value": 50
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-note-heading-alias",
+      "desc": "note embed with heading, alias and a size",
+      "md": "![[Plano#Riscos|riscos|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alias": "riscos",
+            "heading": "Riscos",
+            "kind": "note",
+            "target": "Plano",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-zero",
+      "desc": "a zero size is consumed but sets nothing",
+      "md": "![[foto.png|0]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-zero-width",
+      "desc": "a zero width with a height keeps the height",
+      "md": "![[foto.png|0x300]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "height": {
+              "unit": "px",
+              "value": 300
+            },
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-zero-percent",
+      "desc": "0% sets nothing",
+      "md": "![[foto.png|0%]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-leading-zero",
+      "desc": "leading zeros are fine",
+      "md": "![[foto.png|0400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-not-size-abc",
+      "desc": "not a size: stays alias",
+      "md": "![[foto.png|abc]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "abc",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-not-size-trailing-x",
+      "desc": "400x is not a size",
+      "md": "![[foto.png|400x]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "400x",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-not-size-leading-x",
+      "desc": "x300 is not a size (no height-only form)",
+      "md": "![[foto.png|x300]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "x300",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-not-size-px",
+      "desc": "400px is not a size",
+      "md": "![[foto.png|400px]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "400px",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-not-size-upper-x",
+      "desc": "the separator is a lowercase x",
+      "md": "![[foto.png|400X300]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "400X300",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-clamp-px",
+      "desc": "px clamps to 10000, long digit runs included",
+      "md": "![[foto.png|99999999999999999999x123456]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "height": {
+              "unit": "px",
+              "value": 10000
+            },
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 10000
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-clamp-percent",
+      "desc": "percent clamps to 100",
+      "md": "![[foto.png|150%]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "foto.png",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "%",
+              "value": 100
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-escaped-pipe-alias",
+      "desc": "an escaped pipe never splits; it reads as | in the alias",
+      "md": "![[foto.png|a\\|b|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "a|b",
+            "kind": "image",
+            "src": "foto.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-escaped-pipe-not-param",
+      "desc": "an escaped pipe keeps a size-looking tail in the alias",
+      "md": "![[foto.png|a\\|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "a|400",
+            "kind": "image",
+            "src": "foto.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-size-align",
+      "desc": "markdown image: alt before the run, then size and alignment",
+      "md": "![Diagrama|600|right](https://exemplo.com/d.png)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "right",
+            "alt": "Diagrama",
+            "kind": "image",
+            "src": "https://exemplo.com/d.png",
+            "width": {
+              "unit": "px",
+              "value": 600
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-empty-alt",
+      "desc": "markdown image with an empty alt and a size",
+      "md": "![|400](a.png)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "",
+            "kind": "image",
+            "src": "a.png",
+            "width": {
+              "unit": "px",
+              "value": 400
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-title",
+      "desc": "the title is kept next to the parameters",
+      "md": "![a|300](a.png \"Legenda\")",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "a",
+            "kind": "image",
+            "src": "a.png",
+            "title": "Legenda",
+            "width": {
+              "unit": "px",
+              "value": 300
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-alt-pipe",
+      "desc": "an alt with a pipe and no parameter reads as in 1.0",
+      "md": "![a|b](x.png)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "a|b",
+            "kind": "image",
+            "src": "x.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-escaped-pipe",
+      "desc": "an escaped pipe in the written alt is text, not a separator",
+      "md": "![a\\|400](x.png)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "a|400",
+            "kind": "image",
+            "src": "x.png"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-youtube",
+      "desc": "YouTube with size and alignment",
+      "md": "![|560|center](https://youtu.be/abc123)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "align": "center",
+            "id": "abc123",
+            "kind": "youtube",
+            "width": {
+              "unit": "px",
+              "value": 560
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-vimeo",
+      "desc": "Vimeo with width x height",
+      "md": "![v|640x360](https://vimeo.com/76979871)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "height": {
+              "unit": "px",
+              "value": 360
+            },
+            "id": "76979871",
+            "kind": "vimeo",
+            "width": {
+              "unit": "px",
+              "value": 640
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-video",
+      "desc": "a video destination is a video embed",
+      "md": "![aula|720](aula.mp4)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "aula",
+            "kind": "video",
+            "src": "aula.mp4",
+            "width": {
+              "unit": "px",
+              "value": 720
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-audio",
+      "desc": "an audio destination is an audio embed",
+      "md": "![](som.ogg)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "",
+            "kind": "audio",
+            "src": "som.ogg"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-md-pdf-url",
+      "desc": "the kind comes from the URL path, before the query",
+      "md": "![manual|100%x800](https://exemplo.com/m.pdf?x=1)",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "embed",
+            "alt": "manual",
+            "height": {
+              "unit": "px",
+              "value": 800
+            },
+            "kind": "pdf",
+            "src": "https://exemplo.com/m.pdf?x=1",
+            "width": {
+              "unit": "%",
+              "value": 100
+            }
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-inline-md",
+      "desc": "an image inside text stays an inline img and keeps its size",
+      "md": "texto ![a|200](a.png) fim",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "texto "
+              },
+              {
+                "t": "img",
+                "alt": "a",
+                "src": "a.png",
+                "width": {
+                  "unit": "px",
+                  "value": 200
+                }
+              },
+              {
+                "t": "text",
+                "v": " fim"
+              }
+            ]
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-inline-align-dropped",
+      "desc": "inline: the alignment is consumed and dropped",
+      "md": "veja ![b|200x100|center](b.png) aqui",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "veja "
+              },
+              {
+                "t": "img",
+                "alt": "b",
+                "height": {
+                  "unit": "px",
+                  "value": 100
+                },
+                "src": "b.png",
+                "width": {
+                  "unit": "px",
+                  "value": 200
+                }
+              },
+              {
+                "t": "text",
+                "v": " aqui"
+              }
+            ]
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-inline-wiki",
+      "desc": "an inline ![[…]] stays a wikilink embed with its size",
+      "md": "veja ![[foto.png|120]] aqui",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "veja "
+              },
+              {
+                "t": "wikilink",
+                "embed": true,
+                "target": "foto.png",
+                "width": {
+                  "unit": "px",
+                  "value": 120
+                }
+              },
+              {
+                "t": "text",
+                "v": " aqui"
+              }
+            ]
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-plain-wikilink",
+      "desc": "plain wikilinks never take parameters",
+      "md": "[[Nota|400]]",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "alias": "400",
+                "target": "Nota"
+              }
+            ]
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-in-fence",
+      "desc": "no parameters inside fenced code",
+      "md": "```\n![[foto.png|400|center]]\n```",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "![[foto.png|400|center]]"
+          }
+        ],
+        "frontmatter": null
+      }
+    },
+    {
+      "id": "es-in-table",
+      "desc": "the table idiom \\| is a separator once the cell is unescaped",
+      "md": "| a |\n|---|\n| ![[foto.png\\|400]] |",
+      "tree": {
+        "t": "doc",
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "wikilink",
+                    "embed": true,
+                    "target": "foto.png",
+                    "width": {
+                      "unit": "px",
+                      "value": 400
+                    }
+                  }
+                ]
+              ]
+            ]
+          }
+        ],
+        "frontmatter": null
+      }
+    }
+  ]
+}
