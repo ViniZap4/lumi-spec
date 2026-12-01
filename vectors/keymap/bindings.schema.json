@@ -194,6 +194,16 @@
               "palette.run",
               "palette.close",
               "accounts.open",
+              "table.row.add",
+              "table.row.delete",
+              "table.row.duplicate",
+              "table.row.move",
+              "table.col.add",
+              "table.col.delete",
+              "table.col.move",
+              "table.align",
+              "table.sort",
+              "table.format",
               "pending",
               null
             ]
@@ -241,6 +251,10 @@
               },
               "whichkey": {
                 "type": "boolean"
+              },
+              "table": {
+                "type": "boolean",
+                "description": "The cursor is inside a GFM table (table commands, SPEC-KEYMAP §4.2)."
               }
             }
           },
