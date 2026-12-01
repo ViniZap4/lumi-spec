@@ -436,6 +436,46 @@
     {
       "id": "pending",
       "label": "(prefixo)"
+    },
+    {
+      "id": "table.row.add",
+      "label": "nova linha"
+    },
+    {
+      "id": "table.row.delete",
+      "label": "apagar linha"
+    },
+    {
+      "id": "table.row.duplicate",
+      "label": "duplicar linha"
+    },
+    {
+      "id": "table.row.move",
+      "label": "mover linha"
+    },
+    {
+      "id": "table.col.add",
+      "label": "nova coluna"
+    },
+    {
+      "id": "table.col.delete",
+      "label": "apagar coluna"
+    },
+    {
+      "id": "table.col.move",
+      "label": "mover coluna"
+    },
+    {
+      "id": "table.align",
+      "label": "alinhar coluna"
+    },
+    {
+      "id": "table.sort",
+      "label": "ordenar pela coluna"
+    },
+    {
+      "id": "table.format",
+      "label": "formatar tabela"
     }
   ],
   "bindings": [
@@ -3836,6 +3876,453 @@
       "label": "rejeitar tudo",
       "group": "overlay",
       "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "o"
+      ],
+      "command": "table.row.add",
+      "args": {
+        "where": "below"
+      },
+      "label": "linha abaixo",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "O"
+      ],
+      "command": "table.row.add",
+      "args": {
+        "where": "above"
+      },
+      "label": "linha acima",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "d"
+      ],
+      "command": "table.row.delete",
+      "label": "apagar linha",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "y"
+      ],
+      "command": "table.row.duplicate",
+      "label": "duplicar linha",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "j"
+      ],
+      "command": "table.row.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover linha",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "k"
+      ],
+      "command": "table.row.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "mover linha",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "a"
+      ],
+      "command": "table.col.add",
+      "args": {
+        "where": "right"
+      },
+      "label": "coluna à direita",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "i"
+      ],
+      "command": "table.col.add",
+      "args": {
+        "where": "left"
+      },
+      "label": "coluna à esquerda",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "D"
+      ],
+      "command": "table.col.delete",
+      "label": "apagar coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "l"
+      ],
+      "command": "table.col.move",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "h"
+      ],
+      "command": "table.col.move",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "<"
+      ],
+      "command": "table.align",
+      "args": {
+        "align": "left"
+      },
+      "label": "alinhar coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "="
+      ],
+      "command": "table.align",
+      "args": {
+        "align": "center"
+      },
+      "label": "alinhar coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        ">"
+      ],
+      "command": "table.align",
+      "args": {
+        "align": "right"
+      },
+      "label": "alinhar coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "s"
+      ],
+      "command": "table.sort",
+      "args": {
+        "order": "asc"
+      },
+      "label": "ordenar pela coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "S"
+      ],
+      "command": "table.sort",
+      "args": {
+        "order": "desc"
+      },
+      "label": "ordenar pela coluna",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "|",
+        "f"
+      ],
+      "command": "table.format",
+      "label": "formatar tabela",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "table": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
     }
   ]
 }

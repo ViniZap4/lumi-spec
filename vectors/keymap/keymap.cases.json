@@ -5743,6 +5743,460 @@
       },
       "change": "Q7",
       "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_o",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "o"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.row.add",
+        "args": {
+          "where": "below"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_O",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "O"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.row.add",
+        "args": {
+          "where": "above"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_d",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "d"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.row.delete"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_y",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "y"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.row.duplicate"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_j",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "j"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.row.move",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_k",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "k"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.row.move",
+        "args": {
+          "dir": "up"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_a",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "a"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.col.add",
+        "args": {
+          "where": "right"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_i",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "i"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.col.add",
+        "args": {
+          "where": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_D",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "D"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.col.delete"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_l",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "l"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.col.move",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_h",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "h"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.col.move",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c3c_",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "<"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.align",
+        "args": {
+          "align": "left"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c3d_",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "="
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.align",
+        "args": {
+          "align": "center"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c3e_",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        ">"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.align",
+        "args": {
+          "align": "right"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_s",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "s"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.sort",
+        "args": {
+          "order": "asc"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_S",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "S"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.sort",
+        "args": {
+          "order": "desc"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table._3c_Space_3e7c_f",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "f"
+      ],
+      "state": {
+        "table": true
+      },
+      "expect": {
+        "command": "table.format"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.editor.normal.table.outside._3c_Space_3e7c_o",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "|",
+        "o"
+      ],
+      "state": {
+        "table": false
+      },
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "Outside a table the table group is empty: the chord does nothing (no row is added)."
     }
   ]
 }
