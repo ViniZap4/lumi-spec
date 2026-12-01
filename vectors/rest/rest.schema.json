@@ -24,7 +24,6 @@
         "writeKeys",
         "writeWindowMs",
         "idleAfterMs",
-        "ambientIdleMs",
         "zenHideDelayMs"
       ],
       "properties": {
@@ -36,9 +35,6 @@
         },
         "idleAfterMs": {
           "const": 60000
-        },
-        "ambientIdleMs": {
-          "const": 30000
         },
         "zenHideDelayMs": {
           "const": 600

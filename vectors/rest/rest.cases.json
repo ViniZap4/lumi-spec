@@ -4,7 +4,6 @@
     "writeKeys": 3,
     "writeWindowMs": 1200,
     "idleAfterMs": 60000,
-    "ambientIdleMs": 30000,
     "zenHideDelayMs": 600
   },
   "cases": [
@@ -448,25 +447,31 @@
         {
           "at": 60000,
           "state": "idle",
-          "ambient": true
+          "ambient": false
         }
       ]
     },
     {
-      "name": "idle keeps the page glow for 30 s, then stills",
+      "name": "idle stills the page at once",
       "events": [],
       "expect": [
         {
-          "at": 89999,
-          "state": "idle",
+          "at": 59999,
+          "state": "awake",
           "ambient": true
+        },
+        {
+          "at": 60000,
+          "state": "idle",
+          "ambient": false
         },
         {
           "at": 90000,
           "state": "idle",
           "ambient": false
         }
-      ]
+      ],
+      "note": "Owner decision 2026-12-01: no idle glow. Life is response; idle renders 0 frames from the moment it begins."
     },
     {
       "name": "idle from writing keeps the quiet chrome",
