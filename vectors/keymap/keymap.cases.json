@@ -270,8 +270,22 @@
         ":"
       ],
       "expect": {
+        "command": null
+      },
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.reader._3c_Space_3e3b_",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
         "command": "cmdline.open"
-      }
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
       "id": "km.preview._3a_",
@@ -280,8 +294,22 @@
         ":"
       ],
       "expect": {
+        "command": null
+      },
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.preview._3c_Space_3e3b_",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
         "command": "cmdline.open"
-      }
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
       "id": "km.explorer._3a_",
@@ -290,8 +318,22 @@
         ":"
       ],
       "expect": {
+        "command": null
+      },
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e3b_",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
         "command": "cmdline.open"
-      }
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
       "id": "km.board.read._3a_",
@@ -300,8 +342,22 @@
         ":"
       ],
       "expect": {
+        "command": null
+      },
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e3b_",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
         "command": "cmdline.open"
-      }
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
       "id": "km.board.edit._3a_",
@@ -310,8 +366,22 @@
         ":"
       ],
       "expect": {
+        "command": null
+      },
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e3b_",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
         "command": "cmdline.open"
-      }
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
       "id": "km.canvas.read._3a_",
@@ -320,8 +390,22 @@
         ":"
       ],
       "expect": {
+        "command": null
+      },
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e3b_",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
         "command": "cmdline.open"
-      }
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
       "id": "km.canvas.edit._3a_",
@@ -330,8 +414,22 @@
         ":"
       ],
       "expect": {
+        "command": null
+      },
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e3b_",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
         "command": "cmdline.open"
-      }
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
       "id": "km.reader._3f_",
@@ -5606,6 +5704,45 @@
       },
       "change": "Q7",
       "note": "Nothing is in the document while a proposal streams, so there is nothing to undo."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e3b_",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.editor.visual._3c_Space_3e3b_",
+      "context": "editor.visual",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
+    },
+    {
+      "id": "km.books._3c_Space_3e3b_",
+      "context": "books",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "change": "Q7",
+      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     }
   ]
 }

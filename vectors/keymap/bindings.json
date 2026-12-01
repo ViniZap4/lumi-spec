@@ -504,14 +504,19 @@
         "board.read",
         "board.edit",
         "canvas.read",
-        "canvas.edit"
+        "canvas.edit",
+        "books",
+        "editor.normal",
+        "editor.visual"
       ],
       "keys": [
-        ":"
+        "<Space>",
+        ";"
       ],
       "command": "cmdline.open",
       "label": "linha de comando",
-      "group": "global"
+      "group": "global",
+      "change": "Q7"
     },
     {
       "contexts": [
