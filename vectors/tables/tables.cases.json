@@ -1,0 +1,293 @@
+{
+  "source": "docs/SPEC-LFM.md \"Table formatting\" (normative). Generated from web-client src/lib/table-ops.ts; the Mac LumiKit TableOps must produce the same text.",
+  "cases": [
+    {
+      "id": "format.basic",
+      "input": "| a | b |\n|---|:-:|\n| 1 | 2 |\n| x | longer |",
+      "op": "table.format",
+      "expect": "| a   | b      |\n| --- | :----: |\n| 1   | 2      |\n| x   | longer |"
+    },
+    {
+      "id": "format.trailing-padding-any-align",
+      "note": "padding always trails, right and centred columns too",
+      "input": "| n | v |\n|--:|:-:|\n| 1 | 22 |\n| 333 | 4 |",
+      "op": "table.format",
+      "expect": "| n   | v   |\n| --: | :-: |\n| 1   | 22  |\n| 333 | 4   |"
+    },
+    {
+      "id": "format.min-width-3",
+      "input": "|a|b|\n|-|-|\n|x|y|",
+      "op": "table.format",
+      "expect": "| a   | b   |\n| --- | --- |\n| x   | y   |"
+    },
+    {
+      "id": "format.cjk-emoji",
+      "note": "CJK, emoji, ZWJ sequences and flags are 2 columns wide",
+      "input": "| 名前 | x |\n|---|---|\n| 😀 | 👨‍👩‍👧 |\n| ab | 🇧🇷 |",
+      "op": "table.format",
+      "expect": "| 名前 | x   |\n| ---- | --- |\n| 😀   | 👨‍👩‍👧  |\n| ab   | 🇧🇷  |"
+    },
+    {
+      "id": "format.combining-marks",
+      "input": "| é |\n|---|\n| ação |",
+      "op": "table.format",
+      "expect": "| é    |\n| ---- |\n| ação |"
+    },
+    {
+      "id": "format.escaped-pipes",
+      "note": "\\| and code spans are kept byte for byte",
+      "input": "| a | b |\n|-|-|\n| x \\| y | `c\\|d` |",
+      "op": "table.format",
+      "expect": "| a      | b      |\n| ------ | ------ |\n| x \\| y | `c\\|d` |"
+    },
+    {
+      "id": "format.ragged",
+      "note": "short rows padded, extra cells kept verbatim after the columns",
+      "input": "| a | b | c |\n|---|---|---|\n| 1 |\n| 1 | 2 | 3 | 4 |",
+      "op": "table.format",
+      "expect": "| a   | b   | c   |\n| --- | --- | --- |\n| 1   |     |     |\n| 1   | 2   | 3   | 4 |"
+    },
+    {
+      "id": "format.pipeless-and-indent",
+      "note": "normalised to outer pipes, no indent",
+      "input": "  a | bb\n  --|--\n  ccc | d",
+      "op": "table.format",
+      "expect": "| a   | bb  |\n| --- | --- |\n| ccc | d   |"
+    },
+    {
+      "id": "format.shrinks",
+      "input": "| a   | b      |\n| --- | :----: |\n| 1   | 2      |",
+      "op": "table.format",
+      "expect": "| a   | b   |\n| --- | :-: |\n| 1   | 2   |",
+      "note": "widths follow the current content (a column can shrink)"
+    },
+    {
+      "id": "align.only-delimiter",
+      "note": "alignment rewrites only that delimiter cell, never re-pads",
+      "input": "| a | b |\n|---|-----|\n| 1 | 2 |",
+      "op": "table.align",
+      "args": {
+        "col": 1,
+        "align": "center"
+      },
+      "expect": "| a | b |\n|---|:---:|\n| 1 | 2 |"
+    },
+    {
+      "id": "align.right",
+      "input": "| a | b |\n|---|-----|\n| 1 | 2 |",
+      "op": "table.align",
+      "args": {
+        "col": 0,
+        "align": "right"
+      },
+      "expect": "| a | b |\n|--:|-----|\n| 1 | 2 |"
+    },
+    {
+      "id": "row.add.below",
+      "input": "| h |\n|---|\n| 1 |\n| 2 |",
+      "op": "table.row.add",
+      "args": {
+        "row": 1,
+        "where": "below"
+      },
+      "expect": "| h   |\n| --- |\n| 1   |\n|     |\n| 2   |"
+    },
+    {
+      "id": "row.move.down",
+      "input": "| h |\n|---|\n| 1 |\n| 2 |",
+      "op": "table.row.move",
+      "args": {
+        "row": 1,
+        "dir": "down"
+      },
+      "expect": "| h   |\n| --- |\n| 2   |\n| 1   |"
+    },
+    {
+      "id": "col.add.right",
+      "input": "| a | b |\n|:--|--:|\n| 1 | 2 |",
+      "op": "table.col.add",
+      "args": {
+        "col": 0,
+        "where": "right"
+      },
+      "expect": "| a   |     | b   |\n| :-- | --- | --: |\n| 1   |     | 2   |"
+    },
+    {
+      "id": "col.move.right",
+      "input": "| a | b |\n|:--|--:|\n| 1 | 2 |",
+      "op": "table.col.move",
+      "args": {
+        "col": 0,
+        "dir": "right"
+      },
+      "expect": "| b   | a   |\n| --: | :-- |\n| 2   | 1   |"
+    },
+    {
+      "id": "sort.numbers-asc",
+      "note": "1.500 is pt-BR thousands; empty last",
+      "input": "| n |\n|---|\n| 1.500 |\n| 20 |\n|  |\n| 3,5 |\n| 1,234.5 |",
+      "op": "table.sort",
+      "args": {
+        "col": 0,
+        "order": "asc"
+      },
+      "expect": "| n       |\n| ------- |\n| 3,5     |\n| 20      |\n| 1,234.5 |\n| 1.500   |\n|         |"
+    },
+    {
+      "id": "sort.numbers-desc",
+      "input": "| n |\n|---|\n| 1.500 |\n| 20 |\n|  |\n| 3,5 |",
+      "op": "table.sort",
+      "args": {
+        "col": 0,
+        "order": "desc"
+      },
+      "expect": "| n     |\n| ----- |\n| 1.500 |\n| 20    |\n| 3,5   |\n|       |"
+    },
+    {
+      "id": "sort.collation",
+      "note": "pt-BR collation: case and accent insensitive, digit runs numeric, stable",
+      "input": "| nome |\n|---|\n| Érica |\n| ana |\n| item 10 |\n| Bruno |\n| item 9 |\n| Ana |",
+      "op": "table.sort",
+      "args": {
+        "col": 0,
+        "order": "asc"
+      },
+      "expect": "| nome    |\n| ------- |\n| ana     |\n| Ana     |\n| Bruno   |\n| Érica   |\n| item 9  |\n| item 10 |"
+    },
+    {
+      "id": "nav.tab-last-cell",
+      "note": "Tab in the last cell appends a row and re-aligns",
+      "input": "| a | b |\n|---|---|\n| 1 | 2 |",
+      "op": "table.nav",
+      "args": {
+        "row": 1,
+        "col": 1,
+        "dir": "next"
+      },
+      "expect": "| a   | b   |\n| --- | --- |\n| 1   | 2   |\n|     |     |",
+      "cursor": {
+        "row": 2,
+        "col": 0
+      }
+    },
+    {
+      "id": "nav.enter-last-row",
+      "input": "| a | b |\n|---|---|\n| 1 | 2 |",
+      "op": "table.nav",
+      "args": {
+        "row": 1,
+        "col": 0,
+        "dir": "down"
+      },
+      "expect": "| a   | b   |\n| --- | --- |\n| 1   | 2   |\n|     |     |",
+      "cursor": {
+        "row": 2,
+        "col": 0
+      }
+    }
+  ],
+  "numbers": [
+    {
+      "input": "1.500",
+      "expect": 1500
+    },
+    {
+      "input": "1.234,5",
+      "expect": 1234.5
+    },
+    {
+      "input": "1,234.5",
+      "expect": 1234.5
+    },
+    {
+      "input": "1,234",
+      "expect": 1234
+    },
+    {
+      "input": "3,14",
+      "expect": 3.14
+    },
+    {
+      "input": "3.14",
+      "expect": 3.14
+    },
+    {
+      "input": "1.234.567",
+      "expect": 1234567
+    },
+    {
+      "input": "-3",
+      "expect": -3
+    },
+    {
+      "input": " 42 ",
+      "expect": 42
+    },
+    {
+      "input": "R$ 10",
+      "expect": null
+    },
+    {
+      "input": "50%",
+      "expect": null
+    },
+    {
+      "input": "**7**",
+      "expect": null
+    },
+    {
+      "input": "v1.2",
+      "expect": null
+    },
+    {
+      "input": "",
+      "expect": null
+    }
+  ],
+  "widths": [
+    {
+      "input": "abc",
+      "expect": 3
+    },
+    {
+      "input": "日本",
+      "expect": 4
+    },
+    {
+      "input": "한국어",
+      "expect": 6
+    },
+    {
+      "input": "ｶﾀｶﾅ",
+      "expect": 4
+    },
+    {
+      "input": "😀",
+      "expect": 2
+    },
+    {
+      "input": "👍🏽",
+      "expect": 2
+    },
+    {
+      "input": "👨‍👩‍👧",
+      "expect": 2
+    },
+    {
+      "input": "❤️",
+      "expect": 2
+    },
+    {
+      "input": "🇧🇷",
+      "expect": 2
+    },
+    {
+      "input": "é",
+      "expect": 1
+    },
+    {
+      "input": "ação",
+      "expect": 4
+    }
+  ]
+}

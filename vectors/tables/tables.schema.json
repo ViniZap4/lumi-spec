@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/tables/tables.schema.json",
+  "title": "lumi table editor vectors (SPEC-LFM Table formatting)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "cases", "numbers", "widths"],
+  "properties": {
+    "source": { "type": "string" },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "input", "op", "expect"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+(\\.[a-z0-9-]+)+$" },
+          "note": { "type": "string" },
+          "input": { "type": "string", "description": "A whole markdown text holding one table." },
+          "op": { "enum": ["table.format", "table.align", "table.nav", "table.row.add", "table.row.delete", "table.row.duplicate", "table.row.move", "table.col.add", "table.col.delete", "table.col.move", "table.sort"] },
+          "args": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "row": { "type": "integer", "minimum": 0, "description": "Logical row: 0 = header, 1… = body." },
+              "col": { "type": "integer", "minimum": 0 },
+              "where": { "enum": ["above", "below", "left", "right"] },
+              "dir": { "enum": ["up", "down", "left", "right", "next", "prev"] },
+              "align": { "enum": ["none", "left", "center", "right"] },
+              "order": { "enum": ["asc", "desc"] }
+            }
+          },
+          "expect": { "type": "string", "description": "The whole text after the operation." },
+          "cursor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["row", "col"],
+            "properties": { "row": { "type": "integer" }, "col": { "type": "integer" } }
+          }
+        }
+      }
+    },
+    "numbers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["input", "expect"],
+        "properties": { "input": { "type": "string" }, "expect": { "type": ["number", "null"] } }
+      }
+    },
+    "widths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["input", "expect"],
+        "properties": { "input": { "type": "string" }, "expect": { "type": "integer", "minimum": 0 } }
+      }
+    }
+  }
+}

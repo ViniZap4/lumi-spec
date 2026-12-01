@@ -1,0 +1,10 @@
+{
+  "family": "tables",
+  "description": "Canonical GFM table formatting, table operations, sort numbers and display widths shared by the web and Apple table editors (SPEC-LFM Table formatting, SPEC-KEYMAP §4.2).",
+  "rules": [
+    {
+      "glob": "tables.cases.json",
+      "schema": "tables.schema.json"
+    }
+  ]
+}
