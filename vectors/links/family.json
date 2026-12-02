@@ -1,0 +1,10 @@
+{
+  "family": "links",
+  "description": "Link and embed target resolution (Obsidian shortest path, SPEC-LFM §3.7 / SPEC-PARTE2 §14), shared by the web, Apple and TUI clients.",
+  "rules": [
+    {
+      "glob": "cases.json",
+      "schema": "cases.schema.json"
+    }
+  ]
+}
