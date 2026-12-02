@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/transclusion/expand.schema.json",
+  "title": "transclusion walk cases",
+  "description": "Pre-order walk of the block note embeds reachable from `host` (host embeds are depth 1). Per embed, in order: depth > 3 → depth; (note, subpath case-folded) already on the chain from the host → cycle; 20 embeds already resolved → limit; else resolve (path, title, file name; case-insensitive; an empty target is the containing note) → missing (no note, or fragment null) or ok, and the walk enters the fragment. `ok` and `missing` count towards the limit.",
+  "type": "object",
+  "required": [
+    "source",
+    "book",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "book": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "desc",
+          "host",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "expect": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "depth",
+                "embed",
+                "status"
+              ],
+              "properties": {
+                "depth": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "embed": {
+                  "type": "string",
+                  "description": "The embed line, trimmed."
+                },
+                "status": {
+                  "enum": [
+                    "ok",
+                    "missing",
+                    "cycle",
+                    "depth",
+                    "limit"
+                  ]
+                },
+                "note": {
+                  "type": "string",
+                  "description": "Book path of the resolved note; absent when the target resolves to no note."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

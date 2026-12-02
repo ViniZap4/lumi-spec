@@ -1,0 +1,62 @@
+{
+  "$schema": "./slug.schema.json",
+  "source": "docs/SPEC-LFM.md §3.16: lowercase; drop every character that is not a letter, mark, number, _ , - or space (U+0020); each space becomes -. No trimming, no collapsing, no de-duplication suffix.",
+  "cases": [
+    {
+      "text": "Título X",
+      "slug": "título-x"
+    },
+    {
+      "text": "Hello, World!",
+      "slug": "hello-world"
+    },
+    {
+      "text": "a  b",
+      "slug": "a--b"
+    },
+    {
+      "text": "C++ & C#",
+      "slug": "c--c"
+    },
+    {
+      "text": "snake_case-and-dash",
+      "slug": "snake_case-and-dash"
+    },
+    {
+      "text": "日本語 テスト",
+      "slug": "日本語-テスト"
+    },
+    {
+      "text": "Emoji 🎉 festa",
+      "slug": "emoji--festa"
+    },
+    {
+      "text": "**Negrito** e `código`",
+      "slug": "negrito-e-código"
+    },
+    {
+      "text": "1. Introdução",
+      "slug": "1-introdução"
+    },
+    {
+      "text": "Ação/Reação",
+      "slug": "açãoreação"
+    },
+    {
+      "text": "Perguntas?",
+      "slug": "perguntas"
+    },
+    {
+      "text": "[[link]] (nota)",
+      "slug": "link-nota"
+    },
+    {
+      "text": "ÁGUA",
+      "slug": "água"
+    },
+    {
+      "text": "tab\there",
+      "slug": "tabhere"
+    }
+  ]
+}

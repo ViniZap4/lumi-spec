@@ -1,0 +1,305 @@
+{
+  "$schema": "./fragment.schema.json",
+  "source": "docs/SPEC-LFM.md §3.16 (LFM 1.2). fragment(body, subpath) -> markdown | null. The runner splits the frontmatter of `fixture` / `md` with its client's split (SPEC-LFM §2.2) and passes the body.",
+  "cases": [
+    {
+      "id": "sec-h2",
+      "desc": "a level-2 section runs to the next heading of level <= 2, sub-headings included",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "Riscos",
+      "expect": "## Riscos\n\nRisco um. ^risco-1\n\n- item a\n- item b ^item-b\n  - filho b1\n  - filho b2\n- item c\n\n### Mitigação\n\nMitigar cedo."
+    },
+    {
+      "id": "sec-h1-to-end",
+      "desc": "a level-1 section with no later level-1 heading runs to the end of the note",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "Plano",
+      "expect": "# Plano\n\nIntro do plano.\n\n## Riscos\n\nRisco um. ^risco-1\n\n- item a\n- item b ^item-b\n  - filho b1\n  - filho b2\n- item c\n\n### Mitigação\n\nMitigar cedo.\n\n## Cronograma\n\n| Fase | Data |\n| ---- | ---- |\n| 1    | jan  |\n\n^tabela\n\n```js\n## não é um título ^falso\nconst x = 1;\n```\n\n^codigo\n\n> [!tip] Dica\n> Comece pequeno. ^dica\n\n## Título com Acentuação\n\nTexto acentuado.\n\n## **Negrito** e `código`\n\nTexto em negrito.\n\n## Riscos\n\nSegunda seção \"Riscos\": a primeira vence."
+    },
+    {
+      "id": "sec-h3",
+      "desc": "a level-3 section ends at the next level-2 heading; trailing blank lines are dropped",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "Mitigação",
+      "expect": "### Mitigação\n\nMitigar cedo."
+    },
+    {
+      "id": "sec-nested",
+      "desc": "A#B: section B searched inside section A only",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "Riscos#Mitigação",
+      "expect": "### Mitigação\n\nMitigar cedo."
+    },
+    {
+      "id": "sec-nested-outside",
+      "desc": "A#B where B exists but outside A: not found",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "Riscos#Cronograma",
+      "expect": null
+    },
+    {
+      "id": "sec-duplicate-first",
+      "desc": "two headings with the same text: the first wins",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "Riscos",
+      "expect": "## Riscos\n\nRisco um. ^risco-1\n\n- item a\n- item b ^item-b\n  - filho b1\n  - filho b2\n- item c\n\n### Mitigação\n\nMitigar cedo."
+    },
+    {
+      "id": "sec-casefold",
+      "desc": "second tier: case-insensitive",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "riscos",
+      "expect": "## Riscos\n\nRisco um. ^risco-1\n\n- item a\n- item b ^item-b\n  - filho b1\n  - filho b2\n- item c\n\n### Mitigação\n\nMitigar cedo."
+    },
+    {
+      "id": "sec-accentfold",
+      "desc": "second tier: accent-insensitive (NFD, marks dropped)",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "titulo com acentuacao",
+      "expect": "## Título com Acentuação\n\nTexto acentuado."
+    },
+    {
+      "id": "sec-slug",
+      "desc": "third tier: the GitHub slug of the heading",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "título-com-acentuação",
+      "expect": "## Título com Acentuação\n\nTexto acentuado."
+    },
+    {
+      "id": "sec-slug-folded",
+      "desc": "the slug tier is accent-insensitive too (links written without accents)",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "titulo-com-acentuacao",
+      "expect": "## Título com Acentuação\n\nTexto acentuado."
+    },
+    {
+      "id": "sec-slug-markup",
+      "desc": "inline markup in the heading: the slug drops * and backticks",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "negrito-e-código",
+      "expect": "## **Negrito** e `código`\n\nTexto em negrito."
+    },
+    {
+      "id": "sec-raw-markup",
+      "desc": "exact tier matches the heading text as written, markup included",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "**Negrito** e `código`",
+      "expect": "## **Negrito** e `código`\n\nTexto em negrito."
+    },
+    {
+      "id": "sec-missing",
+      "desc": "no such heading",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "Inexistente",
+      "expect": null
+    },
+    {
+      "id": "sec-in-fence",
+      "desc": "a # line inside fenced code is not a heading",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "não é um título ^falso",
+      "expect": null
+    },
+    {
+      "id": "sec-higher-level-ends",
+      "desc": "a section ends at a heading of a higher level (lower number)",
+      "md": "## A\nx\n# B\ny",
+      "subpath": "A",
+      "expect": "## A\nx"
+    },
+    {
+      "id": "sec-end-of-note",
+      "desc": "the last section runs to the end of the note",
+      "md": "# T\n\n## Último\n\nfim\n\n\n",
+      "subpath": "Último",
+      "expect": "## Último\n\nfim"
+    },
+    {
+      "id": "sec-closing-hashes",
+      "desc": "closing #s are not part of the heading text",
+      "md": "## Título ##\ntexto",
+      "subpath": "Título",
+      "expect": "## Título ##\ntexto"
+    },
+    {
+      "id": "sec-setext-not-section",
+      "desc": "setext headings are not section boundaries for transclusion (ATX only)",
+      "md": "Título\n======\n\ntexto",
+      "subpath": "Título",
+      "expect": null
+    },
+    {
+      "id": "sec-crlf",
+      "desc": "CRLF line endings are normalised (SPEC-LFM §2.1)",
+      "md": "## A\r\nx\r\n## B\r\ny",
+      "subpath": "A",
+      "expect": "## A\nx"
+    },
+    {
+      "id": "sec-indented-heading",
+      "desc": "up to three spaces of indent still make an ATX heading",
+      "md": "   ## A\nx",
+      "subpath": "A",
+      "expect": "   ## A\nx"
+    },
+    {
+      "id": "sec-no-space",
+      "desc": "#5 is a paragraph, not a heading",
+      "md": "#5 bolt\n\n## Real",
+      "subpath": "5 bolt",
+      "expect": null
+    },
+    {
+      "id": "sec-empty-subpath-hashes",
+      "desc": "a subpath of only # separators names the whole note",
+      "md": "\n\n# T\n\ncorpo\n",
+      "subpath": "#",
+      "expect": "# T\n\ncorpo"
+    },
+    {
+      "id": "whole-note",
+      "desc": "no subpath: the whole body (frontmatter never shown), leading blank lines and trailing whitespace dropped",
+      "fixture": "fixtures/book/notas/reuniao.md",
+      "expect": "# Reunião\n\n## Pauta\n\nLinha um\nlinha dois ^pauta\n\n## Decisões\n\n1. Fazer A\n2. Fazer B ^dec-b\n3. Fazer C\n\nFim da reunião."
+    },
+    {
+      "id": "whole-note-frontmatter",
+      "desc": "the frontmatter is split off before anything else",
+      "fixture": "fixtures/book/plano.md",
+      "expect": "# Plano\n\nIntro do plano.\n\n## Riscos\n\nRisco um. ^risco-1\n\n- item a\n- item b ^item-b\n  - filho b1\n  - filho b2\n- item c\n\n### Mitigação\n\nMitigar cedo.\n\n## Cronograma\n\n| Fase | Data |\n| ---- | ---- |\n| 1    | jan  |\n\n^tabela\n\n```js\n## não é um título ^falso\nconst x = 1;\n```\n\n^codigo\n\n> [!tip] Dica\n> Comece pequeno. ^dica\n\n## Título com Acentuação\n\nTexto acentuado.\n\n## **Negrito** e `código`\n\nTexto em negrito.\n\n## Riscos\n\nSegunda seção \"Riscos\": a primeira vence."
+    },
+    {
+      "id": "blk-para",
+      "desc": "a paragraph ending with ^id",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^risco-1",
+      "expect": "Risco um. ^risco-1"
+    },
+    {
+      "id": "blk-para-multiline",
+      "desc": "a multi-line paragraph: from its first line to the marker",
+      "fixture": "fixtures/book/notas/reuniao.md",
+      "subpath": "^pauta",
+      "expect": "Linha um\nlinha dois ^pauta"
+    },
+    {
+      "id": "blk-list-item-children",
+      "desc": "a list item with its children; the item indent is removed",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^item-b",
+      "expect": "- item b ^item-b\n  - filho b1\n  - filho b2"
+    },
+    {
+      "id": "blk-ordered-item",
+      "desc": "an ordered list item",
+      "fixture": "fixtures/book/notas/reuniao.md",
+      "subpath": "^dec-b",
+      "expect": "2. Fazer B ^dec-b"
+    },
+    {
+      "id": "blk-table",
+      "desc": "a marker alone on its line names the block above it (a table)",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^tabela",
+      "expect": "| Fase | Data |\n| ---- | ---- |\n| 1    | jan  |"
+    },
+    {
+      "id": "blk-code",
+      "desc": "a marker alone after a fenced code block names the whole fence",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^codigo",
+      "expect": "```js\n## não é um título ^falso\nconst x = 1;\n```"
+    },
+    {
+      "id": "blk-callout",
+      "desc": "a marker on a quote / callout line names the whole quote run",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^dica",
+      "expect": "> [!tip] Dica\n> Comece pequeno. ^dica"
+    },
+    {
+      "id": "blk-in-code",
+      "desc": "a marker inside fenced code is not a block id",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^falso",
+      "expect": null
+    },
+    {
+      "id": "blk-missing",
+      "desc": "no such block id",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^nope",
+      "expect": null
+    },
+    {
+      "id": "blk-case-sensitive",
+      "desc": "block ids match exactly (case-sensitive)",
+      "fixture": "fixtures/book/plano.md",
+      "subpath": "^Risco-1",
+      "expect": null
+    },
+    {
+      "id": "blk-nested-item",
+      "desc": "a nested item: its own children only, dedented by its indent",
+      "md": "- a\n  - b ^x\n    - c\n  - d\n- e",
+      "subpath": "^x",
+      "expect": "- b ^x\n  - c"
+    },
+    {
+      "id": "blk-item-continuation",
+      "desc": "a marker on an item continuation line names the item",
+      "md": "- item\n  mais ^m\n- outro",
+      "subpath": "^m",
+      "expect": "- item\n  mais ^m"
+    },
+    {
+      "id": "blk-marker-softbreak",
+      "desc": "a marker alone right under a paragraph line (no blank line) names that paragraph",
+      "md": "intro\n\ntexto\n^p",
+      "subpath": "^p",
+      "expect": "texto"
+    },
+    {
+      "id": "blk-marker-after-list",
+      "desc": "a marker alone after a list names the whole (tight) list",
+      "md": "- a\n- b\n\n^lista",
+      "subpath": "^lista",
+      "expect": "- a\n- b"
+    },
+    {
+      "id": "blk-heading-not-block",
+      "desc": "a marker at the end of a heading line is not a block id",
+      "md": "## H ^h\n\ntexto",
+      "subpath": "^h",
+      "expect": null
+    },
+    {
+      "id": "blk-marker-no-space",
+      "desc": "a marker needs a space or tab before it",
+      "md": "a^x",
+      "subpath": "^x",
+      "expect": null
+    },
+    {
+      "id": "blk-marker-trailing-space",
+      "desc": "trailing spaces after the marker are allowed",
+      "md": "a ^x  ",
+      "subpath": "^x",
+      "expect": "a ^x"
+    },
+    {
+      "id": "blk-paragraph-after-heading",
+      "desc": "a paragraph right under a heading starts after the heading line",
+      "md": "## H\ntexto ^t",
+      "subpath": "^t",
+      "expect": "texto ^t"
+    },
+    {
+      "id": "blk-first-wins",
+      "desc": "the same id twice: the first occurrence wins",
+      "md": "um ^x\n\ndois ^x",
+      "subpath": "^x",
+      "expect": "um ^x"
+    }
+  ]
+}

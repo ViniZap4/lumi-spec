@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lumi.local/spec/lfm/1.0/render-tree.schema.json",
-  "title": "LFM 1.1 render tree",
+  "title": "LFM 1.2 render tree",
   "description": "Normalised render tree every lumi markdown renderer maps to (docs/SPEC-LFM.md §5). Optional fields are omitted, never null, except doc.frontmatter.",
   "$ref": "#/$defs/doc",
   "$defs": {
@@ -130,6 +130,11 @@
             "$ref": "#/$defs/inline"
           },
           "minItems": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$",
+          "description": "Block id (LFM 1.2 §3.16): the `^id` marker that ended the block, removed from its content."
         }
       },
       "additionalProperties": false
@@ -176,6 +181,11 @@
         },
         "text": {
           "type": "string"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$",
+          "description": "Block id (LFM 1.2 §3.16): the `^id` marker that ended the block, removed from its content."
         }
       },
       "additionalProperties": false
@@ -195,6 +205,11 @@
           "items": {
             "$ref": "#/$defs/block"
           }
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$",
+          "description": "Block id (LFM 1.2 §3.16): the `^id` marker that ended the block, removed from its content."
         }
       },
       "additionalProperties": false
@@ -246,6 +261,11 @@
           "items": {
             "$ref": "#/$defs/block"
           }
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$",
+          "description": "Block id (LFM 1.2 §3.16): the `^id` marker that ended the block, removed from its content."
         }
       },
       "additionalProperties": false
@@ -280,6 +300,11 @@
             "start": {
               "type": "integer",
               "minimum": 0
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9-]+$",
+              "description": "Block id (LFM 1.2 §3.16): the `^id` marker that ended the block, removed from its content."
             }
           },
           "additionalProperties": false
@@ -325,6 +350,11 @@
         },
         "checked": {
           "type": "boolean"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$",
+          "description": "Block id (LFM 1.2 §3.16): the `^id` marker that ended the block, removed from its content."
         }
       },
       "additionalProperties": false
@@ -372,6 +402,11 @@
               }
             }
           }
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9-]+$",
+          "description": "Block id (LFM 1.2 §3.16): the `^id` marker that ended the block, removed from its content."
         }
       },
       "additionalProperties": false
@@ -511,7 +546,7 @@
             },
             "target": {
               "type": "string",
-              "minLength": 1
+              "description": "Empty only together with `heading`: the current note (LFM 1.2)."
             },
             "heading": {
               "type": "string"
@@ -529,7 +564,19 @@
               "$ref": "#/$defs/align"
             }
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "if": {
+            "properties": {
+              "target": {
+                "const": ""
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "heading"
+            ]
+          }
         }
       ]
     },
@@ -814,7 +861,7 @@
         },
         "target": {
           "type": "string",
-          "minLength": 1
+          "description": "Empty only together with `heading`: the current note (LFM 1.2)."
         },
         "heading": {
           "type": "string"
@@ -832,7 +879,19 @@
           "$ref": "#/$defs/size"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "if": {
+        "properties": {
+          "target": {
+            "const": ""
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "heading"
+        ]
+      }
     },
     "kbd": {
       "type": "object",

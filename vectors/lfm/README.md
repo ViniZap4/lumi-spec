@@ -1,11 +1,13 @@
-# LFM 1.1 render-tree vectors
+# LFM 1.2 render-tree vectors
 
 Normative prose: umbrella `docs/SPEC-LFM.md`. This folder holds the data.
 
 - `<suite>.json`: one file per area (breaks, callouts, tasks, mark, footnotes, tables, wikilinks, tags, headings,
-  code, reserved, inline, blocks, embeds, embeds-size, unicode, normalise, frontmatter, edge). 357 cases in 19 suites.
-- `"lfm"` in a file is the dialect version its cases need: `1.0`, or `1.1` for `embeds` and `embeds-size` (embed
-  size/alignment `![[x.png|400|center]]` and the `video`/`audio`/`pdf` kinds, SPEC-LFM §3.14). `family.json` is the
+  code, reserved, inline, blocks, embeds, embeds-size, refs, unicode, normalise, frontmatter, edge). 378 cases in 20 suites.
+- `"lfm"` in a file is the dialect version its cases need: `1.0`, `1.1` for `embeds` and `embeds-size` (embed
+  size/alignment `![[x.png|400|center]]` and the `video`/`audio`/`pdf` kinds, SPEC-LFM §3.14), or `1.2` for `refs`
+  (block ids `^id` hidden and carried as `"id"` on the block, nested `#A#B`, same-note `[[#h]]`, SPEC-LFM §3.16). The three
+  `res-anchor-*` cases left `reserved.json` when 1.2 gave `^id` its meaning. `family.json` is the
   manifest, not a vector file: runners skip it and the `*.schema.json` files.
 - `vectors.schema.json`: the file format. `render-tree.schema.json`: the tree (JSON Schema 2020-12).
 - Each case: `md` (the whole file text, frontmatter included) → `tree` (the pinned render tree). `div` is

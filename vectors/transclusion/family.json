@@ -1,0 +1,22 @@
+{
+  "family": "transclusion",
+  "description": "Note transclusion and heading / block links (SPEC-LFM 1.2 §3.16, SPEC-PARTE2 §14): the pure fragment(body, subpath) extraction, the heading slug, and the depth / cycle / limit walk over a fixture book. Web, Apple and TUI.",
+  "rules": [
+    {
+      "glob": "fragment.cases.json",
+      "schema": "fragment.schema.json"
+    },
+    {
+      "glob": "slug.cases.json",
+      "schema": "slug.schema.json"
+    },
+    {
+      "glob": "expand.cases.json",
+      "schema": "expand.schema.json"
+    }
+  ],
+  "assets": [
+    "fixtures/book/*.md",
+    "fixtures/book/*/*.md"
+  ]
+}

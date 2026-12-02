@@ -204,6 +204,8 @@
               "table.align",
               "table.sort",
               "table.format",
+              "link.copy.heading",
+              "link.copy.block",
               "pending",
               null
             ]
