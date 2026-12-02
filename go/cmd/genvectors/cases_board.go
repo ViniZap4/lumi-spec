@@ -138,6 +138,12 @@ func init() {
 			Out:  L("## L", "", "- [x] sem caixa", "")},
 
 		// ---- card.move
+		// Indented lines under an empty lane's heading stay orphans: the
+		// card lands after them instead of adopting them as continuations.
+		{Name: "card.move/into-lane-with-orphan-indent", Op: "card.move", Ctx: board,
+			In:   "## A\n\n  órfã 😀\n\n  outra\n\n## B\n\n- [ ] x\n",
+			Args: `{"card":{"lane":"B","h":"` + ops.Hash("- [ ] x") + `","i":0},"to_lane":"A"}`,
+			Out:  "## A\n\n  órfã 😀\n\n  outra\n- [ ] x\n\n## B\n\n"},
 		{Name: "card.move/other-lane-end", Op: "card.move", Ctx: board, In: bBody,
 			Args: `{"card":{"lane":"A fazer","h":"` + hEscrever + `","i":0},"to_lane":"Fazendo"}`,
 			Out:  rep(rep(bBody, "- [ ] Escrever spec\n", ""), "com detalhes\n", "com detalhes\n- [ ] Escrever spec\n")},

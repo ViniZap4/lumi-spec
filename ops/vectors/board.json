@@ -922,6 +922,56 @@
     {
       "args": {
         "card": {
+          "h": "6f7a615a",
+          "i": 0,
+          "lane": "B"
+        },
+        "to_lane": "A"
+      },
+      "ctx": {
+        "kind": "board"
+      },
+      "expect": {
+        "edits": [
+          {
+            "from": 25,
+            "insert": "- [ ] x\n",
+            "to": 25
+          },
+          {
+            "from": 32,
+            "insert": "",
+            "to": 40
+          }
+        ],
+        "inverse": [
+          {
+            "from": 25,
+            "insert": "",
+            "to": 33
+          },
+          {
+            "from": 40,
+            "insert": "- [ ] x\n",
+            "to": 40
+          }
+        ],
+        "output": "## A\n\n  órfã 😀\n\n  outra\n- [ ] x\n\n## B\n\n",
+        "result": {
+          "card": {
+            "h": "6f7a615a",
+            "i": 0,
+            "lane": "A"
+          }
+        }
+      },
+      "input": "## A\n\n  órfã 😀\n\n  outra\n\n## B\n\n- [ ] x\n",
+      "name": "card.move/into-lane-with-orphan-indent",
+      "op": "card.move"
+    },
+    {
+      "args": {
+        "card": {
           "h": "7c0dd416",
           "i": 0,
           "lane": "A fazer"
