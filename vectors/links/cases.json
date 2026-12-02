@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "books": {
+    "book": [
+      "Comece aqui.md",
+      "Formatação/Texto e citações.md",
+      "Formatação/Alinhamento e mídia.md",
+      "Componentes/Blocos reutilizáveis.md",
+      "Componentes/Usando componentes.md",
+      "Projetos/Quadro do projeto.md",
+      "Projetos/Mapa.canvas"
+    ],
+    "tree": [
+      "a/nota.md",
+      "nota.md",
+      "b/nota.md",
+      "b/sub/x.md",
+      "x.md",
+      "docs/Plano.md",
+      "arquivo/plano.md",
+      "z/deep/dup.md",
+      "y/dup.md",
+      "w/dup.md",
+      "50%25 off.md",
+      "Só NFD/Ação.md"
+    ],
+    "files": [
+      "attachments/foto.png",
+      "Formatação/img/Gráfico 1.png"
+    ],
+    "solo": [
+      "docs/Plano.md"
+    ]
+  },
+  "default_exts": [
+    ".md",
+    ".canvas"
+  ],
+  "cases": [
+    {
+      "name": "basename.from-root",
+      "files": "book",
+      "from": "Comece aqui.md",
+      "target": "Texto e citações",
+      "expect": "Formatação/Texto e citações.md"
+    },
+    {
+      "name": "basename.canvas-with-ext",
+      "files": "book",
+      "from": "Comece aqui.md",
+      "target": "Mapa.canvas",
+      "expect": "Projetos/Mapa.canvas"
+    },
+    {
+      "name": "basename.canvas-no-ext",
+      "files": "book",
+      "from": "Comece aqui.md",
+      "target": "Mapa",
+      "expect": "Projetos/Mapa.canvas"
+    },
+    {
+      "name": "fragment-and-alias-ignored",
+      "files": "book",
+      "from": "Comece aqui.md",
+      "target": "Blocos reutilizáveis#^regra-de-ouro|veja",
+      "expect": "Componentes/Blocos reutilizáveis.md"
+    },
+    {
+      "name": "percent.decoded",
+      "files": "book",
+      "from": "Comece aqui.md",
+      "target": "Texto%20e%20cita%C3%A7%C3%B5es.md",
+      "expect": "Formatação/Texto e citações.md"
+    },
+    {
+      "name": "percent.decoded-folder",
+      "files": "book",
+      "from": "Comece aqui.md",
+      "target": "Formata%C3%A7%C3%A3o/Texto%20e%20cita%C3%A7%C3%B5es.md",
+      "expect": "Formatação/Texto e citações.md"
+    },
+    {
+      "name": "percent.literal-file",
+      "files": "tree",
+      "from": "",
+      "target": "50%25 off",
+      "expect": "50%25 off.md"
+    },
+    {
+      "name": "nfc.text-matches-nfd-file",
+      "files": "tree",
+      "from": "",
+      "target": "Ação",
+      "expect": "Só NFD/Ação.md"
+    },
+    {
+      "name": "relative.first",
+      "files": "tree",
+      "from": "a/outra.md",
+      "target": "nota",
+      "expect": "a/nota.md"
+    },
+    {
+      "name": "root.second",
+      "files": "tree",
+      "from": "c/outra.md",
+      "target": "nota",
+      "expect": "nota.md"
+    },
+    {
+      "name": "relative.subfolder",
+      "files": "tree",
+      "from": "b/y.md",
+      "target": "sub/x",
+      "expect": "b/sub/x.md"
+    },
+    {
+      "name": "suffix.subfolder",
+      "files": "tree",
+      "from": "c/y.md",
+      "target": "sub/x",
+      "expect": "b/sub/x.md"
+    },
+    {
+      "name": "root.beats-suffix",
+      "files": "tree",
+      "from": "c/y.md",
+      "target": "x",
+      "expect": "x.md"
+    },
+    {
+      "name": "rooted.slash",
+      "files": "tree",
+      "from": "c/y.md",
+      "target": "/b/nota.md",
+      "expect": "b/nota.md"
+    },
+    {
+      "name": "rooted.never-searched",
+      "files": "tree",
+      "from": "c/y.md",
+      "target": "/sub/x.md",
+      "expect": null
+    },
+    {
+      "name": "explicit.parent",
+      "files": "tree",
+      "from": "b/sub/x.md",
+      "target": "../nota.md",
+      "expect": "b/nota.md"
+    },
+    {
+      "name": "explicit.dot-never-searched",
+      "files": "tree",
+      "from": "b/sub/x.md",
+      "target": "./nota.md",
+      "expect": null
+    },
+    {
+      "name": "case.exact-first",
+      "files": "tree",
+      "from": "",
+      "target": "Plano",
+      "expect": "docs/Plano.md"
+    },
+    {
+      "name": "case.exact-lower",
+      "files": "tree",
+      "from": "",
+      "target": "plano",
+      "expect": "arquivo/plano.md"
+    },
+    {
+      "name": "case.insensitive-fallback",
+      "files": "solo",
+      "from": "",
+      "target": "PLANO",
+      "expect": "docs/Plano.md"
+    },
+    {
+      "name": "case.insensitive-ambiguous",
+      "files": "tree",
+      "from": "",
+      "target": "PLANO",
+      "expect": "arquivo/plano.md"
+    },
+    {
+      "name": "ambiguous.nearest-folder",
+      "files": "tree",
+      "from": "z/deep/q/r.md",
+      "target": "dup",
+      "expect": "z/deep/dup.md"
+    },
+    {
+      "name": "ambiguous.fewest-segments-then-path",
+      "files": "tree",
+      "from": "v/r.md",
+      "target": "dup",
+      "expect": "w/dup.md"
+    },
+    {
+      "name": "external.url",
+      "files": "book",
+      "from": "",
+      "target": "https://x.org/a.md",
+      "expect": null
+    },
+    {
+      "name": "external.protocol-relative",
+      "files": "book",
+      "from": "",
+      "target": "//evil/x",
+      "expect": null
+    },
+    {
+      "name": "empty",
+      "files": "book",
+      "from": "",
+      "target": "",
+      "expect": null
+    },
+    {
+      "name": "missing",
+      "files": "book",
+      "from": "Comece aqui.md",
+      "target": "Nada aqui",
+      "expect": null
+    },
+    {
+      "name": "attachment.basename",
+      "files": "files",
+      "from": "Comece aqui.md",
+      "target": "foto.png",
+      "expect": "attachments/foto.png",
+      "exts": []
+    },
+    {
+      "name": "attachment.relative-encoded",
+      "files": "files",
+      "from": "Formatação/a.md",
+      "target": "img/Gr%C3%A1fico%201.png",
+      "expect": "Formatação/img/Gráfico 1.png",
+      "exts": []
+    },
+    {
+      "name": "attachment.no-implicit-ext",
+      "files": "files",
+      "from": "",
+      "target": "foto",
+      "expect": null,
+      "exts": []
+    }
+  ]
+}

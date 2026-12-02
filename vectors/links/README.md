@@ -1,0 +1,34 @@
+# Link resolution vectors (`links/cases.json`)
+
+How a link target written in a file resolves to a file of the same book, for every client and every
+surface: `[[wikilinks]]` (reader, Live, previews, hover card, Kanban cards, canvas text nodes),
+`![[transclusions]]`, markdown links `[x](dest)`, and attachments (`![[x.png]]`, `![alt](x.png)`).
+Obsidian's "shortest path" links: a link names a file by the shortest path that is unique in the book.
+
+Each case: `files` names one of the `books` lists (book-relative paths), `from` is the path of the
+linking file, `target` the text as written, `exts` the extensions tried when the target's last
+segment has none (default `default_exts`; attachments use `[]`), `expect` the resolved path or null.
+
+## Algorithm
+
+1. **Clean:** trim, drop `<…>`, cut at the first `|` (alias), then at the first `#` (heading/block
+   fragment). Cut before decoding, so an encoded `%23` stays part of the name.
+2. **Decode:** when the target holds a valid `%XX` escape, try the percent-decoded target first, then
+   the target as written (a file really named `50%25 off.md`). Refuse targets with a scheme
+   (`[a-z][a-z0-9+.-]*:`), a leading `//`, or control characters.
+3. **Names:** with an extension on the last segment (`[A-Za-z0-9]{1,8}`), try the name as written,
+   then name + each ext; without one, name + each ext in order (`nota` → `nota.md`, `nota.canvas`).
+4. **Compare** on NFC (macOS file systems hand out NFD names) after joining segments (`.` dropped,
+   `..` pops, clamped at the root, `\` is `/`).
+5. **Stages**, each first case-sensitive then case-insensitive (both passes of stages 1–2 before 3):
+   1. relative to the linking file's folder;
+   2. from the book root (`/x` is rooted: only this stage);
+   3. path suffix anywhere: a file whose path equals the name or ends with `/` + name. One match wins.
+      Several: prefer the name tried first (ext order), then the most leading folders shared with the
+      linking file, then the fewest segments, then the first path in code-point order.
+   Targets that start with `./` or `../`, or contain a `..` segment, are explicitly relative: stage 1
+   only.
+6. **Fallback (notes only, not in these vectors):** a note whose title equals the target
+   (case-insensitive) — kept for older links.
+
+The web implementation is `web-client/src/lib/link-resolve.ts`.
