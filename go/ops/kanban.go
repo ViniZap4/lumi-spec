@@ -78,16 +78,18 @@ func splitLinesK(text string) []kline {
 }
 
 var (
-	reFMOpen    = regexp.MustCompile(`^---[ \t]*$`)
-	reFMClose   = regexp.MustCompile(`^(?:---|\.\.\.)[ \t]*$`)
-	reLane      = regexp.MustCompile(`^##(?:[ \t]+(.*?))?[ \t]*$`)
-	reSettings  = regexp.MustCompile(`^%%[ \t]*kanban:settings`)
-	reArchive   = regexp.MustCompile(`^\*\*\*[ \t]*$`)
-	reComplete  = regexp.MustCompile(`^\*\*Complete\*\*[ \t]*$`)
-	reBlank     = regexp.MustCompile(`^[ \t]*$`)
-	reIndented  = regexp.MustCompile(`^[ \t]+\S`)
-	reFormat    = regexp.MustCompile(`(?m)^kanban-plugin:[ \t]*['"]?(board|basic)['"]?[ \t]*\r?$`)
-	reSettingsE = regexp.MustCompile(`%%[ \t]*$`)
+	reFMOpen   = regexp.MustCompile(`^---[ \t]*$`)
+	reFMClose  = regexp.MustCompile(`^(?:---|\.\.\.)[ \t]*$`)
+	reLane     = regexp.MustCompile(`^##(?:[ \t]+(.*?))?[ \t]*$`)
+	reSettings = regexp.MustCompile(`^%%[ \t]*kanban:settings`)
+	// reIndentedText: an indented non-blank line (an orphan continuation).
+	reIndentedText = regexp.MustCompile(`^[ \t]+\S`)
+	reArchive      = regexp.MustCompile(`^\*\*\*[ \t]*$`)
+	reComplete     = regexp.MustCompile(`^\*\*Complete\*\*[ \t]*$`)
+	reBlank        = regexp.MustCompile(`^[ \t]*$`)
+	reIndented     = regexp.MustCompile(`^[ \t]+\S`)
+	reFormat       = regexp.MustCompile(`(?m)^kanban-plugin:[ \t]*['"]?(board|basic)['"]?[ \t]*\r?$`)
+	reSettingsE    = regexp.MustCompile(`%%[ \t]*$`)
 )
 
 // itemMatch is ITEM = /^([-*+])[ \t]+(?:\[(.)\](?=[ \t]|$)[ \t]?)?/.
@@ -207,7 +209,8 @@ func ParseKanban(text string) *Board {
 			}
 		}
 		b.Settings = [2]int{lines[j].start, lines[k].end}
-		if b.Format == "" {
+		// A settings opener on the last line has no inner lines (k == j).
+		if b.Format == "" && k > j {
 			inner := text[lines[j].end:lines[k].start]
 			if o, c := strings.IndexByte(inner, '{'), strings.LastIndexByte(inner, '}'); o >= 0 && c > o {
 				var v map[string]any
@@ -414,6 +417,21 @@ func cardInsertion(b *Board, lane *Lane, index int, skip *Card) insertion {
 		if reComplete.MatchString(t[s:ce]) {
 			at = nx
 		}
+	}
+	// Indented lines with no card above them (and blank lines before
+	// more of them) would become the new card's continuation lines,
+	// changing its text. Land after them (web kanban-edits.ts, found by
+	// its fast-check property tests).
+	for p := at; p < lane.End; {
+		s, ce, nx := lineAt(t, p)
+		l := t[s:ce]
+		if reIndentedText.MatchString(l) {
+			at = nx
+			blank = true
+		} else if !reBlank.MatchString(l) {
+			break
+		}
+		p = nx
 	}
 	eofNoBreak := at == len(t) && len(t) > 0 && !strings.HasSuffix(t, "\n")
 	before := ""

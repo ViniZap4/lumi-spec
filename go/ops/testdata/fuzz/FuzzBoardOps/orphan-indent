@@ -1,0 +1,6 @@
+go test fuzz v1
+string("## A\n\n  órfã\n\n## B\n\n- [ ] x\n")
+byte('\x03')
+byte('\x00')
+byte('\x00')
+string("y")
