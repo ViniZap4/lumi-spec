@@ -48,3 +48,12 @@ V10 is already the 3-way vector in §9. It is V18 here, with the alias recorded 
 [`textdiff.cases.json`](textdiff.cases.json) pins the §3.2 prefix/suffix diff (UTF-16, never splitting
 a surrogate pair). `go/vectors.PrefixSuffix` and `run.mjs` are reference implementations and must
 agree with every client's version (web `text-diff.ts`, Apple `RangedEdits`, server `ApplyTextDiff`).
+
+## Client IDs (§15)
+
+[`clientid.cases.json`](clientid.cases.json) pins the 32-bit client-ID rule. yrs 0.18 (yswift 0.2.1,
+the Apple client) reads client IDs as u32 varints with a wrapping shift, so an ID >= 2^32 (the
+yrs >= 0.19 default) is aliased, and the client re-sends the whole text under the alias: the note
+duplicates (incident 2026-12-02). `alias32` lists the alias function's values (from the incident);
+`wire` holds a SyncStep2 recorded from ywasm 0.18.2 that a server must refuse. Server:
+`internal/crdt/clientid_test.go`; Apple: `LumiCRDTClientIDTests`.

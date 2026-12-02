@@ -1,0 +1,32 @@
+{
+  "$schema": "./clientid.schema.json",
+  "spec": "docs/CRDT-CLIENT-PROTOCOL.md §15",
+  "notes": "Client IDs must fit in 32 bits. yrs 0.18 (yswift 0.2.1, the Apple client) decodes a client ID as a u32 lib0 varint with a wrapping shift (num |= (b & 0x7f) << (7*i mod 32)), so an ID >= 2^32 is aliased to alias32(id). A client holding the aliased copy answers the server's SyncStep1 with the whole text under the aliased IDs and the note duplicates (incident 2026-12-02, book Exemplos). The alias pairs are the ones found in the duplicated notes. The wire fixture was produced by yjs 13.6 (server stand-in, 53-bit clientID like yrs >= 0.19) and ywasm 0.18.2 (same decoder as yswift 0.2.1).",
+  "alias32": [
+    { "id": 0, "alias": 0 },
+    { "id": 4294967295, "alias": 4294967295 },
+    { "id": 851754565545425, "alias": 2421403641 },
+    { "id": 5514230460317859, "alias": 3554645931 },
+    { "id": 8981624602592586, "alias": 1879043578 },
+    { "id": 8010754598450509, "alias": 641562109 },
+    { "id": 7519011326313778, "alias": 1060829106 },
+    { "id": 3595377014619851, "alias": 4056875003 }
+  ],
+  "wire": [
+    {
+      "id": "alias-resend",
+      "title": "yrs 0.18 replica answers the server's SyncStep1 with the whole text under the aliased client",
+      "server_client_id": 8981624602592586,
+      "server_state": "0101ca8ac6ffd697fa0f00040107636f6e74656e740e2320436f6d65636520617175690a00",
+      "server_state_vector": "01ca8ac6ffd697fa0f0e",
+      "client_step2": "0101fadbffff0600040107636f6e74656e740e2320436f6d65636520617175690a00",
+      "text_if_applied": "# Comece aqui\n# Comece aqui\n",
+      "expect": "refuse"
+    }
+  ],
+  "rules": [
+    "Servers author items only under client IDs in 1..2^32-1.",
+    "A server refuses a peer update that authors items under, or references, alias32(k) for a client k >= 2^32 of the document, unless alias32(k) is already a client of the document (WS: close 4403 client_id_alias; REST: 422 client_id_alias).",
+    "A client whose CRDT cannot decode IDs >= 2^32 never sends document state for a note whose server state vector holds one."
+  ]
+}
