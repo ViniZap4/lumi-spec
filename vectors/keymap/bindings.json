@@ -4347,10 +4347,6 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "Q7",
-      "changes_for": [
-        "apple"
       ]
     },
     {
@@ -4367,10 +4363,6 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
-      ],
-      "change": "Q7",
-      "changes_for": [
         "apple"
       ]
     }

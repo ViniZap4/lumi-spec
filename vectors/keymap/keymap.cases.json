@@ -6213,10 +6213,6 @@
         "web",
         "apple"
       ],
-      "change": "Q7",
-      "changes_for": [
-        "apple"
-      ],
       "note": "Copy [[note#Heading]] for the heading on or above the caret (SPEC-PARTE2 §14)."
     },
     {
@@ -6232,10 +6228,6 @@
       },
       "clients": [
         "web",
-        "apple"
-      ],
-      "change": "Q7",
-      "changes_for": [
         "apple"
       ],
       "note": "Copy [[note#^id]] for the caret's block; adds the ^id as one ranged edit when missing (SPEC-PARTE2 §14)."
