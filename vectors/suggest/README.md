@@ -40,9 +40,10 @@ claims the caret. They run in this order, and the first that returns items wins:
 
 ## Snippets
 
-1. **Trigger:** `line_before` matches `(^|\s)/([\p{L}][\p{L}\p{M}\p{N}]*)$` (the query is ≥ 1 letter, then letters
-   or digits), and `line_after` does not start with a letter, mark or digit. `from` is the `/`, `to` the caret.
-   This is never inside a word or a path (`a/b`, `http://`).
+1. **Trigger:** `line_before` matches `(^|\s)/([\p{L}][\p{L}\p{M}\p{N}]*)?$` (a bare `/` opens the whole menu;
+   a query is a letter, then letters or digits), and `line_after` does not start with a letter, mark or digit.
+   `from` is the `/`, `to` the caret. This is never inside a word or a path (`a/b`, `e/`, `//`, `http://`). With an
+   empty query every item matches at tier 0, so the menu is the table order (line-start items only at line start).
 2. **Line start:** the text before the `/` matches this pattern (indentation, quote markers, a list marker and a
    task box are all optional):
 

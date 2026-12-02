@@ -731,10 +731,143 @@
       "expect": null
     },
     {
-      "name": "snippet.not.bare-slash",
+      "name": "snippet.bare-slash.line-start",
       "line_before": "/",
       "line_after": "",
       "at_line_start": true,
+      "expect": {
+        "from": 0,
+        "to": 1,
+        "kind": "snippet",
+        "soft": false,
+        "items": [
+          "table",
+          "callout",
+          "code",
+          "task",
+          "heading1",
+          "heading2",
+          "heading3",
+          "quote",
+          "divider",
+          "link",
+          "wikilink",
+          "image",
+          "date",
+          "time",
+          "now",
+          "math",
+          "mermaid",
+          "footnote"
+        ]
+      }
+    },
+    {
+      "name": "snippet.bare-slash.list-item",
+      "line_before": "- /",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 2,
+        "to": 3,
+        "kind": "snippet",
+        "soft": false,
+        "items": [
+          "table",
+          "callout",
+          "code",
+          "task",
+          "heading1",
+          "heading2",
+          "heading3",
+          "quote",
+          "divider",
+          "link",
+          "wikilink",
+          "image",
+          "date",
+          "time",
+          "now",
+          "math",
+          "mermaid",
+          "footnote"
+        ],
+        "accept": {
+          "item": "task",
+          "insert": "[ ] ",
+          "caret": 4
+        }
+      }
+    },
+    {
+      "name": "snippet.bare-slash.task-box",
+      "line_before": "> - [ ] /",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 8,
+        "to": 9,
+        "kind": "snippet",
+        "soft": false,
+        "items": [
+          "table",
+          "callout",
+          "code",
+          "heading1",
+          "heading2",
+          "heading3",
+          "quote",
+          "divider",
+          "link",
+          "wikilink",
+          "image",
+          "date",
+          "time",
+          "now",
+          "math",
+          "mermaid",
+          "footnote"
+        ]
+      }
+    },
+    {
+      "name": "snippet.bare-slash.after-space",
+      "line_before": "veja /",
+      "line_after": "",
+      "at_line_start": false,
+      "expect": {
+        "from": 5,
+        "to": 6,
+        "kind": "snippet",
+        "soft": false,
+        "items": [
+          "link",
+          "wikilink",
+          "image",
+          "date",
+          "time",
+          "now",
+          "footnote"
+        ]
+      }
+    },
+    {
+      "name": "snippet.not.bare-slash-in-word",
+      "line_before": "e/",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "snippet.not.bare-slash-before-word",
+      "line_before": "/",
+      "line_after": "tabela",
+      "at_line_start": true,
+      "expect": null
+    },
+    {
+      "name": "snippet.not.double-slash",
+      "line_before": "//",
+      "line_after": "",
       "expect": null
     },
     {
