@@ -1,0 +1,594 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.2",
+  "suite": "refs",
+  "title": "Block ids and heading / block references (LFM 1.2 §3.16)",
+  "cases": [
+    {
+      "id": "bid-para",
+      "desc": "a paragraph ending with \" ^id\": the marker is hidden, the paragraph carries the id",
+      "md": "Um parágrafo ^p1",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "Um parágrafo"
+              }
+            ],
+            "id": "p1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-task",
+      "desc": "a list item ending with ^id: the item carries it (with its children)",
+      "md": "- [ ] tarefa ^rev-contrato",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "tarefa"
+                      }
+                    ]
+                  }
+                ],
+                "checked": false,
+                "id": "rev-contrato"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-item-children",
+      "desc": "the id of an item whose first paragraph ends with ^id",
+      "md": "- a ^x\n  - b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "list",
+                    "ordered": false,
+                    "tight": true,
+                    "items": [
+                      {
+                        "t": "item",
+                        "c": [
+                          {
+                            "t": "para",
+                            "c": [
+                              {
+                                "t": "text",
+                                "v": "b"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "id": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-list-line",
+      "desc": "a marker alone after a list names the list; the marker paragraph disappears",
+      "md": "- a\n\n^lista",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "id": "lista"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-softbreak",
+      "desc": "a marker on its own line right under the paragraph text ends that paragraph",
+      "md": "texto\n^p",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "texto"
+              }
+            ],
+            "id": "p"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-quote",
+      "desc": "a marker at the end of a plain quote names the quote",
+      "md": "> citação ^q",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "id": "q",
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "citação"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-callout",
+      "desc": "a marker at the end of a callout names the callout",
+      "md": "> [!tip] Dica\n> Comece pequeno. ^d",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "kind": "tip",
+            "fold": "none",
+            "id": "d",
+            "title": [
+              {
+                "t": "text",
+                "v": "Dica"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Comece pequeno."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-table",
+      "desc": "a marker alone after a table names the table",
+      "md": "| a |\n| - |\n| 1 |\n\n^t",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "id": "t",
+            "align": [
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-code",
+      "desc": "a marker alone after a fenced code block names the code block",
+      "md": "```\nx\n```\n\n^c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "id": "c",
+            "lang": "",
+            "text": "x"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-code-inside",
+      "desc": "a marker inside fenced code is code",
+      "md": "```\nx ^c\n```",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "code",
+            "lang": "",
+            "text": "x ^c"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-mid-line",
+      "desc": "a marker that is not the last token stays text",
+      "md": "a ^x b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a ^x b"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-no-space",
+      "desc": "a marker needs whitespace before it",
+      "md": "a^x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a^x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-bad-chars",
+      "desc": "ids are [A-Za-z0-9-] only",
+      "md": "a ^x_y",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a ^x_y"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-after-codespan",
+      "desc": "only a trailing text token can be a marker",
+      "md": "`a ^x`",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "a ^x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-heading",
+      "desc": "headings take no block id (they are linked by text)",
+      "md": "## H ^h",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 2,
+            "c": [
+              {
+                "t": "text",
+                "v": "H ^h"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-standalone-first",
+      "desc": "a marker alone with no block before it stays text",
+      "md": "^solo",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "^solo"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-after-heading",
+      "desc": "a marker alone after a heading stays text (headings take no id)",
+      "md": "# H\n\n^h",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "heading",
+            "level": 1,
+            "c": [
+              {
+                "t": "text",
+                "v": "H"
+              }
+            ]
+          },
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "^h"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-wiki-nested",
+      "desc": "nested heading path: the heading keeps everything after the first #",
+      "md": "[[Plano#Riscos#Mitigação]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "target": "Plano",
+                "heading": "Riscos#Mitigação"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-wiki-block",
+      "desc": "a block link: the heading field holds ^id",
+      "md": "[[Plano#^risco-1|o risco]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "wikilink",
+                "target": "Plano",
+                "heading": "^risco-1",
+                "alias": "o risco"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-wiki-same-note",
+      "desc": "an empty target with a heading is the current note",
+      "md": "veja [[#Riscos]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "veja "
+              },
+              {
+                "t": "wikilink",
+                "target": "",
+                "heading": "Riscos"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-embed-nested",
+      "desc": "nested heading path in a note embed",
+      "md": "![[Plano#Riscos#Mitigação]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "note",
+            "target": "Plano",
+            "heading": "Riscos#Mitigação"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-embed-block",
+      "desc": "a block transclusion",
+      "md": "![[Plano#^risco-1]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "note",
+            "target": "Plano",
+            "heading": "^risco-1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-embed-same-note",
+      "desc": "a same-note section transclusion",
+      "md": "![[#Riscos|400]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "note",
+            "target": "",
+            "heading": "Riscos",
+            "width": {
+              "value": 400,
+              "unit": "px"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "ref-embed-empty",
+      "desc": "an empty target without a heading is still text",
+      "md": "![[#]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "![[#]]"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

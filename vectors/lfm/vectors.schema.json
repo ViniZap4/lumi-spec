@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lumi.local/spec/lfm/1.0/vectors.schema.json",
-  "title": "LFM 1.1 conformance vector file",
+  "title": "LFM 1.2 conformance vector file",
   "type": "object",
   "required": [
     "lfm",
@@ -17,7 +17,8 @@
     "lfm": {
       "enum": [
         "1.0",
-        "1.1"
+        "1.1",
+        "1.2"
       ]
     },
     "suite": {

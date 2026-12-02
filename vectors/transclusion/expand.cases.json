@@ -1,0 +1,367 @@
+{
+  "$schema": "./expand.schema.json",
+  "source": "docs/SPEC-LFM.md §3.16 (LFM 1.2): depth 3, cycle, 20 per rendered note. Notes are fixtures/book/<path>; titles come from `book` (the frontmatter `title`).",
+  "book": [
+    {
+      "path": "plano.md",
+      "title": "Plano de Projeto"
+    },
+    {
+      "path": "notas/reuniao.md"
+    },
+    {
+      "path": "ciclo-a.md"
+    },
+    {
+      "path": "ciclo-b.md"
+    },
+    {
+      "path": "profundo-1.md"
+    },
+    {
+      "path": "profundo-2.md"
+    },
+    {
+      "path": "profundo-3.md"
+    },
+    {
+      "path": "profundo-4.md"
+    },
+    {
+      "path": "profundo-5.md"
+    },
+    {
+      "path": "self.md"
+    },
+    {
+      "path": "muitos.md"
+    },
+    {
+      "path": "hub.md"
+    }
+  ],
+  "cases": [
+    {
+      "id": "exp-hub",
+      "desc": "ok, missing heading, missing note, media / inline / fenced embeds skipped, by title with alias, by path, a cycle at depth 3, the depth limit at 4, a folded heading by file name",
+      "host": "hub.md",
+      "expect": [
+        {
+          "depth": 1,
+          "embed": "![[plano#Riscos#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Inexistente]]",
+          "status": "missing",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[nada]]",
+          "status": "missing"
+        },
+        {
+          "depth": 1,
+          "embed": "![[Plano de Projeto#^dica|a dica]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[notas/reuniao#^pauta]]",
+          "status": "ok",
+          "note": "notas/reuniao.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[ciclo-a]]",
+          "status": "ok",
+          "note": "ciclo-a.md"
+        },
+        {
+          "depth": 2,
+          "embed": "![[ciclo-b]]",
+          "status": "ok",
+          "note": "ciclo-b.md"
+        },
+        {
+          "depth": 3,
+          "embed": "![[ciclo-a]]",
+          "status": "cycle",
+          "note": "ciclo-a.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[profundo-1]]",
+          "status": "ok",
+          "note": "profundo-1.md"
+        },
+        {
+          "depth": 2,
+          "embed": "![[profundo-2]]",
+          "status": "ok",
+          "note": "profundo-2.md"
+        },
+        {
+          "depth": 3,
+          "embed": "![[profundo-3]]",
+          "status": "ok",
+          "note": "profundo-3.md"
+        },
+        {
+          "depth": 4,
+          "embed": "![[profundo-4]]",
+          "status": "depth",
+          "note": "profundo-4.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[reuniao#decisoes]]",
+          "status": "ok",
+          "note": "notas/reuniao.md"
+        }
+      ]
+    },
+    {
+      "id": "exp-cycle-host",
+      "desc": "embedding the host back is a cycle",
+      "host": "ciclo-a.md",
+      "expect": [
+        {
+          "depth": 1,
+          "embed": "![[ciclo-b]]",
+          "status": "ok",
+          "note": "ciclo-b.md"
+        },
+        {
+          "depth": 2,
+          "embed": "![[ciclo-a]]",
+          "status": "cycle",
+          "note": "ciclo-a.md"
+        }
+      ]
+    },
+    {
+      "id": "exp-same-note",
+      "desc": "![[#h]] names the containing note; (note, subpath) on the chain is a cycle",
+      "host": "self.md",
+      "expect": [
+        {
+          "depth": 1,
+          "embed": "![[#Dois]]",
+          "status": "ok",
+          "note": "self.md"
+        },
+        {
+          "depth": 2,
+          "embed": "![[#Um]]",
+          "status": "ok",
+          "note": "self.md"
+        },
+        {
+          "depth": 3,
+          "embed": "![[#Dois]]",
+          "status": "cycle",
+          "note": "self.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[#Um]]",
+          "status": "ok",
+          "note": "self.md"
+        },
+        {
+          "depth": 2,
+          "embed": "![[#Dois]]",
+          "status": "ok",
+          "note": "self.md"
+        },
+        {
+          "depth": 3,
+          "embed": "![[#Um]]",
+          "status": "cycle",
+          "note": "self.md"
+        }
+      ]
+    },
+    {
+      "id": "exp-limit",
+      "desc": "at most 20 embeds resolved per rendered note; the rest are chips",
+      "host": "muitos.md",
+      "expect": [
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "ok",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "limit",
+          "note": "plano.md"
+        },
+        {
+          "depth": 1,
+          "embed": "![[plano#Mitigação]]",
+          "status": "limit",
+          "note": "plano.md"
+        }
+      ]
+    },
+    {
+      "id": "exp-depth",
+      "desc": "depth 3 renders, depth 4 is a chip",
+      "host": "profundo-1.md",
+      "expect": [
+        {
+          "depth": 1,
+          "embed": "![[profundo-2]]",
+          "status": "ok",
+          "note": "profundo-2.md"
+        },
+        {
+          "depth": 2,
+          "embed": "![[profundo-3]]",
+          "status": "ok",
+          "note": "profundo-3.md"
+        },
+        {
+          "depth": 3,
+          "embed": "![[profundo-4]]",
+          "status": "ok",
+          "note": "profundo-4.md"
+        },
+        {
+          "depth": 4,
+          "embed": "![[profundo-5]]",
+          "status": "depth",
+          "note": "profundo-5.md"
+        }
+      ]
+    },
+    {
+      "id": "exp-none",
+      "desc": "a note without block embeds",
+      "host": "plano.md",
+      "expect": []
+    }
+  ]
+}

@@ -6197,6 +6197,48 @@
         "apple"
       ],
       "note": "Outside a table the table group is empty: the chord does nothing (no row is added)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_yh",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "y",
+        "h"
+      ],
+      "expect": {
+        "command": "link.copy.heading"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "Copy [[note#Heading]] for the heading on or above the caret (SPEC-PARTE2 §14)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_yb",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "y",
+        "b"
+      ],
+      "expect": {
+        "command": "link.copy.block"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "Copy [[note#^id]] for the caret's block; adds the ^id as one ranged edit when missing (SPEC-PARTE2 §14)."
     }
   ]
 }

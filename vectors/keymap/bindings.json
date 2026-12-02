@@ -476,6 +476,14 @@
     {
       "id": "table.format",
       "label": "formatar tabela"
+    },
+    {
+      "id": "link.copy.heading",
+      "label": "copiar link do título"
+    },
+    {
+      "id": "link.copy.block",
+      "label": "copiar link do bloco"
     }
   ],
   "bindings": [
@@ -4319,6 +4327,48 @@
       "state": {
         "table": true
       },
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "y",
+        "h"
+      ],
+      "command": "link.copy.heading",
+      "label": "copiar link do título",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "y",
+        "b"
+      ],
+      "command": "link.copy.block",
+      "label": "copiar link do bloco",
+      "group": "editor",
+      "clients": [
+        "web",
+        "apple"
+      ],
       "change": "Q7",
       "changes_for": [
         "apple"
