@@ -1,0 +1,1701 @@
+{
+  "source": "docs/SPEC-PARTE2.md §13 (suggestions v2: snippets, closers, words)",
+  "snippets": [
+    {
+      "keyword": "table",
+      "label": "Tabela",
+      "aliases": [
+        "tabela",
+        "grid"
+      ],
+      "body": "| Coluna 1 | Coluna 2 |\n| -------- | -------- |\n| $0         |          |",
+      "line_start": true
+    },
+    {
+      "keyword": "callout",
+      "label": "Callout",
+      "aliases": [
+        "destaque",
+        "admonition"
+      ],
+      "body": "> [!note] $0",
+      "line_start": true
+    },
+    {
+      "keyword": "code",
+      "label": "Bloco de código",
+      "aliases": [
+        "codigo",
+        "bloco",
+        "fence"
+      ],
+      "body": "```$0\n\n```",
+      "line_start": true
+    },
+    {
+      "keyword": "task",
+      "label": "Tarefa",
+      "aliases": [
+        "tarefa",
+        "todo",
+        "checkbox"
+      ],
+      "body": "- [ ] $0",
+      "line_start": true
+    },
+    {
+      "keyword": "heading1",
+      "label": "Título 1",
+      "aliases": [
+        "h1"
+      ],
+      "body": "# $0",
+      "line_start": true
+    },
+    {
+      "keyword": "heading2",
+      "label": "Título 2",
+      "aliases": [
+        "h2"
+      ],
+      "body": "## $0",
+      "line_start": true
+    },
+    {
+      "keyword": "heading3",
+      "label": "Título 3",
+      "aliases": [
+        "h3"
+      ],
+      "body": "### $0",
+      "line_start": true
+    },
+    {
+      "keyword": "quote",
+      "label": "Citação",
+      "aliases": [
+        "citacao",
+        "blockquote"
+      ],
+      "body": "> $0",
+      "line_start": true
+    },
+    {
+      "keyword": "divider",
+      "label": "Divisor",
+      "aliases": [
+        "hr",
+        "linha",
+        "separador"
+      ],
+      "body": "---\n$0",
+      "line_start": true
+    },
+    {
+      "keyword": "link",
+      "label": "Link",
+      "aliases": [],
+      "body": "[$0]()",
+      "line_start": false
+    },
+    {
+      "keyword": "wikilink",
+      "label": "Link para nota",
+      "aliases": [
+        "nota",
+        "wiki"
+      ],
+      "body": "[[$0",
+      "line_start": false
+    },
+    {
+      "keyword": "image",
+      "label": "Imagem / embed",
+      "aliases": [
+        "imagem",
+        "embed",
+        "midia"
+      ],
+      "body": "![[$0",
+      "line_start": false
+    },
+    {
+      "keyword": "date",
+      "label": "Data de hoje",
+      "aliases": [
+        "data",
+        "hoje",
+        "today"
+      ],
+      "body": "{{date}}",
+      "line_start": false
+    },
+    {
+      "keyword": "time",
+      "label": "Hora",
+      "aliases": [
+        "hora"
+      ],
+      "body": "{{time}}",
+      "line_start": false
+    },
+    {
+      "keyword": "now",
+      "label": "Data e hora",
+      "aliases": [
+        "agora",
+        "datetime"
+      ],
+      "body": "{{date}} {{time}}",
+      "line_start": false
+    },
+    {
+      "keyword": "math",
+      "label": "Bloco de matemática",
+      "aliases": [
+        "matematica",
+        "latex",
+        "formula"
+      ],
+      "body": "$$\n$0\n$$",
+      "line_start": true
+    },
+    {
+      "keyword": "mermaid",
+      "label": "Diagrama mermaid",
+      "aliases": [
+        "diagrama"
+      ],
+      "body": "```mermaid\n$0\n```",
+      "line_start": true
+    },
+    {
+      "keyword": "footnote",
+      "label": "Nota de rodapé",
+      "aliases": [
+        "rodape"
+      ],
+      "body": "[^$0]",
+      "line_start": false
+    }
+  ],
+  "words": {
+    "note": "O planejamento do projeto começa em março.\nPlanejamento detalhado ajuda o projeto.\nO Projeto tem planilha e planejamento.\nBrasil e Brasil, a análise e a analítica.\n```\nplanejadorcode dentro\n```\nVeja https://exemplo.com/planejamentourl e `planejamentocode`.\n[rótulo](planejamentodestino.md)\n",
+    "book": [
+      "Planilha de custos. Planilha mensal.\nplanejar com calma.\n",
+      "---\ntitle: Planos\nplanejamentofm: x\n---\nO projetista revisou a planilha. Planejar sempre.\n"
+    ]
+  },
+  "cases": [
+    {
+      "name": "snippet.line-start.table",
+      "line_before": "/tab",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 0,
+        "to": 4,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "table"
+        ],
+        "accept": {
+          "item": "table",
+          "insert": "| Coluna 1 | Coluna 2 |\n| -------- | -------- |\n|          |          |",
+          "caret": 50
+        }
+      }
+    },
+    {
+      "name": "snippet.line-start.ranking",
+      "line_before": "/ta",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 0,
+        "to": 3,
+        "kind": "snippet",
+        "soft": false,
+        "items": [
+          "table",
+          "task",
+          "callout",
+          "quote",
+          "wikilink",
+          "date",
+          "now",
+          "footnote",
+          "math"
+        ]
+      }
+    },
+    {
+      "name": "snippet.indented.callout",
+      "line_before": "  /callout",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 2,
+        "to": 10,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "callout"
+        ],
+        "accept": {
+          "item": "callout",
+          "insert": "> [!note] ",
+          "caret": 10
+        }
+      }
+    },
+    {
+      "name": "snippet.tab-indent.quote",
+      "line_before": "\t/quote",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 1,
+        "to": 7,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "quote"
+        ],
+        "accept": {
+          "item": "quote",
+          "insert": "> ",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "snippet.quote.code-continuation",
+      "line_before": "> /code",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 2,
+        "to": 7,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "code"
+        ],
+        "accept": {
+          "item": "code",
+          "insert": "```\n>\n> ```",
+          "caret": 3
+        }
+      }
+    },
+    {
+      "name": "snippet.nested-quote.code-continuation",
+      "line_before": "> > /code",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 4,
+        "to": 9,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "code"
+        ],
+        "accept": {
+          "item": "code",
+          "insert": "```\n> >\n> > ```",
+          "caret": 3
+        }
+      }
+    },
+    {
+      "name": "snippet.list.math-continuation",
+      "line_before": "- /math",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 2,
+        "to": 7,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "math"
+        ],
+        "accept": {
+          "item": "math",
+          "insert": "$$\n  \n  $$",
+          "caret": 5
+        }
+      }
+    },
+    {
+      "name": "snippet.quote-list.mermaid-continuation",
+      "line_before": "> - /mermaid",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 4,
+        "to": 12,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "mermaid"
+        ],
+        "accept": {
+          "item": "mermaid",
+          "insert": "```mermaid\n>   \n>   ```",
+          "caret": 15
+        }
+      }
+    },
+    {
+      "name": "snippet.tab-list.code-blank-line-trimmed",
+      "line_before": "\t- /code",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 3,
+        "to": 8,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "code"
+        ],
+        "accept": {
+          "item": "code",
+          "insert": "```\n\n\t  ```",
+          "caret": 3
+        }
+      }
+    },
+    {
+      "name": "snippet.ordered-list.table-continuation",
+      "line_before": "1. /table",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 3,
+        "to": 9,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "table"
+        ],
+        "accept": {
+          "item": "table",
+          "insert": "| Coluna 1 | Coluna 2 |\n   | -------- | -------- |\n   |          |          |",
+          "caret": 56
+        }
+      }
+    },
+    {
+      "name": "snippet.quote.divider-keeps-caret-line",
+      "line_before": "> /hr",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 2,
+        "to": 5,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "divider"
+        ],
+        "accept": {
+          "item": "divider",
+          "insert": "---\n> ",
+          "caret": 6
+        }
+      }
+    },
+    {
+      "name": "snippet.task.plain",
+      "line_before": "/task",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 0,
+        "to": 5,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "task"
+        ],
+        "accept": {
+          "item": "task",
+          "insert": "- [ ] ",
+          "caret": 6
+        }
+      }
+    },
+    {
+      "name": "snippet.task.after-bullet-adds-box-only",
+      "line_before": "- /task",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 2,
+        "to": 7,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "task"
+        ],
+        "accept": {
+          "item": "task",
+          "insert": "[ ] ",
+          "caret": 4
+        }
+      }
+    },
+    {
+      "name": "snippet.task.after-ordered-marker",
+      "line_before": "1. /tarefa",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 3,
+        "to": 10,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "task"
+        ],
+        "accept": {
+          "item": "task",
+          "insert": "[ ] ",
+          "caret": 4
+        }
+      }
+    },
+    {
+      "name": "snippet.task.not-after-box",
+      "line_before": "- [ ] /ta",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 6,
+        "to": 9,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "table"
+        ],
+        "items_exclude": [
+          "task"
+        ]
+      }
+    },
+    {
+      "name": "snippet.heading2.alias",
+      "line_before": "/h2",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 0,
+        "to": 3,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "heading2"
+        ],
+        "accept": {
+          "item": "heading2",
+          "insert": "## ",
+          "caret": 3
+        }
+      }
+    },
+    {
+      "name": "snippet.heading.label-folded",
+      "line_before": "/titulo",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 0,
+        "to": 7,
+        "kind": "snippet",
+        "soft": false,
+        "items": [
+          "heading1",
+          "heading2",
+          "heading3"
+        ]
+      }
+    },
+    {
+      "name": "snippet.accent-folded-query",
+      "line_before": "/citação",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": {
+        "from": 0,
+        "to": 8,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "quote"
+        ],
+        "accept": {
+          "item": "quote",
+          "insert": "> ",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.link",
+      "line_before": "veja /lin",
+      "line_after": "",
+      "at_line_start": false,
+      "expect": {
+        "from": 5,
+        "to": 9,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "link"
+        ],
+        "items_exclude": [
+          "divider"
+        ],
+        "accept": {
+          "item": "link",
+          "insert": "[]()",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.wikilink",
+      "line_before": "ver /wiki",
+      "line_after": "",
+      "at_line_start": false,
+      "expect": {
+        "from": 4,
+        "to": 9,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "wikilink"
+        ],
+        "accept": {
+          "item": "wikilink",
+          "insert": "[[",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.image",
+      "line_before": "ver /embed",
+      "line_after": "",
+      "at_line_start": false,
+      "expect": {
+        "from": 4,
+        "to": 10,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "image"
+        ],
+        "accept": {
+          "item": "image",
+          "insert": "![[",
+          "caret": 3
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.footnote",
+      "line_before": "texto /rodape",
+      "line_after": "",
+      "at_line_start": false,
+      "expect": {
+        "from": 6,
+        "to": 13,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "footnote"
+        ],
+        "accept": {
+          "item": "footnote",
+          "insert": "[^]",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.date",
+      "line_before": "hoje é /hoje",
+      "line_after": "",
+      "at_line_start": false,
+      "now": "2026-12-01T09:05",
+      "expect": {
+        "from": 7,
+        "to": 12,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "date"
+        ],
+        "accept": {
+          "item": "date",
+          "insert": "2026-12-01",
+          "caret": 10
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.time",
+      "line_before": "às /hora",
+      "line_after": "",
+      "at_line_start": false,
+      "now": "2026-12-01T09:05",
+      "expect": {
+        "from": 3,
+        "to": 8,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "time",
+          "now"
+        ],
+        "accept": {
+          "item": "time",
+          "insert": "09:05",
+          "caret": 5
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.now",
+      "line_before": "em /agora",
+      "line_after": "",
+      "at_line_start": false,
+      "now": "2026-12-01T09:05",
+      "expect": {
+        "from": 3,
+        "to": 9,
+        "kind": "snippet",
+        "soft": false,
+        "items_include": [
+          "now"
+        ],
+        "accept": {
+          "item": "now",
+          "insert": "2026-12-01 09:05",
+          "caret": 16
+        }
+      }
+    },
+    {
+      "name": "snippet.inline.line-start-only-hidden",
+      "line_before": "texto /cod",
+      "line_after": "",
+      "at_line_start": false,
+      "expect": null
+    },
+    {
+      "name": "snippet.inline.table-hidden",
+      "line_before": "uma /tab",
+      "line_after": "",
+      "at_line_start": false,
+      "expect": null
+    },
+    {
+      "name": "snippet.not.inside-word",
+      "line_before": "a/b",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "snippet.not.path",
+      "line_before": "abra docs/tabela",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "snippet.not.url",
+      "line_before": "http://tabela",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "snippet.not.url-after-space",
+      "line_before": "veja http://tab",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "snippet.not.bare-slash",
+      "line_before": "/",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": null
+    },
+    {
+      "name": "snippet.not.digit",
+      "line_before": "/1",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": null
+    },
+    {
+      "name": "snippet.not.caret-inside-query",
+      "line_before": "/tab",
+      "line_after": "ela",
+      "at_line_start": true,
+      "expect": null
+    },
+    {
+      "name": "snippet.not.in-code",
+      "line_before": "/tab",
+      "line_after": "",
+      "at_line_start": true,
+      "in_code": true,
+      "expect": null
+    },
+    {
+      "name": "snippet.not.no-match",
+      "line_before": "/zzz",
+      "line_after": "",
+      "at_line_start": true,
+      "expect": null
+    },
+    {
+      "name": "closer.bold",
+      "line_before": "isso é **impor",
+      "line_after": "",
+      "expect": {
+        "from": 14,
+        "to": 14,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "**"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "**",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.bold-underscore",
+      "line_before": "__forte",
+      "line_after": "",
+      "expect": {
+        "from": 7,
+        "to": 7,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "__"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "__",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.italic-star",
+      "line_before": "um *ital",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "*"
+        ],
+        "details": [
+          "itálico"
+        ],
+        "accept": {
+          "insert": "*",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.italic-underscore",
+      "line_before": "um _itálico",
+      "line_after": "",
+      "expect": {
+        "from": 11,
+        "to": 11,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "_"
+        ],
+        "details": [
+          "itálico"
+        ],
+        "accept": {
+          "insert": "_",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.underscore-after-closed-pair",
+      "line_before": "_a_ e _b",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "_"
+        ],
+        "details": [
+          "itálico"
+        ],
+        "accept": {
+          "insert": "_",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.mark",
+      "line_before": "==marca",
+      "line_after": "",
+      "expect": {
+        "from": 7,
+        "to": 7,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "=="
+        ],
+        "details": [
+          "marcado"
+        ],
+        "accept": {
+          "insert": "==",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.strike",
+      "line_before": "~~velho",
+      "line_after": "",
+      "expect": {
+        "from": 7,
+        "to": 7,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "~~"
+        ],
+        "details": [
+          "riscado"
+        ],
+        "accept": {
+          "insert": "~~",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.code",
+      "line_before": "use `npm",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "`"
+        ],
+        "details": [
+          "código"
+        ],
+        "accept": {
+          "insert": "`",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.code-double-run",
+      "line_before": "``a ` b",
+      "line_after": "",
+      "expect": {
+        "from": 7,
+        "to": 7,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "``"
+        ],
+        "details": [
+          "código"
+        ],
+        "accept": {
+          "insert": "``",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.code-ends-scan",
+      "line_before": "**a `b",
+      "line_after": "",
+      "expect": {
+        "from": 6,
+        "to": 6,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "`"
+        ],
+        "details": [
+          "código"
+        ],
+        "accept": {
+          "insert": "`",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.math",
+      "line_before": "$x^2",
+      "line_after": "",
+      "expect": {
+        "from": 4,
+        "to": 4,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "$"
+        ],
+        "details": [
+          "matemática"
+        ],
+        "accept": {
+          "insert": "$",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.math-after-closed",
+      "line_before": "$a$ e $b",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "$"
+        ],
+        "details": [
+          "matemática"
+        ],
+        "accept": {
+          "insert": "$",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.link-label",
+      "line_before": "veja [texto",
+      "line_after": "",
+      "expect": {
+        "from": 11,
+        "to": 11,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "]()"
+        ],
+        "details": [
+          "link"
+        ],
+        "accept": {
+          "insert": "]()",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.image-label",
+      "line_before": "![alt",
+      "line_after": "",
+      "expect": {
+        "from": 5,
+        "to": 5,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "]()"
+        ],
+        "details": [
+          "link"
+        ],
+        "accept": {
+          "insert": "]()",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.link-destination",
+      "line_before": "veja [texto](notas/a",
+      "line_after": "",
+      "expect": {
+        "from": 20,
+        "to": 20,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          ")"
+        ],
+        "details": [
+          "link"
+        ],
+        "accept": {
+          "insert": ")",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.destination-ignores-markers",
+      "line_before": "[a](x_*y",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          ")"
+        ],
+        "details": [
+          "link"
+        ],
+        "accept": {
+          "insert": ")",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.footnote",
+      "line_before": "texto[^1",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "]"
+        ],
+        "details": [
+          "nota de rodapé"
+        ],
+        "accept": {
+          "insert": "]",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.emphasis-in-label",
+      "line_before": "[**a",
+      "line_after": "",
+      "expect": {
+        "from": 4,
+        "to": 4,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "**"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "**",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.code-in-label",
+      "line_before": "[a `b",
+      "line_after": "",
+      "expect": {
+        "from": 5,
+        "to": 5,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "`"
+        ],
+        "details": [
+          "código"
+        ],
+        "accept": {
+          "insert": "`",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.nested-innermost",
+      "line_before": "**negrito *itál",
+      "line_after": "",
+      "expect": {
+        "from": 15,
+        "to": 15,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "*"
+        ],
+        "details": [
+          "itálico"
+        ],
+        "accept": {
+          "insert": "*",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.nested-inner-closed",
+      "line_before": "**a *b* c",
+      "line_after": "",
+      "expect": {
+        "from": 9,
+        "to": 9,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "**"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "**",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.triple-run-innermost",
+      "line_before": "***ambos",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "*"
+        ],
+        "details": [
+          "itálico"
+        ],
+        "accept": {
+          "insert": "*",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.code-span-skipped",
+      "line_before": "use `a*b` e *x",
+      "line_after": "",
+      "expect": {
+        "from": 14,
+        "to": 14,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "*"
+        ],
+        "details": [
+          "itálico"
+        ],
+        "accept": {
+          "insert": "*",
+          "caret": 1
+        }
+      }
+    },
+    {
+      "name": "closer.after-task-box",
+      "line_before": "- [ ] **feito",
+      "line_after": "",
+      "expect": {
+        "from": 13,
+        "to": 13,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "**"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "**",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.html-tag-skipped",
+      "line_before": "<span class=\"a_b\">**x",
+      "line_after": "",
+      "expect": {
+        "from": 21,
+        "to": 21,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "**"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "**",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.snippet-miss-falls-through",
+      "line_before": "**a /tab",
+      "line_after": "",
+      "expect": {
+        "from": 8,
+        "to": 8,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "**"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "**",
+          "caret": 2
+        }
+      }
+    },
+    {
+      "name": "closer.not.snake-case",
+      "line_before": "use snake_case",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.snake-case-partial",
+      "line_before": "snake_ca",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.no-text",
+      "line_before": "isso **",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.only-space",
+      "line_before": "isso ** ",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.list-star",
+      "line_before": "* item",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.single-equals",
+      "line_before": "a = b",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.spaced-equals",
+      "line_before": "a == b",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.single-tilde",
+      "line_before": "~aprox",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.closed",
+      "line_before": "**a** b",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.discarded-by-outer-close",
+      "line_before": "**a *b**",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.escaped",
+      "line_before": "\\*nao",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.closer-after-caret",
+      "line_before": "**bold",
+      "line_after": "** e",
+      "expect": null
+    },
+    {
+      "name": "closer.not.closer-char-after-caret",
+      "line_before": "**bold",
+      "line_after": "*",
+      "expect": null
+    },
+    {
+      "name": "closer.not.label-closer-after-caret",
+      "line_before": "[texto",
+      "line_after": "](x)",
+      "expect": null
+    },
+    {
+      "name": "closer.not.typing-closer-by-hand",
+      "line_before": "**bold*",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.typing-strike-closer",
+      "line_before": "~~velho~",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.empty-destination",
+      "line_before": "[texto](",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.wikilink",
+      "line_before": "[[nota",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.task-box-typing",
+      "line_before": "- [x",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.price",
+      "line_before": "custa $5",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.currency-space",
+      "line_before": "R$ 50",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.display-math",
+      "line_before": "$$x",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.url",
+      "line_before": "veja https://a.com/x_y*z",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.fence-line",
+      "line_before": "```js",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.tilde-fence-line",
+      "line_before": "~~~py",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "closer.not.in-code",
+      "line_before": "**x",
+      "line_after": "",
+      "in_code": true,
+      "expect": null
+    },
+    {
+      "name": "word.rank.note-then-book",
+      "line_before": "Meu pla",
+      "line_after": "",
+      "expect": {
+        "from": 4,
+        "to": 7,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "planejamento",
+          "planilha",
+          "planejar"
+        ],
+        "details": [
+          "3×",
+          "4×",
+          "2×"
+        ],
+        "accept": {
+          "insert": "planejamento",
+          "caret": 12
+        }
+      }
+    },
+    {
+      "name": "word.uppercase-first-kept",
+      "line_before": "Pla",
+      "line_after": "",
+      "expect": {
+        "from": 0,
+        "to": 3,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "planejamento",
+          "planilha",
+          "planejar"
+        ],
+        "accept": {
+          "insert": "Planejamento",
+          "caret": 12
+        }
+      }
+    },
+    {
+      "name": "word.longer-prefix",
+      "line_before": "o plane",
+      "line_after": "",
+      "expect": {
+        "from": 2,
+        "to": 7,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "planejamento",
+          "planejar"
+        ]
+      }
+    },
+    {
+      "name": "word.book-only-after-note",
+      "line_before": "proj",
+      "line_after": "",
+      "expect": {
+        "from": 0,
+        "to": 4,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "projeto",
+          "projetista"
+        ]
+      }
+    },
+    {
+      "name": "word.uppercase-prefix",
+      "line_before": "Proj",
+      "line_after": "",
+      "expect": {
+        "from": 0,
+        "to": 4,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "projeto",
+          "projetista"
+        ],
+        "accept": {
+          "item": "projeto",
+          "insert": "Projeto",
+          "caret": 7
+        }
+      }
+    },
+    {
+      "name": "word.min-length-prefix-plus-two",
+      "line_before": "projet",
+      "line_after": "",
+      "expect": {
+        "from": 0,
+        "to": 6,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "projetista"
+        ]
+      }
+    },
+    {
+      "name": "word.source-casing",
+      "line_before": "no bra",
+      "line_after": "",
+      "expect": {
+        "from": 3,
+        "to": 6,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "Brasil"
+        ],
+        "details": [
+          "2×"
+        ],
+        "accept": {
+          "insert": "Brasil",
+          "caret": 6
+        }
+      }
+    },
+    {
+      "name": "word.tie-shorter-first-accent-folded",
+      "line_before": "a ana",
+      "line_after": "",
+      "expect": {
+        "from": 2,
+        "to": 5,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "análise",
+          "analítica"
+        ],
+        "accept": {
+          "insert": "análise",
+          "caret": 7
+        }
+      }
+    },
+    {
+      "name": "word.accent-in-prefix",
+      "line_before": "a aná",
+      "line_after": "",
+      "expect": {
+        "from": 2,
+        "to": 5,
+        "kind": "word",
+        "soft": true,
+        "items": [
+          "análise",
+          "analítica"
+        ]
+      }
+    },
+    {
+      "name": "word.excluded-code-url-destination-frontmatter",
+      "line_before": "planejamento",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "word.not.short-prefix",
+      "line_before": "pl",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "word.not.caret-inside-word",
+      "line_before": "pla",
+      "line_after": "n",
+      "expect": null
+    },
+    {
+      "name": "word.not.tag",
+      "line_before": "#pla",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "word.not.after-slash",
+      "line_before": "/pla",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "word.not.url",
+      "line_before": "https://pla",
+      "line_after": "",
+      "expect": null
+    },
+    {
+      "name": "word.not.in-code",
+      "line_before": "pla",
+      "line_after": "",
+      "in_code": true,
+      "expect": null
+    },
+    {
+      "name": "word.closer-wins",
+      "line_before": "**pla",
+      "line_after": "",
+      "expect": {
+        "from": 5,
+        "to": 5,
+        "kind": "closer",
+        "soft": true,
+        "items": [
+          "**"
+        ],
+        "details": [
+          "negrito"
+        ],
+        "accept": {
+          "insert": "**",
+          "caret": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "family": "suggest",
+  "description": "Editor suggestions v2 (SPEC-PARTE2 §13): `/` snippets, inline closers and words already used, shared by the web and Apple editors.",
+  "rules": [
+    {
+      "glob": "cases.json",
+      "schema": "cases.schema.json"
+    }
+  ]
+}

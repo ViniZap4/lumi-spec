@@ -1,7 +1,7 @@
 # lumi-spec
 
 Shared, machine-readable contracts for every lumi client and the server: conformance vectors
-(CRDT protocol, book status, kanban, canvas, keymap, vim, LFM render tree), the `lumi-ops/1`
+(CRDT protocol, book status, kanban, canvas, keymap, vim, LFM render tree, editor suggestions), the `lumi-ops/1`
 registry, and the cgo-free Go planners shared by server and TUI.
 
 Consumed as a git submodule at `spec/` by `lumi-server`, `lumi-tui`, `lumi-web` and `lumi-apple`.
@@ -41,6 +41,7 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/syncglyph`](vectors/syncglyph) | the sync glyph per book status, pending edits, conflicts and events (DESIGN-LANGUAGE §8.5) | web, Apple, TUI |
 | [`vectors/motion`](vectors/motion) | the canonical spring table (DESIGN-LANGUAGE §6.1) | web, Apple, TUI |
 | [`vectors/tables`](vectors/tables) | canonical GFM table formatting, table operations, sort numbers and display widths (SPEC-LFM Table formatting) | web, Apple |
+| [`vectors/suggest`](vectors/suggest) | editor suggestions v2: `/` snippets, inline closers, words already used (SPEC-PARTE2 §13) | web, Apple |
 | [`vectors/lfm`](vectors/lfm) | LFM 1.1 render tree: markdown text to the pinned render tree, embed size/alignment included (SPEC-LFM) | web, Apple, TUI |
 | [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps, concurrency pairs (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
 
