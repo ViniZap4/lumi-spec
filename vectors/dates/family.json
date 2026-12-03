@@ -1,0 +1,10 @@
+{
+  "family": "dates",
+  "description": "Date tokens (Tasks emoji, Dataview, Kanban @{}/@@{}, obsidian-reminder), frontmatter dates, recurrence rules and next occurrences, daily-note paths and templates (docs/SPEC-DATES.md), shared by the server, TUI, web and Apple clients.",
+  "rules": [
+    {
+      "glob": "cases.json",
+      "schema": "cases.schema.json"
+    }
+  ]
+}

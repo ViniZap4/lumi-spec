@@ -318,7 +318,8 @@ func TestRegistryMatchesPlanners(t *testing.T) {
 			if !have[name] {
 				t.Errorf("registry op %s has no Go planner", name)
 			}
-			if (op["scope"] == "multi") != IsMulti(name) {
+			// vault-scope planners (agenda.read) run as multi-note planners over the book
+			if (op["scope"] == "multi" || op["scope"] == "vault") != IsMulti(name) {
 				t.Errorf("op %s: scope %v but IsMulti=%v", name, op["scope"], IsMulti(name))
 			}
 		case "server":

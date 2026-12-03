@@ -1,0 +1,961 @@
+{
+  "version": 1,
+  "tokens": [
+    {
+      "name": "tasks/due-emoji",
+      "line": "- [ ] Pagar aluguel 📅 2026-12-10",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 20,
+          "end": 33
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10"
+      }
+    },
+    {
+      "name": "tasks/all-emoji",
+      "line": "- [ ] Relatório 🔼 🛫 2026-12-01 ⏳ 2026-12-05 📅 2026-12-10 ➕ 2026-11-20",
+      "tokens": [
+        {
+          "field": "priority",
+          "form": "emoji",
+          "value": "p2",
+          "start": 16,
+          "end": 18
+        },
+        {
+          "field": "start",
+          "form": "emoji",
+          "value": "2026-12-01",
+          "start": 19,
+          "end": 32
+        },
+        {
+          "field": "scheduled",
+          "form": "emoji",
+          "value": "2026-12-05",
+          "start": 33,
+          "end": 45
+        },
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 46,
+          "end": 59
+        },
+        {
+          "field": "created",
+          "form": "emoji",
+          "value": "2026-11-20",
+          "start": 60,
+          "end": 72
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10",
+        "scheduled": "2026-12-05",
+        "start": "2026-12-01",
+        "created": "2026-11-20",
+        "priority": "p2"
+      }
+    },
+    {
+      "name": "tasks/done-cancelled",
+      "line": "- [x] Feito ✅ 2026-11-30 ❌ 2026-11-29",
+      "tokens": [
+        {
+          "field": "done",
+          "form": "emoji",
+          "value": "2026-11-30",
+          "start": 12,
+          "end": 24
+        },
+        {
+          "field": "cancelled",
+          "form": "emoji",
+          "value": "2026-11-29",
+          "start": 25,
+          "end": 37
+        }
+      ],
+      "dates": {
+        "done": "2026-11-30",
+        "cancelled": "2026-11-29"
+      }
+    },
+    {
+      "name": "tasks/due-variants",
+      "line": "- [ ] A 📆 2026-12-10 ⌛ 2026-12-09",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 21
+        },
+        {
+          "field": "scheduled",
+          "form": "emoji",
+          "value": "2026-12-09",
+          "start": 22,
+          "end": 34
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10",
+        "scheduled": "2026-12-09"
+      }
+    },
+    {
+      "name": "tasks/calendar-emoji-vs16",
+      "line": "- [ ] B 🗓️ 2026-12-10",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 22
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10"
+      }
+    },
+    {
+      "name": "tasks/no-space-after-emoji",
+      "line": "- [ ] C 📅2026-12-10",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 20
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10"
+      }
+    },
+    {
+      "name": "tasks/recurrence",
+      "line": "- [ ] Regar plantas 🔁 every week 📅 2026-12-07",
+      "tokens": [
+        {
+          "field": "recurrence",
+          "form": "emoji",
+          "value": "every week",
+          "start": 20,
+          "end": 33
+        },
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-07",
+          "start": 34,
+          "end": 47
+        }
+      ],
+      "dates": {
+        "due": "2026-12-07",
+        "recurrence": "every week"
+      }
+    },
+    {
+      "name": "tasks/recurrence-when-done-at-end",
+      "line": "- [ ] Cortar cabelo 📅 2026-12-07 🔁 every 4 weeks when done",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-07",
+          "start": 20,
+          "end": 33
+        },
+        {
+          "field": "recurrence",
+          "form": "emoji",
+          "value": "every 4 weeks when done",
+          "start": 34,
+          "end": 60
+        }
+      ],
+      "dates": {
+        "due": "2026-12-07",
+        "recurrence": "every 4 weeks when done"
+      }
+    },
+    {
+      "name": "tasks/recurrence-before-id",
+      "line": "- [ ] D 🔁 every monday, friday 📅 2026-12-07 ^t1abc",
+      "tokens": [
+        {
+          "field": "recurrence",
+          "form": "emoji",
+          "value": "every monday, friday",
+          "start": 8,
+          "end": 31
+        },
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-07",
+          "start": 32,
+          "end": 45
+        }
+      ],
+      "dates": {
+        "due": "2026-12-07",
+        "recurrence": "every monday, friday"
+      }
+    },
+    {
+      "name": "tasks/recurrence-invalid-ignored",
+      "line": "- [ ] E 🔁 every blue moon 📅 2026-12-07",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-07",
+          "start": 27,
+          "end": 40
+        }
+      ],
+      "dates": {
+        "due": "2026-12-07"
+      }
+    },
+    {
+      "name": "tasks/priorities",
+      "line": "- [ ] F ⏫ G ⏬",
+      "tokens": [
+        {
+          "field": "priority",
+          "form": "emoji",
+          "value": "p1",
+          "start": 8,
+          "end": 9
+        },
+        {
+          "field": "priority",
+          "form": "emoji",
+          "value": "p3",
+          "start": 12,
+          "end": 13
+        }
+      ],
+      "dates": {
+        "priority": "p1"
+      }
+    },
+    {
+      "name": "tasks/highest-priority",
+      "line": "- [ ] H 🔺",
+      "tokens": [
+        {
+          "field": "priority",
+          "form": "emoji",
+          "value": "p1",
+          "start": 8,
+          "end": 10
+        }
+      ],
+      "dates": {
+        "priority": "p1"
+      }
+    },
+    {
+      "name": "tasks/hash-priority",
+      "line": "- [ ] I #p2 📅 2026-12-10",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 12,
+          "end": 25
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10",
+        "priority": "p2"
+      }
+    },
+    {
+      "name": "dataview/brackets",
+      "line": "- [ ] J [due:: 2026-12-10] [scheduled:: 2026-12-08] [start:: 2026-12-01]",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "dataview",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 26
+        },
+        {
+          "field": "scheduled",
+          "form": "dataview",
+          "value": "2026-12-08",
+          "start": 27,
+          "end": 51
+        },
+        {
+          "field": "start",
+          "form": "dataview",
+          "value": "2026-12-01",
+          "start": 52,
+          "end": 72
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10",
+        "scheduled": "2026-12-08",
+        "start": "2026-12-01"
+      }
+    },
+    {
+      "name": "dataview/parens-and-remind",
+      "line": "- [ ] K (due:: 2026-12-10) [remind:: 2026-12-10 09:30]",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "dataview",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 26
+        },
+        {
+          "field": "remind",
+          "form": "dataview",
+          "value": "2026-12-10 09:30",
+          "start": 27,
+          "end": 54
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10",
+        "remind": "2026-12-10 09:30"
+      }
+    },
+    {
+      "name": "dataview/due-datetime-sets-time",
+      "line": "- [ ] L [due:: 2026-12-10T14:00]",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "dataview",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 32
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10",
+        "time": "14:00"
+      }
+    },
+    {
+      "name": "dataview/completion-is-done",
+      "line": "- [x] M [completion:: 2026-11-30]",
+      "tokens": [
+        {
+          "field": "done",
+          "form": "dataview",
+          "value": "2026-11-30",
+          "start": 8,
+          "end": 33
+        }
+      ],
+      "dates": {
+        "done": "2026-11-30"
+      }
+    },
+    {
+      "name": "dataview/eol",
+      "line": "- [ ] N due:: 2026-12-10",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "dataview-eol",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 24
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10"
+      }
+    },
+    {
+      "name": "dataview/eol-not-at-end-ignored",
+      "line": "- [ ] O due:: 2026-12-10 depois",
+      "tokens": [],
+      "dates": {}
+    },
+    {
+      "name": "kanban/due-and-time",
+      "line": "- [ ] Revisar PR @{2026-12-10} @@{14:00} #p1",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "kanban",
+          "value": "2026-12-10",
+          "start": 17,
+          "end": 30
+        },
+        {
+          "field": "time",
+          "form": "kanban",
+          "value": "14:00",
+          "start": 31,
+          "end": 40
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10",
+        "time": "14:00",
+        "priority": "p1"
+      }
+    },
+    {
+      "name": "kanban/single-digit-hour",
+      "line": "- [ ] P @@{9:05}",
+      "tokens": [
+        {
+          "field": "time",
+          "form": "kanban",
+          "value": "09:05",
+          "start": 8,
+          "end": 16
+        }
+      ],
+      "dates": {
+        "time": "09:05"
+      }
+    },
+    {
+      "name": "reminder/datetime",
+      "line": "- [ ] Ligar para Ana (@2026-12-10 09:00)",
+      "tokens": [
+        {
+          "field": "remind",
+          "form": "reminder",
+          "value": "2026-12-10 09:00",
+          "start": 21,
+          "end": 40
+        }
+      ],
+      "dates": {
+        "remind": "2026-12-10 09:00"
+      }
+    },
+    {
+      "name": "reminder/date-only",
+      "line": "- [ ] Q (@2026-12-10)",
+      "tokens": [
+        {
+          "field": "remind",
+          "form": "reminder",
+          "value": "2026-12-10",
+          "start": 8,
+          "end": 21
+        }
+      ],
+      "dates": {
+        "remind": "2026-12-10"
+      }
+    },
+    {
+      "name": "mixed/first-due-wins",
+      "line": "- [ ] R @{2026-12-11} 📅 2026-12-10",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "kanban",
+          "value": "2026-12-11",
+          "start": 8,
+          "end": 21
+        },
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 22,
+          "end": 35
+        }
+      ],
+      "dates": {
+        "due": "2026-12-11"
+      }
+    },
+    {
+      "name": "code/inline-code-ignored",
+      "line": "- [ ] Use `📅 2026-12-10` e `(@2026-12-10 09:00)` 📅 2026-12-12",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-12",
+          "start": 50,
+          "end": 63
+        }
+      ],
+      "dates": {
+        "due": "2026-12-12"
+      }
+    },
+    {
+      "name": "malformed/not-a-day",
+      "line": "- [ ] S 📅 2026-02-30 @{2026-13-01} (@2026-12-32 10:00)",
+      "tokens": [],
+      "dates": {}
+    },
+    {
+      "name": "malformed/short-date",
+      "line": "- [ ] T 📅 2026-2-3",
+      "tokens": [],
+      "dates": {}
+    },
+    {
+      "name": "malformed/bad-time",
+      "line": "- [ ] U @@{25:00} (@2026-12-10 24:00)",
+      "tokens": [],
+      "dates": {}
+    },
+    {
+      "name": "malformed/trailing-digits",
+      "line": "- [ ] V 📅 2026-12-101",
+      "tokens": [],
+      "dates": {}
+    },
+    {
+      "name": "boundary/needs-space",
+      "line": "- [ ] W x📅 2026-12-10 email@{2026-12-10}",
+      "tokens": [],
+      "dates": {}
+    },
+    {
+      "name": "non-bmp/emoji-title",
+      "line": "- [ ] 🚀 Deploy 👩‍💻 📅 2026-12-10",
+      "tokens": [
+        {
+          "field": "due",
+          "form": "emoji",
+          "value": "2026-12-10",
+          "start": 22,
+          "end": 35
+        }
+      ],
+      "dates": {
+        "due": "2026-12-10"
+      }
+    },
+    {
+      "name": "plain/no-tokens",
+      "line": "Só um parágrafo com 2026-12-10 solto.",
+      "tokens": [],
+      "dates": {}
+    }
+  ],
+  "frontmatter": [
+    {
+      "name": "frontmatter/dates",
+      "meta": {
+        "due": "2026-12-10",
+        "scheduled": "2026-12-08",
+        "start": "2026-12-01",
+        "end": "2026-12-15",
+        "date": "2026-12-02",
+        "remind": "2026-12-09T09:00",
+        "recurrence": "every month"
+      },
+      "dates": {
+        "due": "2026-12-10",
+        "scheduled": "2026-12-08",
+        "start": "2026-12-01",
+        "end": "2026-12-15",
+        "date": "2026-12-02",
+        "remind": "2026-12-09 09:00",
+        "recurrence": "every month"
+      }
+    },
+    {
+      "name": "frontmatter/datetime-floating",
+      "meta": {
+        "due": "2026-12-10T14:30:00-03:00"
+      },
+      "dates": {
+        "due": "2026-12-10",
+        "time": "14:30"
+      }
+    },
+    {
+      "name": "frontmatter/space-datetime",
+      "meta": {
+        "date": "2026-12-10 08:15"
+      },
+      "dates": {
+        "date": "2026-12-10",
+        "time": "08:15"
+      }
+    },
+    {
+      "name": "frontmatter/malformed-ignored",
+      "meta": {
+        "due": "amanhã",
+        "start": "2026-02-30",
+        "end": 42,
+        "recurrence": "sometimes"
+      },
+      "dates": {}
+    }
+  ],
+  "recurrence": [
+    {
+      "rule": "every day",
+      "ok": true,
+      "rrule": "FREQ=DAILY",
+      "next": [
+        [
+          "2026-12-31",
+          "2027-01-01"
+        ]
+      ]
+    },
+    {
+      "rule": "every week",
+      "ok": true,
+      "rrule": "FREQ=WEEKLY",
+      "next": [
+        [
+          "2026-12-07",
+          "2026-12-14"
+        ]
+      ]
+    },
+    {
+      "rule": "every month",
+      "ok": true,
+      "rrule": "FREQ=MONTHLY",
+      "next": [
+        [
+          "2026-01-31",
+          "2026-02-28"
+        ],
+        [
+          "2028-01-31",
+          "2028-02-29"
+        ],
+        [
+          "2026-12-15",
+          "2027-01-15"
+        ]
+      ]
+    },
+    {
+      "rule": "every year",
+      "ok": true,
+      "rrule": "FREQ=YEARLY",
+      "next": [
+        [
+          "2028-02-29",
+          "2029-02-28"
+        ]
+      ]
+    },
+    {
+      "rule": "every 3 days",
+      "ok": true,
+      "rrule": "FREQ=DAILY;INTERVAL=3",
+      "next": [
+        [
+          "2026-12-30",
+          "2027-01-02"
+        ]
+      ]
+    },
+    {
+      "rule": "every 2 weeks",
+      "ok": true,
+      "rrule": "FREQ=WEEKLY;INTERVAL=2",
+      "next": [
+        [
+          "2026-12-07",
+          "2026-12-21"
+        ]
+      ]
+    },
+    {
+      "rule": "every 6 months",
+      "ok": true,
+      "rrule": "FREQ=MONTHLY;INTERVAL=6",
+      "next": [
+        [
+          "2026-08-31",
+          "2027-02-28"
+        ]
+      ]
+    },
+    {
+      "rule": "every 1 day",
+      "ok": true,
+      "rrule": "FREQ=DAILY",
+      "next": [
+        [
+          "2026-12-07",
+          "2026-12-08"
+        ]
+      ]
+    },
+    {
+      "rule": "every weekday",
+      "ok": true,
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR",
+      "next": [
+        [
+          "2026-12-04",
+          "2026-12-07"
+        ],
+        [
+          "2026-12-07",
+          "2026-12-08"
+        ],
+        [
+          "2026-12-05",
+          "2026-12-07"
+        ]
+      ]
+    },
+    {
+      "rule": "every monday, friday",
+      "ok": true,
+      "rrule": "FREQ=WEEKLY;BYDAY=MO,FR",
+      "next": [
+        [
+          "2026-12-07",
+          "2026-12-11"
+        ],
+        [
+          "2026-12-11",
+          "2026-12-14"
+        ]
+      ]
+    },
+    {
+      "rule": "every Tuesday and Thursday",
+      "ok": true,
+      "rrule": "FREQ=WEEKLY;BYDAY=TU,TH",
+      "next": [
+        [
+          "2026-12-03",
+          "2026-12-08"
+        ]
+      ]
+    },
+    {
+      "rule": "every sunday",
+      "ok": true,
+      "rrule": "FREQ=WEEKLY;BYDAY=SU",
+      "next": [
+        [
+          "2026-12-06",
+          "2026-12-13"
+        ]
+      ]
+    },
+    {
+      "rule": "every week when done",
+      "ok": true,
+      "rrule": "",
+      "next": [
+        [
+          "2026-12-07",
+          "2026-12-14"
+        ]
+      ]
+    },
+    {
+      "rule": "Every  2  Weeks",
+      "ok": true,
+      "rrule": "FREQ=WEEKLY;INTERVAL=2",
+      "next": [
+        [
+          "2026-12-07",
+          "2026-12-21"
+        ]
+      ]
+    },
+    {
+      "rule": "every",
+      "ok": false
+    },
+    {
+      "rule": "every 0 days",
+      "ok": false
+    },
+    {
+      "rule": "every fortnight",
+      "ok": false
+    },
+    {
+      "rule": "every month on the 15th",
+      "ok": false
+    },
+    {
+      "rule": "each week",
+      "ok": false
+    },
+    {
+      "rule": "every monday,",
+      "ok": false
+    }
+  ],
+  "occurrence": [
+    {
+      "name": "occurrence/due-weekly",
+      "line": "- [ ] Regar 🔁 every week 📅 2026-12-07",
+      "today": "2026-12-09",
+      "expect": "- [ ] Regar 🔁 every week 📅 2026-12-14"
+    },
+    {
+      "name": "occurrence/all-dates-shift",
+      "line": "- [ ] Relatório 🔁 every month 🛫 2026-11-25 ⏳ 2026-11-28 📅 2026-11-30 (@2026-11-30 09:00)",
+      "today": "2026-11-30",
+      "expect": "- [ ] Relatório 🔁 every month 🛫 2026-12-25 ⏳ 2026-12-28 📅 2026-12-30 (@2026-12-30 09:00)"
+    },
+    {
+      "name": "occurrence/month-clamp-shifts-others-by-days",
+      "line": "- [ ] Fechar mês 🔁 every month ⏳ 2026-01-30 📅 2026-01-31",
+      "today": "2026-01-31",
+      "expect": "- [ ] Fechar mês 🔁 every month ⏳ 2026-02-27 📅 2026-02-28"
+    },
+    {
+      "name": "occurrence/when-done-from-today",
+      "line": "- [ ] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-11-01",
+      "today": "2026-12-02",
+      "expect": "- [ ] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-12-30"
+    },
+    {
+      "name": "occurrence/scheduled-is-reference",
+      "line": "- [ ] Ler 🔁 every day ⏳ 2026-12-02",
+      "today": "2026-12-02",
+      "expect": "- [ ] Ler 🔁 every day ⏳ 2026-12-03"
+    },
+    {
+      "name": "occurrence/drops-done-cancelled-id-and-restamps-created",
+      "line": "- [ ] Pagar 🔁 every month 📅 2026-12-10 ➕ 2026-11-01 ✅ 2026-12-01 ^pg123",
+      "today": "2026-12-02",
+      "expect": "- [ ] Pagar 🔁 every month 📅 2027-01-10 ➕ 2026-12-02"
+    },
+    {
+      "name": "occurrence/kanban-and-dataview",
+      "line": "- [ ] Standup 🔁 every weekday @{2026-12-04} @@{09:30} [scheduled:: 2026-12-04]",
+      "today": "2026-12-04",
+      "expect": "- [ ] Standup 🔁 every weekday @{2026-12-07} @@{09:30} [scheduled:: 2026-12-07]"
+    },
+    {
+      "name": "occurrence/no-date-no-occurrence",
+      "line": "- [ ] Sem data 🔁 every week",
+      "today": "2026-12-02",
+      "expect": null
+    },
+    {
+      "name": "occurrence/invalid-rule-no-occurrence",
+      "line": "- [ ] Estranho 🔁 every blue moon 📅 2026-12-02",
+      "today": "2026-12-02",
+      "expect": null
+    }
+  ],
+  "daily": [
+    {
+      "name": "daily/default",
+      "config": {
+        "folder": "Diário",
+        "format": "YYYY-MM-DD"
+      },
+      "date": "2026-12-02",
+      "path": "Diário/2026-12-02.md"
+    },
+    {
+      "name": "daily/root",
+      "config": {
+        "folder": "",
+        "format": "YYYY-MM-DD"
+      },
+      "date": "2026-12-02",
+      "path": "2026-12-02.md"
+    },
+    {
+      "name": "daily/nested-format",
+      "config": {
+        "folder": "Diário",
+        "format": "YYYY/MM/YYYY-MM-DD"
+      },
+      "date": "2026-03-09",
+      "path": "Diário/2026/03/2026-03-09.md"
+    },
+    {
+      "name": "daily/literal-and-short",
+      "config": {
+        "folder": "dias/",
+        "format": "[Dia] D-M-YY"
+      },
+      "date": "2026-03-09",
+      "path": "dias/Dia 9-3-26.md"
+    },
+    {
+      "name": "daily/parse-other-path",
+      "config": {
+        "folder": "Diário",
+        "format": "YYYY-MM-DD"
+      },
+      "parse": "Diário/notas.md",
+      "date": null
+    },
+    {
+      "name": "daily/parse-other-folder",
+      "config": {
+        "folder": "Diário",
+        "format": "YYYY-MM-DD"
+      },
+      "parse": "Outros/2026-12-02.md",
+      "date": null
+    },
+    {
+      "name": "daily/parse-invalid-day",
+      "config": {
+        "folder": "Diário",
+        "format": "YYYY-MM-DD"
+      },
+      "parse": "Diário/2026-02-30.md",
+      "date": null
+    },
+    {
+      "name": "daily/parse-non-canonical",
+      "config": {
+        "folder": "",
+        "format": "YYYY-MM-DD"
+      },
+      "parse": "2026-12-2.md",
+      "date": null
+    }
+  ],
+  "template": [
+    {
+      "name": "template/placeholders",
+      "template": "# {{title}}\n\nData: {{date}} ({{date:DD/MM/YYYY}})\n{{time}}\n",
+      "date": "2026-12-02",
+      "format": "YYYY-MM-DD",
+      "title": "2026-12-02",
+      "expect": "# 2026-12-02\n\nData: 2026-12-02 (02/12/2026)\n{{time}}\n"
+    }
+  ]
+}
