@@ -18,8 +18,8 @@ renderer (`note.create`, `template.insert`, `template.list`, `task.promote`, `ca
 
 Rules in one paragraph: placeholders are `{{name}}` or `{{name:FORMAT}}` with a lowercase name; one
 pass, substituted values are never re-scanned; unknown names, a format on a name that takes none, a
-missing clock (`{{time}}`, time tokens) and a missing book name (`{{book}}`) leave the placeholder as
-written; `{{source}}`, `{{task}}` and `{{folder}}` are empty when they do not apply; every `{{cursor}}`
+missing clock (`{{time}}`, time tokens), a missing book name (`{{book}}`) and, outside a new issue,
+`{{key}}` / `{{project}}` (the issue's `KEY-n` and its project's title) leave the placeholder as written; `{{source}}`, `{{task}}` and `{{folder}}` are empty when they do not apply; every `{{cursor}}`
 is removed and the first one is the caret; with `json` the values are escaped as the inside of a JSON
 string (`JSON.stringify` minus the quotes) for `.canvas` templates. Formats: `YYYY YY MMMM MMM MM M DD D
 dddd ddd HH H mm ss [literal]`, longest token first, pt-BR month and weekday names (moment's `pt-br`).

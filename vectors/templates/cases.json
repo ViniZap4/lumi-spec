@@ -311,6 +311,32 @@
         "text": "{{date:YYYY\n}}",
         "cursor": null
       }
+    },
+    {
+      "name": "issue-key-project",
+      "template": "# {{key}} {{title}} ({{project}}) {{key:x}}",
+      "vars": {
+        "title": "Busca",
+        "date": "2026-12-03",
+        "key": "APP-6",
+        "project": "App"
+      },
+      "expect": {
+        "text": "# APP-6 Busca (App) {{key:x}}",
+        "cursor": null
+      }
+    },
+    {
+      "name": "issue-vars-unknown-left",
+      "template": "{{key}} {{project}} {{title}}",
+      "vars": {
+        "title": "Nota",
+        "date": "2026-12-03"
+      },
+      "expect": {
+        "text": "{{key}} {{project}} Nota",
+        "cursor": null
+      }
     }
   ],
   "names": [

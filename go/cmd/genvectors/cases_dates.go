@@ -165,11 +165,11 @@ func init() {
 			Out:  "---\ntitle: Viagem\ndate: 2026-12-18\n---\n# Viagem\n", Tags: []string{"inline"}},
 		{Name: "date.set/note/time-refused", Op: "date.set", Ctx: ext, In: "# Viagem\n",
 			Args: `{"target":{"note":true},"field":"time","value":"10:00"}`, Err: ops.ErrInvalidArgs},
-		// ---- recurrence
+		// ---- recurrence (the completed occurrence is always stamped ✅)
 		{Name: "task.toggle/recurring-inserts-next-above", Op: "task.toggle", Ctx: mdStamp,
 			In:   "- [ ] Regar plantas 🔁 every week 📅 2026-12-07\n- [ ] Outra\n",
 			Args: `{"task":{"h":"{{h:- [ ] Regar plantas 🔁 every week 📅 2026-12-07}}","n":0}}`,
-			Out:  "- [ ] Regar plantas 🔁 every week 📅 2026-12-14\n- [x] Regar plantas 🔁 every week 📅 2026-12-07\n- [ ] Outra\n"},
+			Out:  "- [ ] Regar plantas 🔁 every week 📅 2026-12-14\n- [x] Regar plantas 🔁 every week 📅 2026-12-07 ✅ 2026-12-02\n- [ ] Outra\n"},
 		{Name: "task.toggle/recurring-stamp-and-id", Op: "task.toggle", Ctx: ops.Ctx{Kind: "markdown", Today: "2026-12-02", Stamp: t(true)},
 			In:   "  - [ ] Pagar 🔁 every month 📅 2026-11-30 (@2026-11-30 09:00) ^pg123\n",
 			Args: `{"task":{"id":"pg123"}}`,
@@ -177,7 +177,7 @@ func init() {
 		{Name: "task.toggle/recurring-when-done", Op: "task.toggle", Ctx: mdStamp,
 			In:   "- [ ] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-11-01\n",
 			Args: `{"task":{"h":"{{h:- [ ] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-11-01}}","n":0}}`,
-			Out:  "- [ ] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-12-30\n- [x] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-11-01\n"},
+			Out:  "- [ ] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-12-30\n- [x] Cortar cabelo 🔁 every 4 weeks when done 📅 2026-11-01 ✅ 2026-12-02\n"},
 		{Name: "task.toggle/recurring-uncheck-does-not-recur", Op: "task.toggle", Ctx: mdStamp,
 			In:   "- [x] Regar 🔁 every day 📅 2026-12-02\n",
 			Args: `{"task":{"h":"{{h:- [x] Regar 🔁 every day 📅 2026-12-02}}","n":0}}`,
@@ -189,11 +189,20 @@ func init() {
 		{Name: "task.toggle/recurring-crlf", Op: "task.toggle", Ctx: mdStamp,
 			In:   "- [ ] Diário 🔁 every weekday ⏳ 2026-12-04\r\n",
 			Args: `{"task":{"h":"{{h:- [ ] Diário 🔁 every weekday ⏳ 2026-12-04}}","n":0}}`,
-			Out:  "- [ ] Diário 🔁 every weekday ⏳ 2026-12-07\r\n- [x] Diário 🔁 every weekday ⏳ 2026-12-04\r\n"},
+			Out:  "- [ ] Diário 🔁 every weekday ⏳ 2026-12-07\r\n- [x] Diário 🔁 every weekday ⏳ 2026-12-04 ✅ 2026-12-02\r\n"},
 		{Name: "card.toggle/recurring-inserts-next-above", Op: "card.toggle", Ctx: board, In: dtBoard,
 			Args: `{"card":{"lane":"A fazer","h":"` + dtBackup + `","i":2}}`,
 			Out: rep(dtBoard, "- [ ] Backup semanal @{2026-12-04} @@{22:00} 🔁 every week\n\tconferir o disco\n",
-				"- [ ] Backup semanal @{2026-12-11} @@{22:00} 🔁 every week\n\tconferir o disco\n- [x] Backup semanal @{2026-12-04} @@{22:00} 🔁 every week\n\tconferir o disco\n")},
+				"- [ ] Backup semanal @{2026-12-11} @@{22:00} 🔁 every week\n\tconferir o disco\n- [x] Backup semanal @{2026-12-04} @@{22:00} 🔁 every week ✅ 2026-12-02\n\tconferir o disco\n")},
+		// inline mode reads `lumi: sprint` from the note's own frontmatter
+		{Name: "task.toggle/inline-sprint-stamps", Op: "task.toggle", Ctx: ops.Ctx{Kind: "markdown", Today: "2026-12-02", Frontmatter: ops.FrontmatterInline},
+			In:   "---\nlumi: sprint\n---\n- [ ] Revisar\n",
+			Args: `{"task":{"h":"{{h:- [ ] Revisar}}","n":0}}`,
+			Out:  "---\nlumi: sprint\n---\n- [x] Revisar ✅ 2026-12-02\n", Tags: []string{"inline"}},
+		{Name: "task.toggle/inline-plain-no-stamp", Op: "task.toggle", Ctx: ops.Ctx{Kind: "markdown", Today: "2026-12-02", Frontmatter: ops.FrontmatterInline},
+			In:   "---\ntitle: Nota\n---\n- [ ] Revisar\n",
+			Args: `{"task":{"h":"{{h:- [ ] Revisar}}","n":0}}`,
+			Out:  "---\ntitle: Nota\n---\n- [x] Revisar\n", Tags: []string{"inline"}},
 		{Name: "card.toggle/not-recurring", Op: "card.toggle", Ctx: board, In: dtBoard,
 			Args: `{"card":{"lane":"A fazer","h":"` + dtRevisar + `","i":0}}`,
 			Out:  rep(dtBoard, "- [ ] Revisar PR", "- [x] Revisar PR")},
@@ -230,6 +239,17 @@ func init() {
 		"Viagem.md":            {Text: "# Viagem\n", Meta: map[string]any{"title": "Viagem a Lisboa", "start": "2026-12-18", "end": "2026-12-22"}},
 		"Antigo.md":            {Text: "- [ ] Esquecida 📅 2026-11-20 #casa @ana\n- [x] Feita 📅 2026-11-21\n"},
 	}
+	closingNotes := map[string]ops.NoteIn{
+		"A.md":                  {Text: "# A\n", Meta: map[string]any{"due": "2026-11-28", "status": "Feito"}},
+		"B.md":                  {Text: "# B\n", Meta: map[string]any{"due": "2026-11-29", "status": "Concluída"}},
+		"C.md":                  {Text: "# C\n", Meta: map[string]any{"due": "2026-11-30", "status": "CANCELADO"}},
+		"D.md":                  {Text: "# D\n", Meta: map[string]any{"due": "2026-12-01", "status": "arquivada"}},
+		"E.md":                  {Text: "# E\n", Meta: map[string]any{"due": "2026-11-30", "status": "Em andamento"}},
+		"Fora.md":               {Text: "# Fora\n", Meta: map[string]any{"due": "2026-12-04", "status": "Entregue"}},
+		"proj/project.md":       {Text: "# Proj\n", Meta: map[string]any{"lumi": "project", "key": "PR", "workflow": []any{"A fazer", "Fazendo", "Entregue"}}},
+		"proj/milestones/M1.md": {Text: "# M1\n", Meta: map[string]any{"lumi": "milestone", "due": "2026-11-30", "status": "entregue"}},
+		"proj/notas/PR-1 X.md":  {Text: "# X\n", Meta: map[string]any{"lumi": "issue", "due": "2026-12-03", "status": "Fazendo"}},
+	}
 	register("dates-multi", []C{
 		{Name: "daily.open/create-empty", Op: "daily.open", Ctx: daily, Args: `{}`,
 			Outs: map[string]string{"Diário/2026-12-02.md": ""}},
@@ -248,6 +268,52 @@ func init() {
 			Args: `{"from":"2026-12-20","to":"2026-12-31","include":["notes"]}`},
 		{Name: "agenda.read/bad-window", Op: "agenda.read", Ctx: daily, Notes: agendaNotes,
 			Args: `{"from":"2026-12-08","to":"2026-12-02"}`, Err: ops.ErrInvalidArgs},
+		// a task or card linking a note with the same due or remind stands for it
+		{Name: "agenda.read/dedupe-promoted-task", Op: "agenda.read", Ctx: daily,
+			Notes: map[string]ops.NoteIn{
+				"Projetos/Comprar presente.md": {Text: "# Comprar presente\n\nOrigem: [Tarefas](../Tarefas.md#^t1)\n", Meta: map[string]any{"due": "2026-12-05", "title": "Comprar presente"}},
+				"Tarefas.md":                   {Text: "# Tarefas\n\n- [ ] [Comprar presente](Projetos/Comprar%20presente.md) 📅 2026-12-05 ^t1\n- [ ] Pagar conta 📅 2026-12-06\n"},
+			},
+			Args: `{"from":"2026-12-02","to":"2026-12-08"}`},
+		{Name: "agenda.read/dedupe-promoted-card-wiki-remind", Op: "agenda.read", Ctx: daily,
+			Notes: map[string]ops.NoteIn{
+				"Notas/Planejar viagem.md": {Text: "# Planejar viagem\n", Meta: map[string]any{"remind": "2026-12-06T09:00"}},
+				"Quadro.md":                {Text: "## A fazer\n\n- [ ] [[Planejar viagem]] (@2026-12-06 09:00)\n- [ ] Outra 📅 2026-12-07\n\n", Kind: "board", Meta: map[string]any{"kanban-plugin": "board"}},
+			},
+			Args: `{"from":"2026-12-02","to":"2026-12-08"}`},
+		{Name: "agenda.read/dedupe-dates-differ-keeps-both", Op: "agenda.read", Ctx: daily,
+			Notes: map[string]ops.NoteIn{
+				"Relatório.md": {Text: "# Relatório\n", Meta: map[string]any{"due": "2026-12-07"}},
+				"Tarefas.md":   {Text: "- [ ] [[Relatório]] 📅 2026-12-05\n"},
+			},
+			Args: `{"from":"2026-12-02","to":"2026-12-08"}`},
+		{Name: "agenda.read/dedupe-only-when-task-selected", Op: "agenda.read", Ctx: daily,
+			Notes: map[string]ops.NoteIn{
+				"Orçamento.md": {Text: "# Orçamento\n", Meta: map[string]any{"due": "2026-12-04"}},
+				"Relatório.md": {Text: "# Relatório\n", Meta: map[string]any{"due": "2026-12-05"}},
+				"Tarefas.md":   {Text: "- [ ] [[Relatório]] 📅 2026-12-05\n- [x] [Orçamento](Orçamento.md) 📅 2026-12-04\n"},
+			},
+			Args: `{"from":"2026-12-02","include":["notes"],"to":"2026-12-08"}`},
+		{Name: "agenda.read/dedupe-ignores-embeds-and-unresolved", Op: "agenda.read", Ctx: daily,
+			Notes: map[string]ops.NoteIn{
+				"Ata.md":       {Text: "# Ata\n", Meta: map[string]any{"due": "2026-12-05"}},
+				"Orçamento.md": {Text: "# Orçamento\n", Meta: map[string]any{"due": "2026-12-04"}},
+				"Tarefas.md":   {Text: "- [ ] ![[Ata]] 📅 2026-12-05\n- [ ] [[Fantasma]] 📅 2026-12-05\n- [x] [Orçamento](<Orçamento.md>) 📅 2026-12-04\n"},
+			},
+			Args: `{"done":true,"from":"2026-12-02","to":"2026-12-08"}`},
+		// closing statuses (SPEC-DATES §3.2): the shared words, folded, and
+		// the last workflow lane of the enclosing project
+		{Name: "agenda.read/closing-statuses", Op: "agenda.read", Ctx: daily, Notes: closingNotes,
+			Args: `{"from":"2026-12-02","to":"2026-12-08"}`},
+		{Name: "agenda.read/closing-statuses-done", Op: "agenda.read", Ctx: daily, Notes: closingNotes,
+			Args: `{"from":"2026-11-28","to":"2026-12-08","done":true}`},
+		// titles read links as their labels
+		{Name: "agenda.read/link-titles", Op: "agenda.read", Ctx: daily,
+			Notes: map[string]ops.NoteIn{
+				"Tarefas.md": {Text: "- [ ] [LUMI-7 Convites do beta](<../notas/LUMI-7 Convites do beta.md>) 📅 2026-12-03\n- [ ] Ler [[Livro|o livro]] e [[Artigo#Resumo]] 📅 2026-12-04\n- [ ] Ver [[#Notas]] e `[[código]]` 📅 2026-12-05\n- [ ] Foto ![[img.png]] 📅 2026-12-05\n"},
+				"Quadro.md":  {Text: "## A fazer\n\n- [ ] [[Card alvo|Alvo]] @{2026-12-06}\n\n", Kind: "board", Meta: map[string]any{"kanban-plugin": "board"}},
+			},
+			Args: `{"from":"2026-12-02","to":"2026-12-08"}`},
 	})
 	registerConc("dates-concurrency", []CC{
 		{Name: "concurrency/dates/set-due-vs-toggle", Ctx: md, Base: dtDoc,
