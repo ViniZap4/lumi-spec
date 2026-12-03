@@ -11315,6 +11315,42 @@
         "apple"
       ],
       "note": "The calendar keeps : unbound (Space ; is the command line)."
+    },
+    {
+      "id": "km.board.edit._3c_CR_3e_.project",
+      "context": "board.edit",
+      "keys": [
+        "<CR>"
+      ],
+      "state": {
+        "project": true
+      },
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "none"
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Projects v2: on a project board every card is an issue, so Enter opens its note; i still edits the card text."
+    },
+    {
+      "id": "km.board.edit._3c_CR_3e_.plain",
+      "context": "board.edit",
+      "keys": [
+        "<CR>"
+      ],
+      "state": {
+        "project": false
+      },
+      "expect": {
+        "command": "board.card.edit"
+      }
     }
   ]
 }

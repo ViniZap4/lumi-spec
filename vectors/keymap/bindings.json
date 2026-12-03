@@ -8802,6 +8802,29 @@
         "web",
         "apple"
       ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "none"
+      },
+      "label": "abrir a issue",
+      "group": "board",
+      "state": {
+        "project": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     }
   ]
 }
