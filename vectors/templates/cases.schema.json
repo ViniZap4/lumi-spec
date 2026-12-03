@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/templates/cases.schema.json",
+  "title": "lumi template vectors (SPEC-TEMPLATES)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "format", "render", "names", "rules", "candidates", "settings"],
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "nullableString": { "oneOf": [{ "type": "string" }, { "type": "null" }] },
+    "vars": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "date"],
+      "description": "TemplateVars: absent time = no clock, absent book = unknown (both left as written).",
+      "properties": {
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "time": { "type": "string", "pattern": "^[0-9]{2}:[0-9]{2}(:[0-9]{2})?$" },
+        "date_format": { "type": "string" },
+        "book": { "type": "string" },
+        "folder": { "type": "string" },
+        "source": { "type": "string" },
+        "task": { "type": "string" },
+        "json": { "type": "boolean" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["folder"],
+      "properties": {
+        "folder": { "type": "string" },
+        "template": { "type": "string" },
+        "name": { "type": "string" },
+        "kind": { "type": "string" },
+        "promote_target": { "type": "boolean" }
+      }
+    }
+  },
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "format": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "date", "time", "format", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "date": { "type": "string" },
+          "time": { "$ref": "#/$defs/nullableString" },
+          "format": { "type": "string" },
+          "expect": { "$ref": "#/$defs/nullableString", "description": "null = no output (invalid date, or a time token without a clock)" }
+        }
+      }
+    },
+    "render": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "template", "vars", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "template": { "type": "string" },
+          "vars": { "$ref": "#/$defs/vars" },
+          "expect": {
+            "type": "object", "additionalProperties": false, "required": ["text", "cursor"],
+            "properties": {
+              "text": { "type": "string" },
+              "cursor": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }], "description": "UTF-16 offset of the first {{cursor}} in text" }
+            }
+          }
+        }
+      }
+    },
+    "names": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "pattern", "vars", "expect"],
+        "properties": { "name": { "type": "string" }, "pattern": { "type": "string" }, "vars": { "$ref": "#/$defs/vars" }, "expect": { "type": "string" } }
+      }
+    },
+    "rules": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "rules", "dir", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } },
+          "templates_folder": { "type": "string" },
+          "dir": { "type": "string" },
+          "expect": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] }
+        }
+      }
+    },
+    "candidates": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "arg", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "arg": { "type": "string" },
+          "templates_folder": { "type": "string" },
+          "expect": { "oneOf": [{ "type": "array", "items": { "type": "string" } }, { "type": "null" }] }
+        }
+      }
+    },
+    "settings": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false, "required": ["name", "folder", "rules", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "folder": { "type": "string" },
+          "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } },
+          "expect": {
+            "oneOf": [
+              { "type": "null" },
+              { "type": "object", "additionalProperties": false, "required": ["folder", "rules"],
+                "properties": { "folder": { "type": "string" }, "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } } } }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

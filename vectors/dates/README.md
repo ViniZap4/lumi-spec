@@ -14,7 +14,7 @@ Sections:
 | `recurrence` | a rule text | `ok`; when ok, `rrule` (RFC 5545 value, `""` for `when done`) and `next` = `[from, next]` pairs |
 | `occurrence` | a recurring line and `today` | the next occurrence's line, or `null` |
 | `daily` | a daily-note setting | `path` ⇄ `date` both ways, or `parse` → `date` (`null` = not a daily note) |
-| `template` | a template text | `{{date}}`, `{{date:FORMAT}}`, `{{title}}` substituted (`{{time}}` is left as written) |
+| `template` | a template text | `{{date}}`, `{{date:FORMAT}}`, `{{title}}` substituted (`{{time}}` is left as written); the renderer is the shared one of `vectors/templates` (SPEC-TEMPLATES) |
 
 Reading rules in one paragraph: tokens start at the line start or after a space or tab; text inside
 `` `code` `` is ignored (fenced blocks and frontmatter are skipped by the line scanners, not by this

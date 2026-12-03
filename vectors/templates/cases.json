@@ -1,0 +1,861 @@
+{
+  "version": 1,
+  "format": [
+    {
+      "name": "iso",
+      "date": "2026-12-03",
+      "time": null,
+      "format": "YYYY-MM-DD",
+      "expect": "2026-12-03"
+    },
+    {
+      "name": "short-year-unpadded",
+      "date": "2026-03-09",
+      "time": null,
+      "format": "YY/M/D",
+      "expect": "26/3/9"
+    },
+    {
+      "name": "pt-month-names",
+      "date": "2026-03-09",
+      "time": null,
+      "format": "D [de] MMMM, MMM",
+      "expect": "9 de março, mar"
+    },
+    {
+      "name": "pt-weekday-names",
+      "date": "2026-12-05",
+      "time": null,
+      "format": "dddd (ddd)",
+      "expect": "sábado (sáb)"
+    },
+    {
+      "name": "weekday-sunday",
+      "date": "2026-12-06",
+      "time": null,
+      "format": "dddd",
+      "expect": "domingo"
+    },
+    {
+      "name": "weekday-thursday",
+      "date": "2026-12-03",
+      "time": null,
+      "format": "dddd",
+      "expect": "quinta-feira"
+    },
+    {
+      "name": "time-tokens",
+      "date": "2026-12-03",
+      "time": "09:05:07",
+      "format": "HH:mm:ss H",
+      "expect": "09:05:07 9"
+    },
+    {
+      "name": "time-hh-mm-only-clock",
+      "date": "2026-12-03",
+      "time": "21:30",
+      "format": "HH[h]mm ss",
+      "expect": "21h30 00"
+    },
+    {
+      "name": "time-without-clock",
+      "date": "2026-12-03",
+      "time": null,
+      "format": "YYYY HH:mm",
+      "expect": null
+    },
+    {
+      "name": "literal-brackets",
+      "date": "2026-12-03",
+      "time": null,
+      "format": "[YYYY é] YYYY",
+      "expect": "YYYY é 2026"
+    },
+    {
+      "name": "longest-token-first",
+      "date": "2026-02-01",
+      "time": null,
+      "format": "MMMMM DDD",
+      "expect": "fevereiro2 011"
+    },
+    {
+      "name": "invalid-date",
+      "date": "2026-02-30",
+      "time": null,
+      "format": "YYYY",
+      "expect": null
+    },
+    {
+      "name": "no-tokens",
+      "date": "2026-12-03",
+      "time": null,
+      "format": "hoje",
+      "expect": "hoje"
+    }
+  ],
+  "render": [
+    {
+      "name": "all-placeholders",
+      "template": "# {{title}}\n{{date}} {{time}} {{book}} {{folder}}\n{{source}} — {{task}}\n",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "# Reunião\n2026-12-03 14:05 Pessoal Trabalho/Atas\n[Semana](<../Semana.md#^ab12cd>) — Ligar para Ana\n",
+        "cursor": null
+      }
+    },
+    {
+      "name": "date-and-time-formats",
+      "template": "{{date:dddd, D [de] MMMM [de] YYYY}} {{time:HH[h]mm}} {{date:HH:mm:ss}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "quinta-feira, 3 de dezembro de 2026 14h05 14:05:09",
+        "cursor": null
+      }
+    },
+    {
+      "name": "date-format-default-daily",
+      "template": "{{date}} / {{date:YYYY}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana",
+        "date_format": "YYYY/MM-DD"
+      },
+      "expect": {
+        "text": "2026/12-03 / 2026",
+        "cursor": null
+      }
+    },
+    {
+      "name": "no-clock-left",
+      "template": "{{time}} {{time:HH}} {{date:HH:mm}} {{date}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "{{time}} {{time:HH}} {{date:HH:mm}} 2026-12-03",
+        "cursor": null
+      }
+    },
+    {
+      "name": "no-book-left",
+      "template": "{{book}}/{{title}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "{{book}}/Reunião",
+        "cursor": null
+      }
+    },
+    {
+      "name": "empty-op-values",
+      "template": "[{{source}}][{{task}}][{{folder}}]",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal"
+      },
+      "expect": {
+        "text": "[][][]",
+        "cursor": null
+      }
+    },
+    {
+      "name": "unknown-and-malformed-left",
+      "template": "{{nope}} {{Title}} {{ title }} {{title:x}} {{cursor:x}} {{date:}} {x} {{{title}}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "{{nope}} {{Title}} {{ title }} {{title:x}} {{cursor:x}} 2026-12-03 {x} {Reunião}",
+        "cursor": null
+      }
+    },
+    {
+      "name": "cursor-first-wins-all-removed",
+      "template": "a{{cursor}}b{{cursor}}c",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "abc",
+        "cursor": 1
+      }
+    },
+    {
+      "name": "cursor-utf16-after-non-bmp",
+      "template": "😀 {{title}} {{cursor}}!",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "😀 Reunião !",
+        "cursor": 11
+      }
+    },
+    {
+      "name": "values-not-rescanned",
+      "template": "{{title}} {{task}}",
+      "vars": {
+        "title": "{{date}}",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "{{cursor}}"
+      },
+      "expect": {
+        "text": "{{date}} {{cursor}}",
+        "cursor": null
+      }
+    },
+    {
+      "name": "json-escaped",
+      "template": "{\"text\":\"{{title}} {{task}} {{date}}\"}",
+      "vars": {
+        "title": "Plano \"A\" \\ b",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "linha\tum\u0001",
+        "json": true
+      },
+      "expect": {
+        "text": "{\"text\":\"Plano \\\"A\\\" \\\\ b linha\\tum\\u0001 2026-12-03\"}",
+        "cursor": null
+      }
+    },
+    {
+      "name": "obsidian-core",
+      "template": "{{title}} {{date}} {{time}} {{date:YYYY}} {{time:HH}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "Reunião 2026-12-03 14:05 2026 14",
+        "cursor": null
+      }
+    },
+    {
+      "name": "multiline-format-not-a-placeholder",
+      "template": "{{date:YYYY\n}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": {
+        "text": "{{date:YYYY\n}}",
+        "cursor": null
+      }
+    }
+  ],
+  "names": [
+    {
+      "name": "date-prefix",
+      "pattern": "{{date:YYYY-MM-DD}} {{title}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": "2026-12-03 Reunião"
+    },
+    {
+      "name": "colon-and-slash",
+      "pattern": "{{date:YYYY/MM}} {{time}} {{title}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": "2026-12 14-05 Reunião"
+    },
+    {
+      "name": "unsafe-dropped",
+      "pattern": "#{{title}}? [x] <{{book}}>|^",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": "Reunião x Pessoal"
+    },
+    {
+      "name": "leading-dots-trimmed",
+      "pattern": "..{{title}}.",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": "Reunião"
+    },
+    {
+      "name": "empty-falls-back-to-title",
+      "pattern": "[]#",
+      "vars": {
+        "title": "Nota: 1",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": "Nota- 1"
+    },
+    {
+      "name": "whitespace-collapsed",
+      "pattern": "  {{title}}\t\t {{task}} ",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": "Reunião Ligar para Ana"
+    },
+    {
+      "name": "cursor-removed",
+      "pattern": "{{title}}{{cursor}}",
+      "vars": {
+        "title": "Reunião",
+        "date": "2026-12-03",
+        "time": "14:05:09",
+        "book": "Pessoal",
+        "folder": "Trabalho/Atas",
+        "source": "[Semana](<../Semana.md#^ab12cd>)",
+        "task": "Ligar para Ana"
+      },
+      "expect": "Reunião"
+    }
+  ],
+  "rules": [
+    {
+      "name": "longest-prefix",
+      "rules": [
+        {
+          "folder": "Projetos"
+        },
+        {
+          "folder": "Projetos/Arquivo"
+        }
+      ],
+      "dir": "Projetos/Arquivo/2026",
+      "expect": 1
+    },
+    {
+      "name": "exact-folder",
+      "rules": [
+        {
+          "folder": "Projetos/"
+        }
+      ],
+      "dir": "Projetos",
+      "expect": 0
+    },
+    {
+      "name": "whole-segments",
+      "rules": [
+        {
+          "folder": "Proj"
+        }
+      ],
+      "dir": "Projetos",
+      "expect": null
+    },
+    {
+      "name": "root-rule-default",
+      "rules": [
+        {
+          "folder": ""
+        },
+        {
+          "folder": "A"
+        }
+      ],
+      "dir": "B/C",
+      "expect": 0
+    },
+    {
+      "name": "root-note-root-rule",
+      "rules": [
+        {
+          "folder": "/"
+        }
+      ],
+      "dir": "",
+      "expect": 0
+    },
+    {
+      "name": "nfc-nfd-equivalent",
+      "rules": [
+        {
+          "folder": "Diário"
+        }
+      ],
+      "dir": "Diário/2026",
+      "expect": 0
+    },
+    {
+      "name": "case-sensitive",
+      "rules": [
+        {
+          "folder": "projetos"
+        }
+      ],
+      "dir": "Projetos",
+      "expect": null
+    },
+    {
+      "name": "templates-folder-exempt",
+      "rules": [
+        {
+          "folder": ""
+        }
+      ],
+      "dir": "Modelos/Sub",
+      "expect": null
+    },
+    {
+      "name": "custom-templates-folder",
+      "rules": [
+        {
+          "folder": ""
+        }
+      ],
+      "templates_folder": "_tpl",
+      "dir": "Modelos",
+      "expect": 0
+    },
+    {
+      "name": "first-on-tie",
+      "rules": [
+        {
+          "folder": "A",
+          "name": "1"
+        },
+        {
+          "folder": "A/",
+          "name": "2"
+        }
+      ],
+      "dir": "A",
+      "expect": 0
+    }
+  ],
+  "candidates": [
+    {
+      "name": "bare-name",
+      "arg": "Projeto",
+      "expect": [
+        "Modelos/Projeto.md",
+        "Modelos/Projeto.canvas",
+        "Projeto.md",
+        "Projeto.canvas"
+      ]
+    },
+    {
+      "name": "bare-with-ext",
+      "arg": "Mapa.canvas",
+      "templates_folder": "_tpl/",
+      "expect": [
+        "_tpl/Mapa.canvas",
+        "Mapa.canvas"
+      ]
+    },
+    {
+      "name": "path",
+      "arg": "Outros/Ata",
+      "expect": [
+        "Outros/Ata.md",
+        "Outros/Ata.canvas"
+      ]
+    },
+    {
+      "name": "path-with-ext",
+      "arg": "Outros/Ata.md",
+      "expect": [
+        "Outros/Ata.md"
+      ]
+    },
+    {
+      "name": "dotdot-refused",
+      "arg": "../x",
+      "expect": null
+    },
+    {
+      "name": "absolute-refused",
+      "arg": "/x",
+      "expect": null
+    }
+  ],
+  "settings": [
+    {
+      "name": "normalised",
+      "folder": "/Modelos/",
+      "rules": [
+        {
+          "folder": "/Projetos/",
+          "template": "Modelos/Projeto",
+          "name": " {{title}} ",
+          "kind": "note",
+          "promote_target": true
+        },
+        {
+          "folder": "Mapas",
+          "template": "Modelos/Mapa.canvas"
+        }
+      ],
+      "expect": {
+        "folder": "Modelos",
+        "rules": [
+          {
+            "folder": "Projetos",
+            "template": "Modelos/Projeto.md",
+            "name": "{{title}}",
+            "kind": "note",
+            "promote_target": true
+          },
+          {
+            "folder": "Mapas",
+            "template": "Modelos/Mapa.canvas"
+          }
+        ]
+      }
+    },
+    {
+      "name": "duplicate-folder",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "A"
+        },
+        {
+          "folder": "A/"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "hidden-segment",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "A/.git"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "dotdot-template",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "A",
+          "template": "../x.md"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "canvas-kind-md-template",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "A",
+          "kind": "canvas",
+          "template": "T.md"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "board-kind-canvas-template",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "A",
+          "kind": "board",
+          "template": "T.canvas"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "bad-kind",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "A",
+          "kind": "page"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "two-promote-targets",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "A",
+          "promote_target": true
+        },
+        {
+          "folder": "B",
+          "promote_target": true
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "bad-templates-folder",
+      "folder": "../fora",
+      "rules": [],
+      "expect": null
+    },
+    {
+      "name": "too-many-rules",
+      "folder": "",
+      "rules": [
+        {
+          "folder": "r0"
+        },
+        {
+          "folder": "r1"
+        },
+        {
+          "folder": "r2"
+        },
+        {
+          "folder": "r3"
+        },
+        {
+          "folder": "r4"
+        },
+        {
+          "folder": "r5"
+        },
+        {
+          "folder": "r6"
+        },
+        {
+          "folder": "r7"
+        },
+        {
+          "folder": "r8"
+        },
+        {
+          "folder": "r9"
+        },
+        {
+          "folder": "r10"
+        },
+        {
+          "folder": "r11"
+        },
+        {
+          "folder": "r12"
+        },
+        {
+          "folder": "r13"
+        },
+        {
+          "folder": "r14"
+        },
+        {
+          "folder": "r15"
+        },
+        {
+          "folder": "r16"
+        },
+        {
+          "folder": "r17"
+        },
+        {
+          "folder": "r18"
+        },
+        {
+          "folder": "r19"
+        },
+        {
+          "folder": "r20"
+        },
+        {
+          "folder": "r21"
+        },
+        {
+          "folder": "r22"
+        },
+        {
+          "folder": "r23"
+        },
+        {
+          "folder": "r24"
+        },
+        {
+          "folder": "r25"
+        },
+        {
+          "folder": "r26"
+        },
+        {
+          "folder": "r27"
+        },
+        {
+          "folder": "r28"
+        },
+        {
+          "folder": "r29"
+        },
+        {
+          "folder": "r30"
+        },
+        {
+          "folder": "r31"
+        },
+        {
+          "folder": "r32"
+        },
+        {
+          "folder": "r33"
+        },
+        {
+          "folder": "r34"
+        },
+        {
+          "folder": "r35"
+        },
+        {
+          "folder": "r36"
+        },
+        {
+          "folder": "r37"
+        },
+        {
+          "folder": "r38"
+        },
+        {
+          "folder": "r39"
+        },
+        {
+          "folder": "r40"
+        },
+        {
+          "folder": "r41"
+        },
+        {
+          "folder": "r42"
+        },
+        {
+          "folder": "r43"
+        },
+        {
+          "folder": "r44"
+        },
+        {
+          "folder": "r45"
+        },
+        {
+          "folder": "r46"
+        },
+        {
+          "folder": "r47"
+        },
+        {
+          "folder": "r48"
+        },
+        {
+          "folder": "r49"
+        },
+        {
+          "folder": "r50"
+        }
+      ],
+      "expect": null
+    }
+  ]
+}

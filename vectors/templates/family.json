@@ -1,0 +1,10 @@
+{
+  "family": "templates",
+  "description": "The shared template renderer (template.render: placeholders, moment-style formats with pt-BR names, {{cursor}}), rule file names, folder-rule matching, template path lookup and the book settings validation (docs/SPEC-TEMPLATES.md), shared by the server, TUI, web and Apple clients.",
+  "rules": [
+    {
+      "glob": "cases.json",
+      "schema": "cases.schema.json"
+    }
+  ]
+}
