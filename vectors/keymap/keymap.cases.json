@@ -3409,6 +3409,34 @@
       "change": "Q7"
     },
     {
+      "id": "km.reader.ga",
+      "context": "reader",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expect": {
+        "command": "ai.operator",
+        "args": {
+          "motion": "selection"
+        }
+      },
+      "change": "Q7",
+      "note": "The reader's selection; the client places it in the note source (unique match) or keeps the proposal read-only."
+    },
+    {
+      "id": "km.preview.gA",
+      "context": "preview",
+      "keys": [
+        "g",
+        "A"
+      ],
+      "expect": {
+        "command": "ai.ask"
+      },
+      "change": "Q7"
+    },
+    {
       "id": "km.editor.normal.gA",
       "context": "editor.normal",
       "keys": [

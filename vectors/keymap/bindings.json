@@ -226,6 +226,14 @@
       "label": "perguntar à IA"
     },
     {
+      "id": "ai.summarize",
+      "label": "resumir com IA"
+    },
+    {
+      "id": "ai.cards",
+      "label": "cartões com IA"
+    },
+    {
       "id": "pane.split",
       "label": "dividir"
     },
@@ -2511,6 +2519,65 @@
       ],
       "command": "ai.ask",
       "label": "perguntar à IA",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "g",
+        "a"
+      ],
+      "command": "ai.operator",
+      "args": {
+        "motion": "selection"
+      },
+      "label": "IA no trecho",
+      "group": "reading",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "g",
+        "A"
+      ],
+      "command": "ai.ask",
+      "label": "perguntar à IA",
+      "group": "reading",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "a",
+        "s"
+      ],
+      "command": "ai.summarize",
+      "label": "resumir com IA",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "a",
+        "k"
+      ],
+      "command": "ai.cards",
+      "label": "cartões com IA",
       "group": "editor",
       "change": "Q7"
     },

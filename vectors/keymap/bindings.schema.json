@@ -143,6 +143,8 @@
               "whichkey.show",
               "ai.operator",
               "ai.ask",
+              "ai.summarize",
+              "ai.cards",
               "pane.split",
               "pane.close",
               "pane.only",
