@@ -512,6 +512,10 @@
     {
       "id": "home.item.open",
       "label": "abrir"
+    },
+    {
+      "id": "home.recents.book",
+      "label": "recentes por livro"
     }
   ],
   "bindings": [
@@ -4663,6 +4667,105 @@
     },
     {
       "contexts": [
+        "books"
+      ],
+      "keys": [
+        "3",
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 3
+      },
+      "label": "descer",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "<C-d>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": 1
+      },
+      "label": "meia página",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "<C-u>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": -1
+      },
+      "label": "meia página",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "explorer.filter",
+      "label": "filtrar",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "n"
+      ],
+      "command": "explorer.match.next",
+      "label": "próximo resultado",
+      "group": "books"
+    },
+    {
+      "contexts": [
+        "books"
+      ],
+      "keys": [
+        "N"
+      ],
+      "command": "explorer.match.prev",
+      "label": "resultado anterior",
+      "group": "books"
+    },
+    {
+      "contexts": [
         "home"
       ],
       "keys": [
@@ -4852,6 +4955,140 @@
       ],
       "command": "help.open",
       "label": "ajuda",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "3",
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 3
+      },
+      "label": "descer",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<C-d>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": 1
+      },
+      "label": "meia página",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<C-u>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": -1
+      },
+      "label": "meia página",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "home.item.open",
+      "label": "abrir",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "explorer.parent",
+      "label": "voltar (limpa o filtro)",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "explorer.back",
+      "label": "limpar filtro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "explorer.filter",
+      "label": "filtrar",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "n"
+      ],
+      "command": "explorer.match.next",
+      "label": "próximo resultado",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "N"
+      ],
+      "command": "explorer.match.prev",
+      "label": "resultado anterior",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "o"
+      ],
+      "command": "explorer.open.split",
+      "args": {
+        "dir": "vertical"
+      },
+      "label": "abrir em divisão",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "b"
+      ],
+      "command": "home.recents.book",
+      "label": "recentes por livro",
       "group": "home"
     }
   ]

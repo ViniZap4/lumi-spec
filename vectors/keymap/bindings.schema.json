@@ -215,7 +215,8 @@
               "home.open",
               "home.section.next",
               "home.section.prev",
-              "home.item.open"
+              "home.item.open",
+              "home.recents.book"
             ]
           },
           "args": {

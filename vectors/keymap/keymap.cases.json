@@ -6530,6 +6530,145 @@
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
     },
     {
+      "id": "km.books.3j",
+      "context": "books",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 3
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.books.gg",
+      "context": "books",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.books.G",
+      "context": "books",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.books._3c_C_2d_d_3e_",
+      "context": "books",
+      "keys": [
+        "<C-d>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.books._3c_C_2d_u_3e_",
+      "context": "books",
+      "keys": [
+        "<C-u>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.books._2f_",
+      "context": "books",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "explorer.filter"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.books.n",
+      "context": "books",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "explorer.match.next"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.books.N",
+      "context": "books",
+      "keys": [
+        "N"
+      ],
+      "expect": {
+        "command": "explorer.match.prev"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
       "id": "km.board.read._3c_Space_3e_gh",
       "context": "board.read",
       "keys": [
@@ -6818,6 +6957,195 @@
         "command": "pending",
         "pending": "Space g"
       }
+    },
+    {
+      "id": "km.home.3j",
+      "context": "home",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 3
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home._3c_C_2d_d_3e_",
+      "context": "home",
+      "keys": [
+        "<C-d>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home._3c_C_2d_u_3e_",
+      "context": "home",
+      "keys": [
+        "<C-u>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home.l",
+      "context": "home",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "home.item.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home.h",
+      "context": "home",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "explorer.parent"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home._3c_Esc_3e_",
+      "context": "home",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "explorer.back"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home._2f_",
+      "context": "home",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "explorer.filter"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home.n",
+      "context": "home",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "explorer.match.next"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home.N",
+      "context": "home",
+      "keys": [
+        "N"
+      ],
+      "expect": {
+        "command": "explorer.match.prev"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home.o",
+      "context": "home",
+      "keys": [
+        "o"
+      ],
+      "expect": {
+        "command": "explorer.open.split",
+        "args": {
+          "dir": "vertical"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.home.b",
+      "context": "home",
+      "keys": [
+        "b"
+      ],
+      "expect": {
+        "command": "home.recents.book"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
     }
   ]
 }
