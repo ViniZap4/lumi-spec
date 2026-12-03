@@ -52,7 +52,7 @@ func issueMoveCases() []C {
 				pmS49Path:                        rep(rep(pmS49, pmP3+"\n", ""), "**Complete**\n", "**Complete**\n- [x] [[APP-3 Perfil]] ✅ 2026-12-03 ^p3\n"),
 			}},
 		{Name: "issue.move/backlog-to-sprint", Op: "issue.move", Ctx: ext, Notes: pmNotes(),
-			Args: `{"issue":"proj/app/notas/APP-5 Docs","board":"2026-S49","to_lane":"A fazer","to_index":0}`,
+			Args: `{"issue":"proj/app/notas/APP-5 Docs","board":"2026-S49.md","to_lane":"A fazer","to_index":0}`,
 			Outs: map[string]string{
 				pmS49Path:                      rep(pmS49, pmO2, "- [ ] [APP-5 Docs](<../notas/APP-5 Docs.md>) ^d5\n"+pmO2),
 				"proj/app/notas/APP-5 Docs.md": "# Docs\n",
