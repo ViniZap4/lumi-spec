@@ -672,6 +672,22 @@
     {
       "id": "calendar.filter",
       "label": "filtrar"
+    },
+    {
+      "id": "calendar.item.cycle",
+      "label": "próximo / anterior item do dia"
+    },
+    {
+      "id": "calendar.hours.toggle",
+      "label": "24 h"
+    },
+    {
+      "id": "calendar.books.toggle",
+      "label": "todos os livros"
+    },
+    {
+      "id": "pane.view.close",
+      "label": "fechar a vista (volta à nota)"
     }
   ],
   "bindings": [
@@ -4882,6 +4898,11 @@
       "changes_for": [
         "apple",
         "tui"
+      ],
+      "clients": [
+        "web",
+        "apple",
+        "tui"
       ]
     },
     {
@@ -4900,6 +4921,11 @@
       "changes_for": [
         "apple",
         "tui"
+      ],
+      "clients": [
+        "web",
+        "apple",
+        "tui"
       ]
     },
     {
@@ -4916,6 +4942,11 @@
       "group": "editor",
       "change": "parity",
       "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "clients": [
+        "web",
         "apple",
         "tui"
       ]
@@ -8977,6 +9008,117 @@
       "change": "Q7",
       "changes_for": [
         "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "calendar.item.cycle",
+      "args": {
+        "dir": 1
+      },
+      "label": "próximo item do dia",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": "calendar.item.cycle",
+      "args": {
+        "dir": -1
+      },
+      "label": "item anterior do dia",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "z"
+      ],
+      "command": "calendar.hours.toggle",
+      "label": "24 h",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "b"
+      ],
+      "command": "calendar.books.toggle",
+      "label": "todos os livros",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "pane.view.close",
+      "label": "fechar a vista",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
         "apple",
         "tui"
       ]

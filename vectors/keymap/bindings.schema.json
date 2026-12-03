@@ -257,7 +257,11 @@
               "calendar.item.open",
               "calendar.add",
               "calendar.item.shift",
-              "calendar.filter"
+              "calendar.filter",
+              "calendar.item.cycle",
+              "calendar.hours.toggle",
+              "calendar.books.toggle",
+              "pane.view.close"
             ]
           },
           "args": {

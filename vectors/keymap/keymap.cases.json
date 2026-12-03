@@ -6501,7 +6501,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.preview._3c_Space_3e_nt",
@@ -6519,7 +6524,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.explorer._3c_Space_3e_nt",
@@ -6537,7 +6547,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.board.read._3c_Space_3e_nt",
@@ -6555,7 +6570,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.board.edit._3c_Space_3e_nt",
@@ -6573,7 +6593,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.canvas.read._3c_Space_3e_nt",
@@ -6591,7 +6616,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_nt",
@@ -6609,7 +6639,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.editor.normal._3c_Space_3e_nt",
@@ -6627,7 +6662,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.editor.normal._3c_Space_3e_it",
@@ -6645,7 +6685,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space i t = Inserir modelo at the caret (template.insert, one undo; SPEC-TEMPLATES §6.2)."
+      "note": "Space i t = Inserir modelo at the caret (template.insert, one undo; SPEC-TEMPLATES §6.2).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.editor.normal._3c_Space_3e_tn",
@@ -6663,7 +6708,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space t n = Transformar tarefa em nota: task.promote for the task under the caret (SPEC-TEMPLATES §4.5)."
+      "note": "Space t n = Transformar tarefa em nota: task.promote for the task under the caret (SPEC-TEMPLATES §4.5).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reader._3c_Space_3e_gh",
@@ -6681,7 +6731,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.preview._3c_Space_3e_gh",
@@ -6699,7 +6754,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.explorer._3c_Space_3e_gh",
@@ -6717,7 +6777,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.books._3c_Space_3e_gh",
@@ -6847,7 +6912,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.board.edit._3c_Space_3e_gh",
@@ -6865,7 +6935,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.canvas.read._3c_Space_3e_gh",
@@ -6883,7 +6958,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_gh",
@@ -6901,7 +6981,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.editor.normal._3c_Space_3e_gh",
@@ -6919,7 +7004,12 @@
         "apple",
         "tui"
       ],
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.home.j",
@@ -11517,6 +11607,113 @@
       "expect": {
         "command": "board.card.edit"
       }
+    },
+    {
+      "id": "km.calendar.Tab",
+      "context": "calendar",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "calendar.item.cycle",
+        "args": {
+          "dir": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Web extras (2026-12-03, projects v2b): parity for Apple and TUI pending."
+    },
+    {
+      "id": "km.calendar.STab",
+      "context": "calendar",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "calendar.item.cycle",
+        "args": {
+          "dir": -1
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.calendar.z",
+      "context": "calendar",
+      "keys": [
+        "z"
+      ],
+      "expect": {
+        "command": "calendar.hours.toggle"
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.calendar.b",
+      "context": "calendar",
+      "keys": [
+        "b"
+      ],
+      "expect": {
+        "command": "calendar.books.toggle"
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.calendar.q",
+      "context": "calendar",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "pane.view.close"
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     }
   ]
 }
