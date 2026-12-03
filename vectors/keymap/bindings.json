@@ -2615,7 +2615,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2632,7 +2631,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2651,7 +2649,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2670,7 +2667,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2689,7 +2685,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2709,7 +2704,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2729,7 +2723,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2749,7 +2742,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -2769,7 +2761,6 @@
       "group": "board",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -4558,7 +4549,6 @@
       "group": "global",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -4583,7 +4573,6 @@
       "group": "global",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -4608,7 +4597,6 @@
       "group": "global",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -4633,7 +4621,6 @@
       "group": "global",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     }

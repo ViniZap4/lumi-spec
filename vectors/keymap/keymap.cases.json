@@ -3589,7 +3589,6 @@
       "note": "Owner 2026-12-02: Reading toggles the card checkbox and moves cards (explicit, undoable gestures); text edits, adds and deletes stay in Edit (SPEC-PARTE2 §5).",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -5571,7 +5570,6 @@
       "note": "Owner 2026-12-02: cards move in Reading (H/L/J, Shift+arrows); K stays the hover card.",
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -6259,7 +6257,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -6277,7 +6274,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -6293,7 +6289,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -6311,7 +6306,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "Up in Reading: Shift+Up (K stays hover.open)."
@@ -6330,7 +6324,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -6358,7 +6351,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
@@ -6376,7 +6368,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
@@ -6394,7 +6385,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
@@ -6412,7 +6402,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
@@ -6430,7 +6419,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "Space d c = Calendário (also :calendario)."
@@ -6448,7 +6436,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "Space d h = today's daily note (daily.open; also :hoje)."
@@ -6466,7 +6453,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "Space n d = new daily (the same daily.open)."
