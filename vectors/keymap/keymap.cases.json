@@ -6458,6 +6458,186 @@
       "note": "Space n d = new daily (the same daily.open)."
     },
     {
+      "id": "km.reader._3c_Space_3e_nt",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_nt",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_nt",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_nt",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_nt",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_nt",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_nt",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_nt",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "expect": {
+        "command": "template.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_it",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "i",
+        "t"
+      ],
+      "expect": {
+        "command": "template.insert"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space i t = Inserir modelo at the caret (template.insert, one undo; SPEC-TEMPLATES §6.2)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_tn",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "t",
+        "n"
+      ],
+      "expect": {
+        "command": "task.promote"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space t n = Transformar tarefa em nota: task.promote for the task under the caret (SPEC-TEMPLATES §4.5)."
+    },
+    {
       "id": "km.reader._3c_Space_3e_gh",
       "context": "reader",
       "keys": [

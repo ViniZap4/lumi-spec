@@ -498,6 +498,18 @@
       "label": "nota de hoje"
     },
     {
+      "id": "template.new",
+      "label": "nova nota de modelo"
+    },
+    {
+      "id": "template.insert",
+      "label": "inserir modelo"
+    },
+    {
+      "id": "task.promote",
+      "label": "tarefa vira nota"
+    },
+    {
       "id": "home.open",
       "label": "início"
     },
@@ -4641,6 +4653,67 @@
       "group": "global",
       "change": "parity",
       "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "command": "template.new",
+      "label": "nova nota de modelo",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "i",
+        "t"
+      ],
+      "command": "template.insert",
+      "label": "inserir modelo",
+      "group": "editor",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "t",
+        "n"
+      ],
+      "command": "task.promote",
+      "label": "tarefa vira nota",
+      "group": "editor",
+      "change": "parity",
+      "changes_for": [
+        "apple",
         "tui"
       ]
     },
