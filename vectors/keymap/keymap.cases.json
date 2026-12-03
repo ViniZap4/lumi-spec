@@ -9092,6 +9092,172 @@
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
+      "id": "km.home.f",
+      "context": "home",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home.F",
+      "context": "home",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home.m",
+      "context": "home",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "menu.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home._3c_S_2d_F10_3e_",
+      "context": "home",
+      "keys": [
+        "<S-F10>"
+      ],
+      "expect": {
+        "command": "menu.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home.gS",
+      "context": "home",
+      "keys": [
+        "g",
+        "S"
+      ],
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home.e",
+      "context": "home",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "home.item.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home.i",
+      "context": "home",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "home.item.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home._5b_",
+      "context": "home",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": "books.prev"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home._5d_",
+      "context": "home",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "books.next"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home.q",
+      "context": "home",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "explorer.back"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+    },
+    {
+      "id": "km.home.S",
+      "context": "home",
+      "keys": [
+        "S"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "gS is the status picker; S alone is unbound on Início."
+    },
+    {
       "id": "km.editor.normal.gS_task",
       "context": "editor.normal",
       "keys": [
