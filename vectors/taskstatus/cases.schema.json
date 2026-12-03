@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/taskstatus/cases.schema.json",
+  "title": "lumi task status vectors (SPEC-PROJECTS §2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "defaults", "modifiers", "parse", "cycle", "toggle", "validate"],
+  "$defs": {
+    "type": { "enum": ["TODO", "IN_PROGRESS", "DONE", "CANCELLED", "NON_TASK"] },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["symbol", "name", "type", "next"],
+      "properties": {
+        "symbol": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "next": { "type": "string" },
+        "icon": { "type": "string" },
+        "tone": { "type": "string" }
+      }
+    }
+  },
+  "properties": {
+    "version": { "type": "string" },
+    "defaults": {
+      "type": "array",
+      "minItems": 2,
+      "description": "The default registry, in order (what a book without task_statuses uses).",
+      "items": { "$ref": "#/$defs/status" }
+    },
+    "modifiers": {
+      "type": "array",
+      "description": "The three compound-marker modifiers (fixed).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "name", "icon", "tone"],
+        "properties": {
+          "symbol": { "enum": ["!", "?", "*"] },
+          "name": { "type": "string" },
+          "icon": { "type": "string" },
+          "tone": { "type": "string" }
+        }
+      }
+    },
+    "parse": {
+      "type": "array",
+      "description": "One list-item line: is it a task line (ops addressing, render tree item with a status), and with which symbol, modifier, type (default registry), done-ness and content.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "line", "task"],
+        "properties": {
+          "name": { "type": "string" },
+          "line": { "type": "string" },
+          "task": { "type": "boolean" },
+          "symbol": { "type": "string" },
+          "modifier": { "enum": ["!", "?", "*"] },
+          "type": { "$ref": "#/$defs/type" },
+          "done": { "type": "boolean" },
+          "text": { "type": "string" }
+        }
+      }
+    },
+    "cycle": {
+      "type": "array",
+      "description": "Click / cycle: the symbol a marker advances to (default registry; unknown symbols advance to x).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "next"],
+        "properties": { "symbol": { "type": "string" }, "next": { "type": "string" } }
+      }
+    },
+    "toggle": {
+      "type": "array",
+      "description": "The x toggle (task.toggle / card.toggle without checked): the symbol written, or null when the marker is NON_TASK (invalid_args). The modifier is always kept.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["symbol", "to"],
+        "properties": { "symbol": { "type": "string" }, "to": { "oneOf": [{ "type": "string" }, { "type": "null" }] } }
+      }
+    },
+    "validate": {
+      "type": "array",
+      "description": "Registry validation (book_settings task_statuses, .lumi/book.yaml).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "statuses", "ok"],
+        "properties": {
+          "name": { "type": "string" },
+          "statuses": { "type": "array", "items": { "$ref": "#/$defs/status" } },
+          "ok": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}
