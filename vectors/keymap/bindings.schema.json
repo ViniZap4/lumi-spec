@@ -72,7 +72,8 @@
                 "canvas.edit",
                 "hover",
                 "palette",
-                "ai.proposal"
+                "ai.proposal",
+                "home"
               ]
             }
           },
@@ -210,7 +211,11 @@
               null,
               "agenda.open",
               "calendar.open",
-              "daily.today"
+              "daily.today",
+              "home.open",
+              "home.section.next",
+              "home.section.prev",
+              "home.item.open"
             ]
           },
           "args": {
@@ -232,7 +237,8 @@
               "editor",
               "board",
               "canvas",
-              "overlay"
+              "overlay",
+              "home"
             ]
           },
           "clients": {

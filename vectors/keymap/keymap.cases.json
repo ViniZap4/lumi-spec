@@ -6456,6 +6456,368 @@
         "tui"
       ],
       "note": "Space n d = new daily (the same daily.open)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_gh",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_gh",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_gh",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.books._3c_Space_3e_gh",
+      "context": "books",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_gh",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_gh",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_gh",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_gh",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_gh",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "home.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
+    },
+    {
+      "id": "km.home.j",
+      "context": "home",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.home.k",
+      "context": "home",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.home.gg",
+      "context": "home",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      }
+    },
+    {
+      "id": "km.home.G",
+      "context": "home",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      }
+    },
+    {
+      "id": "km.home._3c_Tab_3e_",
+      "context": "home",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "home.section.next"
+      }
+    },
+    {
+      "id": "km.home._3c_S_2d_Tab_3e_",
+      "context": "home",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "home.section.prev"
+      }
+    },
+    {
+      "id": "km.home._3c_CR_3e_",
+      "context": "home",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "home.item.open"
+      }
+    },
+    {
+      "id": "km.home.x",
+      "context": "home",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "task.toggle"
+      }
+    },
+    {
+      "id": "km.home.gb",
+      "context": "home",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "books.open"
+      }
+    },
+    {
+      "id": "km.home.g1",
+      "context": "home",
+      "keys": [
+        "g",
+        "1"
+      ],
+      "expect": {
+        "command": "books.goto",
+        "args": {
+          "n": 1
+        }
+      }
+    },
+    {
+      "id": "km.home.r",
+      "context": "home",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "explorer.refresh"
+      }
+    },
+    {
+      "id": "km.home._3c_Space_3e3c_Space_3e_",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      }
+    },
+    {
+      "id": "km.home._3c_Space_3e_dh",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "d",
+        "h"
+      ],
+      "expect": {
+        "command": "daily.today"
+      }
+    },
+    {
+      "id": "km.home._3c_Space_3e_da",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "expect": {
+        "command": "agenda.open"
+      }
+    },
+    {
+      "id": "km.home._2c_",
+      "context": "home",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      }
+    },
+    {
+      "id": "km.home._3f_",
+      "context": "home",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      }
+    },
+    {
+      "id": "km.home.g",
+      "context": "home",
+      "keys": [
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      }
+    },
+    {
+      "id": "km.home._3c_Space_3e_g",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "Space g"
+      }
     }
   ]
 }

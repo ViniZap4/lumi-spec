@@ -496,6 +496,22 @@
     {
       "id": "daily.today",
       "label": "nota de hoje"
+    },
+    {
+      "id": "home.open",
+      "label": "início"
+    },
+    {
+      "id": "home.section.next",
+      "label": "próxima seção"
+    },
+    {
+      "id": "home.section.prev",
+      "label": "seção anterior"
+    },
+    {
+      "id": "home.item.open",
+      "label": "abrir"
     }
   ],
   "bindings": [
@@ -4623,6 +4639,220 @@
       "changes_for": [
         "tui"
       ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "books",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "command": "home.open",
+      "label": "início",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "home.section.next",
+      "label": "próxima seção",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": "home.section.prev",
+      "label": "seção anterior",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "home.item.open",
+      "label": "abrir",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "task.toggle",
+      "label": "concluir",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "b"
+      ],
+      "command": "books.open",
+      "label": "livros",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "1"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 1
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "explorer.refresh",
+      "label": "atualizar",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "h"
+      ],
+      "command": "daily.today",
+      "label": "nota de hoje",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "command": "agenda.open",
+      "label": "agenda",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        ","
+      ],
+      "command": "settings.open",
+      "label": "ajustes",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "?"
+      ],
+      "command": "help.open",
+      "label": "ajuda",
+      "group": "home"
     }
   ]
 }
