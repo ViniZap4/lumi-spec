@@ -1,0 +1,10 @@
+{
+  "family": "taskstatus",
+  "description": "Task statuses (marcações): the default registry, the checkbox parser with compound markers [<status><modifier>], the click cycle, the x toggle and registry validation (docs/SPEC-PROJECTS.md §2, SPEC-LFM §3.4), shared by the server, TUI, web and Apple clients.",
+  "rules": [
+    {
+      "glob": "cases.json",
+      "schema": "cases.schema.json"
+    }
+  ]
+}

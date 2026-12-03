@@ -42,7 +42,8 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/motion`](vectors/motion) | the canonical spring table (DESIGN-LANGUAGE §6.1) | web, Apple, TUI |
 | [`vectors/tables`](vectors/tables) | canonical GFM table formatting, table operations, sort numbers and display widths (SPEC-LFM Table formatting) | web, Apple |
 | [`vectors/suggest`](vectors/suggest) | editor suggestions v2: `/` snippets, inline closers, words already used (SPEC-PARTE2 §13) | web, Apple |
-| [`vectors/lfm`](vectors/lfm) | LFM 1.2 render tree: markdown text to the pinned render tree, embed size/alignment and block ids included (SPEC-LFM) | web, Apple, TUI |
+| [`vectors/lfm`](vectors/lfm) | LFM 1.3 render tree: markdown text to the pinned render tree, embed size/alignment, block ids and task statuses included (SPEC-LFM) | web, Apple, TUI |
+| [`vectors/taskstatus`](vectors/taskstatus) | task statuses: the default registry, the checkbox parser with compound markers, the click cycle, the `x` toggle, registry validation (SPEC-PROJECTS §2) | server, TUI (`go/ops`), web, Apple |
 | [`vectors/transclusion`](vectors/transclusion) | note transclusion: `fragment(body, subpath)` (sections, nested `#A#B`, `^id` blocks), the heading slug, and the depth 3 / cycle / 20-per-note walk (SPEC-LFM §3.16) | web, Apple, TUI |
 | [`vectors/links`](vectors/links) | link resolution (Obsidian shortest path for wikilinks, exact markdown links) and the generation rules (SPEC-LFM §3.7) | web, Apple, TUI, server (`go/ops/links.go`) |
 | [`vectors/dates`](vectors/dates) | date tokens (Tasks emoji, Dataview, Kanban, obsidian-reminder), frontmatter dates, recurrence rules and next occurrences, daily-note paths (SPEC-DATES) | server, TUI (`go/ops`), web, Apple |

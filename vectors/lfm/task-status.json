@@ -1,0 +1,1029 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.3",
+  "suite": "task-status",
+  "title": "Task statuses and compound markers (LFM 1.3, SPEC-PROJECTS §2)",
+  "cases": [
+    {
+      "id": "task-dash-status",
+      "desc": "[-] is a cancelled task since LFM 1.3 (status \"-\", counts as done)",
+      "md": "- [-] cancelled",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "status": "-",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "cancelled"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "task-slash-status",
+      "desc": "[/] is an in-progress task since LFM 1.3",
+      "md": "- [/] half",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "/",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "half"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-forward",
+      "desc": "[>] forwarded: an open task",
+      "md": "- [>] later",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": ">",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "later"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-scheduled",
+      "desc": "[<] scheduled: an open task",
+      "md": "- [<] soon",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "<",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "soon"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-important",
+      "desc": "[!] important: an open task",
+      "md": "- [!] urgent",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "!",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "urgent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-question",
+      "desc": "[?] question: an open task",
+      "md": "- [?] maybe",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "?",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "maybe"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-info-non-task",
+      "desc": "[i] is a NON_TASK marker: status, no checked",
+      "md": "- [i] info",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "status": "i",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "info"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-quote-non-task",
+      "desc": "[\"] quote marker (NON_TASK)",
+      "md": "- [\"] said",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "status": "\"",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "said"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-star-non-task",
+      "desc": "[*] highlight marker (NON_TASK)",
+      "md": "- [*] highlight",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "status": "*",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "highlight"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-pros-cons",
+      "desc": "[p] / [c] pros and cons markers",
+      "md": "- [p] rápido\n- [c] caro",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "status": "p",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "rápido"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "status": "c",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "caro"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-unknown-symbol",
+      "desc": "an unknown symbol is an open task (Obsidian Tasks)",
+      "md": "- [z] custom",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "z",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "custom"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-compound-done",
+      "desc": "compound [x!]: done + important (lumi extension)",
+      "md": "- [x!] shipped",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "status": "x",
+                "modifier": "!",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "shipped"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-compound-open",
+      "desc": "compound [ ?]: open + question",
+      "md": "- [ ?] ask",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": " ",
+                "modifier": "?",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "ask"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-compound-progress",
+      "desc": "compound [/*]: in progress + highlight",
+      "md": "- [/*] star",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "/",
+                "modifier": "*",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "star"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-compound-cancelled",
+      "desc": "compound [-!]",
+      "md": "- [-!] dropped",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "status": "-",
+                "modifier": "!",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "dropped"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-mixed",
+      "desc": "plain and status tasks in one list",
+      "md": "- [ ] a\n- [/] b\n- [x] c\n- [-] d",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "checked": false,
+                "status": "/",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "checked": true,
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "c"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "checked": true,
+                "status": "-",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "d"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-ordered",
+      "desc": "ordered status task",
+      "md": "1. [/] a\n2. [-] b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": true,
+            "start": 1,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "/",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "checked": true,
+                "status": "-",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-nested",
+      "desc": "nested status tasks",
+      "md": "- [/] parent\n  - [-] child",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "/",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "parent"
+                      }
+                    ]
+                  },
+                  {
+                    "t": "list",
+                    "ordered": false,
+                    "tight": true,
+                    "items": [
+                      {
+                        "t": "item",
+                        "checked": true,
+                        "status": "-",
+                        "c": [
+                          {
+                            "t": "para",
+                            "c": [
+                              {
+                                "t": "text",
+                                "v": "child"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-quote",
+      "desc": "status task inside a blockquote",
+      "md": "> - [/] quoted",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "list",
+                "ordered": false,
+                "tight": true,
+                "items": [
+                  {
+                    "t": "item",
+                    "checked": false,
+                    "status": "/",
+                    "c": [
+                      {
+                        "t": "para",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "quoted"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-empty",
+      "desc": "empty status task",
+      "md": "- [/]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "/",
+                "c": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-tab",
+      "desc": "a tab after the marker",
+      "md": "- [-]\tx",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": true,
+                "status": "-",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-inline",
+      "desc": "status task with formatting",
+      "md": "- [/] **wip** [docs](d.md)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "checked": false,
+                "status": "/",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "strong",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "wip"
+                          }
+                        ]
+                      },
+                      {
+                        "t": "text",
+                        "v": " "
+                      },
+                      {
+                        "t": "link",
+                        "href": "d.md",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "docs"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-no-space-after",
+      "desc": "no space after the marker: not a task",
+      "md": "- [/]x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[/]x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-three-chars",
+      "desc": "three characters: not a marker",
+      "md": "- [abc] x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[abc] x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-bad-modifier",
+      "desc": "a second character that is not ! ? *: not a marker",
+      "md": "- [x#] x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[x#] x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-link-not-task",
+      "desc": "a link label is not a marker",
+      "md": "- [a](b.md) x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "link",
+                        "href": "b.md",
+                        "c": [
+                          {
+                            "t": "text",
+                            "v": "a"
+                          }
+                        ]
+                      },
+                      {
+                        "t": "text",
+                        "v": " x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ts-no-bullet",
+      "desc": "a marker outside a list item is text",
+      "md": "[/] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[/] a"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

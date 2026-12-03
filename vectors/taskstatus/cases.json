@@ -1,0 +1,856 @@
+{
+  "version": "1.0",
+  "defaults": [
+    {
+      "symbol": " ",
+      "name": "A fazer",
+      "type": "TODO",
+      "next": "x",
+      "icon": "circle",
+      "tone": "muted"
+    },
+    {
+      "symbol": "x",
+      "name": "Feito",
+      "type": "DONE",
+      "next": " ",
+      "icon": "check",
+      "tone": "success"
+    },
+    {
+      "symbol": "/",
+      "name": "Em andamento",
+      "type": "IN_PROGRESS",
+      "next": "x",
+      "icon": "half",
+      "tone": "accent"
+    },
+    {
+      "symbol": "-",
+      "name": "Cancelado",
+      "type": "CANCELLED",
+      "next": " ",
+      "icon": "cancel",
+      "tone": "muted"
+    },
+    {
+      "symbol": ">",
+      "name": "Adiado",
+      "type": "TODO",
+      "next": "x",
+      "icon": "forward",
+      "tone": "warning"
+    },
+    {
+      "symbol": "<",
+      "name": "Agendado",
+      "type": "TODO",
+      "next": "x",
+      "icon": "calendar",
+      "tone": "info"
+    },
+    {
+      "symbol": "!",
+      "name": "Importante",
+      "type": "TODO",
+      "next": "x",
+      "icon": "alert",
+      "tone": "danger"
+    },
+    {
+      "symbol": "?",
+      "name": "Dúvida",
+      "type": "TODO",
+      "next": "x",
+      "icon": "question",
+      "tone": "warning"
+    },
+    {
+      "symbol": "*",
+      "name": "Destaque",
+      "type": "NON_TASK",
+      "next": "*",
+      "icon": "star",
+      "tone": "warning"
+    },
+    {
+      "symbol": "\"",
+      "name": "Citação",
+      "type": "NON_TASK",
+      "next": "\"",
+      "icon": "quote",
+      "tone": "muted"
+    },
+    {
+      "symbol": "i",
+      "name": "Info",
+      "type": "NON_TASK",
+      "next": "i",
+      "icon": "info",
+      "tone": "info"
+    },
+    {
+      "symbol": "b",
+      "name": "Marcador",
+      "type": "NON_TASK",
+      "next": "b",
+      "icon": "bookmark",
+      "tone": "accent"
+    },
+    {
+      "symbol": "I",
+      "name": "Ideia",
+      "type": "NON_TASK",
+      "next": "I",
+      "icon": "idea",
+      "tone": "warning"
+    },
+    {
+      "symbol": "p",
+      "name": "Prós",
+      "type": "NON_TASK",
+      "next": "p",
+      "icon": "thumbs-up",
+      "tone": "success"
+    },
+    {
+      "symbol": "c",
+      "name": "Contras",
+      "type": "NON_TASK",
+      "next": "c",
+      "icon": "thumbs-down",
+      "tone": "danger"
+    },
+    {
+      "symbol": "l",
+      "name": "Local",
+      "type": "NON_TASK",
+      "next": "l",
+      "icon": "pin",
+      "tone": "info"
+    }
+  ],
+  "modifiers": [
+    {
+      "symbol": "!",
+      "name": "Importante",
+      "icon": "alert",
+      "tone": "danger"
+    },
+    {
+      "symbol": "?",
+      "name": "Dúvida",
+      "icon": "question",
+      "tone": "warning"
+    },
+    {
+      "symbol": "*",
+      "name": "Destaque",
+      "icon": "star",
+      "tone": "warning"
+    }
+  ],
+  "parse": [
+    {
+      "name": "open",
+      "line": "- [ ] a",
+      "task": true,
+      "symbol": " ",
+      "type": "TODO",
+      "done": false,
+      "text": "a"
+    },
+    {
+      "name": "done",
+      "line": "- [x] a",
+      "task": true,
+      "symbol": "x",
+      "type": "DONE",
+      "done": true,
+      "text": "a"
+    },
+    {
+      "name": "done-upper",
+      "line": "- [X] a",
+      "task": true,
+      "symbol": "X",
+      "type": "DONE",
+      "done": true,
+      "text": "a"
+    },
+    {
+      "name": "in-progress",
+      "line": "- [/] half",
+      "task": true,
+      "symbol": "/",
+      "type": "IN_PROGRESS",
+      "done": false,
+      "text": "half"
+    },
+    {
+      "name": "cancelled",
+      "line": "- [-] dropped",
+      "task": true,
+      "symbol": "-",
+      "type": "CANCELLED",
+      "done": true,
+      "text": "dropped"
+    },
+    {
+      "name": "forwarded",
+      "line": "* [>] later",
+      "task": true,
+      "symbol": ">",
+      "type": "TODO",
+      "done": false,
+      "text": "later"
+    },
+    {
+      "name": "scheduled",
+      "line": "+ [<] soon",
+      "task": true,
+      "symbol": "<",
+      "type": "TODO",
+      "done": false,
+      "text": "soon"
+    },
+    {
+      "name": "important",
+      "line": "1. [!] urgent",
+      "task": true,
+      "symbol": "!",
+      "type": "TODO",
+      "done": false,
+      "text": "urgent"
+    },
+    {
+      "name": "question",
+      "line": "- [?] maybe",
+      "task": true,
+      "symbol": "?",
+      "type": "TODO",
+      "done": false,
+      "text": "maybe"
+    },
+    {
+      "name": "star-non-task",
+      "line": "- [*] highlight",
+      "task": true,
+      "symbol": "*",
+      "type": "NON_TASK",
+      "done": false,
+      "text": "highlight"
+    },
+    {
+      "name": "quote-non-task",
+      "line": "- [\"] quote",
+      "task": true,
+      "symbol": "\"",
+      "type": "NON_TASK",
+      "done": false,
+      "text": "quote"
+    },
+    {
+      "name": "info-non-task",
+      "line": "- [i] note",
+      "task": true,
+      "symbol": "i",
+      "type": "NON_TASK",
+      "done": false,
+      "text": "note"
+    },
+    {
+      "name": "unknown-is-todo",
+      "line": "- [z] custom",
+      "task": true,
+      "symbol": "z",
+      "type": "TODO",
+      "done": false,
+      "text": "custom"
+    },
+    {
+      "name": "non-ascii-symbol",
+      "line": "- [é] acento",
+      "task": true,
+      "symbol": "é",
+      "type": "TODO",
+      "done": false,
+      "text": "acento"
+    },
+    {
+      "name": "compound-done-important",
+      "line": "- [x!] shipped",
+      "task": true,
+      "symbol": "x",
+      "type": "DONE",
+      "done": true,
+      "text": "shipped",
+      "modifier": "!"
+    },
+    {
+      "name": "compound-progress-question",
+      "line": "- [/?] unsure",
+      "task": true,
+      "symbol": "/",
+      "type": "IN_PROGRESS",
+      "done": false,
+      "text": "unsure",
+      "modifier": "?"
+    },
+    {
+      "name": "compound-open-star",
+      "line": "- [ *] star me",
+      "task": true,
+      "symbol": " ",
+      "type": "TODO",
+      "done": false,
+      "text": "star me",
+      "modifier": "*"
+    },
+    {
+      "name": "compound-bang-bang",
+      "line": "- [!!] very",
+      "task": true,
+      "symbol": "!",
+      "type": "TODO",
+      "done": false,
+      "text": "very",
+      "modifier": "!"
+    },
+    {
+      "name": "empty-task",
+      "line": "- [/]",
+      "task": true,
+      "symbol": "/",
+      "type": "IN_PROGRESS",
+      "done": false,
+      "text": ""
+    },
+    {
+      "name": "tab-after",
+      "line": "- [-]\tx",
+      "task": true,
+      "symbol": "-",
+      "type": "CANCELLED",
+      "done": true,
+      "text": "x"
+    },
+    {
+      "name": "indented",
+      "line": "  - [/] nested",
+      "task": true,
+      "symbol": "/",
+      "type": "IN_PROGRESS",
+      "done": false,
+      "text": "nested"
+    },
+    {
+      "name": "two-spaces",
+      "line": "- [  ] a",
+      "task": false
+    },
+    {
+      "name": "no-space-after",
+      "line": "- [/]x",
+      "task": false
+    },
+    {
+      "name": "three-chars",
+      "line": "- [abc] x",
+      "task": false
+    },
+    {
+      "name": "modifier-not-allowed-char",
+      "line": "- [x#] x",
+      "task": false
+    },
+    {
+      "name": "link-not-task",
+      "line": "- [a](b.md) x",
+      "task": false
+    },
+    {
+      "name": "wikilink-not-task",
+      "line": "- [[x]] y",
+      "task": false
+    },
+    {
+      "name": "no-bullet",
+      "line": "[/] a",
+      "task": false
+    },
+    {
+      "name": "empty-brackets",
+      "line": "- [] a",
+      "task": false
+    }
+  ],
+  "cycle": [
+    {
+      "symbol": " ",
+      "next": "x"
+    },
+    {
+      "symbol": "x",
+      "next": " "
+    },
+    {
+      "symbol": "/",
+      "next": "x"
+    },
+    {
+      "symbol": "-",
+      "next": " "
+    },
+    {
+      "symbol": ">",
+      "next": "x"
+    },
+    {
+      "symbol": "<",
+      "next": "x"
+    },
+    {
+      "symbol": "!",
+      "next": "x"
+    },
+    {
+      "symbol": "?",
+      "next": "x"
+    },
+    {
+      "symbol": "*",
+      "next": "*"
+    },
+    {
+      "symbol": "\"",
+      "next": "\""
+    },
+    {
+      "symbol": "i",
+      "next": "i"
+    },
+    {
+      "symbol": "b",
+      "next": "b"
+    },
+    {
+      "symbol": "I",
+      "next": "I"
+    },
+    {
+      "symbol": "p",
+      "next": "p"
+    },
+    {
+      "symbol": "c",
+      "next": "c"
+    },
+    {
+      "symbol": "l",
+      "next": "l"
+    },
+    {
+      "symbol": "X",
+      "next": " "
+    },
+    {
+      "symbol": "z",
+      "next": "x"
+    }
+  ],
+  "toggle": [
+    {
+      "symbol": " ",
+      "to": "x"
+    },
+    {
+      "symbol": "x",
+      "to": " "
+    },
+    {
+      "symbol": "X",
+      "to": " "
+    },
+    {
+      "symbol": "/",
+      "to": "x"
+    },
+    {
+      "symbol": "-",
+      "to": " "
+    },
+    {
+      "symbol": ">",
+      "to": "x"
+    },
+    {
+      "symbol": "?",
+      "to": "x"
+    },
+    {
+      "symbol": "i",
+      "to": null
+    },
+    {
+      "symbol": "*",
+      "to": null
+    },
+    {
+      "symbol": "z",
+      "to": "x"
+    }
+  ],
+  "validate": [
+    {
+      "name": "defaults-valid",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A fazer",
+          "type": "TODO",
+          "next": "x",
+          "icon": "circle",
+          "tone": "muted"
+        },
+        {
+          "symbol": "x",
+          "name": "Feito",
+          "type": "DONE",
+          "next": " ",
+          "icon": "check",
+          "tone": "success"
+        },
+        {
+          "symbol": "/",
+          "name": "Em andamento",
+          "type": "IN_PROGRESS",
+          "next": "x",
+          "icon": "half",
+          "tone": "accent"
+        },
+        {
+          "symbol": "-",
+          "name": "Cancelado",
+          "type": "CANCELLED",
+          "next": " ",
+          "icon": "cancel",
+          "tone": "muted"
+        },
+        {
+          "symbol": ">",
+          "name": "Adiado",
+          "type": "TODO",
+          "next": "x",
+          "icon": "forward",
+          "tone": "warning"
+        },
+        {
+          "symbol": "<",
+          "name": "Agendado",
+          "type": "TODO",
+          "next": "x",
+          "icon": "calendar",
+          "tone": "info"
+        },
+        {
+          "symbol": "!",
+          "name": "Importante",
+          "type": "TODO",
+          "next": "x",
+          "icon": "alert",
+          "tone": "danger"
+        },
+        {
+          "symbol": "?",
+          "name": "Dúvida",
+          "type": "TODO",
+          "next": "x",
+          "icon": "question",
+          "tone": "warning"
+        },
+        {
+          "symbol": "*",
+          "name": "Destaque",
+          "type": "NON_TASK",
+          "next": "*",
+          "icon": "star",
+          "tone": "warning"
+        },
+        {
+          "symbol": "\"",
+          "name": "Citação",
+          "type": "NON_TASK",
+          "next": "\"",
+          "icon": "quote",
+          "tone": "muted"
+        },
+        {
+          "symbol": "i",
+          "name": "Info",
+          "type": "NON_TASK",
+          "next": "i",
+          "icon": "info",
+          "tone": "info"
+        },
+        {
+          "symbol": "b",
+          "name": "Marcador",
+          "type": "NON_TASK",
+          "next": "b",
+          "icon": "bookmark",
+          "tone": "accent"
+        },
+        {
+          "symbol": "I",
+          "name": "Ideia",
+          "type": "NON_TASK",
+          "next": "I",
+          "icon": "idea",
+          "tone": "warning"
+        },
+        {
+          "symbol": "p",
+          "name": "Prós",
+          "type": "NON_TASK",
+          "next": "p",
+          "icon": "thumbs-up",
+          "tone": "success"
+        },
+        {
+          "symbol": "c",
+          "name": "Contras",
+          "type": "NON_TASK",
+          "next": "c",
+          "icon": "thumbs-down",
+          "tone": "danger"
+        },
+        {
+          "symbol": "l",
+          "name": "Local",
+          "type": "NON_TASK",
+          "next": "l",
+          "icon": "pin",
+          "tone": "info"
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "minimal",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        }
+      ],
+      "ok": true
+    },
+    {
+      "name": "empty",
+      "statuses": [],
+      "ok": false
+    },
+    {
+      "name": "missing-x",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "x-not-done",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "TODO",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "space-not-todo",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "IN_PROGRESS",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "duplicate",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        },
+        {
+          "symbol": "x",
+          "name": "C",
+          "type": "DONE",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "two-chars",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        },
+        {
+          "symbol": "ab",
+          "name": "C",
+          "type": "TODO",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "bracket-symbol",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        },
+        {
+          "symbol": "]",
+          "name": "C",
+          "type": "TODO",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "unknown-next",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "q"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "unknown-type",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "FINISHED",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "bad-icon",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "A",
+          "type": "TODO",
+          "next": "x",
+          "icon": "Bad Icon"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        }
+      ],
+      "ok": false
+    },
+    {
+      "name": "empty-name",
+      "statuses": [
+        {
+          "symbol": " ",
+          "name": "",
+          "type": "TODO",
+          "next": "x"
+        },
+        {
+          "symbol": "x",
+          "name": "B",
+          "type": "DONE",
+          "next": " "
+        }
+      ],
+      "ok": false
+    }
+  ]
+}
