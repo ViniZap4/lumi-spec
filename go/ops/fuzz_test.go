@@ -86,7 +86,7 @@ func FuzzBoardOps(f *testing.F) {
 		if opSel%5 == 0 {
 			ctx.Frontmatter = FrontmatterInline
 		}
-		switch opSel % 13 {
+		switch opSel % 14 {
 		case 0:
 			checkRoundTrip(t, "card.add", text, map[string]any{"lane": laneTitle(b), "text": s, "index": int(a % 5)}, ctx)
 		case 1:
@@ -114,6 +114,8 @@ func FuzzBoardOps(f *testing.F) {
 			checkRoundTrip(t, "lane.setWip", text, map[string]any{"lane": laneTitle(a), "limit": 1 + int(b%3)}, ctx)
 		case 12:
 			_, _ = Run("board.read", text, nil, ctx)
+		case 13:
+			checkRoundTrip(t, "board.settings.set", text, map[string]any{"key": "show-checkboxes", "value": a%2 == 0}, ctx)
 		}
 	})
 }
