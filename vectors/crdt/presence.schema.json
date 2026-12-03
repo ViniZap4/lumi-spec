@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/crdt/presence.schema.json",
+  "title": "lumi remote caret shape cases (awareness `mode`)",
+  "type": "object",
+  "required": ["spec", "modes", "cells"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "spec": { "type": "string" },
+    "notes": { "type": "string" },
+    "modes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["value", "expect"],
+        "additionalProperties": false,
+        "properties": {
+          "value": {},
+          "missing": { "type": "boolean" },
+          "expect": { "enum": ["normal", "insert", "visual", "replace", "none"] }
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "text", "mode", "anchor", "head", "expect"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" },
+          "text": { "type": "string" },
+          "mode": { "type": ["string", "null"] },
+          "anchor": { "type": "integer", "minimum": 0 },
+          "head": { "type": "integer", "minimum": 0 },
+          "expect": {
+            "type": "object",
+            "required": ["shape", "at", "eol"],
+            "additionalProperties": false,
+            "properties": {
+              "shape": { "enum": ["block", "bar", "underline"] },
+              "at": { "type": "integer", "minimum": 0 },
+              "eol": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
