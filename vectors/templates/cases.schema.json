@@ -22,6 +22,8 @@
         "folder": { "type": "string" },
         "source": { "type": "string" },
         "task": { "type": "string" },
+        "key": { "type": "string" },
+        "project": { "type": "string" },
         "json": { "type": "boolean" }
       }
     },

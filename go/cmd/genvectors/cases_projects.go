@@ -34,6 +34,16 @@ func pmNotes() map[string]ops.NoteIn {
 	}
 }
 
+func withKey(m map[string]any, k string, v any) map[string]any {
+	out := map[string]any{k: v}
+	for mk, mv := range m {
+		if mk != k {
+			out[mk] = mv
+		}
+	}
+	return out
+}
+
 func pmWith(extra map[string]ops.NoteIn) map[string]ops.NoteIn {
 	n := pmNotes()
 	for k, v := range extra {
@@ -101,6 +111,38 @@ func init() {
 			Notes: pmNotes(),
 			Args:  `{"project":"proj/app","title":"Busca","card":false}`,
 			Outs:  map[string]string{"proj/app/notas/APP-6 Busca.md": "# APP-6 Busca\n\n## Critérios\n\n- [ ] \n"}},
+		// the body goes to the template's {{cursor}}, else under its
+		// "Descrição" heading, else after it (SPEC-PROJECTS §3)
+		{Name: "issue.create/template-body-cursor", Op: "issue.create", Ctx: ext,
+			Notes: pmWith(map[string]ops.NoteIn{"Modelos/Projeto/Issue cursor.md": {
+				Text: "# {{key}} {{title}}\n\nProjeto: {{project}}\n\n## Descrição\n\n{{cursor}}\n\n## Critérios\n\n- [ ] \n",
+				Meta: map[string]any{"title": "Issue", "tags": []any{"{{key}}"}}}}),
+			Args: `{"project":"proj/app","title":"Relatório","card":false,"template":"Modelos/Projeto/Issue cursor.md","body":"Entrevistar 5 pessoas."}`,
+			Outs: map[string]string{"proj/app/notas/APP-6 Relatório.md": "# APP-6 Relatório\n\nProjeto: App\n\n## Descrição\n\nEntrevistar 5 pessoas.\n\n## Critérios\n\n- [ ] \n"}},
+		{Name: "issue.create/template-body-descricao", Op: "issue.create", Ctx: ext,
+			Notes: pmWith(map[string]ops.NoteIn{"Modelos/Projeto/Issue desc.md": {
+				Text: "# {{key}} {{title}}\n\n### descricao\n\nContexto.\n\n## Critérios\n\n- [ ] \n"}}),
+			Args: `{"project":"proj/app","title":"Relatório","card":false,"template":"Modelos/Projeto/Issue desc.md","body":"Entrevistar."}`,
+			Outs: map[string]string{"proj/app/notas/APP-6 Relatório.md": "# APP-6 Relatório\n\n### descricao\n\nContexto.\n\nEntrevistar.\n\n## Critérios\n\n- [ ] \n"}},
+		{Name: "issue.create/template-body-empty-descricao", Op: "issue.create", Ctx: ext,
+			Notes: pmWith(map[string]ops.NoteIn{"Modelos/Projeto/Issue vazio.md": {
+				Text: "# {{key}}\n\n## Descrição\n\n## Critérios\n"}}),
+			Args: `{"project":"proj/app","title":"Relatório","card":false,"template":"Modelos/Projeto/Issue vazio.md","body":"Entrevistar."}`,
+			Outs: map[string]string{"proj/app/notas/APP-6 Relatório.md": "# APP-6\n\n## Descrição\n\nEntrevistar.\n\n## Critérios\n"}},
+		{Name: "issue.create/template-body-append", Op: "issue.create", Ctx: ext, Notes: pmNotes(),
+			Args: `{"project":"proj/app","title":"Relatório","card":false,"template":"Modelos/Projeto/Issue.md","body":"Entrevistar."}`,
+			Outs: map[string]string{"proj/app/notas/APP-6 Relatório.md": "# APP-6 Relatório\n\n## Critérios\n\n- [ ] \n\nEntrevistar.\n"}},
+		// card.promote into a project is an issue: {{key}}, {{project}}, lumi: issue
+		{Name: "card.promote/project-issue-template", Op: "card.promote",
+			Ctx: ops.Ctx{Today: "2026-12-03", Seed: "p1", Rules: []ops.FolderRule{{Folder: "proj/app/notas", Template: "Modelos/Projeto/Issue tpl.md"}}},
+			Notes: pmWith(map[string]ops.NoteIn{"Modelos/Projeto/Issue tpl.md": {
+				Text: "# {{key}} {{title}}\n\nProjeto: {{project}}\n",
+				Meta: map[string]any{"title": "Issue", "tags": []any{"{{key}}"}}}}),
+			Args: `{"board":"proj/app/backlog.md","card":{"lane":"Ideias","h":"{{h:- [ ] Avulso [est:: 2]}}","i":1}}`,
+			Outs: map[string]string{
+				"proj/app/notas/APP-6 Avulso.md": "# APP-6 Avulso\n\nProjeto: App\n",
+				"proj/app/backlog.md":            rep(pmBacklog, "- [ ] Avulso [est:: 2]", "- [ ] [Avulso](<notas/APP-6 Avulso.md>) [est:: 2] ^"+id1),
+			}},
 		{Name: "issue.create/inline", Op: "issue.create", Ctx: inl, Tags: []string{"inline"},
 			Notes: map[string]ops.NoteIn{"web/project.md": {Text: inlProject}, "web/backlog.md": {Text: inlBacklog}},
 			Args:  `{"project":"web","title":"Tema escuro","est":2}`,
@@ -163,6 +205,14 @@ func init() {
 			Args: `{"project":"proj/app"}`, Outs: map[string]string{}},
 		{Name: "project.status/velocity-one", Op: "project.status", Ctx: ext, Notes: pmNotes(),
 			Args: `{"project":"proj/app/project.md","velocity":1}`, Outs: map[string]string{}},
+		{Name: "project.status/closing-folded", Op: "project.status", Ctx: ext,
+			Notes: pmWith(map[string]ops.NoteIn{
+				"proj/app/project.md":           {Text: "# App\n", Meta: withKey(pmMeta, "workflow", []any{"Ideias", "Fazendo", "Entregue"})},
+				"proj/app/notas/APP-7 Cache.md": {Text: "# Cache\n", Meta: map[string]any{"lumi": "issue", "title": "Cache", "status": "CONCLUÍDA", "est": 2.0}},
+				"proj/app/notas/APP-8 Busca.md": {Text: "# Busca\n", Meta: map[string]any{"lumi": "issue", "title": "Busca", "status": "entregue", "est": 1.0}},
+				"proj/app/milestones/GA.md":     {Text: "# GA\n", Meta: map[string]any{"lumi": "milestone", "title": "GA", "status": "Arquivado", "due": "2026-12-01"}},
+			}),
+			Args: `{"project":"proj/app"}`, Outs: map[string]string{}},
 		{Name: "roadmap.read/full", Op: "roadmap.read", Ctx: ext, Notes: pmNotes(),
 			Args: `{"project":"proj/app"}`, Outs: map[string]string{}},
 		{Name: "issue.list/all", Op: "issue.list", Ctx: ext, Notes: pmNotes(),
