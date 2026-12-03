@@ -9198,6 +9198,2123 @@
         "tui"
       ],
       "note": "SPEC-PROJECTS §2.3: g t on a task line toggles done and keeps the compound modifier."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Por",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "roadmap",
+          "split": "vertical"
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Projects v2: Space P navigates in the current pane; Space P o <view> opens the project note in a vsplit."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Pos",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "sprint",
+          "split": "vertical"
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Po",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "Space P o"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Space P o waits for the view letter."
+    },
+    {
+      "id": "km.project._3c_Space_3e_Pr",
+      "context": "project",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "roadmap"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.board.read.gp",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "home"
+        }
+      },
+      "state": {
+        "project": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Projects v2 (owner 2026-12-03): the project note view. Project boards (backlog, sprints) carry a header bar; gp opens the project note."
+    },
+    {
+      "id": "km.board.edit.gp",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "home"
+        }
+      },
+      "state": {
+        "project": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.gp.plain",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "p"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "project": false
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "gp does nothing on a board outside a project."
+    },
+    {
+      "id": "km.board.read.o",
+      "context": "board.read",
+      "keys": [
+        "o"
+      ],
+      "expect": {
+        "command": "link.follow",
+        "args": {
+          "split": "vertical"
+        }
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Projects v2: Enter opens the card's link (the issue note) in the pane, o in a vsplit."
+    },
+    {
+      "id": "km.project.1",
+      "context": "project",
+      "keys": [
+        "1"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "home"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "Projects v2 (owner 2026-12-03): the project note view. 1–6 choose the tab at once (E12)."
+    },
+    {
+      "id": "km.project.2",
+      "context": "project",
+      "keys": [
+        "2"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "backlog"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.3",
+      "context": "project",
+      "keys": [
+        "3"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "sprint"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.4",
+      "context": "project",
+      "keys": [
+        "4"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "roadmap"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.5",
+      "context": "project",
+      "keys": [
+        "5"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "issues"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.6",
+      "context": "project",
+      "keys": [
+        "6"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "reports"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.7j",
+      "context": "project",
+      "keys": [
+        "7",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 7
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "E12: in the project view a count starts with 7–9; later digits continue it."
+    },
+    {
+      "id": "km.project.71j",
+      "context": "project",
+      "keys": [
+        "7",
+        "1",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 71
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._5d_v",
+      "context": "project",
+      "keys": [
+        "]",
+        "v"
+      ],
+      "expect": {
+        "command": "project.tab.next"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "gt is the task toggle, so the tabs cycle with ]v / [v."
+    },
+    {
+      "id": "km.project._5b_v",
+      "context": "project",
+      "keys": [
+        "[",
+        "v"
+      ],
+      "expect": {
+        "command": "project.tab.prev"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._5d_",
+      "context": "project",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "]"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.j",
+      "context": "project",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.k",
+      "context": "project",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.gg",
+      "context": "project",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.G",
+      "context": "project",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._3c_C_2d_d_3e_",
+      "context": "project",
+      "keys": [
+        "<C-d>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.h",
+      "context": "project",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "cursor.left"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.l",
+      "context": "project",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._2f_",
+      "context": "project",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "explorer.filter"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.n",
+      "context": "project",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "explorer.match.next"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._3c_CR_3e_",
+      "context": "project",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "project.item.open",
+        "args": {
+          "split": "none"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.o",
+      "context": "project",
+      "keys": [
+        "o"
+      ],
+      "expect": {
+        "command": "project.item.open",
+        "args": {
+          "split": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.x",
+      "context": "project",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "project.item.toggle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.e",
+      "context": "project",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "project.item.edit"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.a",
+      "context": "project",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "project.item.add"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.dd",
+      "context": "project",
+      "keys": [
+        "d",
+        "d"
+      ],
+      "expect": {
+        "command": "project.item.delete"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.d",
+      "context": "project",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "d"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.V",
+      "context": "project",
+      "keys": [
+        "V"
+      ],
+      "expect": {
+        "command": "project.select"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.yy",
+      "context": "project",
+      "keys": [
+        "y",
+        "y"
+      ],
+      "expect": {
+        "command": "project.item.yank"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.u",
+      "context": "project",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._2e_",
+      "context": "project",
+      "keys": [
+        "."
+      ],
+      "expect": {
+        "command": "history.repeat"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.f",
+      "context": "project",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._3f_",
+      "context": "project",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._3a_",
+      "context": "project",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "E11: the project view has no vim buffer, so : opens lumi's command line (:sprint close, :issue new, :plan, :roadmap months|weeks); Space ; too."
+    },
+    {
+      "id": "km.project._3c_Space_3e__3b_",
+      "context": "project",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._3c_Space_3e__3c_Space_3e_",
+      "context": "project",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project._3c_C_2d_w_3e_v",
+      "context": "project",
+      "keys": [
+        "<C-w>",
+        "v"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.gt",
+      "context": "project",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "gt stays the task toggle elsewhere; in the project view it is unbound (not a tab key)."
+    },
+    {
+      "id": "km.project.backlog.p",
+      "context": "project",
+      "keys": [
+        "p"
+      ],
+      "expect": {
+        "command": "project.plan",
+        "args": {
+          "target": "active"
+        }
+      },
+      "state": {
+        "tab": "backlog"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "Backlog: V selects, p plans into the active sprint, P into the next."
+    },
+    {
+      "id": "km.project.backlog.P",
+      "context": "project",
+      "keys": [
+        "P"
+      ],
+      "expect": {
+        "command": "project.plan",
+        "args": {
+          "target": "next"
+        }
+      },
+      "state": {
+        "tab": "backlog"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.sprint.L",
+      "context": "project",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "tab": "sprint"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "Backlog/Sprint tabs: moves on a project board run issue.move."
+    },
+    {
+      "id": "km.project.backlog.H",
+      "context": "project",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "state": {
+        "tab": "backlog"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap.h",
+      "context": "project",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "project.date.shift",
+        "args": {
+          "edge": "both",
+          "n": -1
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "Roadmap: h/l shift the selected item by a day (a week in the weeks zoom); H/L its end."
+    },
+    {
+      "id": "km.project.roadmap.l",
+      "context": "project",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "project.date.shift",
+        "args": {
+          "edge": "both",
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap.3l",
+      "context": "project",
+      "keys": [
+        "3",
+        "l"
+      ],
+      "expect": {
+        "command": "project.date.shift",
+        "args": {
+          "edge": "both",
+          "n": 3
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap.L",
+      "context": "project",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "project.date.shift",
+        "args": {
+          "edge": "end",
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap.H",
+      "context": "project",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "project.date.shift",
+        "args": {
+          "edge": "end",
+          "n": -1
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap.J",
+      "context": "project",
+      "keys": [
+        "J"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap.K",
+      "context": "project",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap._2b_",
+      "context": "project",
+      "keys": [
+        "+"
+      ],
+      "expect": {
+        "command": "project.zoom",
+        "args": {
+          "dir": "in"
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap._2d_",
+      "context": "project",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "project.zoom",
+        "args": {
+          "dir": "out"
+        }
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.roadmap.t",
+      "context": "project",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": "project.today"
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.issues.l",
+      "context": "project",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right"
+      },
+      "state": {
+        "tab": "issues"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "Issues: a cell cursor; e/Enter edit the cell (Enter commits one issue.set, Esc cancels)."
+    },
+    {
+      "id": "km.project.issues._3c_CR_3e_",
+      "context": "project",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "project.item.edit"
+      },
+      "state": {
+        "tab": "issues"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.issues.e",
+      "context": "project",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "project.item.edit"
+      },
+      "state": {
+        "tab": "issues"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.issues.o",
+      "context": "project",
+      "keys": [
+        "o"
+      ],
+      "expect": {
+        "command": "project.item.open",
+        "args": {
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "tab": "issues"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.issues.s",
+      "context": "project",
+      "keys": [
+        "s"
+      ],
+      "expect": {
+        "command": "project.sort",
+        "args": {
+          "order": "asc"
+        }
+      },
+      "state": {
+        "tab": "issues"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.issues.S",
+      "context": "project",
+      "keys": [
+        "S"
+      ],
+      "expect": {
+        "command": "project.sort",
+        "args": {
+          "order": "desc"
+        }
+      },
+      "state": {
+        "tab": "issues"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.issues.gr",
+      "context": "project",
+      "keys": [
+        "g",
+        "r"
+      ],
+      "expect": {
+        "command": "project.group"
+      },
+      "state": {
+        "tab": "issues"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "Group by the column is g r: a bare g is the gg prefix."
+    },
+    {
+      "id": "km.project.reports.h",
+      "context": "project",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "project.chart.prev"
+      },
+      "state": {
+        "tab": "reports"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.reports.l",
+      "context": "project",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "project.chart.next"
+      },
+      "state": {
+        "tab": "reports"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.project.reports.t",
+      "context": "project",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": "project.chart.table"
+      },
+      "state": {
+        "tab": "reports"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.h",
+      "context": "calendar",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "calendar.move",
+        "args": {
+          "unit": "day",
+          "n": -1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "Calendar redesign (owner 2026-12-03): the calendar/agenda pane. h/l days, j/k weeks (month) or hours (week/day), H/L months/weeks."
+    },
+    {
+      "id": "km.calendar.l",
+      "context": "calendar",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "calendar.move",
+        "args": {
+          "unit": "day",
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.j",
+      "context": "calendar",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "calendar.move",
+        "args": {
+          "unit": "row",
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.k",
+      "context": "calendar",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "calendar.move",
+        "args": {
+          "unit": "row",
+          "n": -1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.3l",
+      "context": "calendar",
+      "keys": [
+        "3",
+        "l"
+      ],
+      "expect": {
+        "command": "calendar.move",
+        "args": {
+          "unit": "day",
+          "n": 3
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.H",
+      "context": "calendar",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "calendar.move",
+        "args": {
+          "unit": "page",
+          "n": -1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.L",
+      "context": "calendar",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "calendar.move",
+        "args": {
+          "unit": "page",
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.t",
+      "context": "calendar",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": "calendar.today"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.m",
+      "context": "calendar",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "calendar.view",
+        "args": {
+          "view": "month"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.w",
+      "context": "calendar",
+      "keys": [
+        "w"
+      ],
+      "expect": {
+        "command": "calendar.view",
+        "args": {
+          "view": "week"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.d",
+      "context": "calendar",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "calendar.view",
+        "args": {
+          "view": "day"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._3c_CR_3e_",
+      "context": "calendar",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "calendar.item.open",
+        "args": {
+          "split": "none"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.o",
+      "context": "calendar",
+      "keys": [
+        "o"
+      ],
+      "expect": {
+        "command": "calendar.item.open",
+        "args": {
+          "split": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.a",
+      "context": "calendar",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "calendar.add"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.x",
+      "context": "calendar",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "task.toggle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._3e_",
+      "context": "calendar",
+      "keys": [
+        ">"
+      ],
+      "expect": {
+        "command": "calendar.item.shift",
+        "args": {
+          "unit": "day",
+          "n": 1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._3c_",
+      "context": "calendar",
+      "keys": [
+        "<"
+      ],
+      "expect": {
+        "command": "calendar.item.shift",
+        "args": {
+          "unit": "day",
+          "n": -1
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.2_3e_",
+      "context": "calendar",
+      "keys": [
+        "2",
+        ">"
+      ],
+      "expect": {
+        "command": "calendar.item.shift",
+        "args": {
+          "unit": "day",
+          "n": 2
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "A count multiplies the shift."
+    },
+    {
+      "id": "km.calendar._2b_",
+      "context": "calendar",
+      "keys": [
+        "+"
+      ],
+      "expect": {
+        "command": "calendar.item.shift",
+        "args": {
+          "unit": "minute",
+          "n": 15
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._2d_",
+      "context": "calendar",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "calendar.item.shift",
+        "args": {
+          "unit": "minute",
+          "n": -15
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._2f_",
+      "context": "calendar",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "calendar.filter"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar.f",
+      "context": "calendar",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._3f_",
+      "context": "calendar",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._3c_Space_3e__3c_Space_3e_",
+      "context": "calendar",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._3c_C_2d_w_3e_v",
+      "context": "calendar",
+      "keys": [
+        "<C-w>",
+        "v"
+      ],
+      "expect": {
+        "command": "pane.split",
+        "args": {
+          "dir": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.calendar._3a_",
+      "context": "calendar",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "The calendar keeps : unbound (Space ; is the command line)."
     }
   ]
 }

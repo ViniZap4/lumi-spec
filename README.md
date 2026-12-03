@@ -48,7 +48,7 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/links`](vectors/links) | link resolution (Obsidian shortest path for wikilinks, exact markdown links) and the generation rules (SPEC-LFM §3.7) | web, Apple, TUI, server (`go/ops/links.go`) |
 | [`vectors/dates`](vectors/dates) | date tokens (Tasks emoji, Dataview, Kanban, obsidian-reminder), frontmatter dates, recurrence rules and next occurrences, daily-note paths (SPEC-DATES) | server, TUI (`go/ops`), web, Apple |
 | [`vectors/templates`](vectors/templates) | the shared template renderer (`{{title}}`, `{{date:FORMAT}}` with pt-BR names, `{{time}}`, `{{book}}`, `{{folder}}`, `{{source}}`, `{{task}}`, `{{cursor}}`), rule file names, folder-rule matching, template lookup and book-settings validation (SPEC-TEMPLATES) | server, TUI (`go/ops`), web, Apple |
-| [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps (incl. `move_to` for `note.move`), concurrency pairs (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
+| [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps (incl. `move_to` for `note.move`), concurrency pairs, incl. multi-note pairs (`note` + `notes`: a multi op contributes its step on `note`) (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
 
 A family under `vectors/` is validated by `go/vectors` through its `family.json`. `ops/` has its own
 schemas and is checked by `go/ops` (see [ops](#ops) below).

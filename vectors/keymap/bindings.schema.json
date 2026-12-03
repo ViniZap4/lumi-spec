@@ -73,7 +73,9 @@
                 "hover",
                 "palette",
                 "ai.proposal",
-                "home"
+                "home",
+                "project",
+                "calendar"
               ]
             }
           },
@@ -228,7 +230,34 @@
               "milestone.new",
               "epic.new",
               "issue.new",
-              "task.status.pick"
+              "task.status.pick",
+              "project.tab",
+              "project.tab.next",
+              "project.tab.prev",
+              "project.item.open",
+              "project.item.toggle",
+              "project.item.edit",
+              "project.item.add",
+              "project.item.delete",
+              "project.item.yank",
+              "project.select",
+              "project.plan",
+              "project.date.shift",
+              "project.zoom",
+              "project.today",
+              "project.sort",
+              "project.group",
+              "project.chart.next",
+              "project.chart.prev",
+              "project.chart.table",
+              "history.repeat",
+              "calendar.move",
+              "calendar.today",
+              "calendar.view",
+              "calendar.item.open",
+              "calendar.add",
+              "calendar.item.shift",
+              "calendar.filter"
             ]
           },
           "args": {
@@ -251,7 +280,9 @@
               "board",
               "canvas",
               "overlay",
-              "home"
+              "home",
+              "project",
+              "calendar"
             ]
           },
           "clients": {
@@ -283,6 +314,21 @@
               "task": {
                 "type": "boolean",
                 "description": "The cursor is on a task line, or a task marker has the focus (status picker, SPEC-PROJECTS §2.3)."
+              },
+              "tab": {
+                "enum": [
+                  "home",
+                  "backlog",
+                  "sprint",
+                  "roadmap",
+                  "issues",
+                  "reports"
+                ],
+                "description": "The project note view's tab (context project, SPEC-PROJECTS §4)."
+              },
+              "project": {
+                "type": "boolean",
+                "description": "The board is a project board: the backlog or a sprint (SPEC-PROJECTS §4)."
               }
             }
           },

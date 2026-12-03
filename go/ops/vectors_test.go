@@ -26,6 +26,7 @@ type vector struct {
 	Ctx   Ctx               `json:"ctx"`
 	Tags  []string          `json:"tags"`
 	Input string            `json:"input"`
+	Note  string            `json:"note"`
 	Notes map[string]NoteIn `json:"notes"`
 	Paths []string          `json:"paths"`
 	A, B  struct {
@@ -243,11 +244,11 @@ func runMulti(t *testing.T, v vector) {
 }
 
 func runConcurrent(t *testing.T, v vector) {
-	oa, err := Run(v.A.Op, v.Input, v.A.Args, v.Ctx)
+	oa, err := RunOnNote(v.A.Op, v.Input, v.A.Args, v.Ctx, v.Notes, v.Note)
 	if err != nil {
 		t.Fatalf("a: %v", err)
 	}
-	ob, err := Run(v.B.Op, v.Input, v.B.Args, v.Ctx)
+	ob, err := RunOnNote(v.B.Op, v.Input, v.B.Args, v.Ctx, v.Notes, v.Note)
 	if err != nil {
 		t.Fatalf("b: %v", err)
 	}

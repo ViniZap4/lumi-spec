@@ -59,7 +59,7 @@ func init() {
 	id1 := ops.BlockID("p1", 1)
 	inlProject := "---\nlumi: project\nkey: WEB\ntitle: Web\n---\n# Web\n"
 	inlBacklog := "---\nkanban-plugin: board\n---\n## Ideias\n\n- [ ] Algo\n\n## Pronto\n\n"
-	register("projects", []C{
+	register("projects", append([]C{
 		// ---- milestone.create
 		{Name: "milestone.create/external", Op: "milestone.create", Ctx: ext, Notes: pmNotes(),
 			Args: `{"project":"proj/app","name":"RC","due":"2026-12-15","goal":"Release candidate","description":"Tudo pronto para o GA."}`,
@@ -225,5 +225,5 @@ func init() {
 			Args: `{"project":"proj/app","sprint":"2030-S01"}`, Err: ops.ErrNotFound},
 		{Name: "roadmap.read/not-found", Op: "roadmap.read", Ctx: ext, Notes: pmNotes(),
 			Args: `{"project":"proj/nada"}`, Err: ops.ErrNotFound},
-	})
+	}, issueMoveCases()...))
 }

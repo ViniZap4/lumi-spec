@@ -564,6 +564,114 @@
     {
       "id": "task.status.pick",
       "label": "status da tarefa"
+    },
+    {
+      "id": "project.tab",
+      "label": "aba do projeto"
+    },
+    {
+      "id": "project.tab.next",
+      "label": "próxima aba"
+    },
+    {
+      "id": "project.tab.prev",
+      "label": "aba anterior"
+    },
+    {
+      "id": "project.item.open",
+      "label": "abrir"
+    },
+    {
+      "id": "project.item.toggle",
+      "label": "concluir"
+    },
+    {
+      "id": "project.item.edit",
+      "label": "editar campo"
+    },
+    {
+      "id": "project.item.add",
+      "label": "adicionar"
+    },
+    {
+      "id": "project.item.delete",
+      "label": "arquivar / apagar"
+    },
+    {
+      "id": "project.item.yank",
+      "label": "copiar link"
+    },
+    {
+      "id": "project.select",
+      "label": "selecionar (visual)"
+    },
+    {
+      "id": "project.plan",
+      "label": "planejar no sprint"
+    },
+    {
+      "id": "project.date.shift",
+      "label": "mover datas"
+    },
+    {
+      "id": "project.zoom",
+      "label": "zoom"
+    },
+    {
+      "id": "project.today",
+      "label": "hoje"
+    },
+    {
+      "id": "project.sort",
+      "label": "ordenar pela coluna"
+    },
+    {
+      "id": "project.group",
+      "label": "agrupar pela coluna"
+    },
+    {
+      "id": "project.chart.next",
+      "label": "próximo gráfico"
+    },
+    {
+      "id": "project.chart.prev",
+      "label": "gráfico anterior"
+    },
+    {
+      "id": "project.chart.table",
+      "label": "tabela do gráfico"
+    },
+    {
+      "id": "history.repeat",
+      "label": "repetir"
+    },
+    {
+      "id": "calendar.move",
+      "label": "mover cursor"
+    },
+    {
+      "id": "calendar.today",
+      "label": "hoje"
+    },
+    {
+      "id": "calendar.view",
+      "label": "visão"
+    },
+    {
+      "id": "calendar.item.open",
+      "label": "abrir"
+    },
+    {
+      "id": "calendar.add",
+      "label": "adicionar"
+    },
+    {
+      "id": "calendar.item.shift",
+      "label": "remarcar"
+    },
+    {
+      "id": "calendar.filter",
+      "label": "filtrar"
     }
   ],
   "bindings": [
@@ -5636,6 +5744,3063 @@
       "change": "parity",
       "changes_for": [
         "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<D-k>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "command": "cmdline.open",
+      "label": "linha de comando",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "?"
+      ],
+      "command": "help.open",
+      "label": "ajuda",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        ","
+      ],
+      "command": "settings.open",
+      "label": "ajustes",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "explorer.open",
+      "label": "explorar",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "e"
+      ],
+      "command": "explorer.open",
+      "label": "explorar",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "g",
+        "b"
+      ],
+      "command": "books.open",
+      "label": "livros",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "g",
+        "s"
+      ],
+      "command": "sync.details",
+      "label": "sincronização e atividade",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "z"
+      ],
+      "command": "zen.toggle",
+      "label": "modo zen",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-D-z>"
+      ],
+      "command": "zen.toggle",
+      "label": "modo zen",
+      "group": "global",
+      "clients": [
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "F"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "v"
+      ],
+      "command": "pane.split",
+      "args": {
+        "dir": "vertical"
+      },
+      "label": "dividir",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "s"
+      ],
+      "command": "pane.split",
+      "args": {
+        "dir": "horizontal"
+      },
+      "label": "dividir",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "q"
+      ],
+      "command": "pane.close",
+      "label": "fechar painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "o"
+      ],
+      "command": "pane.only",
+      "label": "só este painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "="
+      ],
+      "command": "pane.equalize",
+      "label": "igualar painéis",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "z"
+      ],
+      "command": "pane.zoom",
+      "label": "zoom do painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "w"
+      ],
+      "command": "pane.next",
+      "label": "próximo painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "p"
+      ],
+      "command": "pane.prev",
+      "label": "painel anterior",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "left"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "right"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-h>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "left"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-j>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "down"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-k>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "up"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<C-l>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "right"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "command": "agenda.open",
+      "label": "agenda",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "c"
+      ],
+      "command": "calendar.open",
+      "label": "calendário",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "h"
+      ],
+      "command": "daily.today",
+      "label": "nota de hoje",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "d"
+      ],
+      "command": "daily.today",
+      "label": "nota de hoje",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "t"
+      ],
+      "command": "template.new",
+      "label": "nova nota de modelo",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "command": "home.open",
+      "label": "início",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "home"
+      },
+      "label": "projeto",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "backlog"
+      },
+      "label": "backlog",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "backlog",
+        "plan": true
+      },
+      "label": "planejar sprint",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "sprint"
+      },
+      "label": "sprint",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "roadmap"
+      },
+      "label": "roadmap",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "issues"
+      },
+      "label": "issues",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "reports"
+      },
+      "label": "relatórios",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "command": "project.new",
+      "label": "novo projeto",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "command": "sprint.new",
+      "label": "novo sprint",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "command": "milestone.new",
+      "label": "novo marco",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "command": "epic.new",
+      "label": "novo épico",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "command": "issue.new",
+      "label": "nova issue",
+      "group": "global",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "p"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "home",
+        "split": "vertical"
+      },
+      "label": "projeto (ao lado)",
+      "group": "global",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "b"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "backlog",
+        "split": "vertical"
+      },
+      "label": "backlog (ao lado)",
+      "group": "global",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "s"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "sprint",
+        "split": "vertical"
+      },
+      "label": "sprint (ao lado)",
+      "group": "global",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "r"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "roadmap",
+        "split": "vertical"
+      },
+      "label": "roadmap (ao lado)",
+      "group": "global",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "i"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "issues",
+        "split": "vertical"
+      },
+      "label": "issues (ao lado)",
+      "group": "global",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "g"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "reports",
+        "split": "vertical"
+      },
+      "label": "relatórios (ao lado)",
+      "group": "global",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read",
+        "board.edit"
+      ],
+      "keys": [
+        "g",
+        "p"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "home"
+      },
+      "label": "abrir projeto",
+      "group": "board",
+      "state": {
+        "project": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "o"
+      ],
+      "command": "link.follow",
+      "args": {
+        "split": "vertical"
+      },
+      "label": "abrir ao lado",
+      "group": "board",
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "1"
+      ],
+      "command": "project.tab",
+      "args": {
+        "view": "home"
+      },
+      "label": "projeto",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "2"
+      ],
+      "command": "project.tab",
+      "args": {
+        "view": "backlog"
+      },
+      "label": "backlog",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "3"
+      ],
+      "command": "project.tab",
+      "args": {
+        "view": "sprint"
+      },
+      "label": "sprint",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "4"
+      ],
+      "command": "project.tab",
+      "args": {
+        "view": "roadmap"
+      },
+      "label": "roadmap",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "5"
+      ],
+      "command": "project.tab",
+      "args": {
+        "view": "issues"
+      },
+      "label": "issues",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "6"
+      ],
+      "command": "project.tab",
+      "args": {
+        "view": "reports"
+      },
+      "label": "relatórios",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "]",
+        "v"
+      ],
+      "command": "project.tab.next",
+      "label": "próxima aba",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "[",
+        "v"
+      ],
+      "command": "project.tab.prev",
+      "label": "aba anterior",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "<C-d>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": 1
+      },
+      "label": "meia página",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "<C-u>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": -1
+      },
+      "label": "meia página",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "cursor.left",
+      "label": "coluna à esquerda / voltar",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "cursor.right",
+      "label": "coluna à direita",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "explorer.filter",
+      "label": "filtrar",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "n"
+      ],
+      "command": "explorer.match.next",
+      "label": "próximo resultado",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "N"
+      ],
+      "command": "explorer.match.prev",
+      "label": "resultado anterior",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "project.item.open",
+      "args": {
+        "split": "none"
+      },
+      "label": "abrir",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "o"
+      ],
+      "command": "project.item.open",
+      "args": {
+        "split": "vertical"
+      },
+      "label": "abrir ao lado",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "project.item.toggle",
+      "label": "concluir",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "project.item.edit",
+      "label": "editar campo",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "project.item.add",
+      "label": "adicionar",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "d",
+        "d"
+      ],
+      "command": "project.item.delete",
+      "label": "arquivar / apagar",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "V"
+      ],
+      "command": "project.select",
+      "label": "selecionar (visual)",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "y",
+        "y"
+      ],
+      "command": "project.item.yank",
+      "label": "copiar link",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "history.undo",
+      "label": "desfazer",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "<C-r>"
+      ],
+      "command": "history.redo",
+      "label": "refazer",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "."
+      ],
+      "command": "history.repeat",
+      "label": "repetir",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        ":"
+      ],
+      "command": "cmdline.open",
+      "label": "linha de comando",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "g",
+        "S"
+      ],
+      "command": "task.status.pick",
+      "label": "status",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "p"
+      ],
+      "command": "project.plan",
+      "args": {
+        "target": "active"
+      },
+      "label": "planejar no sprint ativo",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "backlog"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "P"
+      ],
+      "command": "project.plan",
+      "args": {
+        "target": "next"
+      },
+      "label": "planejar no próximo sprint",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "backlog"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "backlog"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "backlog"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "backlog"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "backlog"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "sprint"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "sprint"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "sprint"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "mover cartão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "sprint"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "project.date.shift",
+      "args": {
+        "edge": "both",
+        "n": -1
+      },
+      "label": "mover datas",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "project.date.shift",
+      "args": {
+        "edge": "both",
+        "n": 1
+      },
+      "label": "mover datas",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "project.date.shift",
+      "args": {
+        "edge": "end",
+        "n": -1
+      },
+      "label": "mover fim",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "project.date.shift",
+      "args": {
+        "edge": "end",
+        "n": 1
+      },
+      "label": "mover fim",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "próxima linha",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "linha anterior",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "+"
+      ],
+      "command": "project.zoom",
+      "args": {
+        "dir": "in"
+      },
+      "label": "aproximar",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "project.zoom",
+      "args": {
+        "dir": "out"
+      },
+      "label": "afastar",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "t"
+      ],
+      "command": "project.today",
+      "label": "hoje",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "project.item.edit",
+      "label": "editar célula",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "issues"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "s"
+      ],
+      "command": "project.sort",
+      "args": {
+        "order": "asc"
+      },
+      "label": "ordenar (asc)",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "issues"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "S"
+      ],
+      "command": "project.sort",
+      "args": {
+        "order": "desc"
+      },
+      "label": "ordenar (desc)",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "issues"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "g",
+        "r"
+      ],
+      "command": "project.group",
+      "label": "agrupar pela coluna",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "issues"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "project.chart.prev",
+      "label": "gráfico anterior",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "reports"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "project.chart.next",
+      "label": "próximo gráfico",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "reports"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project"
+      ],
+      "keys": [
+        "t"
+      ],
+      "command": "project.chart.table",
+      "label": "tabela",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "tab": "reports"
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "calendar.move",
+      "args": {
+        "unit": "day",
+        "n": -1
+      },
+      "label": "dia anterior",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "calendar.move",
+      "args": {
+        "unit": "day",
+        "n": 1
+      },
+      "label": "próximo dia",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "calendar.move",
+      "args": {
+        "unit": "row",
+        "n": 1
+      },
+      "label": "semana / hora seguinte",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "calendar.move",
+      "args": {
+        "unit": "row",
+        "n": -1
+      },
+      "label": "semana / hora anterior",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "calendar.move",
+      "args": {
+        "unit": "page",
+        "n": -1
+      },
+      "label": "mês / semana anterior",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "calendar.move",
+      "args": {
+        "unit": "page",
+        "n": 1
+      },
+      "label": "próximo mês / semana",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "t"
+      ],
+      "command": "calendar.today",
+      "label": "hoje",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "m"
+      ],
+      "command": "calendar.view",
+      "args": {
+        "view": "month"
+      },
+      "label": "mês",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "w"
+      ],
+      "command": "calendar.view",
+      "args": {
+        "view": "week"
+      },
+      "label": "semana",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "d"
+      ],
+      "command": "calendar.view",
+      "args": {
+        "view": "day"
+      },
+      "label": "dia",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "calendar.item.open",
+      "args": {
+        "split": "none"
+      },
+      "label": "abrir",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "o"
+      ],
+      "command": "calendar.item.open",
+      "args": {
+        "split": "vertical"
+      },
+      "label": "abrir ao lado",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "calendar.add",
+      "label": "adicionar",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "task.toggle",
+      "label": "concluir",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        ">"
+      ],
+      "command": "calendar.item.shift",
+      "args": {
+        "unit": "day",
+        "n": 1
+      },
+      "label": "remarcar +1 dia",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "<"
+      ],
+      "command": "calendar.item.shift",
+      "args": {
+        "unit": "day",
+        "n": -1
+      },
+      "label": "remarcar −1 dia",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "+"
+      ],
+      "command": "calendar.item.shift",
+      "args": {
+        "unit": "minute",
+        "n": 15
+      },
+      "label": "+15 min",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "calendar.item.shift",
+      "args": {
+        "unit": "minute",
+        "n": -15
+      },
+      "label": "−15 min",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "calendar.filter",
+      "label": "filtrar",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
       ]
     }
   ]

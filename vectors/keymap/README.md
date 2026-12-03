@@ -3,7 +3,7 @@
 Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple and TUI.
 
 - `bindings.json`: the allocation table as data, with pt-BR labels. Clients generate `?` help, the legend, the which-key popup and the palette "teclas" column from it.
-- `keymap.cases.json`: 634 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
+- `keymap.cases.json`: 730 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
 
 ## Running
 
@@ -14,3 +14,5 @@ Each client feeds `keys` to its keymap for `context` (with `state` applied and a
 - `transitional: true` cases are deleted one release after Phase 3 wave 1 ships.
 
 Consumers: web (vitest), Apple (`swift test`), TUI (`go test`).
+
+Contexts `project` (the project note view, `state.tab` = home | backlog | sprint | roadmap | issues | reports) and `calendar` (the calendar/agenda pane) were added on 2026-12-03 (projects v2, calendar redesign; web and Apple only). `state.project: true` marks a project board (backlog or sprint) for `g p`.

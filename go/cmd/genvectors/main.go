@@ -43,6 +43,10 @@ type CC struct {
 	A, B   [2]string // {op, args}
 	Merged string
 	Tags   []string
+	// multi-note pair: Base is Notes[Note].Text; a multi op contributes
+	// the edits of its step on Note.
+	Note  string
+	Notes map[string]ops.NoteIn
 }
 
 type family struct {
@@ -277,11 +281,11 @@ func build(c C) (any, error) {
 
 func buildConc(c CC) (any, error) {
 	ca, cb := c.Ctx, c.Ctx
-	oa, err := ops.Run(c.A[0], c.Base, expandArgs(c.A[1]), ca)
+	oa, err := ops.RunOnNote(c.A[0], c.Base, expandArgs(c.A[1]), ca, c.Notes, c.Note)
 	if err != nil {
 		return nil, fmt.Errorf("a: %v", err)
 	}
-	ob, err := ops.Run(c.B[0], c.Base, expandArgs(c.B[1]), cb)
+	ob, err := ops.RunOnNote(c.B[0], c.Base, expandArgs(c.B[1]), cb, c.Notes, c.Note)
 	if err != nil {
 		return nil, fmt.Errorf("b: %v", err)
 	}
@@ -307,6 +311,9 @@ func buildConc(c CC) (any, error) {
 	}
 	if len(c.Tags) > 0 {
 		v["tags"] = c.Tags
+	}
+	if c.Note != "" {
+		v["note"], v["notes"] = c.Note, c.Notes
 	}
 	return v, nil
 }
