@@ -11627,7 +11627,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ],
       "note": "Web extras (2026-12-03, projects v2b): parity for Apple and TUI pending."
@@ -11651,7 +11650,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -11671,7 +11669,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -11691,7 +11688,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -11711,7 +11707,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     }
