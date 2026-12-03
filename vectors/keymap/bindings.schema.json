@@ -219,7 +219,14 @@
               "home.section.next",
               "home.section.prev",
               "home.item.open",
-              "home.recents.book"
+              "home.recents.book",
+              "project.open",
+              "project.new",
+              "sprint.new",
+              "milestone.new",
+              "epic.new",
+              "issue.new",
+              "task.status.pick"
             ]
           },
           "args": {
@@ -270,6 +277,10 @@
               "table": {
                 "type": "boolean",
                 "description": "The cursor is inside a GFM table (table commands, SPEC-KEYMAP §4.2)."
+              },
+              "task": {
+                "type": "boolean",
+                "description": "The cursor is on a task line, or a task marker has the focus (status picker, SPEC-PROJECTS §2.3)."
               }
             }
           },

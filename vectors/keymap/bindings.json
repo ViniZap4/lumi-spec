@@ -528,6 +528,34 @@
     {
       "id": "home.recents.book",
       "label": "recentes por livro"
+    },
+    {
+      "id": "project.open",
+      "label": "projeto"
+    },
+    {
+      "id": "project.new",
+      "label": "novo projeto"
+    },
+    {
+      "id": "sprint.new",
+      "label": "novo sprint"
+    },
+    {
+      "id": "milestone.new",
+      "label": "novo marco"
+    },
+    {
+      "id": "epic.new",
+      "label": "novo épico"
+    },
+    {
+      "id": "issue.new",
+      "label": "nova issue"
+    },
+    {
+      "id": "task.status.pick",
+      "label": "status da tarefa"
     }
   ],
   "bindings": [
@@ -5163,6 +5191,397 @@
       "command": "home.recents.book",
       "label": "recentes por livro",
       "group": "home"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "home"
+      },
+      "label": "projeto",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "backlog"
+      },
+      "label": "backlog",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "backlog",
+        "plan": true
+      },
+      "label": "planejar sprint",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "sprint"
+      },
+      "label": "sprint",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "roadmap"
+      },
+      "label": "roadmap",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "issues"
+      },
+      "label": "issues",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "reports"
+      },
+      "label": "relatórios",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "command": "project.new",
+      "label": "novo projeto",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "command": "sprint.new",
+      "label": "novo sprint",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "command": "milestone.new",
+      "label": "novo marco",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "command": "epic.new",
+      "label": "novo épico",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "command": "issue.new",
+      "label": "nova issue",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal",
+        "reader",
+        "preview"
+      ],
+      "keys": [
+        "g",
+        "S"
+      ],
+      "command": "task.status.pick",
+      "label": "status da tarefa",
+      "group": "editor",
+      "state": {
+        "task": true
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read",
+        "board.edit"
+      ],
+      "keys": [
+        "g",
+        "S"
+      ],
+      "command": "task.status.pick",
+      "label": "status da tarefa",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "t"
+      ],
+      "command": "task.toggle",
+      "label": "marcar tarefa",
+      "group": "editor",
+      "state": {
+        "task": true
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
     }
   ]
 }

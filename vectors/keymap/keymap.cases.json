@@ -7226,6 +7226,2058 @@
         "command": "home.recents.book"
       },
       "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Pp",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_Pp",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_Pp",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Pp",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_Pp",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_Pp",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_Pp",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_Pp",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.home._3c_Space_3e_Pp",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Pb",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_Pb",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_Pb",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Pb",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_Pb",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_Pb",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_Pb",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_Pb",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.home._3c_Space_3e_Pb",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Pl",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_Pl",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_Pl",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Pl",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_Pl",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_Pl",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_Pl",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_Pl",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.home._3c_Space_3e_Pl",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Ps",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_Ps",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_Ps",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Ps",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_Ps",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_Ps",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_Ps",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_Ps",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.home._3c_Space_3e_Ps",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "s"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Pr",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_Pr",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_Pr",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Pr",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_Pr",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_Pr",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_Pr",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_Pr",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.home._3c_Space_3e_Pr",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Pi",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_Pi",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_Pi",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Pi",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_Pi",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_Pi",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_Pi",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_Pi",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.home._3c_Space_3e_Pi",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "i"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_Pg",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_Pg",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_Pg",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_Pg",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_Pg",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_Pg",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_Pg",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_Pg",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.home._3c_Space_3e_Pg",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_np",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_np",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_np",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_np",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_np",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_np",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_np",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_np",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.home._3c_Space_3e_np",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "n",
+        "p"
+      ],
+      "expect": {
+        "command": "project.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_ns",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_ns",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_ns",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_ns",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_ns",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_ns",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_ns",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_ns",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.home._3c_Space_3e_ns",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "n",
+        "s"
+      ],
+      "expect": {
+        "command": "sprint.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_nm",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_nm",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_nm",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_nm",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_nm",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_nm",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_nm",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_nm",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.home._3c_Space_3e_nm",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "n",
+        "m"
+      ],
+      "expect": {
+        "command": "milestone.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_ne",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_ne",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_ne",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_ne",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_ne",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_ne",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_ne",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_ne",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.home._3c_Space_3e_ne",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "n",
+        "e"
+      ],
+      "expect": {
+        "command": "epic.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_ni",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.preview._3c_Space_3e_ni",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.explorer._3c_Space_3e_ni",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_ni",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.board.edit._3c_Space_3e_ni",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_ni",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.canvas.edit._3c_Space_3e_ni",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_ni",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.home._3c_Space_3e_ni",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "n",
+        "i"
+      ],
+      "expect": {
+        "command": "issue.new"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
+    },
+    {
+      "id": "km.editor.normal.gS_task",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "S"
+      ],
+      "state": {
+        "task": true
+      },
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
+    },
+    {
+      "id": "km.reader.gS_task",
+      "context": "reader",
+      "keys": [
+        "g",
+        "S"
+      ],
+      "state": {
+        "task": true
+      },
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
+    },
+    {
+      "id": "km.preview.gS_task",
+      "context": "preview",
+      "keys": [
+        "g",
+        "S"
+      ],
+      "state": {
+        "task": true
+      },
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
+    },
+    {
+      "id": "km.board.read.gS",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "S"
+      ],
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
+    },
+    {
+      "id": "km.board.edit.gS",
+      "context": "board.edit",
+      "keys": [
+        "g",
+        "S"
+      ],
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
+    },
+    {
+      "id": "km.editor.normal.gt_task",
+      "context": "editor.normal",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "state": {
+        "task": true
+      },
+      "expect": {
+        "command": "task.toggle"
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §2.3: g t on a task line toggles done and keeps the compound modifier."
     }
   ]
 }
