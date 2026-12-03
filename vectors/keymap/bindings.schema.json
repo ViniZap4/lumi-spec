@@ -207,7 +207,10 @@
               "link.copy.heading",
               "link.copy.block",
               "pending",
-              null
+              null,
+              "agenda.open",
+              "calendar.open",
+              "daily.today"
             ]
           },
           "args": {

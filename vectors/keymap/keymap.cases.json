@@ -3584,9 +3584,14 @@
         "x"
       ],
       "expect": {
-        "command": null
+        "command": "board.card.toggle"
       },
-      "note": "Reading never changes the board: x shows \"leitura: nada muda aqui — i edita o quadro\"."
+      "note": "Owner 2026-12-02: Reading toggles the card checkbox and moves cards (explicit, undoable gestures); text edits, adds and deletes stay in Edit (SPEC-PARTE2 §5).",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.board.edit.h",
@@ -5558,9 +5563,17 @@
         "H"
       ],
       "expect": {
-        "command": null
+        "command": "board.card.move",
+        "args": {
+          "dir": "left"
+        }
       },
-      "note": "Nothing moves in Reading."
+      "note": "Owner 2026-12-02: cards move in Reading (H/L/J, Shift+arrows); K stays the hover card.",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.board.read._2d_.2",
@@ -6231,6 +6244,232 @@
         "apple"
       ],
       "note": "Copy [[note#^id]] for the caret's block; adds the ^id as one ranged edit when missing (SPEC-PARTE2 §14)."
+    },
+    {
+      "id": "km.board.read.L",
+      "context": "board.read",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.J",
+      "context": "board.read",
+      "keys": [
+        "J"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.gt",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "board.card.toggle"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read._3c_S_2d_Up_3e_",
+      "context": "board.read",
+      "keys": [
+        "<S-Up>"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "up"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Up in Reading: Shift+Up (K stays hover.open)."
+    },
+    {
+      "id": "km.board.edit._3c_S_2d_Left_3e_",
+      "context": "board.edit",
+      "keys": [
+        "<S-Left>"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.a",
+      "context": "board.read",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": null
+      },
+      "note": "Adding a card stays in Edit."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_da",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "expect": {
+        "command": "agenda.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
+    },
+    {
+      "id": "km.board.read._3c_Space_3e_da",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "expect": {
+        "command": "agenda.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
+    },
+    {
+      "id": "km.canvas.read._3c_Space_3e_da",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "expect": {
+        "command": "agenda.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
+    },
+    {
+      "id": "km.editor.normal._3c_Space_3e_da",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "expect": {
+        "command": "agenda.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_dc",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "d",
+        "c"
+      ],
+      "expect": {
+        "command": "calendar.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space d c = Calendário (also :calendario)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_dh",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "d",
+        "h"
+      ],
+      "expect": {
+        "command": "daily.today"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space d h = today's daily note (daily.open; also :hoje)."
+    },
+    {
+      "id": "km.reader._3c_Space_3e_nd",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "n",
+        "d"
+      ],
+      "expect": {
+        "command": "daily.today"
+      },
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "Space n d = new daily (the same daily.open)."
     }
   ]
 }

@@ -484,6 +484,18 @@
     {
       "id": "link.copy.block",
       "label": "copiar link do bloco"
+    },
+    {
+      "id": "agenda.open",
+      "label": "agenda"
+    },
+    {
+      "id": "calendar.open",
+      "label": "calendário"
+    },
+    {
+      "id": "daily.today",
+      "label": "nota de hoje"
     }
   ],
   "bindings": [
@@ -2598,9 +2610,168 @@
       "keys": [
         "x"
       ],
-      "command": null,
-      "label": "nada (leitura)",
-      "group": "board"
+      "command": "board.card.toggle",
+      "label": "concluir",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "g",
+        "t"
+      ],
+      "command": "board.card.toggle",
+      "label": "concluir",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read",
+        "board.edit"
+      ],
+      "keys": [
+        "<S-Left>"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "left"
+      },
+      "label": "mover cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read",
+        "board.edit"
+      ],
+      "keys": [
+        "<S-Right>"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read",
+        "board.edit"
+      ],
+      "keys": [
+        "<S-Down>"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read",
+        "board.edit"
+      ],
+      "keys": [
+        "<S-Up>"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "mover cartão",
+      "group": "board",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [
@@ -4364,6 +4535,106 @@
       "clients": [
         "web",
         "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "a"
+      ],
+      "command": "agenda.open",
+      "label": "agenda",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "c"
+      ],
+      "command": "calendar.open",
+      "label": "calendário",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "d",
+        "h"
+      ],
+      "command": "daily.today",
+      "label": "nota de hoje",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "n",
+        "d"
+      ],
+      "command": "daily.today",
+      "label": "nota de hoje",
+      "group": "global",
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
       ]
     }
   ]
