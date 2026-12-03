@@ -5099,7 +5099,7 @@
         "<Tab>"
       ],
       "command": "home.section.next",
-      "label": "próxima seção",
+      "label": "próxima seção (Hoje → Recentes → Livros → Ações)",
       "group": "home"
     },
     {
@@ -5295,7 +5295,7 @@
         "h"
       ],
       "command": "explorer.parent",
-      "label": "voltar (limpa o filtro)",
+      "label": "voltar (limpa o filtro, depois o livro de Recentes)",
       "group": "home"
     },
     {
@@ -5306,7 +5306,7 @@
         "<Esc>"
       ],
       "command": "explorer.back",
-      "label": "limpar filtro",
+      "label": "voltar (limpa o filtro, depois o livro de Recentes, depois volta ao livro aberto)",
       "group": "home"
     },
     {
@@ -5366,6 +5366,161 @@
       "command": "home.recents.book",
       "label": "recentes por livro",
       "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "F"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "m"
+      ],
+      "command": "menu.open",
+      "label": "menu do item",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "<S-F10>"
+      ],
+      "command": "menu.open",
+      "label": "menu do item",
+      "group": "home",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "S"
+      ],
+      "command": "task.status.pick",
+      "label": "status da tarefa (item de Hoje)",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "home.item.open",
+      "label": "abrir",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "home.item.open",
+      "label": "abrir",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "["
+      ],
+      "command": "books.prev",
+      "label": "livro anterior",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "]"
+      ],
+      "command": "books.next",
+      "label": "próximo livro",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "explorer.back",
+      "label": "voltar (como Esc)",
+      "group": "home",
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
     },
     {
       "contexts": [
