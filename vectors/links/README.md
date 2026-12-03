@@ -31,4 +31,26 @@ segment has none (default `default_exts`; attachments use `[]`), `expect` the re
 6. **Fallback (notes only, not in these vectors):** a note whose title equals the target
    (case-insensitive) — kept for older links.
 
-The web implementation is `web-client/src/lib/link-resolve.ts`.
+7. **Ambiguity:** a target is *ambiguous* when stage 3 found more than one file in the winning pass
+   (the pick above still applies). Readers show a quiet warning; `links.convert` skips it.
+
+### Markdown links are exact (links contract 2026-12-02)
+
+A markdown destination `[t](rel/x.md#frag)` / `[t](<a b.md#H>)` resolves relative to the linking
+note's folder only (a leading `/` = the book root): steps 1–4 above, stage 1 only (stage 2 for `/x`),
+never the suffix search. The fragment is cut first (`#`, `?`); backslash escapes are removed and the
+destination is percent-decoded like step 2.
+
+### Generation (what lumi writes)
+
+- **markdown** (default `link_format`): `[Label](<relative/path.md#Fragment>)`: path relative to the
+  linking note's folder (`../` allowed), `.md` kept, `<…>` only when the destination holds a space or a
+  parenthesis (then `<`, `>` and `\` are backslash-escaped), nothing percent-encoded. Label: the alias,
+  else the heading text for heading links, else the note title (frontmatter `title`, else the stem).
+- **wiki**: the shortest path suffix (without `.md`) that resolves back to the file without ambiguity
+  from the linking note, `/full/path` when none does.
+- **transclusions** are always `![[<full book path without .md>#Fragment]]`.
+
+Implementations: web `web-client/src/lib/link-resolve.ts`; Go `go/ops/links.go` (`LinkIndex.Resolve`,
+`ResolveMarkdown`, `ShortestWikiTarget`, `MarkdownLink`; NFC comparison through the generated NFD key
+`go/ops/nfd_table.go`, `scripts/gen-nfd.py`), run by `go/ops/links_test.go`.

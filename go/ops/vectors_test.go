@@ -207,9 +207,15 @@ func runMulti(t *testing.T, v vector) {
 		if back, _ := ApplyWire(next, s.Inverse); back != cur {
 			t.Errorf("step %d (%s): inverse does not restore", i, s.Note)
 		}
-		texts[s.Note] = next
-		if outs[s.Note] != next {
-			t.Errorf("step %d (%s): output %q, want %q", i, s.Note, next, outs[s.Note])
+		key := s.Note
+		if s.MoveTo != "" {
+			// note.move: the file is renamed; its text continues at the new path.
+			delete(texts, s.Note)
+			key = s.MoveTo
+		}
+		texts[key] = next
+		if outs[key] != next {
+			t.Errorf("step %d (%s): output %q, want %q", i, key, next, outs[key])
 		}
 	}
 	// insert-before-delete: a step that only deletes never precedes one that inserts card text.

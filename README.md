@@ -44,7 +44,8 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/suggest`](vectors/suggest) | editor suggestions v2: `/` snippets, inline closers, words already used (SPEC-PARTE2 §13) | web, Apple |
 | [`vectors/lfm`](vectors/lfm) | LFM 1.2 render tree: markdown text to the pinned render tree, embed size/alignment and block ids included (SPEC-LFM) | web, Apple, TUI |
 | [`vectors/transclusion`](vectors/transclusion) | note transclusion: `fragment(body, subpath)` (sections, nested `#A#B`, `^id` blocks), the heading slug, and the depth 3 / cycle / 20-per-note walk (SPEC-LFM §3.16) | web, Apple, TUI |
-| [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps, concurrency pairs (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
+| [`vectors/links`](vectors/links) | link resolution (Obsidian shortest path for wikilinks, exact markdown links) and the generation rules (SPEC-LFM §3.7) | web, Apple, TUI, server (`go/ops/links.go`) |
+| [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps (incl. `move_to` for `note.move`), concurrency pairs (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
 
 A family under `vectors/` is validated by `go/vectors` through its `family.json`. `ops/` has its own
 schemas and is checked by `go/ops` (see [ops](#ops) below).

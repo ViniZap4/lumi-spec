@@ -215,8 +215,13 @@ func build(c C) (any, error) {
 			if err != nil || back != cur {
 				return nil, fmt.Errorf("step %s: inverse does not round-trip", s.Note)
 			}
-			texts[s.Note] = next
-			outs[s.Note] = next
+			key := s.Note
+			if s.MoveTo != "" {
+				delete(texts, s.Note)
+				key = s.MoveTo
+			}
+			texts[key] = next
+			outs[key] = next
 		}
 		for p, want := range c.Outs {
 			if outs[p] != want {

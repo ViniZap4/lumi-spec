@@ -23,6 +23,7 @@ func init() {
 	ext := ops.Ctx{}
 	inl := ops.Ctx{Frontmatter: "inline"}
 	seed := ops.Ctx{Seed: "k1", Today: "2026-12-01"}
+	seedWiki := ops.Ctx{Seed: "k1", Today: "2026-12-01", LinkStyle: "wiki"}
 	register("multi", []C{
 		{Name: "board.create/external", Op: "board.create", Ctx: ext,
 			Args: `{"path":"quadros/novo"}`,
@@ -117,7 +118,7 @@ func init() {
 			Notes: map[string]ops.NoteIn{"s.md": {Text: sprint49, Kind: "board", Meta: map[string]any{"status": "closed"}}},
 			Args:  `{"sprint":"s.md","backlog":"b.md"}`, Outs: map[string]string{}},
 
-		{Name: "card.promote/numbered", Op: "card.promote", Ctx: seed,
+		{Name: "card.promote/numbered", Op: "card.promote", Ctx: seedWiki,
 			Notes: map[string]ops.NoteIn{
 				"projetos/lumi-v3/project.md": {Text: "", Meta: projMeta},
 				"projetos/lumi-v3/backlog.md": {Text: rep(backlog, "- [ ] Mind map", "- [ ] Mind map @{2026-12-20} @ana\n\tcom layout radial"), Kind: "board"},
@@ -128,7 +129,26 @@ func init() {
 				"projetos/lumi-v3/notas/LV3-8 Mind map.md": "# Mind map\n\ncom layout radial\n",
 				"projetos/lumi-v3/backlog.md":              rep(backlog, "- [ ] Mind map", "- [ ] [[LV3-8 Mind map]] @{2026-12-20} @ana ^"+ops.BlockID("k1", 1)),
 			}},
-		{Name: "card.promote/no-project", Op: "card.promote", Ctx: seed,
+		{Name: "card.promote/markdown-link", Op: "card.promote", Ctx: seed,
+			Notes: map[string]ops.NoteIn{
+				"projetos/lumi-v3/project.md": {Text: "", Meta: projMeta},
+				"projetos/lumi-v3/backlog.md": {Text: rep(backlog, "- [ ] Mind map", "- [ ] Mind map @{2026-12-20} @ana\n\tcom layout radial"), Kind: "board"},
+			},
+			Paths: []string{"projetos/lumi-v3/notas/LV3-1 Algo.md", "projetos/lumi-v3/notas/LV3-7 Outro.md"},
+			Args:  `{"board":"projetos/lumi-v3/backlog.md","card":{"lane":"Ideias","h":"{{h:- [ ] Mind map @{2026-12-20} @ana\n\tcom layout radial}}","i":2}}`,
+			Outs: map[string]string{
+				"projetos/lumi-v3/notas/LV3-8 Mind map.md": "# Mind map\n\ncom layout radial\n",
+				"projetos/lumi-v3/backlog.md":              rep(backlog, "- [ ] Mind map", "- [ ] [Mind map](<notas/LV3-8 Mind map.md>) @{2026-12-20} @ana ^"+ops.BlockID("k1", 1)),
+			}},
+		{Name: "card.promote/wiki-shortest-unambiguous", Op: "card.promote", Ctx: seedWiki,
+			Notes: map[string]ops.NoteIn{"quadro.md": {Text: L("## A", "", "- [ ] Escrever post ^abc123", ""), Kind: "board"}},
+			Paths: []string{"arquivo/Post sobre ops.md"},
+			Args:  `{"board":"quadro.md","card":{"id":"abc123"},"title":"Post sobre ops","folder":"posts"}`,
+			Outs: map[string]string{
+				"posts/Post sobre ops.md": "# Post sobre ops\n",
+				"quadro.md":               L("## A", "", "- [ ] [[posts/Post sobre ops]] ^abc123", ""),
+			}},
+		{Name: "card.promote/no-project", Op: "card.promote", Ctx: seedWiki,
 			Notes: map[string]ops.NoteIn{"quadro.md": {Text: L("## A", "", "- [ ] Escrever post ^abc123", ""), Kind: "board"}},
 			Args:  `{"board":"quadro.md","card":{"id":"abc123"},"title":"Post sobre ops"}`,
 			Outs: map[string]string{
