@@ -3644,11 +3644,7 @@
       "expect": {
         "command": "board.card.toggle"
       },
-      "note": "Owner 2026-12-02: Reading toggles the card checkbox and moves cards (explicit, undoable gestures); text edits, adds and deletes stay in Edit (SPEC-PARTE2 §5).",
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      "note": "Owner 2026-12-02: Reading toggles the card checkbox and moves cards (explicit, undoable gestures); text edits, adds and deletes stay in Edit (SPEC-PARTE2 §5)."
     },
     {
       "id": "km.board.edit.h",
@@ -3720,11 +3716,7 @@
       ],
       "expect": {
         "command": "cursor.bottom"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit.gg",
@@ -3735,11 +3727,7 @@
       ],
       "expect": {
         "command": "cursor.top"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit.H",
@@ -3843,11 +3831,7 @@
         "args": {
           "where": "above"
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit.A",
@@ -3930,11 +3914,7 @@
       ],
       "expect": {
         "command": "board.lane.rename"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit._3c_",
@@ -3947,11 +3927,7 @@
         "args": {
           "dir": "left"
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit._3e_",
@@ -3964,11 +3940,37 @@
         "args": {
           "dir": "right"
         }
+      }
+    },
+    {
+      "id": "km.board.read.za",
+      "context": "board.read",
+      "keys": [
+        "z",
+        "a"
+      ],
+      "expect": {
+        "command": "board.lane.fold"
       },
-      "change": "parity",
-      "changes_for": [
+      "clients": [
         "tui"
-      ]
+      ],
+      "note": "TUI: folds the focused lane to a narrow strip (the view only; nothing is written)."
+    },
+    {
+      "id": "km.board.edit.za",
+      "context": "board.edit",
+      "keys": [
+        "z",
+        "a"
+      ],
+      "expect": {
+        "command": "board.lane.fold"
+      },
+      "clients": [
+        "tui"
+      ],
+      "note": "TUI: folds the focused lane to a narrow strip (the view only; nothing is written)."
     },
     {
       "id": "km.board.edit.u",
@@ -3988,11 +3990,7 @@
       ],
       "expect": {
         "command": "history.redo"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit._3c_Esc_3e_",
@@ -4140,11 +4138,7 @@
         "args": {
           "split": "vertical"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit._3c_C_2d_w_3e_f",
@@ -4158,11 +4152,7 @@
         "args": {
           "split": "vertical"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read._2b_",
@@ -4175,11 +4165,7 @@
         "args": {
           "dir": "in"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit._2b_",
@@ -4192,11 +4178,7 @@
         "args": {
           "dir": "in"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read._5f_",
@@ -4209,11 +4191,7 @@
         "args": {
           "dir": "out"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit._5f_",
@@ -4226,11 +4204,7 @@
         "args": {
           "dir": "out"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read.zi",
@@ -4244,11 +4218,7 @@
         "args": {
           "dir": "in"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit.zi",
@@ -4262,11 +4232,7 @@
         "args": {
           "dir": "in"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read.zo",
@@ -4280,11 +4246,7 @@
         "args": {
           "dir": "out"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit.zo",
@@ -4298,11 +4260,7 @@
         "args": {
           "dir": "out"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read.0",
@@ -4312,11 +4270,7 @@
       ],
       "expect": {
         "command": "canvas.fit"
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit.0",
@@ -4326,11 +4280,7 @@
       ],
       "expect": {
         "command": "canvas.fit"
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read.zf",
@@ -4341,11 +4291,7 @@
       ],
       "expect": {
         "command": "canvas.fit"
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit.zf",
@@ -4356,11 +4302,7 @@
       ],
       "expect": {
         "command": "canvas.fit"
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read._3c_Left_3e_",
@@ -4374,10 +4316,6 @@
           "dir": "left"
         }
       },
-      "clients": [
-        "web",
-        "apple"
-      ],
       "note": "Arrows always pan."
     },
     {
@@ -4392,10 +4330,6 @@
           "dir": "left"
         }
       },
-      "clients": [
-        "web",
-        "apple"
-      ],
       "note": "Arrows always pan."
     },
     {
@@ -4413,10 +4347,6 @@
           "dir": "left"
         }
       },
-      "clients": [
-        "web",
-        "apple"
-      ],
       "note": "Nothing selected: hjkl pan."
     },
     {
@@ -4434,10 +4364,6 @@
           "dir": "left"
         }
       },
-      "clients": [
-        "web",
-        "apple"
-      ],
       "note": "Nothing selected: hjkl pan."
     },
     {
@@ -4454,11 +4380,7 @@
         "args": {
           "dir": "right"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit.l",
@@ -4474,11 +4396,7 @@
         "args": {
           "dir": "right"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.read.h.2",
@@ -4495,12 +4413,12 @@
           "dir": "left"
         }
       },
-      "clients": [
+      "change": "Q7",
+      "note": "A node selected: hjkl move spatial focus to the nearest node that way (angle + distance score).",
+      "changes_for": [
         "web",
         "apple"
-      ],
-      "change": "Q7",
-      "note": "A node selected: hjkl move spatial focus to the nearest node that way (angle + distance score)."
+      ]
     },
     {
       "id": "km.canvas.edit.h.2",
@@ -4517,12 +4435,12 @@
           "dir": "left"
         }
       },
-      "clients": [
+      "change": "Q7",
+      "note": "A node selected: hjkl move spatial focus to the nearest node that way (angle + distance score).",
+      "changes_for": [
         "web",
         "apple"
-      ],
-      "change": "Q7",
-      "note": "A node selected: hjkl move spatial focus to the nearest node that way (angle + distance score)."
+      ]
     },
     {
       "id": "km.canvas.read.j",
@@ -4539,11 +4457,11 @@
           "dir": "down"
         }
       },
-      "clients": [
+      "change": "Q7",
+      "changes_for": [
         "web",
         "apple"
-      ],
-      "change": "Q7"
+      ]
     },
     {
       "id": "km.canvas.edit.j",
@@ -4560,28 +4478,11 @@
           "dir": "down"
         }
       },
-      "clients": [
+      "change": "Q7",
+      "changes_for": [
         "web",
         "apple"
-      ],
-      "change": "Q7"
-    },
-    {
-      "id": "km.canvas.read.j.2",
-      "context": "canvas.read",
-      "keys": [
-        "j"
-      ],
-      "expect": {
-        "command": "canvas.cycle",
-        "args": {
-          "dir": 1
-        }
-      },
-      "clients": [
-        "tui"
-      ],
-      "note": "TUI canvas is an outline: j/k walk the rows (E4)."
+      ]
     },
     {
       "id": "km.canvas.read.K",
@@ -4597,6 +4498,39 @@
         "web",
         "apple"
       ]
+    },
+    {
+      "id": "km.canvas.read.zz",
+      "context": "canvas.read",
+      "keys": [
+        "z",
+        "z"
+      ],
+      "state": {
+        "selection": true
+      },
+      "expect": {
+        "command": "canvas.center"
+      },
+      "clients": [
+        "tui"
+      ],
+      "note": "TUI: the view centres on the selected node."
+    },
+    {
+      "id": "km.canvas.read.gO",
+      "context": "canvas.read",
+      "keys": [
+        "g",
+        "O"
+      ],
+      "expect": {
+        "command": "canvas.outline"
+      },
+      "clients": [
+        "tui"
+      ],
+      "note": "TUI: the drawn canvas and the outline (groups → nodes, edges listed) toggle; panes too small to draw in show the outline."
     },
     {
       "id": "km.canvas.read.i",
@@ -5526,11 +5460,7 @@
         "args": {
           "dir": "up"
         }
-      },
-      "clients": [
-        "web",
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit.l.2",
@@ -5548,7 +5478,7 @@
         }
       },
       "change": "Q7",
-      "clients": [
+      "changes_for": [
         "web",
         "apple"
       ]
@@ -5568,10 +5498,6 @@
           "dir": "right"
         }
       },
-      "clients": [
-        "web",
-        "apple"
-      ],
       "note": "Arrows pan even with a selection."
     },
     {
@@ -5592,7 +5518,7 @@
         }
       },
       "change": "Q7",
-      "clients": [
+      "changes_for": [
         "web",
         "apple"
       ]
@@ -6344,11 +6270,7 @@
       ],
       "expect": {
         "command": "board.card.toggle"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.read._3c_S_2d_Up_3e_",
@@ -6362,10 +6284,6 @@
           "dir": "up"
         }
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Up in Reading: Shift+Up (K stays hover.open)."
     },
     {
@@ -6379,11 +6297,7 @@
         "args": {
           "dir": "left"
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.read.a",

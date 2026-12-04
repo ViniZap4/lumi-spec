@@ -314,6 +314,10 @@
       "label": "mover coluna"
     },
     {
+      "id": "board.lane.fold",
+      "label": "dobrar coluna"
+    },
+    {
       "id": "board.swimlanes",
       "label": "raias"
     },
@@ -368,6 +372,14 @@
     {
       "id": "canvas.file.open",
       "label": "abrir arquivo do nó"
+    },
+    {
+      "id": "canvas.center",
+      "label": "centralizar nó"
+    },
+    {
+      "id": "canvas.outline",
+      "label": "contorno"
     },
     {
       "id": "task.toggle",
@@ -3414,6 +3426,22 @@
     },
     {
       "contexts": [
+        "board.read",
+        "board.edit"
+      ],
+      "keys": [
+        "z",
+        "a"
+      ],
+      "command": "board.lane.fold",
+      "label": "dobrar coluna",
+      "group": "board",
+      "clients": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
         "board.edit"
       ],
       "keys": [
@@ -3557,11 +3585,7 @@
         "split": "vertical"
       },
       "label": "abrir arquivo do nó",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3576,11 +3600,7 @@
         "dir": "in"
       },
       "label": "zoom",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3595,11 +3615,7 @@
         "dir": "out"
       },
       "label": "zoom",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3615,11 +3631,7 @@
         "dir": "in"
       },
       "label": "zoom",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3635,11 +3647,7 @@
         "dir": "out"
       },
       "label": "zoom",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3651,11 +3659,7 @@
       ],
       "command": "canvas.fit",
       "label": "enquadrar",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3668,11 +3672,7 @@
       ],
       "command": "canvas.fit",
       "label": "enquadrar",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3687,11 +3687,7 @@
         "dir": "left"
       },
       "label": "mover a vista",
-      "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ]
+      "group": "canvas"
     },
     {
       "contexts": [
@@ -3707,10 +3703,6 @@
       },
       "label": "mover a vista",
       "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ],
       "state": {
         "selection": false
       }
@@ -3729,10 +3721,6 @@
       },
       "label": "mover a vista",
       "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ],
       "state": {
         "selection": false
       }
@@ -3751,14 +3739,14 @@
       },
       "label": "ir ao nó",
       "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ],
       "state": {
         "selection": true
       },
-      "change": "Q7"
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
     },
     {
       "contexts": [
@@ -3774,30 +3762,13 @@
       },
       "label": "ir ao nó",
       "group": "canvas",
-      "clients": [
-        "web",
-        "apple"
-      ],
       "state": {
         "selection": true
       },
-      "change": "Q7"
-    },
-    {
-      "contexts": [
-        "canvas.read"
-      ],
-      "keys": [
-        "j"
-      ],
-      "command": "canvas.cycle",
-      "args": {
-        "dir": 1
-      },
-      "label": "próximo nó",
-      "group": "canvas",
-      "clients": [
-        "tui"
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
       ]
     },
     {
@@ -3814,6 +3785,39 @@
       "changes_for": [
         "web",
         "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read"
+      ],
+      "keys": [
+        "z",
+        "z"
+      ],
+      "command": "canvas.center",
+      "label": "centralizar nó",
+      "group": "canvas",
+      "clients": [
+        "tui"
+      ],
+      "state": {
+        "selection": true
+      }
+    },
+    {
+      "contexts": [
+        "canvas.read"
+      ],
+      "keys": [
+        "g",
+        "O"
+      ],
+      "command": "canvas.outline",
+      "label": "contorno",
+      "group": "canvas",
+      "clients": [
+        "tui"
       ]
     },
     {
