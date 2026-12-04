@@ -234,6 +234,18 @@
       "label": "cartões com IA"
     },
     {
+      "id": "ai.document",
+      "label": "documentar com IA"
+    },
+    {
+      "id": "ai.canvas",
+      "label": "canvas com IA"
+    },
+    {
+      "id": "ai.review",
+      "label": "revisar com IA"
+    },
+    {
       "id": "pane.split",
       "label": "dividir"
     },
@@ -2702,6 +2714,48 @@
       ],
       "command": "ai.cards",
       "label": "cartões com IA",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "a",
+        "d"
+      ],
+      "command": "ai.document",
+      "label": "documentar com IA",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "a",
+        "c"
+      ],
+      "command": "ai.canvas",
+      "label": "canvas com IA",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "a",
+        "r"
+      ],
+      "command": "ai.review",
+      "label": "revisar com IA",
       "group": "editor",
       "change": "Q7"
     },
