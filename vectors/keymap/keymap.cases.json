@@ -1332,7 +1332,12 @@
       ],
       "expect": {
         "command": "hints.start"
-      }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "The TUI has hint mode on Início, the calendar / agenda and the project view only; here F is parity work for the TUI (2026-12-03)."
     },
     {
       "id": "km.preview.F",
@@ -1342,7 +1347,12 @@
       ],
       "expect": {
         "command": "hints.start"
-      }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "The TUI has hint mode on Início, the calendar / agenda and the project view only; here F is parity work for the TUI (2026-12-03)."
     },
     {
       "id": "km.explorer.F",
@@ -1352,7 +1362,12 @@
       ],
       "expect": {
         "command": "hints.start"
-      }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "The TUI has hint mode on Início, the calendar / agenda and the project view only; here F is parity work for the TUI (2026-12-03)."
     },
     {
       "id": "km.board.read.F",
@@ -1362,7 +1377,12 @@
       ],
       "expect": {
         "command": "hints.start"
-      }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "The TUI has hint mode on Início, the calendar / agenda and the project view only; here F is parity work for the TUI (2026-12-03)."
     },
     {
       "id": "km.canvas.read.F",
@@ -1372,7 +1392,12 @@
       ],
       "expect": {
         "command": "hints.start"
-      }
+      },
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "The TUI has hint mode on Início, the calendar / agenda and the project view only; here F is parity work for the TUI (2026-12-03)."
     },
     {
       "id": "km.canvas.edit.f",
@@ -1936,7 +1961,12 @@
       ],
       "expect": {
         "command": "note.edit"
-      }
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "E3: the TUI reader is a read-only vim buffer where e is the end-of-word motion (i / E edit)."
     },
     {
       "id": "km.reader.r",
@@ -6470,8 +6500,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6493,8 +6522,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6516,8 +6544,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6539,8 +6566,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6562,8 +6588,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6585,8 +6610,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6608,8 +6632,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6631,8 +6654,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space n t = Nova nota a partir de modelo (SPEC-TEMPLATES §6.2: picker + name, note.create with the template; the folder rule names the file).",
       "clients": [
@@ -6654,8 +6676,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space i t = Inserir modelo at the caret (template.insert, one undo; SPEC-TEMPLATES §6.2).",
       "clients": [
@@ -6677,8 +6698,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space t n = Transformar tarefa em nota: task.promote for the task under the caret (SPEC-TEMPLATES §4.5).",
       "clients": [
@@ -8856,10 +8876,6 @@
       "expect": {
         "command": "task.status.pick"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
     },
     {
@@ -8929,10 +8945,6 @@
       "expect": {
         "command": "task.toggle"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §2.3: g t on a task line toggles done and keeps the compound modifier."
     },
     {
@@ -9792,13 +9804,35 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
         "web",
         "apple"
       ]
+    },
+    {
+      "id": "km.project.F",
+      "context": "project",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "F labels the same rows and cards; a label opens beside."
     },
     {
       "id": "km.project._3f_",
@@ -10094,14 +10128,14 @@
       "id": "km.project.roadmap.3l",
       "context": "project",
       "keys": [
-        "3",
+        "7",
         "l"
       ],
       "expect": {
         "command": "project.date.shift",
         "args": {
           "edge": "both",
-          "n": 3
+          "n": 7
         }
       },
       "state": {
@@ -10116,7 +10150,8 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "note": "E12: 1–6 are tabs in every tab, so a count starts with 7–9 (7l shifts the dates by 7)."
     },
     {
       "id": "km.project.roadmap.L",
@@ -11039,13 +11074,35 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
         "web",
         "apple"
       ]
+    },
+    {
+      "id": "km.calendar.F",
+      "context": "calendar",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "note": "F labels the same items; a label opens beside."
     },
     {
       "id": "km.calendar._3f_",
