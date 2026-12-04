@@ -2692,7 +2692,7 @@
       "expect": {
         "command": "explorer.parent"
       },
-      "note": "From books to the accounts level."
+      "note": "Book switcher list (owner 2026-12-04): nothing above it, the accounts are its group headers; the command id stays and is a no-op."
     },
     {
       "id": "km.books._3c_Esc_3e_",

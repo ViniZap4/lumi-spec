@@ -2220,7 +2220,7 @@
         "h"
       ],
       "command": "explorer.parent",
-      "label": "pasta acima",
+      "label": "nada acima",
       "group": "books"
     },
     {
