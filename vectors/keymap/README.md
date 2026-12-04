@@ -15,4 +15,4 @@ Each client feeds `keys` to its keymap for `context` (with `state` applied and a
 
 Consumers: web (vitest), Apple (`swift test`), TUI (`go test`).
 
-Contexts `project` (the project note view, `state.tab` = home | backlog | sprint | roadmap | issues | reports) and `calendar` (the calendar/agenda pane) were added on 2026-12-03 (projects v2, calendar redesign; web and Apple only). `state.project: true` marks a project board (backlog or sprint) for `g p`.
+Contexts `project` (the project note view, `state.tab` = home | backlog | sprint | roadmap | issues | reports) and `calendar` (the calendar/agenda pane) were added on 2026-12-03 (projects v2, calendar redesign; web and Apple). The TUI joined them the same day (keymap parity): every row but hint mode (`f`/`F`), `Space z` / `Space e` and the ⌘ chords in those two views; its pane views open in the focused pane, or on their own with no note open (the calendar). `state.project: true` marks a project board (backlog or sprint) for `g p`.

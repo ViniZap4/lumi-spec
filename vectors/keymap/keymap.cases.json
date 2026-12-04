@@ -6377,10 +6377,6 @@
       "expect": {
         "command": "agenda.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
     },
     {
@@ -6394,10 +6390,6 @@
       "expect": {
         "command": "agenda.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
     },
     {
@@ -6411,10 +6403,6 @@
       "expect": {
         "command": "agenda.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
     },
     {
@@ -6428,10 +6416,6 @@
       "expect": {
         "command": "agenda.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-DATES: Space d a = Agenda (also :agenda, palette)."
     },
     {
@@ -6445,10 +6429,6 @@
       "expect": {
         "command": "calendar.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Space d c = Calendário (also :calendario)."
     },
     {
@@ -6462,10 +6442,6 @@
       "expect": {
         "command": "daily.today"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Space d h = today's daily note (daily.open; also :hoje)."
     },
     {
@@ -6479,10 +6455,6 @@
       "expect": {
         "command": "daily.today"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Space n d = new daily (the same daily.open)."
     },
     {
@@ -6728,8 +6700,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -6751,8 +6722,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -6774,8 +6744,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -6909,8 +6878,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -6932,8 +6900,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -6955,8 +6922,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -6978,8 +6944,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -7001,8 +6966,7 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette).",
       "clients": [
@@ -7356,10 +7320,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7373,10 +7333,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7390,10 +7346,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7407,10 +7359,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7424,10 +7372,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7441,10 +7385,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7458,10 +7398,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7475,10 +7411,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7492,10 +7424,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7509,10 +7437,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7526,10 +7450,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7543,10 +7463,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7560,10 +7476,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7577,10 +7489,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7594,10 +7502,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7611,10 +7515,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7628,10 +7528,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7645,10 +7541,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7662,10 +7554,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7679,10 +7567,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7696,10 +7580,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7713,10 +7593,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7730,10 +7606,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7747,10 +7619,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7764,10 +7632,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7781,10 +7645,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7798,10 +7658,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7815,10 +7671,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7832,10 +7684,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7849,10 +7697,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7866,10 +7710,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7883,10 +7723,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7900,10 +7736,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7917,10 +7749,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7934,10 +7762,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7951,10 +7775,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7968,10 +7788,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -7985,10 +7801,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8002,10 +7814,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8019,10 +7827,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8036,10 +7840,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8053,10 +7853,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8070,10 +7866,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8087,10 +7879,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8104,10 +7892,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8121,10 +7905,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8138,10 +7918,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8155,10 +7931,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8172,10 +7944,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8189,10 +7957,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8206,10 +7970,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8223,10 +7983,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8240,10 +7996,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8257,10 +8009,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8274,10 +8022,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8291,10 +8035,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8308,10 +8048,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8325,10 +8061,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8342,10 +8074,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8359,10 +8087,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8376,10 +8100,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8393,10 +8113,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8410,10 +8126,6 @@
       "expect": {
         "command": "project.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
     },
     {
@@ -8427,10 +8139,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8444,10 +8152,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8461,10 +8165,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8478,10 +8178,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8495,10 +8191,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8512,10 +8204,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8529,10 +8217,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8546,10 +8230,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8563,10 +8243,6 @@
       "expect": {
         "command": "project.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8580,10 +8256,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8597,10 +8269,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8614,10 +8282,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8631,10 +8295,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8648,10 +8308,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8665,10 +8321,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8682,10 +8334,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8699,10 +8347,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8716,10 +8360,6 @@
       "expect": {
         "command": "sprint.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8733,10 +8373,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8750,10 +8386,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8767,10 +8399,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8784,10 +8412,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8801,10 +8425,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8818,10 +8438,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8835,10 +8451,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8852,10 +8464,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8869,10 +8477,6 @@
       "expect": {
         "command": "milestone.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8886,10 +8490,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8903,10 +8503,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8920,10 +8516,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8937,10 +8529,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8954,10 +8542,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8971,10 +8555,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -8988,10 +8568,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9005,10 +8581,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9022,10 +8594,6 @@
       "expect": {
         "command": "epic.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9039,10 +8607,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9056,10 +8620,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9073,10 +8633,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9090,10 +8646,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9107,10 +8659,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9124,10 +8672,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9141,10 +8685,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9158,10 +8698,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9175,10 +8711,6 @@
       "expect": {
         "command": "issue.new"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §4: create flows under Space n (Space n s was reserved for the sprint)."
     },
     {
@@ -9190,10 +8722,6 @@
       "expect": {
         "command": "hints.start"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9205,10 +8733,6 @@
       "expect": {
         "command": "hints.start"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9220,10 +8744,6 @@
       "expect": {
         "command": "menu.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9255,10 +8775,6 @@
       "expect": {
         "command": "task.status.pick"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9270,10 +8786,6 @@
       "expect": {
         "command": "home.item.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9285,10 +8797,6 @@
       "expect": {
         "command": "home.item.open"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9300,10 +8808,6 @@
       "expect": {
         "command": "books.prev"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9315,10 +8819,6 @@
       "expect": {
         "command": "books.next"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9330,10 +8830,6 @@
       "expect": {
         "command": "explorer.back"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
@@ -9379,10 +8875,6 @@
       "expect": {
         "command": "task.status.pick"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
     },
     {
@@ -9398,10 +8890,6 @@
       "expect": {
         "command": "task.status.pick"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
     },
     {
@@ -9414,10 +8902,6 @@
       "expect": {
         "command": "task.status.pick"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
     },
     {
@@ -9430,10 +8914,6 @@
       "expect": {
         "command": "task.status.pick"
       },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "SPEC-PROJECTS §2.3 (lead 2026-12-03): gS opens the status picker on a task line (editor), a focused marker (reader, split preview) or the focused card (board); g s stays sync.details."
     },
     {
@@ -9474,8 +8954,7 @@
       "change": "Q7",
       "changes_for": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Projects v2: Space P navigates in the current pane; Space P o <view> opens the project note in a vsplit."
     },
@@ -9498,8 +8977,7 @@
       "change": "Q7",
       "changes_for": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ]
     },
     {
@@ -9517,8 +8995,7 @@
       "change": "Q7",
       "changes_for": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Space P o waits for the view letter."
     },
@@ -9538,7 +9015,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9565,8 +9043,7 @@
       "change": "Q7",
       "changes_for": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "Projects v2 (owner 2026-12-03): the project note view. Project boards (backlog, sprints) carry a header bar; gp opens the project note."
     },
@@ -9589,8 +9066,7 @@
       "change": "Q7",
       "changes_for": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ]
     },
     {
@@ -9609,8 +9085,7 @@
       "change": "Q7",
       "changes_for": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "gp does nothing on a board outside a project."
     },
@@ -9648,7 +9123,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9671,7 +9147,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9693,7 +9170,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9715,7 +9193,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9737,7 +9216,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9759,7 +9239,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9782,7 +9263,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9807,7 +9289,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9827,7 +9310,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9848,7 +9332,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9868,7 +9353,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9890,7 +9376,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9912,7 +9399,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9932,7 +9420,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9951,7 +9440,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9973,7 +9463,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9992,7 +9483,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10011,7 +9503,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10030,7 +9523,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10049,7 +9543,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10071,7 +9566,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10093,7 +9589,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10112,7 +9609,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10131,7 +9629,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10150,7 +9649,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10170,7 +9670,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10190,7 +9691,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10209,7 +9711,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10229,7 +9732,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10248,7 +9752,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10267,7 +9772,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10305,7 +9811,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10324,7 +9831,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10345,7 +9853,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10365,7 +9874,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10388,7 +9898,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10408,7 +9919,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10434,7 +9946,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10460,7 +9973,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10485,7 +9999,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10511,7 +10026,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10537,7 +10053,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10564,7 +10081,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10591,7 +10109,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10617,7 +10136,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10643,7 +10163,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10668,7 +10189,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10693,7 +10215,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10718,7 +10241,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10743,7 +10267,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10765,7 +10290,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10787,7 +10313,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10810,7 +10337,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10832,7 +10360,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10857,7 +10386,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10882,7 +10412,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10907,7 +10438,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10930,7 +10462,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10953,7 +10486,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10975,7 +10509,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -10997,7 +10532,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11020,7 +10556,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11044,7 +10581,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11067,7 +10605,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11090,7 +10629,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11114,7 +10654,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11137,7 +10678,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11160,7 +10702,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11179,7 +10722,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11201,7 +10745,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11223,7 +10768,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11245,7 +10791,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11267,7 +10814,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11289,7 +10837,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11308,7 +10857,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11327,7 +10877,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11350,7 +10901,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11373,7 +10925,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11397,7 +10950,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11421,7 +10975,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11444,7 +10999,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11463,7 +11019,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11501,7 +11058,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11521,7 +11079,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11544,7 +11103,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11563,7 +11123,8 @@
       },
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "tui"
       ],
       "change": "Q7",
       "changes_for": [
@@ -11625,10 +11186,6 @@
         "apple",
         "tui"
       ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Web extras (2026-12-03, projects v2b): parity for Apple and TUI pending."
     },
     {
@@ -11647,10 +11204,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -11665,10 +11218,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -11685,10 +11234,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -11703,10 +11248,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     }
