@@ -148,6 +148,7 @@
                   "explorer.parent",
                   "explorer.enter",
                   "explorer.back",
+                  "app.quit",
                   "explorer.root",
                   "explorer.history.back",
                   "explorer.history.forward",

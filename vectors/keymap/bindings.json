@@ -712,6 +712,10 @@
     {
       "id": "pane.view.close",
       "label": "fechar a vista (volta à nota)"
+    },
+    {
+      "id": "app.quit",
+      "label": "sair"
     }
   ],
   "bindings": [
@@ -5557,7 +5561,25 @@
       ],
       "command": "explorer.back",
       "label": "voltar (como Esc)",
-      "group": "home"
+      "group": "home",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "app.quit",
+      "label": "sair (nada a limpar)",
+      "group": "home",
+      "clients": [
+        "tui"
+      ]
     },
     {
       "contexts": [

@@ -8764,7 +8764,25 @@
       "expect": {
         "command": "explorer.back"
       },
-      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
+      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc.",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.home.q.tui",
+      "context": "home",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "app.quit"
+      },
+      "clients": [
+        "tui"
+      ],
+      "note": "TUI exception (owner 2026-12-04, \"confuso como sair do TUI\"): Início is the top of the terminal app, so q with no filter left to clear quits lumi after saving; Esc still goes back to the book. Web and Apple keep q = Esc."
     },
     {
       "id": "km.home.S",
