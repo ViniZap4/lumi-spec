@@ -97,6 +97,11 @@
   },
   {
    "client": "apple",
+   "key": "link_favicons",
+   "id": "privacy.link-favicons"
+  },
+  {
+   "client": "apple",
    "key": "link_format",
    "id": "books.link-format"
   },
@@ -143,13 +148,13 @@
   },
   {
    "client": "apple",
-   "key": "reading_scale",
-   "id": "appearance.reading-scale"
+   "key": "reading_measure",
+   "id": "appearance.reading-width"
   },
   {
    "client": "apple",
-   "key": "reading_width",
-   "id": "appearance.reading-width"
+   "key": "reading_scale",
+   "id": "appearance.reading-scale"
   },
   {
    "client": "apple",
@@ -175,11 +180,6 @@
    "client": "apple",
    "key": "show_line_numbers",
    "id": "editor.line-numbers"
-  },
-  {
-   "client": "apple",
-   "key": "show_link_favicons",
-   "id": "privacy.link-favicons"
   },
   {
    "client": "apple",
@@ -333,7 +333,11 @@
   {
    "client": "tui",
    "key": "on_book_open",
-   "id": "general.on-book-open"
+   "id": "general.on-book-open",
+   "map": {
+    "last_folder": "last-folder",
+    "last_note": "last-note"
+   }
   },
   {
    "client": "tui",
@@ -388,7 +392,7 @@
   {
    "client": "tui",
    "key": "vimrc",
-   "id": "editor.vimrc"
+   "id": "editor.vimrc-enabled"
   },
   {
    "client": "tui",
@@ -647,7 +651,11 @@
   {
    "client": "web",
    "key": "lumi.v2.zen",
-   "id": "appearance.zen"
+   "id": "appearance.zen",
+   "map": {
+    "1": true,
+    "0": false
+   }
   }
  ]
 }
