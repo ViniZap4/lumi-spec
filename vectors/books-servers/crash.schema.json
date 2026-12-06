@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/books-servers/crash.schema.json",
+  "title": "lumi link job crash points (docs/SPEC-LIVROS-SERVIDORES.md §2.3)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "cases"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "source": {"type": "string"},
+    "description": {"type": "string"},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "notes", "batch_notes", "after_resume"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "notes": {"type": "array", "items": {"type": "string"}},
+          "batch_notes": {"type": "integer", "minimum": 1},
+          "crash_after_batch": {"type": "integer", "minimum": 1},
+          "lose_answer_of_batch": {"type": "integer", "minimum": 1},
+          "after_crash": {"$ref": "#/$defs/counts"},
+          "after_resume": {"$ref": "#/$defs/counts"}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sent": {"type": "integer"},
+        "exists": {"type": "integer"},
+        "pending": {"type": "integer"},
+        "server_notes": {"type": "integer"},
+        "server_batches": {"type": "array", "items": {"type": "integer"}}
+      }
+    }
+  }
+}

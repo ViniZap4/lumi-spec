@@ -1,7 +1,18 @@
 {
   "family": "books-servers",
-  "description": "Batch import of a local book into a server vault (docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7, §11).",
+  "description": "Batch import of a local book into a server vault and the client's link job (docs/SPEC-LIVROS-SERVIDORES.md §2.3, §2.4, §2.7, §11).",
   "rules": [
-    {"glob": "import.*.json", "schema": "cases.schema.json"}
+    {
+      "glob": "import.*.json",
+      "schema": "cases.schema.json"
+    },
+    {
+      "glob": "manifest.*.json",
+      "schema": "scan.schema.json"
+    },
+    {
+      "glob": "link-job.*.json",
+      "schema": "crash.schema.json"
+    }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "$schema": "./scan.schema.json",
+  "source": "docs/SPEC-LIVROS-SERVIDORES.md §2.2, §2.3, §11 (manifest scan)",
+  "description": "Scan rules every client applies to a folder before linking it: ignored paths, kinds, size limits and the note id each file will get. files maps a book-relative path to its text. Entries are sorted by path; sha256 is not pinned here. `ignored` counts hidden and unsupported files seen, not the contents of a skipped hidden folder.",
+  "cases": [
+    {
+      "name": "notes, canvas and an allow-listed attachment; hidden and unsupported files are left out",
+      "files": {
+        "a.md": "---\nid: alpha\ntitle: A\n---\n\nbody\n",
+        "sub/b c.md": "no frontmatter\n",
+        "board.canvas": "{\"nodes\":[],\"edges\":[]}",
+        "pic.png": "PNG",
+        ".obsidian/app.md": "x",
+        ".git/HEAD": "ref",
+        ".hidden.md": "x",
+        "readme.txt": "unsupported",
+        "doc.pdf": "PDF"
+      },
+      "expect": [
+        {"path": "a.md", "kind": "note", "note_id": "alpha", "state": "pending"},
+        {"path": "board.canvas", "kind": "canvas", "note_id": "board.canvas", "state": "pending"},
+        {"path": "doc.pdf", "kind": "file", "state": "pending"},
+        {"path": "pic.png", "kind": "file", "state": "pending"},
+        {"path": "sub/b c.md", "kind": "note", "note_id": "sub-b-c", "state": "pending"}
+      ],
+      "ignored": 2
+    },
+    {
+      "name": "an attachment over the size limit is skipped, never retried",
+      "max_file_bytes": 4,
+      "files": {"big.png": "12345", "ok.png": "1234"},
+      "expect": [
+        {"path": "big.png", "kind": "file", "state": "skipped", "err": "too_large"},
+        {"path": "ok.png", "kind": "file", "state": "pending"}
+      ],
+      "ignored": 0
+    },
+    {
+      "name": "a note that is not UTF-8 text is skipped",
+      "files_b64": {"bad.md": "gP8="},
+      "files": {"good.md": "x\n"},
+      "expect": [
+        {"path": "bad.md", "kind": "note", "state": "skipped", "err": "invalid_utf8"},
+        {"path": "good.md", "kind": "note", "note_id": "good", "state": "pending"}
+      ],
+      "ignored": 0
+    },
+    {
+      "name": "conflict copies of attachments never travel",
+      "files": {"pic.conflict-20260101T000000Z.png": "x", "pic.png": "y"},
+      "expect": [{"path": "pic.png", "kind": "file", "state": "pending"}],
+      "ignored": 1
+    }
+  ]
+}

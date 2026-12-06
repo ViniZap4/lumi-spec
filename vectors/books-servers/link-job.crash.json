@@ -1,0 +1,30 @@
+{
+  "$schema": "./crash.schema.json",
+  "source": "docs/SPEC-LIVROS-SERVIDORES.md §2.3, §9, §11 (link job crash points)",
+  "description": "A job over `notes` (each file is `---\\nid: <stem>\\n---\\n\\nbody\\n`) is sent in batches of `batch_notes` and killed right after batch `crash_after_batch` was saved; resuming finishes it. After the crash the job file holds only the batches already answered, and no note reaches the server twice across the two runs.",
+  "cases": [
+    {
+      "name": "crash after the first of three batches",
+      "notes": ["n1.md", "n2.md", "n3.md", "n4.md", "n5.md"],
+      "batch_notes": 2,
+      "crash_after_batch": 1,
+      "after_crash": {"sent": 2, "pending": 3, "server_notes": 2},
+      "after_resume": {"sent": 5, "pending": 0, "server_notes": 5, "server_batches": [2, 2, 1]}
+    },
+    {
+      "name": "crash after the last batch loses nothing",
+      "notes": ["a.md", "b.md"],
+      "batch_notes": 2,
+      "crash_after_batch": 1,
+      "after_crash": {"sent": 2, "pending": 0, "server_notes": 2},
+      "after_resume": {"sent": 2, "pending": 0, "server_notes": 2, "server_batches": [2]}
+    },
+    {
+      "name": "a lost answer is replayed as exists",
+      "notes": ["x.md", "y.md", "z.md"],
+      "batch_notes": 3,
+      "lose_answer_of_batch": 1,
+      "after_resume": {"sent": 0, "exists": 3, "pending": 0, "server_notes": 3, "server_batches": [3]}
+    }
+  ]
+}
