@@ -23,7 +23,7 @@
     "light_theme": "custom",
     "link_format": "wiki",
     "mouse": false,
-    "on_book_open": "last-folder",
+    "on_book_open": "last_folder",
     "on_launch": "last",
     "open_in": "source",
     "pane_nav": false,
@@ -34,7 +34,7 @@
     "show_line_numbers": true,
     "show_preview": false,
     "theme_mode": "dark",
-    "vimrc": "custom",
+    "vimrc": false,
     "web_origins": "custom",
     "zen": true
    },
@@ -64,7 +64,7 @@
      "editor.external-command": "custom",
      "editor.line-numbers": true,
      "editor.vim": false,
-     "editor.vimrc": "custom",
+     "editor.vimrc-enabled": false,
      "general.books-dir": "custom",
      "general.language": "pt-BR",
      "general.mouse": false,
@@ -105,6 +105,7 @@
     "language": "pt-BR",
     "line_numbers_in_live": false,
     "line_wrapping": false,
+    "link_favicons": false,
     "link_format": "wiki",
     "motion_level": "gentle",
     "on_book_open": "last_folder",
@@ -112,14 +113,13 @@
     "preview_lines": 5,
     "preview_return_moves_cursor": true,
     "reading_font_family": "monospace",
+    "reading_measure": "narrow",
     "reading_scale": 0.8,
-    "reading_width": "narrow",
     "reduce_motion": true,
     "relative_line_numbers": true,
     "reminders_enabled": false,
     "show_keybinds_bar": false,
     "show_line_numbers": true,
-    "show_link_favicons": false,
     "split_preview": true,
     "split_preview_ratio": 0.25,
     "suggest_closers": false,
@@ -256,6 +256,22 @@
      "keyboard.pane-nav": false,
      "privacy.link-favicons": false,
      "privacy.reminders": false
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "map/tui/general.on-book-open/last_note",
+   "store": "tui-config",
+   "legacy": {
+    "on_book_open": "last_note"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "general.on-book-open": "last-note"
     },
     "unknown": {},
     "legacy": {},
@@ -525,12 +541,12 @@
       "jk"
      ]
     ],
-    "vimrc": "~/.vimrc"
+    "vimrc": false
    },
    "existing": null,
    "expect": {
     "settings": {
-     "editor.vimrc": "~/.vimrc"
+     "editor.vimrc-enabled": false
     },
     "unknown": {},
     "legacy": {
@@ -540,6 +556,22 @@
       ]
      ]
     },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/on-book-open-spelling",
+   "store": "tui-config",
+   "legacy": {
+    "on_book_open": "last_folder"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "general.on-book-open": "last-folder"
+    },
+    "unknown": {},
+    "legacy": {},
     "diagnostics": []
    }
   },
@@ -897,6 +929,24 @@
       "winner": "legacy"
      }
     ]
+   }
+  },
+  {
+   "name": "apple/reading-measure-and-favicons",
+   "store": "apple-yaml",
+   "legacy": {
+    "link_favicons": false,
+    "reading_measure": "wide"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.reading-width": "wide",
+     "privacy.link-favicons": false
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
    }
   },
   {

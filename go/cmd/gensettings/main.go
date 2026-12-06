@@ -273,8 +273,10 @@ func migrateCases() []mcase {
 		`{"settings":{"general.mouse":false}}`)
 	hand(&cs, "tui/list-values", T, `{"escape_sequences":["jk"]}`, "", false,
 		`{"settings":{"editor.escape-sequences":["jk"]}}`)
-	hand(&cs, "tui/list-invalid", T, `{"escape_sequences":[["jk"]],"vimrc":"~/.vimrc"}`, "", false,
-		`{"settings":{"editor.vimrc":"~/.vimrc"},"legacy":{"tui/escape_sequences":[["jk"]]}}`)
+	hand(&cs, "tui/list-invalid", T, `{"escape_sequences":[["jk"]],"vimrc":false}`, "", false,
+		`{"settings":{"editor.vimrc-enabled":false},"legacy":{"tui/escape_sequences":[["jk"]]}}`)
+	hand(&cs, "tui/on-book-open-spelling", T, `{"on_book_open":"last_folder"}`, "", false,
+		`{"settings":{"general.on-book-open":"last-folder"}}`)
 	hand(&cs, "tui/list-not-a-list", T, `{"escape_sequences":"jk"}`, "", false,
 		`{"legacy":{"tui/escape_sequences":"jk"}}`)
 	hand(&cs, "tui/value-equal-to-default-is-kept", T, `{"mouse":true,"theme_mode":"auto"}`, "", false,
@@ -319,6 +321,8 @@ func migrateCases() []mcase {
 	hand(&cs, "apple/conflict-legacy-newer-keeps-unknown", A, `{"vim_enabled":false,"escape_timeout_ms":250}`,
 		`{"settings":{"editor.vim":true,"editor.escape-timeout":250},"unknown":{"future.flag":true}}`, true,
 		`{"settings":{"editor.vim":false,"editor.escape-timeout":250},"unknown":{"future.flag":true},"diagnostics":[{"id":"editor.vim","winner":"legacy"}]}`)
+	hand(&cs, "apple/reading-measure-and-favicons", A, `{"reading_measure":"wide","link_favicons":false}`, "", false,
+		`{"settings":{"appearance.reading-width":"wide","privacy.link-favicons":false}}`)
 	hand(&cs, "apple/vimrc-and-suggest", A, `{"vimrc":"set number","suggest_in_live":false,"vim_enabled":true}`, "", false,
 		`{"settings":{"editor.vimrc":"set number","editor.suggest.live":false,"editor.vim":true}}`)
 	hand(&cs, "apple/no-device-row-ignored", A, `{"link_format":"wiki","preview_lines":7}`, "", false,
