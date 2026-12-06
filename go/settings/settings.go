@@ -32,6 +32,7 @@ type Row struct {
 	Scopes    []string                  `yaml:"scopes"`
 	Legacy    map[string]string         `yaml:"legacy"`
 	LegacyMap map[string]map[string]any `yaml:"legacy_map"`
+	Hidden    bool                      `yaml:"hidden"` // a feature gate: no screen, search or palette lists it
 }
 
 // Registry is the parsed registry.yaml.

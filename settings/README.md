@@ -13,3 +13,5 @@ Clients generate their catalogs and stores from it. `vectors/settings/legacy-map
 - `settingsfile.cases.json` + `fixtures/*.yaml`: the byte-exact `settings.yaml` writer (`serialize`: map to file), the reader plus writer (`normalize`: any readable file to canonical bytes) and unreadable files (`parse-error`: leave untouched, use defaults).
 - `precedence.cases.json`: `{id, device, account, book} -> {value, source, overridden}`; an absent layer key means unset; `overridden` is the nearest lower scope with a different valid value, else null.
 - `go/settings` is the reference implementation, `go/cmd/gensettings` regenerates the case files and fixtures (`go -C go run ./cmd/gensettings`), and `go -C go test ./vectors` checks them.
+
+A row may carry `hidden: true` (a feature gate such as `appearance.reading.enabled`, `since: 2`): no screen, search (`go/settings` `Search`) or palette lists it; a client still reads and writes its value like any other row. Registry `version: 2` added the `appearance.reading.*` rows (SPEC-LEITURA §11).

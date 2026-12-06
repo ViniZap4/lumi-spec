@@ -350,7 +350,13 @@ func TestSettingsSearch(t *testing.T) {
 	}
 	// an empty query lists every row of the platform, in registry order
 	all := settings.Search(reg, "  ", "en", "")
-	if len(all) != len(reg.Rows) || all[0] != reg.Rows[0].ID {
-		t.Errorf("empty query: %d ids of %d rows", len(all), len(reg.Rows))
+	visible := 0
+	for _, r := range reg.Rows {
+		if !r.Hidden {
+			visible++
+		}
+	}
+	if len(all) != visible || all[0] != reg.Rows[0].ID {
+		t.Errorf("empty query: %d ids of %d visible rows", len(all), visible)
 	}
 }

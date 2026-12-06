@@ -77,7 +77,8 @@ func (r *Registry) sectionIndex(sec string) int {
 // of the folded label or id. Tier 1: every query word is in label+id.
 // Tier 2: every query word is in label+id+help. Label and help are in lang
 // ("pt-BR" or "en"); the other language is never searched. An empty query
-// returns every row of the platform in registry order.
+// returns every visible row of the platform in registry order; rows
+// with `hidden: true` are never searched.
 func Search(reg *Registry, query, lang, platform string) []string {
 	q := Fold(query)
 	words := strings.Fields(q)
@@ -88,7 +89,7 @@ func Search(reg *Registry, query, lang, platform string) []string {
 	}
 	var hits []hit
 	for i, row := range reg.Rows {
-		if !row.onPlatform(platform) {
+		if row.Hidden || !row.onPlatform(platform) {
 			continue
 		}
 		label := Fold(row.Label[lang])
