@@ -1,0 +1,336 @@
+{
+  "$schema": "./import.schema.json",
+  "source": "docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7, §11 (POST /api/vaults/:vault/import)",
+  "description": "Replay by key and dry run equal to the real run.",
+  "cases": [
+    {
+      "name": "replaying the same key and content answers exists with the same note",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "um\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "a",
+                "epoch": "<set>"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "um\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "exists",
+                "note_id": "a",
+                "epoch": "<set>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "the same key with other content is an idempotency mismatch",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "um\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "dois\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "invalid",
+                "error": "idempotency_mismatch"
+              }
+            ],
+            "files": {
+              "a.md": "um\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a dry run answers what the real run answers and writes nothing",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "b.md",
+          "content": "servidor\n"
+        },
+        {
+          "key": "s2",
+          "path": "c.md",
+          "content": "igual\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "novo\n"
+              },
+              {
+                "key": "k2",
+                "path": "b.md",
+                "content": "conf\n"
+              },
+              {
+                "key": "k3",
+                "path": "../x.md",
+                "content": "x"
+              },
+              {
+                "key": "k4",
+                "path": "c.md",
+                "content": "igual\n"
+              }
+            ],
+            "dry_run": true
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "a",
+                "epoch": null
+              },
+              {
+                "key": "k2",
+                "status": "created",
+                "path": "b (importado).md",
+                "resolution": "keep_both",
+                "conflict": {
+                  "kind": "path",
+                  "other_note_id": "b",
+                  "other_path": "b.md"
+                }
+              },
+              {
+                "key": "k3",
+                "status": "invalid",
+                "error": "invalid_path"
+              },
+              {
+                "key": "k4",
+                "status": "exists",
+                "note_id": "c"
+              }
+            ],
+            "absent": [
+              "a.md",
+              "b (importado).md"
+            ]
+          }
+        },
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "novo\n"
+              },
+              {
+                "key": "k2",
+                "path": "b.md",
+                "content": "conf\n"
+              },
+              {
+                "key": "k3",
+                "path": "../x.md",
+                "content": "x"
+              },
+              {
+                "key": "k4",
+                "path": "c.md",
+                "content": "igual\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "a",
+                "epoch": "<set>"
+              },
+              {
+                "key": "k2",
+                "status": "created",
+                "path": "b (importado).md",
+                "resolution": "keep_both",
+                "conflict": {
+                  "kind": "path",
+                  "other_note_id": "b",
+                  "other_path": "b.md"
+                }
+              },
+              {
+                "key": "k3",
+                "status": "invalid",
+                "error": "invalid_path"
+              },
+              {
+                "key": "k4",
+                "status": "exists",
+                "note_id": "c"
+              }
+            ],
+            "files": {
+              "a.md": "novo\n",
+              "b (importado).md": "conf\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "two entries on one path inside a batch resolve the same in a dry run and a real run",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "um\n"
+              },
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "dois\n"
+              }
+            ],
+            "dry_run": true
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "path": "a.md"
+              },
+              {
+                "key": "k2",
+                "status": "created",
+                "path": "a (importado).md",
+                "resolution": "keep_both"
+              }
+            ],
+            "absent": [
+              "a.md"
+            ]
+          }
+        },
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "a.md",
+                "content": "um\n"
+              },
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "dois\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "path": "a.md"
+              },
+              {
+                "key": "k2",
+                "status": "created",
+                "path": "a (importado).md",
+                "resolution": "keep_both"
+              }
+            ],
+            "files": {
+              "a.md": "um\n",
+              "a (importado).md": "dois\n"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+version: 1
+registry: 2
+settings:
+  editor.vim: true
+unknown:
+  general.language: en
+  future.thing: 1

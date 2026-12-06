@@ -1,0 +1,5 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 1
+settings:
+  editor.external-command: "a\tb\nc"

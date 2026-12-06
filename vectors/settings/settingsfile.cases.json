@@ -1,0 +1,252 @@
+{
+ "cases": [
+  {
+   "name": "serialize/empty",
+   "kind": "serialize",
+   "input": {},
+   "expect_file": "fixtures/empty.yaml"
+  },
+  {
+   "name": "serialize/defaults-elided",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "appearance.zen": true,
+     "editor.escape-sequences": [],
+     "editor.line-numbers": false,
+     "editor.vimrc": "",
+     "general.mouse": true
+    }
+   },
+   "expect_file": "fixtures/defaults-elided.yaml"
+  },
+  {
+   "name": "serialize/overridable-default-kept",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "appearance.reading-width": "medium",
+     "appearance.theme-mode": "auto",
+     "books.link-format": "markdown",
+     "editor.vim": true,
+     "general.mouse": true
+    }
+   },
+   "expect_file": "fixtures/overridable-default-kept.yaml"
+  },
+  {
+   "name": "serialize/sorted-and-typed",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "appearance.reading-scale": 1.05,
+     "appearance.theme-dark": "dracula",
+     "books.explorer.preview-lines": 20,
+     "editor.autosave-ms": 10000,
+     "editor.escape-sequences": [
+      "jk",
+      "jj"
+     ],
+     "editor.font-size": 14.5,
+     "editor.split-preview-ratio": 0.25,
+     "editor.tab-size": 2,
+     "editor.wrap": false,
+     "general.language": "pt-BR"
+    }
+   },
+   "expect_file": "fixtures/sorted-and-typed.yaml"
+  },
+  {
+   "name": "serialize/integral-float",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "appearance.reading-scale": 1.4,
+     "editor.font-size": 16
+    }
+   },
+   "expect_file": "fixtures/integral-float.yaml"
+  },
+  {
+   "name": "serialize/string-quoting",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "appearance.theme-light": "yes",
+     "editor.external-command": "nvim -c \"set ft=md\" C:\\x",
+     "editor.vimrc": "~/.vimrc",
+     "general.books-dir": "/Users/josé/Livros",
+     "general.web-origins": "123"
+    }
+   },
+   "expect_file": "fixtures/string-quoting.yaml"
+  },
+  {
+   "name": "serialize/string-escapes",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "editor.external-command": "a\tb\nc"
+    }
+   },
+   "expect_file": "fixtures/string-escapes.yaml"
+  },
+  {
+   "name": "serialize/list-items-quoted",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "editor.mappings": [
+      "nnoremap a b",
+      "true",
+      "jk"
+     ]
+    }
+   },
+   "expect_file": "fixtures/list-items-quoted.yaml"
+  },
+  {
+   "name": "serialize/unknown-preserved",
+   "kind": "serialize",
+   "input": {
+    "settings": {
+     "editor.vim": false
+    },
+    "unknown": {
+     "a.first": "é",
+     "future.empty": [],
+     "future.flag": true,
+     "future.list": [
+      "a",
+      "b c"
+     ],
+     "future.map": {
+      "a": "x",
+      "b": 1
+     },
+     "future.nested": [
+      [
+       1
+      ],
+      [
+       2
+      ]
+     ],
+     "future.ratio": 0.75,
+     "future.thing": 3
+    }
+   },
+   "expect_file": "fixtures/unknown-preserved.yaml"
+  },
+  {
+   "name": "serialize/legacy-section",
+   "kind": "serialize",
+   "input": {
+    "legacy": {
+     "apple/escape_sequences": [
+      [
+       "jk"
+      ]
+     ],
+     "apple/reading_scale": 1.5,
+     "tui/autosave_ms": 10001,
+     "tui/theme_mode": "sepia",
+     "web/lumi.v2.editor": "{oops",
+     "web/lumi.v2.editor#vim": "yes"
+    },
+    "settings": {
+     "general.mouse": false
+    }
+   },
+   "expect_file": "fixtures/legacy-section.yaml"
+  },
+  {
+   "name": "serialize/registry-newer",
+   "kind": "serialize",
+   "input": {
+    "registry": 3,
+    "settings": {
+     "editor.vim": false
+    }
+   },
+   "expect_file": "fixtures/registry-newer.yaml"
+  },
+  {
+   "name": "serialize/settings.v1",
+   "kind": "serialize",
+   "input": {
+    "legacy": {
+     "tui/theme_mode": "sepia"
+    },
+    "settings": {
+     "appearance.theme-dark": "dracula",
+     "appearance.theme-mode": "dark",
+     "editor.escape-sequences": [
+      "jk"
+     ],
+     "editor.font-size": 14.5,
+     "editor.vim": true,
+     "editor.vimrc": "~/.vimrc",
+     "general.language": "pt-BR",
+     "general.mouse": false
+    },
+    "unknown": {
+     "future.thing": 3
+    }
+   },
+   "expect_file": "fixtures/settings.v1.yaml"
+  },
+  {
+   "name": "normalize/messy",
+   "kind": "normalize",
+   "input_file": "fixtures/messy.in.yaml",
+   "expect_file": "fixtures/messy.out.yaml"
+  },
+  {
+   "name": "normalize/empty-settings",
+   "kind": "normalize",
+   "input_file": "fixtures/empty-settings.in.yaml",
+   "expect_file": "fixtures/empty-settings.out.yaml"
+  },
+  {
+   "name": "normalize/registry-newer-and-unknown",
+   "kind": "normalize",
+   "input_file": "fixtures/registry-newer-and-unknown.in.yaml",
+   "expect_file": "fixtures/registry-newer-and-unknown.out.yaml"
+  },
+  {
+   "name": "normalize/invalid-values-ignored",
+   "kind": "normalize",
+   "input_file": "fixtures/invalid-values-ignored.in.yaml",
+   "expect_file": "fixtures/invalid-values-ignored.out.yaml"
+  },
+  {
+   "name": "normalize/unknown-promoted",
+   "kind": "normalize",
+   "input_file": "fixtures/unknown-promoted.in.yaml",
+   "expect_file": "fixtures/unknown-promoted.out.yaml"
+  },
+  {
+   "name": "roundtrip/settings.v1",
+   "kind": "normalize",
+   "input_file": "fixtures/settings.v1.yaml",
+   "expect_file": "fixtures/settings.v1.yaml"
+  },
+  {
+   "name": "unreadable/broken-yaml",
+   "kind": "parse-error",
+   "input_file": "fixtures/broken-yaml.yaml"
+  },
+  {
+   "name": "unreadable/future-version",
+   "kind": "parse-error",
+   "input_file": "fixtures/future-version.yaml"
+  },
+  {
+   "name": "unreadable/not-a-map",
+   "kind": "parse-error",
+   "input_file": "fixtures/not-a-map.yaml"
+  }
+ ],
+ "registry": 1
+}

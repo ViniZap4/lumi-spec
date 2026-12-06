@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["registry", "cases"],
+  "properties": {
+    "registry": {"const": 1},
+    "cases": {"type": "array", "minItems": 1, "items": {
+      "type": "object",
+      "required": ["name", "store", "legacy", "existing", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "store": {"enum": ["tui-config", "apple-yaml", "web-localstorage"]},
+        "legacy": {"type": "object"},
+        "existing": {"type": ["object", "null"], "properties": {
+          "registry": {"type": "integer"},
+          "settings": {"type": "object"},
+          "unknown": {"type": "object"},
+          "legacy": {"type": "object"}
+        }},
+        "legacy_newer": {"type": "boolean"},
+        "expect": {"type": "object", "required": ["settings", "unknown", "legacy", "diagnostics"], "additionalProperties": false,
+          "properties": {
+            "settings": {"type": "object"},
+            "unknown": {"type": "object"},
+            "legacy": {"type": "object"},
+            "diagnostics": {"type": "array", "items": {"type": "object", "required": ["id", "winner"],
+              "properties": {"id": {"type": "string"}, "winner": {"enum": ["legacy", "settings"]}}}}
+          }}
+      }
+    }}
+  }
+}

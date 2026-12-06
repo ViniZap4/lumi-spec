@@ -1,0 +1,385 @@
+{
+  "$schema": "./import.schema.json",
+  "source": "docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7, §11 (POST /api/vaults/:vault/import)",
+  "description": "exists, id and path conflicts and the on_conflict policies.",
+  "cases": [
+    {
+      "name": "identical content is exists",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "exists",
+                "note_id": "shared-id",
+                "path": "a.md",
+                "epoch": "<set>"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRLF and LF are the same text",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "# t\n\nx\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "# t\r\n\r\nx\r\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "exists",
+                "path": "a.md"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "id conflict keeps both: copy at a free path, fresh id written into the copy",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "b.md",
+                "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion B\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "created",
+                "note_id": "b-importado",
+                "path": "b (importado).md",
+                "resolution": "keep_both",
+                "conflict": {
+                  "kind": "id",
+                  "other_note_id": "shared-id",
+                  "other_path": "a.md"
+                }
+              }
+            ],
+            "files": {
+              "a.md": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n",
+              "b (importado).md": "---\nid: b-importado\ntitle: Shared\n---\n\nversion B\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "path conflict keeps both under a new path",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "---\nid: other\n---\nB\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "created",
+                "note_id": "other",
+                "path": "a (importado).md",
+                "resolution": "keep_both",
+                "conflict": {
+                  "kind": "path",
+                  "other_note_id": "shared-id",
+                  "other_path": "a.md"
+                }
+              }
+            ],
+            "files": {
+              "a.md": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n",
+              "a (importado).md": "---\nid: other\n---\nB\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "on_conflict skip reports conflict and writes nothing",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "b.md",
+                "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion B\n"
+              }
+            ],
+            "on_conflict": "skip"
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "conflict",
+                "note_id": "shared-id",
+                "conflict": {
+                  "kind": "id",
+                  "other_note_id": "shared-id",
+                  "other_path": "a.md"
+                }
+              }
+            ],
+            "files": {
+              "a.md": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+            },
+            "absent": [
+              "b.md",
+              "b (importado).md"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "overwrite replaces the server text as an edit (same id and path)",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion B\n"
+              }
+            ],
+            "on_conflict": "overwrite"
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "updated",
+                "note_id": "shared-id",
+                "path": "a.md",
+                "resolution": "overwrite",
+                "epoch": "<set>"
+              }
+            ],
+            "files": {
+              "a.md": "---\nid: shared-id\ntitle: Shared\n---\n\nversion B\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "overwrite of a path conflict keeps the server id",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "---\nid: shared-id\ntitle: Shared\n---\n\nversion A\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "---\nid: other\n---\nB\n"
+              }
+            ],
+            "on_conflict": "overwrite"
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "updated",
+                "note_id": "shared-id",
+                "path": "a.md",
+                "conflict": {
+                  "kind": "path",
+                  "other_note_id": "shared-id",
+                  "other_path": "a.md"
+                }
+              }
+            ],
+            "files": {
+              "a.md": "---\nid: shared-id\n---\nB\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "a second keep_both of other content takes the next free copy path",
+      "now": "2026-12-06T12:00:00Z",
+      "setup": [
+        {
+          "key": "s1",
+          "path": "a.md",
+          "content": "original\n"
+        }
+      ],
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k2",
+                "path": "a.md",
+                "content": "um\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k2",
+                "status": "created",
+                "path": "a (importado).md"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k3",
+                "path": "a.md",
+                "content": "dois\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k3",
+                "status": "created",
+                "path": "a (importado 2).md"
+              }
+            ]
+          }
+        },
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k4",
+                "path": "a.md",
+                "content": "dois\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k4",
+                "status": "exists",
+                "path": "a (importado 2).md"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

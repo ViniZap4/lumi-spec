@@ -1,0 +1,8 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 2
+settings:
+  editor.vim: true
+  general.language: en
+unknown:
+  future.thing: 1

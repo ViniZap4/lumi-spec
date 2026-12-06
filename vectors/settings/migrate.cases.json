@@ -1,0 +1,1196 @@
+{
+ "cases": [
+  {
+   "name": "every-row/tui-config",
+   "store": "tui-config",
+   "legacy": {
+    "autosave": false,
+    "autosave_ms": 200,
+    "background": "terminal",
+    "books_dir": "custom",
+    "clipboard_sync": false,
+    "cursor_style": "custom",
+    "dark_theme": "custom",
+    "default_editor": "external",
+    "default_search_type": "content",
+    "editor": "custom",
+    "escape_sequences": [
+     "jk",
+     "jj"
+    ],
+    "escape_timeout_ms": 100,
+    "language": "pt-BR",
+    "light_theme": "custom",
+    "link_format": "wiki",
+    "mouse": false,
+    "on_book_open": "last-folder",
+    "on_launch": "last",
+    "open_in": "source",
+    "pane_nav": false,
+    "preview_lines": 5,
+    "reduce_motion": true,
+    "show_hidden": true,
+    "show_legend": false,
+    "show_line_numbers": true,
+    "show_preview": false,
+    "theme_mode": "dark",
+    "vimrc": "custom",
+    "web_origins": "custom",
+    "zen": true
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.background": "terminal",
+     "appearance.reduce-motion": true,
+     "appearance.theme-dark": "custom",
+     "appearance.theme-light": "custom",
+     "appearance.theme-mode": "dark",
+     "appearance.zen": true,
+     "books.explorer.preview-lines": 5,
+     "books.explorer.search-type": "content",
+     "books.explorer.show-hidden": true,
+     "books.explorer.show-preview": false,
+     "books.link-format": "wiki",
+     "editor.autosave": false,
+     "editor.autosave-ms": 200,
+     "editor.clipboard-sync": false,
+     "editor.cursor-style": "custom",
+     "editor.escape-sequences": [
+      "jk",
+      "jj"
+     ],
+     "editor.escape-timeout": 100,
+     "editor.external-command": "custom",
+     "editor.line-numbers": true,
+     "editor.vim": false,
+     "editor.vimrc": "custom",
+     "general.books-dir": "custom",
+     "general.language": "pt-BR",
+     "general.mouse": false,
+     "general.on-book-open": "last-folder",
+     "general.on-launch": "last",
+     "general.open-in": "source",
+     "general.web-origins": "custom",
+     "keyboard.legend": false,
+     "keyboard.pane-nav": false
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "every-row/apple-yaml",
+   "store": "apple-yaml",
+   "legacy": {
+    "content_animations": false,
+    "ctrl_hjkl_panes": false,
+    "default_open_mode": "edit",
+    "density": "compact",
+    "edit_mode": "source",
+    "editor_font_size": 10,
+    "editor_syntax_color": false,
+    "escape_sequences": [
+     "jk",
+     "jj"
+    ],
+    "escape_timeout_ms": 100,
+    "explorer_show_hidden": true,
+    "explorer_show_preview": false,
+    "hover_previews": false,
+    "hr_style": "gradient",
+    "jj_escape_mapping": true,
+    "jk_scroll_in_view": true,
+    "language": "pt-BR",
+    "line_numbers_in_live": false,
+    "line_wrapping": false,
+    "link_format": "wiki",
+    "motion_level": "gentle",
+    "on_book_open": "last_folder",
+    "on_launch": "last",
+    "preview_lines": 5,
+    "preview_return_moves_cursor": true,
+    "reading_font_family": "monospace",
+    "reading_scale": 0.8,
+    "reading_width": "narrow",
+    "reduce_motion": true,
+    "relative_line_numbers": true,
+    "reminders_enabled": false,
+    "show_keybinds_bar": false,
+    "show_line_numbers": true,
+    "show_link_favicons": false,
+    "split_preview": true,
+    "split_preview_ratio": 0.25,
+    "suggest_closers": false,
+    "suggest_in_live": false,
+    "suggest_in_source": false,
+    "suggest_snippets": false,
+    "suggest_words": false,
+    "theme_mode": "dark",
+    "vim_block_cursor": false,
+    "vim_enabled": false,
+    "vim_navigation_in_list": false,
+    "vimrc": "custom",
+    "zen_mode": true
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.content-animations": false,
+     "appearance.density": "compact",
+     "appearance.hr-style": "gradient",
+     "appearance.motion": "soft",
+     "appearance.prose-font": "mono",
+     "appearance.reading-scale": 0.8,
+     "appearance.reading-width": "narrow",
+     "appearance.reduce-motion": true,
+     "appearance.theme-mode": "dark",
+     "appearance.zen": true,
+     "books.explorer.preview-lines": 5,
+     "books.explorer.show-hidden": true,
+     "books.explorer.show-preview": false,
+     "books.link-format": "wiki",
+     "editor.escape-sequences": [
+      "jk",
+      "jj"
+     ],
+     "editor.escape-timeout": 100,
+     "editor.font-size": 10,
+     "editor.hover-preview": false,
+     "editor.jj-escape": true,
+     "editor.jk-scroll": true,
+     "editor.line-numbers": true,
+     "editor.line-numbers-live": false,
+     "editor.preview-cursor-sync": true,
+     "editor.relative-line-numbers": true,
+     "editor.split-preview": true,
+     "editor.split-preview-ratio": 0.25,
+     "editor.suggest.closers": false,
+     "editor.suggest.live": false,
+     "editor.suggest.snippets": false,
+     "editor.suggest.source": false,
+     "editor.suggest.words": false,
+     "editor.syntax-color": false,
+     "editor.vim": false,
+     "editor.vim.block-cursor": false,
+     "editor.vim.nav-in-list": false,
+     "editor.vimrc": "custom",
+     "editor.wrap": false,
+     "general.edit-mode": "source",
+     "general.language": "pt-BR",
+     "general.on-book-open": "last-folder",
+     "general.on-launch": "last",
+     "general.open-in": "source",
+     "keyboard.legend": false,
+     "keyboard.pane-nav": false,
+     "privacy.link-favicons": false,
+     "privacy.reminders": false
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "every-row/web-localstorage",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.ai.accounts.v1": "[\"jk\",\"jj\"]",
+    "lumi.ai.banner.v1": "true",
+    "lumi.v2.editor": "{\"density\":\"compact\",\"editMode\":\"source\",\"escapeSequences\":[\"jk\",\"jj\"],\"escapeTimeout\":100,\"fontSize\":10,\"hoverPreview\":false,\"hrStyle\":\"gradient\",\"language\":\"pt-BR\",\"legend\":false,\"lineNumbers\":true,\"lineNumbersInLive\":false,\"lineWrapping\":false,\"linkFavicons\":false,\"linkFormat\":\"wiki\",\"mappings\":[\"jk\",\"jj\"],\"motion\":\"soft\",\"onBookOpen\":\"last-folder\",\"onLaunch\":\"last\",\"openIn\":\"editing\",\"paneNav\":false,\"previewCursorSync\":true,\"previewRatio\":0.25,\"previewSplit\":true,\"proseFont\":\"serif\",\"readingWidth\":\"narrow\",\"reduceMotion\":true,\"relativeLineNumbers\":true,\"reminders\":false,\"suggestClosers\":false,\"suggestLive\":false,\"suggestSnippets\":false,\"suggestSource\":false,\"suggestWords\":false,\"tabSize\":2,\"vim\":false,\"vimrc\":\"custom\"}",
+    "lumi.v2.theme": "{\"darkName\":\"custom\",\"lightName\":\"custom\",\"mode\":\"dark\"}",
+    "lumi.v2.zen": "true"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "ai.accounts": [
+      "jk",
+      "jj"
+     ],
+     "ai.banner-dismissed": true,
+     "appearance.density": "compact",
+     "appearance.hr-style": "gradient",
+     "appearance.motion": "soft",
+     "appearance.prose-font": "serif",
+     "appearance.reading-width": "narrow",
+     "appearance.reduce-motion": true,
+     "appearance.theme-dark": "custom",
+     "appearance.theme-light": "custom",
+     "appearance.theme-mode": "dark",
+     "appearance.zen": true,
+     "books.link-format": "wiki",
+     "editor.escape-sequences": [
+      "jk",
+      "jj"
+     ],
+     "editor.escape-timeout": 100,
+     "editor.font-size": 10,
+     "editor.hover-preview": false,
+     "editor.line-numbers": true,
+     "editor.line-numbers-live": false,
+     "editor.mappings": [
+      "jk",
+      "jj"
+     ],
+     "editor.preview-cursor-sync": true,
+     "editor.relative-line-numbers": true,
+     "editor.split-preview": true,
+     "editor.split-preview-ratio": 0.25,
+     "editor.suggest.closers": false,
+     "editor.suggest.live": false,
+     "editor.suggest.snippets": false,
+     "editor.suggest.source": false,
+     "editor.suggest.words": false,
+     "editor.tab-size": 2,
+     "editor.vim": false,
+     "editor.vimrc": "custom",
+     "editor.wrap": false,
+     "general.edit-mode": "source",
+     "general.language": "pt-BR",
+     "general.on-book-open": "last-folder",
+     "general.on-launch": "last",
+     "general.open-in": "source",
+     "keyboard.legend": false,
+     "keyboard.pane-nav": false,
+     "privacy.link-favicons": false,
+     "privacy.reminders": false
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "map/tui/editor.vim/internal",
+   "store": "tui-config",
+   "legacy": {
+    "default_editor": "internal"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.vim": true
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "map/apple/general.open-in/view",
+   "store": "apple-yaml",
+   "legacy": {
+    "default_open_mode": "view"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "general.open-in": "reader"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "map/apple/general.on-book-open/last_note",
+   "store": "apple-yaml",
+   "legacy": {
+    "on_book_open": "last_note"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "general.on-book-open": "last-note"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "map/apple/appearance.prose-font/system",
+   "store": "apple-yaml",
+   "legacy": {
+    "reading_font_family": "system"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.prose-font": "sans"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "map/web/general.open-in/reading",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{\"openIn\":\"reading\"}"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "general.open-in": "reader"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/empty",
+   "store": "tui-config",
+   "legacy": {},
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/vim-internal-external",
+   "store": "tui-config",
+   "legacy": {
+    "default_editor": "external"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.vim": false
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/invalid-enum-kept-in-legacy",
+   "store": "tui-config",
+   "legacy": {
+    "mouse": false,
+    "theme_mode": "sepia"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "general.mouse": false
+    },
+    "unknown": {},
+    "legacy": {
+     "tui/theme_mode": "sepia"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/wrong-type-bool",
+   "store": "tui-config",
+   "legacy": {
+    "mouse": "yes",
+    "show_legend": true
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "keyboard.legend": true
+    },
+    "unknown": {},
+    "legacy": {
+     "tui/mouse": "yes"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/range-edges",
+   "store": "tui-config",
+   "legacy": {
+    "autosave_ms": 10001,
+    "escape_timeout_ms": 100
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.escape-timeout": 100
+    },
+    "unknown": {},
+    "legacy": {
+     "tui/autosave_ms": 10001
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/int-not-integral",
+   "store": "tui-config",
+   "legacy": {
+    "autosave_ms": 1500.5,
+    "preview_lines": 15
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "books.explorer.preview-lines": 15
+    },
+    "unknown": {},
+    "legacy": {
+     "tui/autosave_ms": 1500.5
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/unmapped-spelling",
+   "store": "tui-config",
+   "legacy": {
+    "default_editor": "nano"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {
+     "tui/default_editor": "nano"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/keys-without-a-row-are-not-copied",
+   "store": "tui-config",
+   "legacy": {
+    "mouse": false,
+    "server_url": "https://x.example",
+    "token": "lps_secret"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "general.mouse": false
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/list-values",
+   "store": "tui-config",
+   "legacy": {
+    "escape_sequences": [
+     "jk"
+    ]
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.escape-sequences": [
+      "jk"
+     ]
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/list-invalid",
+   "store": "tui-config",
+   "legacy": {
+    "escape_sequences": [
+     [
+      "jk"
+     ]
+    ],
+    "vimrc": "~/.vimrc"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.vimrc": "~/.vimrc"
+    },
+    "unknown": {},
+    "legacy": {
+     "tui/escape_sequences": [
+      [
+       "jk"
+      ]
+     ]
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/list-not-a-list",
+   "store": "tui-config",
+   "legacy": {
+    "escape_sequences": "jk"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {
+     "tui/escape_sequences": "jk"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/value-equal-to-default-is-kept",
+   "store": "tui-config",
+   "legacy": {
+    "mouse": true,
+    "theme_mode": "auto"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "auto",
+     "general.mouse": true
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/partial-file-existing-wins-without-legacy",
+   "store": "tui-config",
+   "legacy": {
+    "mouse": false
+   },
+   "existing": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    },
+    "unknown": {
+     "future.thing": 3
+    }
+   },
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "dark",
+     "general.mouse": false
+    },
+    "unknown": {
+     "future.thing": 3
+    },
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/conflict-settings-newer",
+   "store": "tui-config",
+   "legacy": {
+    "theme_mode": "light"
+   },
+   "existing": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    }
+   },
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": [
+     {
+      "id": "appearance.theme-mode",
+      "winner": "settings"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tui/conflict-legacy-newer",
+   "store": "tui-config",
+   "legacy": {
+    "theme_mode": "light"
+   },
+   "existing": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    }
+   },
+   "legacy_newer": true,
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "light"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": [
+     {
+      "id": "appearance.theme-mode",
+      "winner": "legacy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tui/both-present-agree",
+   "store": "tui-config",
+   "legacy": {
+    "theme_mode": "dark"
+   },
+   "existing": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    }
+   },
+   "legacy_newer": true,
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/invalid-legacy-does-not-override-existing",
+   "store": "tui-config",
+   "legacy": {
+    "theme_mode": "sepia"
+   },
+   "existing": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    }
+   },
+   "legacy_newer": true,
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    },
+    "unknown": {},
+    "legacy": {
+     "tui/theme_mode": "sepia"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/stale-legacy-entry-dropped-when-now-valid",
+   "store": "tui-config",
+   "legacy": {
+    "theme_mode": "dark"
+   },
+   "existing": {
+    "legacy": {
+     "apple/theme_mode": "mauve",
+     "tui/theme_mode": "sepia"
+    }
+   },
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "dark"
+    },
+    "unknown": {},
+    "legacy": {
+     "apple/theme_mode": "mauve"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/idempotent-second-run",
+   "store": "tui-config",
+   "legacy": {
+    "mouse": false,
+    "theme_mode": "sepia"
+   },
+   "existing": {
+    "legacy": {
+     "tui/theme_mode": "sepia"
+    },
+    "settings": {
+     "general.mouse": false
+    }
+   },
+   "expect": {
+    "settings": {
+     "general.mouse": false
+    },
+    "unknown": {},
+    "legacy": {
+     "tui/theme_mode": "sepia"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "tui/newer-registry-marker-kept",
+   "store": "tui-config",
+   "legacy": {
+    "mouse": false
+   },
+   "existing": {
+    "registry": 3,
+    "settings": {},
+    "unknown": {
+     "future.thing": "x"
+    }
+   },
+   "expect": {
+    "settings": {
+     "general.mouse": false
+    },
+    "unknown": {
+     "future.thing": "x"
+    },
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "apple/open-mode-canonical-spelling-accepted",
+   "store": "apple-yaml",
+   "legacy": {
+    "default_open_mode": "source",
+    "theme_mode": "light"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.theme-mode": "light",
+     "general.open-in": "source"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "apple/open-mode-invalid",
+   "store": "apple-yaml",
+   "legacy": {
+    "default_open_mode": "split"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {
+     "apple/default_open_mode": "split"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "apple/motion-spellings",
+   "store": "apple-yaml",
+   "legacy": {
+    "motion_level": "gentle",
+    "reading_font_family": "serif"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.motion": "soft",
+     "appearance.prose-font": "serif"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "apple/float-range",
+   "store": "apple-yaml",
+   "legacy": {
+    "editor_font_size": 13,
+    "reading_scale": 1.5,
+    "split_preview_ratio": 0.5
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.font-size": 13,
+     "editor.split-preview-ratio": 0.5
+    },
+    "unknown": {},
+    "legacy": {
+     "apple/reading_scale": 1.5
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "apple/shares-keys-with-tui-but-separate-legacy-entries",
+   "store": "apple-yaml",
+   "legacy": {
+    "theme_mode": "mauve"
+   },
+   "existing": {
+    "legacy": {
+     "tui/theme_mode": "sepia"
+    }
+   },
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {
+     "apple/theme_mode": "mauve",
+     "tui/theme_mode": "sepia"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "apple/conflict-legacy-newer-keeps-unknown",
+   "store": "apple-yaml",
+   "legacy": {
+    "escape_timeout_ms": 250,
+    "vim_enabled": false
+   },
+   "existing": {
+    "settings": {
+     "editor.escape-timeout": 250,
+     "editor.vim": true
+    },
+    "unknown": {
+     "future.flag": true
+    }
+   },
+   "legacy_newer": true,
+   "expect": {
+    "settings": {
+     "editor.escape-timeout": 250,
+     "editor.vim": false
+    },
+    "unknown": {
+     "future.flag": true
+    },
+    "legacy": {},
+    "diagnostics": [
+     {
+      "id": "editor.vim",
+      "winner": "legacy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apple/vimrc-and-suggest",
+   "store": "apple-yaml",
+   "legacy": {
+    "suggest_in_live": false,
+    "vim_enabled": true,
+    "vimrc": "set number"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.suggest.live": false,
+     "editor.vim": true,
+     "editor.vimrc": "set number"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "apple/no-device-row-ignored",
+   "store": "apple-yaml",
+   "legacy": {
+    "link_format": "wiki",
+    "preview_lines": 7
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "books.link-format": "wiki"
+    },
+    "unknown": {},
+    "legacy": {
+     "apple/preview_lines": 7
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/empty",
+   "store": "web-localstorage",
+   "legacy": {},
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/editor-fields",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{\"vim\":false,\"fontSize\":18,\"tabSize\":2,\"openIn\":\"editing\"}"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.font-size": 18,
+     "editor.tab-size": 2,
+     "editor.vim": false,
+     "general.open-in": "source"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/container-not-json",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{oops",
+    "lumi.v2.zen": "true"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.zen": true
+    },
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.editor": "{oops"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/container-not-an-object",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "[1,2]"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.editor": "[1,2]"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/field-wrong-type",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{\"vim\":\"yes\",\"lineNumbers\":true}"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.line-numbers": true
+    },
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.editor#vim": "yes"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/field-out-of-range",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{\"tabSize\":16,\"escapeTimeout\":100}"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.escape-timeout": 100
+    },
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.editor#tabSize": 16
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/zen-plain-key",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.zen": "1"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.zen": 1
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/theme-object",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.theme": "{\"mode\":\"dark\",\"darkName\":\"dracula\",\"lightName\":7}"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.theme-dark": "dracula",
+     "appearance.theme-mode": "dark"
+    },
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.theme#lightName": 7
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/theme-invalid-mode",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.theme": "{\"mode\":\"sepia\"}"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {},
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.theme#mode": "sepia"
+    },
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/ai-keys",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.ai.accounts.v1": "[\"openai\",\"local\"]",
+    "lumi.ai.banner.v1": "true"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "ai.accounts": [
+      "openai",
+      "local"
+     ],
+     "ai.banner-dismissed": true
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/book-settings-and-other-keys-ignored",
+   "store": "web-localstorage",
+   "legacy": {
+    "book_settings": "{\"timezone\":\"UTC\"}",
+    "lumi.v2.editor": "{\"vim\":true}",
+    "lumi.v2.token": "x"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.vim": true
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "web/conflict-legacy-newer",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{\"density\":\"compact\",\"vim\":true}"
+   },
+   "existing": {
+    "settings": {
+     "appearance.density": "comfortable",
+     "editor.vim": true
+    }
+   },
+   "legacy_newer": true,
+   "expect": {
+    "settings": {
+     "appearance.density": "compact",
+     "editor.vim": true
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": [
+     {
+      "id": "appearance.density",
+      "winner": "legacy"
+     }
+    ]
+   }
+  },
+  {
+   "name": "web/conflict-settings-newer",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{\"density\":\"compact\"}"
+   },
+   "existing": {
+    "settings": {
+     "appearance.density": "comfortable"
+    }
+   },
+   "expect": {
+    "settings": {
+     "appearance.density": "comfortable"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": [
+     {
+      "id": "appearance.density",
+      "winner": "settings"
+     }
+    ]
+   }
+  },
+  {
+   "name": "web/mappings-list-with-nested-invalid",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.editor": "{\"mappings\":[\"nnoremap a b\"],\"escapeSequences\":[{\"a\":1}]}"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "editor.mappings": [
+      "nnoremap a b"
+     ]
+    },
+    "unknown": {},
+    "legacy": {
+     "web/lumi.v2.editor#escapeSequences": [
+      {
+       "a": 1
+      }
+     ]
+    },
+    "diagnostics": []
+   }
+  }
+ ],
+ "registry": 1
+}

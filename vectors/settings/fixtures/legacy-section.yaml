@@ -1,0 +1,12 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 1
+settings:
+  general.mouse: false
+legacy:
+  apple/escape_sequences: "[[\"jk\"]]"
+  apple/reading_scale: 1.5
+  tui/autosave_ms: 10001
+  tui/theme_mode: sepia
+  web/lumi.v2.editor: "{oops"
+  web/lumi.v2.editor#vim: "yes"

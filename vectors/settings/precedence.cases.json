@@ -1,0 +1,329 @@
+{
+ "cases": [
+  {
+   "name": "nothing-set-is-default",
+   "id": "editor.vim",
+   "expect": {
+    "overridden": null,
+    "source": "default",
+    "value": true
+   }
+  },
+  {
+   "name": "device-only",
+   "id": "appearance.theme-mode",
+   "device": "dark",
+   "expect": {
+    "overridden": null,
+    "source": "device",
+    "value": "dark"
+   }
+  },
+  {
+   "name": "account-only",
+   "id": "editor.vim",
+   "account": false,
+   "expect": {
+    "overridden": null,
+    "source": "account",
+    "value": false
+   }
+  },
+  {
+   "name": "book-only",
+   "id": "appearance.reading-width",
+   "book": "wide",
+   "expect": {
+    "overridden": null,
+    "source": "book",
+    "value": "wide"
+   }
+  },
+  {
+   "name": "account-overrides-device",
+   "id": "appearance.theme-mode",
+   "device": "light",
+   "account": "dark",
+   "expect": {
+    "overridden": {
+     "source": "device",
+     "value": "light"
+    },
+    "source": "account",
+    "value": "dark"
+   }
+  },
+  {
+   "name": "equal-values-are-not-an-override",
+   "id": "appearance.theme-mode",
+   "device": "dark",
+   "account": "dark",
+   "expect": {
+    "overridden": null,
+    "source": "account",
+    "value": "dark"
+   }
+  },
+  {
+   "name": "book-over-account-over-device",
+   "id": "appearance.reading-width",
+   "device": "narrow",
+   "account": "medium",
+   "book": "full",
+   "expect": {
+    "overridden": {
+     "source": "account",
+     "value": "medium"
+    },
+    "source": "book",
+    "value": "full"
+   }
+  },
+  {
+   "name": "book-equals-account-shadows-device",
+   "id": "appearance.reading-width",
+   "device": "narrow",
+   "account": "wide",
+   "book": "wide",
+   "expect": {
+    "overridden": {
+     "source": "device",
+     "value": "narrow"
+    },
+    "source": "book",
+    "value": "wide"
+   }
+  },
+  {
+   "name": "book-over-device-no-account",
+   "id": "books.link-format",
+   "device": "markdown",
+   "book": "wiki",
+   "expect": {
+    "overridden": {
+     "source": "device",
+     "value": "markdown"
+    },
+    "source": "book",
+    "value": "wiki"
+   }
+  },
+  {
+   "name": "book-and-account-agree-device-agrees",
+   "id": "books.link-format",
+   "device": "wiki",
+   "account": "wiki",
+   "book": "wiki",
+   "expect": {
+    "overridden": null,
+    "source": "book",
+    "value": "wiki"
+   }
+  },
+  {
+   "name": "explicit-default-still-counts-as-source",
+   "id": "editor.vim",
+   "account": true,
+   "expect": {
+    "overridden": null,
+    "source": "account",
+    "value": true
+   }
+  },
+  {
+   "name": "explicit-default-shadows-device",
+   "id": "editor.vim",
+   "device": false,
+   "account": true,
+   "expect": {
+    "overridden": {
+     "source": "device",
+     "value": false
+    },
+    "source": "account",
+    "value": true
+   }
+  },
+  {
+   "name": "invalid-account-value-falls-to-device",
+   "id": "appearance.theme-mode",
+   "device": "light",
+   "account": "sepia",
+   "expect": {
+    "overridden": null,
+    "source": "device",
+    "value": "light"
+   }
+  },
+  {
+   "name": "invalid-book-value-falls-to-account",
+   "id": "appearance.reading-width",
+   "device": "narrow",
+   "account": "wide",
+   "book": "huge",
+   "expect": {
+    "overridden": {
+     "source": "device",
+     "value": "narrow"
+    },
+    "source": "account",
+    "value": "wide"
+   }
+  },
+  {
+   "name": "book-value-for-id-without-book-scope-is-ignored",
+   "id": "appearance.theme-mode",
+   "account": "dark",
+   "book": "light",
+   "expect": {
+    "overridden": null,
+    "source": "account",
+    "value": "dark"
+   }
+  },
+  {
+   "name": "account-value-for-device-only-id-is-ignored",
+   "id": "editor.font-size",
+   "device": 18,
+   "account": 22,
+   "expect": {
+    "overridden": null,
+    "source": "device",
+    "value": 18
+   }
+  },
+  {
+   "name": "account-only-value-for-device-only-id-is-default",
+   "id": "general.mouse",
+   "account": false,
+   "expect": {
+    "overridden": null,
+    "source": "default",
+    "value": true
+   }
+  },
+  {
+   "name": "device-value-for-book-only-id-is-ignored",
+   "id": "books.timezone",
+   "device": "UTC",
+   "expect": {
+    "overridden": null,
+    "source": "default",
+    "value": ""
+   }
+  },
+  {
+   "name": "book-only-id",
+   "id": "books.timezone",
+   "book": "America/Sao_Paulo",
+   "expect": {
+    "overridden": null,
+    "source": "book",
+    "value": "America/Sao_Paulo"
+   }
+  },
+  {
+   "name": "int-enum",
+   "id": "books.explorer.preview-lines",
+   "device": 20,
+   "account": 5,
+   "expect": {
+    "overridden": null,
+    "source": "device",
+    "value": 20
+   }
+  },
+  {
+   "name": "list-value",
+   "id": "editor.escape-sequences",
+   "device": [
+    "jk"
+   ],
+   "expect": {
+    "overridden": null,
+    "source": "device",
+    "value": [
+     "jk"
+    ]
+   }
+  },
+  {
+   "name": "list-account-shadow-not-applicable",
+   "id": "editor.escape-sequences",
+   "device": [
+    "jk",
+    "jj"
+   ],
+   "account": [
+    "x"
+   ],
+   "expect": {
+    "overridden": null,
+    "source": "device",
+    "value": [
+     "jk",
+     "jj"
+    ]
+   }
+  },
+  {
+   "name": "out-of-range-number-ignored",
+   "id": "editor.font-size",
+   "device": 40,
+   "expect": {
+    "overridden": null,
+    "source": "default",
+    "value": 15
+   }
+  },
+  {
+   "name": "integral-float-equals-default",
+   "id": "appearance.reading-scale",
+   "device": 1,
+   "expect": {
+    "overridden": null,
+    "source": "device",
+    "value": 1
+   }
+  },
+  {
+   "name": "profile-account-over-device",
+   "id": "keyboard.profile",
+   "device": "vim",
+   "account": "standard",
+   "expect": {
+    "overridden": {
+     "source": "device",
+     "value": "vim"
+    },
+    "source": "account",
+    "value": "standard"
+   }
+  },
+  {
+   "name": "reduce-motion-account-over-device",
+   "id": "appearance.reduce-motion",
+   "device": false,
+   "account": true,
+   "expect": {
+    "overridden": {
+     "source": "device",
+     "value": false
+    },
+    "source": "account",
+    "value": true
+   }
+  },
+  {
+   "name": "wrong-type-ignored",
+   "id": "editor.vim",
+   "device": "yes",
+   "expect": {
+    "overridden": null,
+    "source": "default",
+    "value": true
+   }
+  }
+ ],
+ "registry": 1
+}

@@ -1,0 +1,7 @@
+version: 1
+registry: 1
+settings:
+  editor.vim: "banana"
+  editor.tab-size: 99
+  general.language: en
+  books.timezone: UTC

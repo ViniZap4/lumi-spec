@@ -1,0 +1,6 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 1
+settings:
+  appearance.reading-scale: 1.4
+  editor.font-size: 16

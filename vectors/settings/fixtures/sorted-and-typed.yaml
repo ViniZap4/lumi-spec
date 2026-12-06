@@ -1,0 +1,16 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 1
+settings:
+  appearance.reading-scale: 1.05
+  appearance.theme-dark: dracula
+  books.explorer.preview-lines: 20
+  editor.autosave-ms: 10000
+  editor.escape-sequences:
+    - jk
+    - jj
+  editor.font-size: 14.5
+  editor.split-preview-ratio: 0.25
+  editor.tab-size: 2
+  editor.wrap: false
+  general.language: pt-BR

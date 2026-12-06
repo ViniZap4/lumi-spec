@@ -1,0 +1,275 @@
+{
+  "$schema": "./import.schema.json",
+  "source": "docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7, §11 (POST /api/vaults/:vault/import)",
+  "description": "Per-entry rejections that never fail the batch.",
+  "cases": [
+    {
+      "name": "unsafe and unsupported paths are invalid per entry, the batch goes on",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "a",
+                "path": "../fora.md",
+                "content": "x"
+              },
+              {
+                "key": "b",
+                "path": ".obsidian/app.md",
+                "content": "x"
+              },
+              {
+                "key": "c",
+                "path": "sem-extensao.txt",
+                "content": "x"
+              },
+              {
+                "key": "d",
+                "path": "/abs.md",
+                "content": "x"
+              },
+              {
+                "key": "e",
+                "path": "a//b.md",
+                "content": "x"
+              },
+              {
+                "key": "f",
+                "path": "ok.md",
+                "content": "x"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "a",
+                "status": "invalid",
+                "error": "invalid_path"
+              },
+              {
+                "key": "b",
+                "status": "invalid",
+                "error": "invalid_path"
+              },
+              {
+                "key": "c",
+                "status": "invalid",
+                "error": "invalid_path"
+              },
+              {
+                "key": "d",
+                "status": "invalid",
+                "error": "invalid_path"
+              },
+              {
+                "key": "e",
+                "status": "invalid",
+                "error": "invalid_path"
+              },
+              {
+                "key": "f",
+                "status": "created"
+              }
+            ],
+            "absent": [
+              "../fora.md",
+              "sem-extensao.txt"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "over-size text",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "a",
+                "path": "grande.md",
+                "content_repeat": {
+                  "unit": "a",
+                  "times": 4194305
+                }
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "a",
+                "status": "invalid",
+                "error": "too_large"
+              }
+            ],
+            "absent": [
+              "grande.md"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "frontmatter that never closes",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "a",
+                "path": "aberta.md",
+                "content": "---\nid: x\nsem fim\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "a",
+                "status": "invalid",
+                "error": "invalid_frontmatter"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "canvas that is not JSON",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "a",
+                "path": "c.canvas",
+                "content": "{nodes:"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "a",
+                "status": "invalid",
+                "error": "invalid_canvas"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ids that cannot be a note id",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "a",
+                "path": "x1.md",
+                "content": "---\nid: ../etc\n---\n"
+              },
+              {
+                "key": "b",
+                "path": "x2.md",
+                "content": "---\nid: [1, 2]\n---\n"
+              },
+              {
+                "key": "c",
+                "path": "x3.md",
+                "content": "---\nid: nota.canvas\n---\n"
+              },
+              {
+                "key": "d",
+                "path": "x4.md",
+                "content": "---\nid: \"\"\n---\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "a",
+                "status": "invalid",
+                "error": "invalid_id"
+              },
+              {
+                "key": "b",
+                "status": "invalid",
+                "error": "invalid_id"
+              },
+              {
+                "key": "c",
+                "status": "invalid",
+                "error": "invalid_id"
+              },
+              {
+                "key": "d",
+                "status": "invalid",
+                "error": "invalid_id"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "missing key and bad mtime",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "",
+                "path": "a.md",
+                "content": "x"
+              },
+              {
+                "key": "b",
+                "path": "b.md",
+                "content": "x",
+                "mtime": "ontem"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "",
+                "status": "invalid",
+                "error": "invalid_key"
+              },
+              {
+                "key": "b",
+                "status": "invalid",
+                "error": "invalid_mtime"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

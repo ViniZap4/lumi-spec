@@ -1,0 +1,9 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 1
+settings:
+  appearance.theme-light: "yes"
+  editor.external-command: "nvim -c \"set ft=md\" C:\\x"
+  editor.vimrc: "~/.vimrc"
+  general.books-dir: "/Users/josé/Livros"
+  general.web-origins: "123"

@@ -1,0 +1,12 @@
+# my notes
+registry: 1
+version: 1
+settings:
+  general.mouse: true      # default, dropped
+  editor.vim: false
+  appearance.theme-dark: 'dracula'
+  editor.escape-sequences: [jk, jj]
+  editor.font-size: 15.0
+  appearance.theme-mode: sepia
+  future.thing: 3
+  editor.tab-size: 2

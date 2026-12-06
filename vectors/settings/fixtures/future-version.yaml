@@ -1,0 +1,4 @@
+version: 2
+registry: 1
+settings:
+  editor.vim: false

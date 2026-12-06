@@ -1,0 +1,7 @@
+version: 1
+registry: 4
+settings:
+  editor.vim: false
+unknown:
+  z.later: [1, 2]
+  a.first: "x"

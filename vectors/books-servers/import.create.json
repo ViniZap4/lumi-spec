@@ -1,0 +1,285 @@
+{
+  "$schema": "./import.schema.json",
+  "source": "docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7, §11 (POST /api/vaults/:vault/import)",
+  "description": "New notes: ids, byte preservation, canvases, timestamps.",
+  "cases": [
+    {
+      "name": "plain markdown gets the path-derived id",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "Diário/2026 hoje.md",
+                "content": "# Hoje\n\ntexto\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "di-rio-2026-hoje",
+                "path": "Diário/2026 hoje.md",
+                "epoch": "<set>",
+                "conflict": null
+              }
+            ],
+            "files": {
+              "Diário/2026 hoje.md": "# Hoje\n\ntexto\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "frontmatter id wins and the bytes are kept",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "pasta/odd.md",
+                "content": "---\r\n# kept as is\r\nid: odd-note\r\ntitle:   Odd   Note\r\ntags: [b,   a]\r\ncreated_at: 2026-01-02T03:04:05-03:00\r\nunknown_key: {x: 1}\r\n---\r\n\r\nBody line\r\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "odd-note",
+                "path": "pasta/odd.md",
+                "epoch": "<set>"
+              }
+            ],
+            "files": {
+              "pasta/odd.md": "---\r\n# kept as is\r\nid: odd-note\r\ntitle:   Odd   Note\r\ntags: [b,   a]\r\ncreated_at: 2026-01-02T03:04:05-03:00\r\nunknown_key: {x: 1}\r\n---\r\n\r\nBody line\r\n"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "canvas id is its book-relative path",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "boards/Plan.canvas",
+                "content": "{\"nodes\":[],\"edges\":[]}"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "boards/Plan.canvas",
+                "path": "boards/Plan.canvas",
+                "epoch": "<set>"
+              }
+            ],
+            "files": {
+              "boards/Plan.canvas": "{\"nodes\":[],\"edges\":[]}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "empty note",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "vazia.md",
+                "content": ""
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "vazia",
+                "epoch": "<set>"
+              }
+            ],
+            "files": {
+              "vazia.md": ""
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "numeric frontmatter id is read as text",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "k1",
+                "path": "n.md",
+                "content": "---\nid: 2026\n---\ncorpo\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "k1",
+                "status": "created",
+                "note_id": "2026"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "timestamps come from frontmatter, then mtime, else now",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "a",
+                "path": "a.md",
+                "content": "---\nid: a\ncreated_at: 2026-01-02T03:04:05-03:00\nupdated_at: 2026-01-03T00:00:00Z\n---\nx\n",
+                "mtime": "2026-05-05T05:05:05Z"
+              },
+              {
+                "key": "b",
+                "path": "b.md",
+                "content": "sem frontmatter\n",
+                "mtime": "2026-05-05T05:05:05Z"
+              },
+              {
+                "key": "c",
+                "path": "c.md",
+                "content": "sem nada\n"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "a",
+                "status": "created"
+              },
+              {
+                "key": "b",
+                "status": "created"
+              },
+              {
+                "key": "c",
+                "status": "created"
+              }
+            ],
+            "rows": [
+              {
+                "path": "a.md",
+                "created_at": "2026-01-02T06:04:05Z",
+                "updated_at": "2026-01-03T00:00:00Z"
+              },
+              {
+                "path": "b.md",
+                "created_at": "2026-05-05T05:05:05Z",
+                "updated_at": "2026-05-05T05:05:05Z"
+              },
+              {
+                "path": "c.md",
+                "created_at": "2026-12-06T12:00:00Z",
+                "updated_at": "2026-12-06T12:00:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "a future timestamp is clamped to now on the row, never in the file",
+      "now": "2026-12-06T12:00:00Z",
+      "steps": [
+        {
+          "request": {
+            "job": "01JVECTORJOB",
+            "notes": [
+              {
+                "key": "a",
+                "path": "futuro.md",
+                "content": "---\nid: futuro\ncreated_at: 2099-01-01T00:00:00Z\nupdated_at: 2099-01-01T00:00:00Z\n---\nx\n"
+              },
+              {
+                "key": "b",
+                "path": "futuro-mtime.md",
+                "content": "x\n",
+                "mtime": "2099-01-01T00:00:00Z"
+              }
+            ]
+          },
+          "expect": {
+            "http": 200,
+            "results": [
+              {
+                "key": "a",
+                "status": "created",
+                "clamped": true
+              },
+              {
+                "key": "b",
+                "status": "created",
+                "clamped": true
+              }
+            ],
+            "files": {
+              "futuro.md": "---\nid: futuro\ncreated_at: 2099-01-01T00:00:00Z\nupdated_at: 2099-01-01T00:00:00Z\n---\nx\n"
+            },
+            "rows": [
+              {
+                "path": "futuro.md",
+                "created_at": "2026-12-06T12:00:00Z",
+                "updated_at": "2026-12-06T12:00:00Z"
+              },
+              {
+                "path": "futuro-mtime.md",
+                "created_at": "2026-12-06T12:00:00Z",
+                "updated_at": "2026-12-06T12:00:00Z"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

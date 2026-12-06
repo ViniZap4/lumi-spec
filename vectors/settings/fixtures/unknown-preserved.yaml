@@ -1,0 +1,16 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 1
+settings:
+  editor.vim: false
+unknown:
+  a.first: "é"
+  future.empty: []
+  future.flag: true
+  future.list:
+    - a
+    - "b c"
+  future.map: "{\"a\":\"x\",\"b\":1}"
+  future.nested: "[[1],[2]]"
+  future.ratio: 0.75
+  future.thing: 3

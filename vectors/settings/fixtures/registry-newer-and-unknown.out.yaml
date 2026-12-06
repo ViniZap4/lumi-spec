@@ -1,0 +1,10 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 4
+settings:
+  editor.vim: false
+unknown:
+  a.first: x
+  z.later:
+    - 1
+    - 2

@@ -1,0 +1,13 @@
+# ~/.config/lumi/settings.yaml — lumi device settings. Format: SPEC-SETTINGS §6.
+version: 1
+registry: 1
+settings:
+  appearance.theme-dark: dracula
+  editor.escape-sequences:
+    - jk
+    - jj
+  editor.tab-size: 2
+  editor.vim: false
+unknown:
+  appearance.theme-mode: sepia
+  future.thing: 3
