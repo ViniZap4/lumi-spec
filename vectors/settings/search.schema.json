@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["registry", "cases"],
+  "properties": {
+    "registry": {"const": 1},
+    "cases": {"type": "array", "minItems": 1, "items": {
+      "type": "object",
+      "required": ["name", "query", "lang", "expect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "query": {"type": "string"},
+        "lang": {"enum": ["pt-BR", "en"]},
+        "platform": {"enum": ["web", "apple", "tui"]},
+        "expect": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true, "description": "Ordered ids: section order, then match tier, then registry order (SPEC-SETTINGS §7.1)."}
+      }
+    }}
+  }
+}

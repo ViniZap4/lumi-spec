@@ -1,0 +1,299 @@
+{
+ "cases": [
+  {
+   "expect": {
+    "target": "root"
+   },
+   "input": ":settings",
+   "name": "ex/root"
+  },
+  {
+   "expect": {
+    "id": "editor.vim",
+    "section": "editor",
+    "target": "row"
+   },
+   "input": ":settings editor.vim",
+   "name": "ex/row-id"
+  },
+  {
+   "expect": {
+    "id": "editor.vim",
+    "section": "editor",
+    "target": "row"
+   },
+   "input": ":settings Editor.Vim",
+   "name": "ex/row-id-case"
+  },
+  {
+   "expect": {
+    "id": "editor.vim",
+    "section": "editor",
+    "target": "row"
+   },
+   "input": ":settings vim",
+   "name": "ex/row-suffix"
+  },
+  {
+   "expect": {
+    "id": "ai.token.create",
+    "section": "ai",
+    "target": "row"
+   },
+   "input": ":settings token.create",
+   "name": "ex/row-suffix-deep"
+  },
+  {
+   "expect": {
+    "section": "ai",
+    "target": "section"
+   },
+   "input": ":settings ia",
+   "name": "ex/section-id"
+  },
+  {
+   "expect": {
+    "section": "appearance",
+    "target": "section"
+   },
+   "input": ":settings aparência",
+   "name": "ex/section-ptbr"
+  },
+  {
+   "expect": {
+    "section": "appearance",
+    "target": "section"
+   },
+   "input": ":settings aparencia",
+   "name": "ex/section-ptbr-no-accent"
+  },
+  {
+   "expect": {
+    "section": "accounts",
+    "target": "section"
+   },
+   "input": ":settings contas e servidores",
+   "name": "ex/section-long-ptbr"
+  },
+  {
+   "expect": {
+    "section": "keyboard",
+    "target": "section"
+   },
+   "input": ":settings keyboard",
+   "name": "ex/section-en-label"
+  },
+  {
+   "expect": {
+    "section": "editor",
+    "target": "section"
+   },
+   "input": ":settings editor",
+   "name": "ex/section-wins-over-suffix"
+  },
+  {
+   "expect": {
+    "notice": "unknown-setting",
+    "target": "root"
+   },
+   "input": ":settings nope",
+   "name": "ex/unknown"
+  },
+  {
+   "expect": {
+    "notice": "unknown-setting",
+    "section": "editor",
+    "target": "section"
+   },
+   "input": ":settings editor.nope",
+   "name": "ex/unknown-in-section"
+  },
+  {
+   "expect": {
+    "notice": "unknown-setting",
+    "target": "root"
+   },
+   "input": ":settings suggest",
+   "name": "ex/ambiguous-suffix"
+  },
+  {
+   "expect": {
+    "notice": "unknown-setting",
+    "section": "editor",
+    "target": "section"
+   },
+   "input": ":settings editor.vim.block-cursor",
+   "name": "ex/not-on-platform",
+   "platform": "tui"
+  },
+  {
+   "expect": {
+    "id": "editor.vim.block-cursor",
+    "section": "editor",
+    "target": "row"
+   },
+   "input": ":settings editor.vim.block-cursor",
+   "name": "ex/on-platform",
+   "platform": "apple"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": ":settings ../etc",
+   "name": "ex/bad-chars"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": ":settingsx",
+   "name": "ex/not-settings"
+  },
+  {
+   "expect": {
+    "target": "root"
+   },
+   "input": "lumi://settings",
+   "name": "url/root"
+  },
+  {
+   "expect": {
+    "target": "root"
+   },
+   "input": "lumi://settings/",
+   "name": "url/root-slash"
+  },
+  {
+   "expect": {
+    "id": "editor.vim",
+    "section": "editor",
+    "target": "row"
+   },
+   "input": "lumi://settings/editor.vim",
+   "name": "url/row"
+  },
+  {
+   "expect": {
+    "id": "editor.vim",
+    "section": "editor",
+    "target": "row"
+   },
+   "input": "lumi://settings/vim",
+   "name": "url/row-suffix"
+  },
+  {
+   "expect": {
+    "section": "ai",
+    "target": "section"
+   },
+   "input": "lumi://settings/ai",
+   "name": "url/section"
+  },
+  {
+   "expect": {
+    "section": "appearance",
+    "target": "section"
+   },
+   "input": "lumi://settings/apar%C3%AAncia",
+   "name": "url/section-percent"
+  },
+  {
+   "expect": {
+    "notice": "unknown-setting",
+    "target": "root"
+   },
+   "input": "lumi://settings/nope",
+   "name": "url/unknown"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": "lumi://settings/editor/vim",
+   "name": "url/two-segments"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": "lumi://settings/editor.vim?x=1",
+   "name": "url/query"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": "lumi://settings/editor.vim#a",
+   "name": "url/fragment"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": "lumi://setting/editor.vim",
+   "name": "url/other-host"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": "lumi://settings/%3Cscript%3E",
+   "name": "url/script"
+  },
+  {
+   "expect": {
+    "target": "root"
+   },
+   "input": "#/settings",
+   "name": "hash/root"
+  },
+  {
+   "expect": {
+    "target": "root"
+   },
+   "input": "#/settings/",
+   "name": "hash/root-slash"
+  },
+  {
+   "expect": {
+    "id": "editor.vim",
+    "section": "editor",
+    "target": "row"
+   },
+   "input": "#/settings/editor.vim",
+   "name": "hash/row"
+  },
+  {
+   "expect": {
+    "section": "ai",
+    "target": "section"
+   },
+   "input": "#/settings/ia",
+   "name": "hash/section"
+  },
+  {
+   "expect": {
+    "notice": "unknown-setting",
+    "target": "root"
+   },
+   "input": "#/settings/nope",
+   "name": "hash/unknown"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": "#/settings/editor/vim",
+   "name": "hash/two-segments"
+  },
+  {
+   "expect": {
+    "target": "invalid"
+   },
+   "input": "#/b/x/n/y",
+   "name": "hash/other-route"
+  }
+ ],
+ "registry": 1
+}

@@ -444,6 +444,108 @@ func fileCases() []fcase {
 	return cs
 }
 
+// ---------------- deep links and search (S2) ----------------
+
+func linkCases() []obj {
+	type lc struct{ name, in, platform, want string }
+	cs := []lc{
+		{"ex/root", ":settings", "", `{"target":"root"}`},
+		{"ex/row-id", ":settings editor.vim", "", `{"target":"row","section":"editor","id":"editor.vim"}`},
+		{"ex/row-id-case", ":settings Editor.Vim", "", `{"target":"row","section":"editor","id":"editor.vim"}`},
+		{"ex/row-suffix", ":settings vim", "", `{"target":"row","section":"editor","id":"editor.vim"}`},
+		{"ex/row-suffix-deep", ":settings token.create", "", `{"target":"row","section":"ai","id":"ai.token.create"}`},
+		{"ex/section-id", ":settings ia", "", `{"target":"section","section":"ai"}`},
+		{"ex/section-ptbr", ":settings aparência", "", `{"target":"section","section":"appearance"}`},
+		{"ex/section-ptbr-no-accent", ":settings aparencia", "", `{"target":"section","section":"appearance"}`},
+		{"ex/section-long-ptbr", ":settings contas e servidores", "", `{"target":"section","section":"accounts"}`},
+		{"ex/section-en-label", ":settings keyboard", "", `{"target":"section","section":"keyboard"}`},
+		{"ex/section-wins-over-suffix", ":settings editor", "", `{"target":"section","section":"editor"}`},
+		{"ex/unknown", ":settings nope", "", `{"target":"root","notice":"unknown-setting"}`},
+		{"ex/unknown-in-section", ":settings editor.nope", "", `{"target":"section","section":"editor","notice":"unknown-setting"}`},
+		{"ex/ambiguous-suffix", ":settings suggest", "", `{"target":"root","notice":"unknown-setting"}`},
+		{"ex/not-on-platform", ":settings editor.vim.block-cursor", "tui", `{"target":"section","section":"editor","notice":"unknown-setting"}`},
+		{"ex/on-platform", ":settings editor.vim.block-cursor", "apple", `{"target":"row","section":"editor","id":"editor.vim.block-cursor"}`},
+		{"ex/bad-chars", ":settings ../etc", "", `{"target":"invalid"}`},
+		{"ex/not-settings", ":settingsx", "", `{"target":"invalid"}`},
+		{"url/root", "lumi://settings", "", `{"target":"root"}`},
+		{"url/root-slash", "lumi://settings/", "", `{"target":"root"}`},
+		{"url/row", "lumi://settings/editor.vim", "", `{"target":"row","section":"editor","id":"editor.vim"}`},
+		{"url/row-suffix", "lumi://settings/vim", "", `{"target":"row","section":"editor","id":"editor.vim"}`},
+		{"url/section", "lumi://settings/ai", "", `{"target":"section","section":"ai"}`},
+		{"url/section-percent", "lumi://settings/apar%C3%AAncia", "", `{"target":"section","section":"appearance"}`},
+		{"url/unknown", "lumi://settings/nope", "", `{"target":"root","notice":"unknown-setting"}`},
+		{"url/two-segments", "lumi://settings/editor/vim", "", `{"target":"invalid"}`},
+		{"url/query", "lumi://settings/editor.vim?x=1", "", `{"target":"invalid"}`},
+		{"url/fragment", "lumi://settings/editor.vim#a", "", `{"target":"invalid"}`},
+		{"url/other-host", "lumi://setting/editor.vim", "", `{"target":"invalid"}`},
+		{"url/script", "lumi://settings/%3Cscript%3E", "", `{"target":"invalid"}`},
+		{"hash/root", "#/settings", "", `{"target":"root"}`},
+		{"hash/root-slash", "#/settings/", "", `{"target":"root"}`},
+		{"hash/row", "#/settings/editor.vim", "", `{"target":"row","section":"editor","id":"editor.vim"}`},
+		{"hash/section", "#/settings/ia", "", `{"target":"section","section":"ai"}`},
+		{"hash/unknown", "#/settings/nope", "", `{"target":"root","notice":"unknown-setting"}`},
+		{"hash/two-segments", "#/settings/editor/vim", "", `{"target":"invalid"}`},
+		{"hash/other-route", "#/b/x/n/y", "", `{"target":"invalid"}`},
+	}
+	var out []obj
+	for _, c := range cs {
+		got := settings.ResolveLink(reg, c.in, c.platform)
+		if c.want == "" { // reference-derived, reviewed by hand below
+			fmt.Printf("link %s -> %s\n", c.name, canonJSON(got))
+			continue
+		}
+		var want settings.Link
+		json.Unmarshal([]byte(c.want), &want)
+		if got != want {
+			die("link %s\n got  %s\n want %s", c.name, canonJSON(got), c.want)
+		}
+		o := obj{"name": c.name, "input": c.in, "expect": jsonAny(c.want)}
+		if c.platform != "" {
+			o["platform"] = c.platform
+		}
+		out = append(out, o)
+	}
+	return out
+}
+
+func searchCases() []obj {
+	type sc struct {
+		name, q, lang, platform string
+		want                    []string
+	}
+	cs := []sc{
+		{"empty-returns-platform-rows-in-order", "", "en", "tui", nil},
+		{"label-en", "vim", "en", "tui", []string{"editor.vim", "editor.vimrc", "editor.vimrc-enabled", "keyboard.profile"}},
+		{"label-ptbr-accent-folded", "legenda de comandos", "pt-BR", "", []string{"keyboard.legend"}},
+		{"id-substring", "autosave", "en", "tui", []string{"editor.autosave", "editor.autosave-ms"}},
+		{"help-only-en", "turn animations", "en", "", []string{"appearance.reduce-motion"}},
+		{"help-only-ptbr", "DESLIGA animacoes", "pt-BR", "", []string{"appearance.reduce-motion"}},
+		{"other-language-not-searched", "turn animations", "pt-BR", "", []string{}},
+		{"words-any-order", "mode theme", "en", "web", []string{"appearance.theme-mode", "appearance.theme-dark", "appearance.theme-light"}},
+		{"section-grouping-before-tier", "preview", "en", "web", []string{"general.edit-mode", "editor.split-preview", "editor.split-preview-ratio", "editor.preview-cursor-sync", "editor.hover-preview", "editor.line-numbers-live"}},
+		{"platform-filter", "block", "en", "tui", []string{}},
+		{"platform-filter-apple", "block", "en", "apple", []string{"editor.vim.block-cursor"}},
+		{"no-match", "zzzz", "en", "", []string{}},
+	}
+	var out []obj
+	for _, c := range cs {
+		got := settings.Search(reg, c.q, c.lang, c.platform)
+		if c.want == nil {
+			fmt.Printf("search %s -> %v\n", c.name, got)
+			continue
+		}
+		if !reflect.DeepEqual(got, c.want) {
+			die("search %s\n got  %v\n want %v", c.name, got, c.want)
+		}
+		o := obj{"name": c.name, "query": c.q, "lang": c.lang, "expect": c.want}
+		if c.platform != "" {
+			o["platform"] = c.platform
+		}
+		out = append(out, o)
+	}
+	return out
+}
+
 // ---------------- precedence ----------------
 
 type pcase struct {
@@ -524,6 +626,8 @@ func main() {
 	write("migrate.cases.json", obj{"registry": 1, "cases": mc})
 	write("settingsfile.cases.json", obj{"registry": 1, "cases": fileCases()})
 	write("precedence.cases.json", obj{"registry": 1, "cases": precCases()})
+	write("deeplink.cases.json", obj{"registry": 1, "cases": linkCases()})
+	write("search.cases.json", obj{"registry": 1, "cases": searchCases()})
 	_ = reflect.DeepEqual
 	fmt.Println("migrate cases:", len(mc))
 }

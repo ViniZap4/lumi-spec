@@ -22,6 +22,10 @@ import (
 // Row is one registry row (the fields the S1 contract needs).
 type Row struct {
 	ID        string                    `yaml:"id"`
+	Section   string                    `yaml:"section"`
+	Platforms []string                  `yaml:"platforms"`
+	Label     map[string]string         `yaml:"label"`
+	Help      map[string]string         `yaml:"help"`
 	Type      string                    `yaml:"type"`
 	Default   any                       `yaml:"default"`
 	Values    any                       `yaml:"values"`
@@ -32,9 +36,10 @@ type Row struct {
 
 // Registry is the parsed registry.yaml.
 type Registry struct {
-	Version int
-	Rows    []*Row
-	ByID    map[string]*Row
+	Sections []string
+	Version  int
+	Rows     []*Row
+	ByID     map[string]*Row
 }
 
 // LoadRegistry reads settings/registry.yaml.
@@ -44,13 +49,14 @@ func LoadRegistry(path string) (*Registry, error) {
 		return nil, err
 	}
 	var doc struct {
-		Version  int    `yaml:"version"`
-		Settings []*Row `yaml:"settings"`
+		Version  int      `yaml:"version"`
+		Sections []string `yaml:"sections"`
+		Settings []*Row   `yaml:"settings"`
 	}
 	if err := yaml.Unmarshal(raw, &doc); err != nil {
 		return nil, err
 	}
-	r := &Registry{Version: doc.Version, Rows: doc.Settings, ByID: map[string]*Row{}}
+	r := &Registry{Sections: doc.Sections, Version: doc.Version, Rows: doc.Settings, ByID: map[string]*Row{}}
 	for _, row := range r.Rows {
 		row.Default = Norm(row.Default)
 		if vs, ok := row.Values.([]any); ok {

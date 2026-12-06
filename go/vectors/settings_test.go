@@ -300,3 +300,57 @@ func TestSettingsPrecedence(t *testing.T) {
 		}
 	}
 }
+
+func TestSettingsDeepLinks(t *testing.T) {
+	reg := loadSettingsRegistry(t)
+	var doc struct {
+		Cases []struct {
+			Name     string        `json:"name"`
+			Input    string        `json:"input"`
+			Platform string        `json:"platform"`
+			Expect   settings.Link `json:"expect"`
+		} `json:"cases"`
+	}
+	readCases(t, "deeplink.cases.json", &doc)
+	if len(doc.Cases) == 0 {
+		t.Fatal("no cases")
+	}
+	for _, c := range doc.Cases {
+		if got := settings.ResolveLink(reg, c.Input, c.Platform); got != c.Expect {
+			t.Errorf("%s: got %+v want %+v", c.Name, got, c.Expect)
+		}
+		if c.Expect.Target == "row" {
+			row := reg.ByID[c.Expect.ID]
+			if row == nil || row.Section != c.Expect.Section {
+				t.Errorf("%s: row %s not in section %s", c.Name, c.Expect.ID, c.Expect.Section)
+			}
+		}
+	}
+}
+
+func TestSettingsSearch(t *testing.T) {
+	reg := loadSettingsRegistry(t)
+	var doc struct {
+		Cases []struct {
+			Name     string   `json:"name"`
+			Query    string   `json:"query"`
+			Lang     string   `json:"lang"`
+			Platform string   `json:"platform"`
+			Expect   []string `json:"expect"`
+		} `json:"cases"`
+	}
+	readCases(t, "search.cases.json", &doc)
+	if len(doc.Cases) == 0 {
+		t.Fatal("no cases")
+	}
+	for _, c := range doc.Cases {
+		if got := settings.Search(reg, c.Query, c.Lang, c.Platform); !slices.Equal(got, c.Expect) {
+			t.Errorf("%s: got %v want %v", c.Name, got, c.Expect)
+		}
+	}
+	// an empty query lists every row of the platform, in registry order
+	all := settings.Search(reg, "  ", "en", "")
+	if len(all) != len(reg.Rows) || all[0] != reg.Rows[0].ID {
+		t.Errorf("empty query: %d ids of %d rows", len(all), len(reg.Rows))
+	}
+}

@@ -1,0 +1,104 @@
+{
+ "cases": [
+  {
+   "expect": [
+    "editor.vim",
+    "editor.vimrc",
+    "editor.vimrc-enabled",
+    "keyboard.profile"
+   ],
+   "lang": "en",
+   "name": "label-en",
+   "platform": "tui",
+   "query": "vim"
+  },
+  {
+   "expect": [
+    "keyboard.legend"
+   ],
+   "lang": "pt-BR",
+   "name": "label-ptbr-accent-folded",
+   "query": "legenda de comandos"
+  },
+  {
+   "expect": [
+    "editor.autosave",
+    "editor.autosave-ms"
+   ],
+   "lang": "en",
+   "name": "id-substring",
+   "platform": "tui",
+   "query": "autosave"
+  },
+  {
+   "expect": [
+    "appearance.reduce-motion"
+   ],
+   "lang": "en",
+   "name": "help-only-en",
+   "query": "turn animations"
+  },
+  {
+   "expect": [
+    "appearance.reduce-motion"
+   ],
+   "lang": "pt-BR",
+   "name": "help-only-ptbr",
+   "query": "DESLIGA animacoes"
+  },
+  {
+   "expect": [],
+   "lang": "pt-BR",
+   "name": "other-language-not-searched",
+   "query": "turn animations"
+  },
+  {
+   "expect": [
+    "appearance.theme-mode",
+    "appearance.theme-dark",
+    "appearance.theme-light"
+   ],
+   "lang": "en",
+   "name": "words-any-order",
+   "platform": "web",
+   "query": "mode theme"
+  },
+  {
+   "expect": [
+    "general.edit-mode",
+    "editor.split-preview",
+    "editor.split-preview-ratio",
+    "editor.preview-cursor-sync",
+    "editor.hover-preview",
+    "editor.line-numbers-live"
+   ],
+   "lang": "en",
+   "name": "section-grouping-before-tier",
+   "platform": "web",
+   "query": "preview"
+  },
+  {
+   "expect": [],
+   "lang": "en",
+   "name": "platform-filter",
+   "platform": "tui",
+   "query": "block"
+  },
+  {
+   "expect": [
+    "editor.vim.block-cursor"
+   ],
+   "lang": "en",
+   "name": "platform-filter-apple",
+   "platform": "apple",
+   "query": "block"
+  },
+  {
+   "expect": [],
+   "lang": "en",
+   "name": "no-match",
+   "query": "zzzz"
+  }
+ ],
+ "registry": 1
+}
