@@ -3,7 +3,7 @@
 Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple and TUI.
 
 - `bindings.json`: the allocation table as data, with pt-BR labels. Clients generate `?` help, the legend, the which-key popup and the palette "teclas" column from it.
-- `keymap.cases.json`: 917 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
+- `keymap.cases.json`: 1079 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
 
 ## Running
 
@@ -28,3 +28,5 @@ The TUI's S2 landed on 2026-12-06: the `settings` cases gate on it. Apple's S2 l
 Context `reading` (assisted reading, docs/SPEC-LEITURA.md §6 and SPEC-KEYMAP §4.8; all three clients; group `readmode`) was added on 2026-12-06 (wave R0) with `change: "parity"` on every case (report-only on every client until its R1 lands). The entry `Space v r` (`reading.enter`) lives in `reader`, `preview` and `editor.normal`. Inside `reading` the leader is suspended (exception E13): `Space` pauses, digits are mode keys and `-` is wpm down.
 
 The web enforces the `reading` cases since its R0 (2026-12-06): every `reading` case and the three `Space v r` entry cases carry `changes_for: ["apple", "tui"]`, so only those two clients run them report-only (`web-client/src/lib/reading/keys.vectors.test.ts`; the entry cases are held through the palette's leader tree: `Space` then `v r` runs `reading.enter`). The web ships Paced mode only: `1`, `2` and `3` answer "coming soon" and `s`, `b` and `a s` are placeholders until R1 and R2.
+
+Context `projects2` (the v2 project view, docs/SPEC-PROJECTS-V2.md §6 and SPEC-KEYMAP §4.9; all three clients; group `project`) was added on 2026-12-06 (projects v2, wave P0) with `change: "parity"` on every case and `changes_for: ["web", "apple", "tui"]`, so every client runs them report-only until its project view (P1 TUI, P2 web, P3 Apple) lands. `state.tab` (list | board | tree | roadmap) picks the view: `J K` reorder and `H L` change status in Lista and Quadro, `z o/c/a` fold in Árvore, and Roadmap keeps v1's `t h l H L J K + -` meanings. `Space P p/l/b/k/t/r/v` and `Space P o …` exist only here: in the other contexts `Space P …` follows the book's `projects.model` (v1 rows stay for model-1 books until P4). Eight command ids were added: `issue.type`, `issue.projects`, `issue.parent`, `issue.cycle`, `issue.release`, `project.fold`, `project.lens`, `project.reports`.

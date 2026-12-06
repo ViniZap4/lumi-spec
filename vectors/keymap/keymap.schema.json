@@ -75,6 +75,7 @@
               "ai.proposal",
               "home",
               "project",
+              "projects2",
               "calendar",
               "admin.list",
               "admin.detail",
@@ -117,7 +118,10 @@
                   "sprint",
                   "roadmap",
                   "issues",
-                  "reports"
+                  "reports",
+                  "list",
+                  "board",
+                  "tree"
                 ],
                 "description": "The project note view's tab (context project, SPEC-PROJECTS §4)."
               },
@@ -351,7 +355,15 @@
                   "reading.ramp.toggle",
                   "reading.seek",
                   "reading.open",
-                  "reading.ai.summary"
+                  "reading.ai.summary",
+                  "issue.type",
+                  "issue.projects",
+                  "issue.parent",
+                  "issue.cycle",
+                  "issue.release",
+                  "project.fold",
+                  "project.lens",
+                  "project.reports"
                 ]
               },
               "args": {
