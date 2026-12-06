@@ -796,6 +796,62 @@
     {
       "id": "settings.back",
       "label": "voltar / fechar"
+    },
+    {
+      "id": "reading.enter",
+      "label": "ler com foco"
+    },
+    {
+      "id": "reading.toggle",
+      "label": "pausar / retomar"
+    },
+    {
+      "id": "reading.exit",
+      "label": "sair da leitura"
+    },
+    {
+      "id": "reading.sentence",
+      "label": "frase"
+    },
+    {
+      "id": "reading.section",
+      "label": "seção"
+    },
+    {
+      "id": "reading.paragraph",
+      "label": "parágrafo"
+    },
+    {
+      "id": "reading.wpm",
+      "label": "palavras por minuto"
+    },
+    {
+      "id": "reading.mode",
+      "label": "modo de leitura"
+    },
+    {
+      "id": "reading.tts.toggle",
+      "label": "voz"
+    },
+    {
+      "id": "reading.bionic.toggle",
+      "label": "ênfase biônica"
+    },
+    {
+      "id": "reading.ramp.toggle",
+      "label": "rampa de velocidade"
+    },
+    {
+      "id": "reading.seek",
+      "label": "ir ao início ou fim"
+    },
+    {
+      "id": "reading.open",
+      "label": "abrir"
+    },
+    {
+      "id": "reading.ai.summary",
+      "label": "resumo da seção"
     }
   ],
   "bindings": [
@@ -5385,7 +5441,8 @@
     {
       "contexts": [
         "home",
-        "settings"
+        "settings",
+        "reading"
       ],
       "keys": [
         "?"
@@ -10297,6 +10354,425 @@
       "command": "settings.back",
       "label": "voltar / fechar",
       "group": "settings"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "<Space>"
+      ],
+      "command": "reading.toggle",
+      "label": "pausar / retomar",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "reading.exit",
+      "label": "sair",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "reading.exit",
+      "label": "sair",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": 1
+      },
+      "label": "frase seguinte",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": 1
+      },
+      "label": "frase seguinte",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": 1
+      },
+      "label": "frase seguinte",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "<Right>"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": 1
+      },
+      "label": "frase seguinte",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": -1
+      },
+      "label": "frase anterior",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "<Up>"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": -1
+      },
+      "label": "frase anterior",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": -1
+      },
+      "label": "frase anterior",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "<Left>"
+      ],
+      "command": "reading.sentence",
+      "args": {
+        "n": -1
+      },
+      "label": "frase anterior",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "]",
+        "]"
+      ],
+      "command": "reading.section",
+      "args": {
+        "n": 1
+      },
+      "label": "seção seguinte",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "[",
+        "["
+      ],
+      "command": "reading.section",
+      "args": {
+        "n": -1
+      },
+      "label": "seção anterior",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "}"
+      ],
+      "command": "reading.paragraph",
+      "args": {
+        "n": 1
+      },
+      "label": "parágrafo seguinte",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "{"
+      ],
+      "command": "reading.paragraph",
+      "args": {
+        "n": -1
+      },
+      "label": "parágrafo anterior",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "+"
+      ],
+      "command": "reading.wpm",
+      "args": {
+        "d": 25
+      },
+      "label": "mais rápido",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "="
+      ],
+      "command": "reading.wpm",
+      "args": {
+        "d": 25
+      },
+      "label": "mais rápido",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "reading.wpm",
+      "args": {
+        "d": -25
+      },
+      "label": "mais devagar",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "1"
+      ],
+      "command": "reading.mode",
+      "args": {
+        "mode": "focus"
+      },
+      "label": "foco",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "2"
+      ],
+      "command": "reading.mode",
+      "args": {
+        "mode": "rsvp"
+      },
+      "label": "RSVP",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "3"
+      ],
+      "command": "reading.mode",
+      "args": {
+        "mode": "follow"
+      },
+      "label": "voz",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "4"
+      ],
+      "command": "reading.mode",
+      "args": {
+        "mode": "paced"
+      },
+      "label": "ritmo",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "s"
+      ],
+      "command": "reading.tts.toggle",
+      "label": "voz",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "b"
+      ],
+      "command": "reading.bionic.toggle",
+      "label": "ênfase biônica",
+      "group": "readmode",
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "reading.ramp.toggle",
+      "label": "rampa",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "reading.seek",
+      "args": {
+        "to": "start"
+      },
+      "label": "início",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "reading.seek",
+      "args": {
+        "to": "end"
+      },
+      "label": "fim",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "reading.open",
+      "label": "abrir",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "a",
+        "s"
+      ],
+      "command": "reading.ai.summary",
+      "label": "resumo da seção",
+      "group": "readmode"
+    },
+    {
+      "contexts": [
+        "reading"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "v",
+        "r"
+      ],
+      "command": "reading.enter",
+      "args": {
+        "mode": "last"
+      },
+      "label": "ler com foco",
+      "group": "readmode"
     }
   ]
 }

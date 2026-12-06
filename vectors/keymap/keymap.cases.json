@@ -13553,6 +13553,507 @@
         "command": null
       },
       "note": "Values change with l/Enter; there is no insert mode."
+    },
+    {
+      "id": "km.reading.Space",
+      "context": "reading",
+      "keys": [
+        "<Space>"
+      ],
+      "expect": {
+        "command": "reading.toggle"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.Esc",
+      "context": "reading",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "reading.exit"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.q",
+      "context": "reading",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "reading.exit"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.j",
+      "context": "reading",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.Down",
+      "context": "reading",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.l",
+      "context": "reading",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.Right",
+      "context": "reading",
+      "keys": [
+        "<Right>"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.k",
+      "context": "reading",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.Up",
+      "context": "reading",
+      "keys": [
+        "<Up>"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.h",
+      "context": "reading",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.Left",
+      "context": "reading",
+      "keys": [
+        "<Left>"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.rb_rb",
+      "context": "reading",
+      "keys": [
+        "]",
+        "]"
+      ],
+      "expect": {
+        "command": "reading.section",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.lb_lb",
+      "context": "reading",
+      "keys": [
+        "[",
+        "["
+      ],
+      "expect": {
+        "command": "reading.section",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.rcurly",
+      "context": "reading",
+      "keys": [
+        "}"
+      ],
+      "expect": {
+        "command": "reading.paragraph",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.lcurly",
+      "context": "reading",
+      "keys": [
+        "{"
+      ],
+      "expect": {
+        "command": "reading.paragraph",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.plus",
+      "context": "reading",
+      "keys": [
+        "+"
+      ],
+      "expect": {
+        "command": "reading.wpm",
+        "args": {
+          "d": 25
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.eq",
+      "context": "reading",
+      "keys": [
+        "="
+      ],
+      "expect": {
+        "command": "reading.wpm",
+        "args": {
+          "d": 25
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.minus",
+      "context": "reading",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "reading.wpm",
+        "args": {
+          "d": -25
+        }
+      },
+      "change": "parity",
+      "note": "E13: while a reading mode is open '-' is wpm down, not explorer.open (reader and preview keep explorer.open)."
+    },
+    {
+      "id": "km.reading.1",
+      "context": "reading",
+      "keys": [
+        "1"
+      ],
+      "expect": {
+        "command": "reading.mode",
+        "args": {
+          "mode": "focus"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.2",
+      "context": "reading",
+      "keys": [
+        "2"
+      ],
+      "expect": {
+        "command": "reading.mode",
+        "args": {
+          "mode": "rsvp"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.3",
+      "context": "reading",
+      "keys": [
+        "3"
+      ],
+      "expect": {
+        "command": "reading.mode",
+        "args": {
+          "mode": "follow"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.4",
+      "context": "reading",
+      "keys": [
+        "4"
+      ],
+      "expect": {
+        "command": "reading.mode",
+        "args": {
+          "mode": "paced"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.s",
+      "context": "reading",
+      "keys": [
+        "s"
+      ],
+      "expect": {
+        "command": "reading.tts.toggle"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.b",
+      "context": "reading",
+      "keys": [
+        "b"
+      ],
+      "expect": {
+        "command": "reading.bionic.toggle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.r",
+      "context": "reading",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "reading.ramp.toggle"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.g_g",
+      "context": "reading",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "reading.seek",
+        "args": {
+          "to": "start"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.G",
+      "context": "reading",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "reading.seek",
+        "args": {
+          "to": "end"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.CR",
+      "context": "reading",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "reading.open"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.a_s",
+      "context": "reading",
+      "keys": [
+        "a",
+        "s"
+      ],
+      "expect": {
+        "command": "reading.ai.summary"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reader.Space_v_r",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "v",
+        "r"
+      ],
+      "expect": {
+        "command": "reading.enter",
+        "args": {
+          "mode": "last"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.preview.Space_v_r",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "v",
+        "r"
+      ],
+      "expect": {
+        "command": "reading.enter",
+        "args": {
+          "mode": "last"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.editor.normal.Space_v_r",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "v",
+        "r"
+      ],
+      "expect": {
+        "command": "reading.enter",
+        "args": {
+          "mode": "last"
+        }
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.Space_Space",
+      "context": "reading",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "reading.toggle"
+      },
+      "change": "parity",
+      "note": "Space is a leaf in reading (exception E13): the leader is suspended, so a second Space pauses and resumes again; the palette is one cmd-K away (web, Mac) or Esc then Space Space."
+    },
+    {
+      "id": "km.reading.qmark",
+      "context": "reading",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.f",
+      "context": "reading",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "change": "parity"
+    },
+    {
+      "id": "km.reading.3_j",
+      "context": "reading",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "reading.sentence",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "note": "Digits are mode keys in reading; there are no counts, so 3 picks Voz and j moves."
+    },
+    {
+      "id": "km.reading.x",
+      "context": "reading",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "parity"
     }
   ]
 }

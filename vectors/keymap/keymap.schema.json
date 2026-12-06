@@ -80,7 +80,8 @@
               "admin.detail",
               "admin.audit",
               "books.overview",
-              "settings"
+              "settings",
+              "reading"
             ]
           },
           "keys": {
@@ -336,7 +337,21 @@
                   "settings.reset",
                   "settings.scope",
                   "settings.sections.focus",
-                  "settings.back"
+                  "settings.back",
+                  "reading.enter",
+                  "reading.toggle",
+                  "reading.exit",
+                  "reading.sentence",
+                  "reading.section",
+                  "reading.paragraph",
+                  "reading.wpm",
+                  "reading.mode",
+                  "reading.tts.toggle",
+                  "reading.bionic.toggle",
+                  "reading.ramp.toggle",
+                  "reading.seek",
+                  "reading.open",
+                  "reading.ai.summary"
                 ]
               },
               "args": {
