@@ -764,6 +764,38 @@
     {
       "id": "admin.content.focus",
       "label": "foco no conteúdo"
+    },
+    {
+      "id": "settings.change",
+      "label": "alterar"
+    },
+    {
+      "id": "settings.step",
+      "label": "ajustar valor"
+    },
+    {
+      "id": "settings.undo",
+      "label": "desfazer"
+    },
+    {
+      "id": "settings.redo",
+      "label": "refazer"
+    },
+    {
+      "id": "settings.reset",
+      "label": "restaurar padrão"
+    },
+    {
+      "id": "settings.scope",
+      "label": "escopo"
+    },
+    {
+      "id": "settings.sections.focus",
+      "label": "seções"
+    },
+    {
+      "id": "settings.back",
+      "label": "voltar / fechar"
     }
   ],
   "bindings": [
@@ -776,7 +808,8 @@
         "board.edit",
         "canvas.read",
         "canvas.edit",
-        "books"
+        "books",
+        "settings"
       ],
       "keys": [
         "<Space>",
@@ -835,7 +868,8 @@
         "canvas.edit",
         "books",
         "editor.normal",
-        "editor.visual"
+        "editor.visual",
+        "settings"
       ],
       "keys": [
         "<Space>",
@@ -5300,7 +5334,8 @@
     },
     {
       "contexts": [
-        "home"
+        "home",
+        "settings"
       ],
       "keys": [
         "<Space>",
@@ -5349,7 +5384,8 @@
     },
     {
       "contexts": [
-        "home"
+        "home",
+        "settings"
       ],
       "keys": [
         "?"
@@ -9813,6 +9849,454 @@
       "clients": [
         "web"
       ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "3",
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 3
+      },
+      "label": "descer",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "3",
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 3
+      },
+      "label": "subir",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Up>"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<C-d>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": 1
+      },
+      "label": "meia página",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<C-u>"
+      ],
+      "command": "scroll.half",
+      "args": {
+        "n": -1
+      },
+      "label": "meia página",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "settings.sections.focus",
+      "label": "seções",
+      "group": "settings",
+      "state": {
+        "stepper": false
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Left>"
+      ],
+      "command": "settings.sections.focus",
+      "label": "seções",
+      "group": "settings",
+      "state": {
+        "stepper": false
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "settings.change",
+      "label": "alterar",
+      "group": "settings",
+      "state": {
+        "stepper": false
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Right>"
+      ],
+      "command": "settings.change",
+      "label": "alterar",
+      "group": "settings",
+      "state": {
+        "stepper": false
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "settings.change",
+      "label": "alterar",
+      "group": "settings",
+      "state": {
+        "stepper": false
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": -1
+      },
+      "label": "diminuir",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Left>"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": -1
+      },
+      "label": "diminuir",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": -1
+      },
+      "label": "diminuir",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": 1
+      },
+      "label": "aumentar",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Right>"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": 1
+      },
+      "label": "aumentar",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "+"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": 1
+      },
+      "label": "aumentar",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": -10
+      },
+      "label": "diminuir muito",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "settings.step",
+      "args": {
+        "n": 10
+      },
+      "label": "aumentar muito",
+      "group": "settings",
+      "state": {
+        "stepper": true
+      }
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "explorer.filter",
+      "label": "buscar",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "n"
+      ],
+      "command": "explorer.match.next",
+      "label": "próximo resultado",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "N"
+      ],
+      "command": "explorer.match.prev",
+      "label": "resultado anterior",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "settings.undo",
+      "label": "desfazer",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<C-r>"
+      ],
+      "command": "settings.redo",
+      "label": "refazer",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "R"
+      ],
+      "command": "settings.reset",
+      "label": "restaurar padrão",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "settings.scope",
+      "args": {
+        "n": 1
+      },
+      "label": "escopo",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": "settings.scope",
+      "args": {
+        "n": -1
+      },
+      "label": "escopo",
+      "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "settings.back",
+      "label": "voltar / fechar",
+      "group": "settings"
     }
   ]
 }

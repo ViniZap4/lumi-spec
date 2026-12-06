@@ -79,7 +79,8 @@
                 "admin.list",
                 "admin.detail",
                 "admin.audit",
-                "books.overview"
+                "books.overview",
+                "settings"
               ]
             }
           },
@@ -284,7 +285,15 @@
               "admin.audit.export",
               "admin.rail.focus",
               "admin.content.focus",
-              "books.people"
+              "books.people",
+              "settings.change",
+              "settings.step",
+              "settings.undo",
+              "settings.redo",
+              "settings.reset",
+              "settings.scope",
+              "settings.sections.focus",
+              "settings.back"
             ]
           },
           "args": {
@@ -310,7 +319,8 @@
               "home",
               "project",
               "calendar",
-              "admin"
+              "admin",
+              "settings"
             ]
           },
           "clients": {
@@ -358,6 +368,10 @@
               "project": {
                 "type": "boolean",
                 "description": "The board is a project board: the backlog or a sprint (SPEC-PROJECTS §4)."
+              },
+              "stepper": {
+                "type": "boolean",
+                "description": "The settings screen's inline number stepper is open (context settings, SPEC-SETTINGS §7.2)."
               }
             }
           },

@@ -12992,6 +12992,837 @@
       "clients": [
         "web"
       ]
+    },
+    {
+      "id": "km.settings.j",
+      "context": "settings",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.3j",
+      "context": "settings",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 3
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Down",
+      "context": "settings",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.k",
+      "context": "settings",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.3k",
+      "context": "settings",
+      "keys": [
+        "3",
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 3
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Up",
+      "context": "settings",
+      "keys": [
+        "<Up>"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.gg",
+      "context": "settings",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.G",
+      "context": "settings",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Cd",
+      "context": "settings",
+      "keys": [
+        "<C-d>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Cu",
+      "context": "settings",
+      "keys": [
+        "<C-u>"
+      ],
+      "expect": {
+        "command": "scroll.half",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.h",
+      "context": "settings",
+      "keys": [
+        "h"
+      ],
+      "state": {
+        "stepper": false
+      },
+      "expect": {
+        "command": "settings.sections.focus"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Left",
+      "context": "settings",
+      "keys": [
+        "<Left>"
+      ],
+      "state": {
+        "stepper": false
+      },
+      "expect": {
+        "command": "settings.sections.focus"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.l",
+      "context": "settings",
+      "keys": [
+        "l"
+      ],
+      "state": {
+        "stepper": false
+      },
+      "expect": {
+        "command": "settings.change"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Right",
+      "context": "settings",
+      "keys": [
+        "<Right>"
+      ],
+      "state": {
+        "stepper": false
+      },
+      "expect": {
+        "command": "settings.change"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.CR",
+      "context": "settings",
+      "keys": [
+        "<CR>"
+      ],
+      "state": {
+        "stepper": false
+      },
+      "expect": {
+        "command": "settings.change"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.h.step",
+      "context": "settings",
+      "keys": [
+        "h"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Left.step",
+      "context": "settings",
+      "keys": [
+        "<Left>"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.minus.step",
+      "context": "settings",
+      "keys": [
+        "-"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.l.step",
+      "context": "settings",
+      "keys": [
+        "l"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Right.step",
+      "context": "settings",
+      "keys": [
+        "<Right>"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.plus.step",
+      "context": "settings",
+      "keys": [
+        "+"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.H.step",
+      "context": "settings",
+      "keys": [
+        "H"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": -10
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.L.step",
+      "context": "settings",
+      "keys": [
+        "L"
+      ],
+      "state": {
+        "stepper": true
+      },
+      "expect": {
+        "command": "settings.step",
+        "args": {
+          "n": 10
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.slash",
+      "context": "settings",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "explorer.filter"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.n",
+      "context": "settings",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "explorer.match.next"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.N",
+      "context": "settings",
+      "keys": [
+        "N"
+      ],
+      "expect": {
+        "command": "explorer.match.prev"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.u",
+      "context": "settings",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "settings.undo"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Cr",
+      "context": "settings",
+      "keys": [
+        "<C-r>"
+      ],
+      "expect": {
+        "command": "settings.redo"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.R",
+      "context": "settings",
+      "keys": [
+        "R"
+      ],
+      "expect": {
+        "command": "settings.reset"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Tab",
+      "context": "settings",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "settings.scope",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.STab",
+      "context": "settings",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "settings.scope",
+        "args": {
+          "n": -1
+        }
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.Esc",
+      "context": "settings",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "settings.back"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.palette",
+      "context": "settings",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.cmdline",
+      "context": "settings",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.help",
+      "context": "settings",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.g",
+      "context": "settings",
+      "keys": [
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.3",
+      "context": "settings",
+      "keys": [
+        "3"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "3"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.H",
+      "context": "settings",
+      "keys": [
+        "H"
+      ],
+      "state": {
+        "stepper": false
+      },
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Big step exists only in the open stepper."
+    },
+    {
+      "id": "km.settings.minus",
+      "context": "settings",
+      "keys": [
+        "-"
+      ],
+      "state": {
+        "stepper": false
+      },
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "- opens the explorer elsewhere; here it is unbound unless the stepper is open."
+    },
+    {
+      "id": "km.settings.q",
+      "context": "settings",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Esc closes; q is not bound."
+    },
+    {
+      "id": "km.settings.d",
+      "context": "settings",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Settings never delete on one key; R resets after an inline confirm."
+    },
+    {
+      "id": "km.settings.a",
+      "context": "settings",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.y",
+      "context": "settings",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.p",
+      "context": "settings",
+      "keys": [
+        "p"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.settings.i",
+      "context": "settings",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Values change with l/Enter; there is no insert mode."
     }
   ]
 }
