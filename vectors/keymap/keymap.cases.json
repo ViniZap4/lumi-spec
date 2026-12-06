@@ -6957,26 +6957,6 @@
       }
     },
     {
-      "id": "km.home._3c_Tab_3e_",
-      "context": "home",
-      "keys": [
-        "<Tab>"
-      ],
-      "expect": {
-        "command": "home.section.next"
-      }
-    },
-    {
-      "id": "km.home._3c_S_2d_Tab_3e_",
-      "context": "home",
-      "keys": [
-        "<S-Tab>"
-      ],
-      "expect": {
-        "command": "home.section.prev"
-      }
-    },
-    {
       "id": "km.home._3c_CR_3e_",
       "context": "home",
       "keys": [
@@ -6984,16 +6964,6 @@
       ],
       "expect": {
         "command": "home.item.open"
-      }
-    },
-    {
-      "id": "km.home.x",
-      "context": "home",
-      "keys": [
-        "x"
-      ],
-      "expect": {
-        "command": "task.toggle"
       }
     },
     {
@@ -7030,6 +7000,36 @@
       "expect": {
         "command": "explorer.refresh"
       }
+    },
+    {
+      "id": "km.home.t",
+      "context": "home",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": "agenda.open"
+      },
+      "change": "HOME3",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "HOME3 (owner 2026-12-06, SPEC-PARTE2 §2.1): Início is one list; t opens the agenda, a creates a book."
+    },
+    {
+      "id": "km.home.a",
+      "context": "home",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "books.create"
+      },
+      "change": "HOME3",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "HOME3 (owner 2026-12-06, SPEC-PARTE2 §2.1): Início is one list; t opens the agenda, a creates a book."
     },
     {
       "id": "km.home._3c_Space_3e3c_Space_3e_",
@@ -7230,18 +7230,7 @@
           "dir": "vertical"
         }
       },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.home.b",
-      "context": "home",
-      "keys": [
-        "b"
-      ],
-      "expect": {
-        "command": "home.recents.book"
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
+      "note": "HOME3 (owner 2026-12-06): o opens the book's last note in a split when the row is the current book, otherwise it opens like Enter."
     },
     {
       "id": "km.reader._3c_Space_3e_Pp",
@@ -8697,18 +8686,6 @@
       "changes_for": [
         "tui"
       ],
-      "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
-    },
-    {
-      "id": "km.home.gS",
-      "context": "home",
-      "keys": [
-        "g",
-        "S"
-      ],
-      "expect": {
-        "command": "task.status.pick"
-      },
       "note": "Início keyboard pass (owner 2026-12-03, \"controle só com o keyboard\"): hint mode, the row menu, gS on a Hoje task, e/i open, [ ] books, q = Esc."
     },
     {
