@@ -1,0 +1,653 @@
+{
+ "registry": 1,
+ "cases": [
+  {
+   "client": "apple",
+   "key": "content_animations",
+   "id": "appearance.content-animations"
+  },
+  {
+   "client": "apple",
+   "key": "ctrl_hjkl_panes",
+   "id": "keyboard.pane-nav"
+  },
+  {
+   "client": "apple",
+   "key": "default_open_mode",
+   "id": "general.open-in",
+   "map": {
+    "view": "reader",
+    "edit": "source"
+   }
+  },
+  {
+   "client": "apple",
+   "key": "density",
+   "id": "appearance.density"
+  },
+  {
+   "client": "apple",
+   "key": "edit_mode",
+   "id": "general.edit-mode"
+  },
+  {
+   "client": "apple",
+   "key": "editor_font_size",
+   "id": "editor.font-size"
+  },
+  {
+   "client": "apple",
+   "key": "editor_syntax_color",
+   "id": "editor.syntax-color"
+  },
+  {
+   "client": "apple",
+   "key": "escape_sequences",
+   "id": "editor.escape-sequences"
+  },
+  {
+   "client": "apple",
+   "key": "escape_timeout_ms",
+   "id": "editor.escape-timeout"
+  },
+  {
+   "client": "apple",
+   "key": "explorer_show_hidden",
+   "id": "books.explorer.show-hidden"
+  },
+  {
+   "client": "apple",
+   "key": "explorer_show_preview",
+   "id": "books.explorer.show-preview"
+  },
+  {
+   "client": "apple",
+   "key": "hover_previews",
+   "id": "editor.hover-preview"
+  },
+  {
+   "client": "apple",
+   "key": "hr_style",
+   "id": "appearance.hr-style"
+  },
+  {
+   "client": "apple",
+   "key": "jj_escape_mapping",
+   "id": "editor.jj-escape"
+  },
+  {
+   "client": "apple",
+   "key": "jk_scroll_in_view",
+   "id": "editor.jk-scroll"
+  },
+  {
+   "client": "apple",
+   "key": "language",
+   "id": "general.language"
+  },
+  {
+   "client": "apple",
+   "key": "line_numbers_in_live",
+   "id": "editor.line-numbers-live"
+  },
+  {
+   "client": "apple",
+   "key": "line_wrapping",
+   "id": "editor.wrap"
+  },
+  {
+   "client": "apple",
+   "key": "link_format",
+   "id": "books.link-format"
+  },
+  {
+   "client": "apple",
+   "key": "motion_level",
+   "id": "appearance.motion",
+   "map": {
+    "gentle": "soft"
+   }
+  },
+  {
+   "client": "apple",
+   "key": "on_book_open",
+   "id": "general.on-book-open",
+   "map": {
+    "last_folder": "last-folder",
+    "last_note": "last-note"
+   }
+  },
+  {
+   "client": "apple",
+   "key": "on_launch",
+   "id": "general.on-launch"
+  },
+  {
+   "client": "apple",
+   "key": "preview_lines",
+   "id": "books.explorer.preview-lines"
+  },
+  {
+   "client": "apple",
+   "key": "preview_return_moves_cursor",
+   "id": "editor.preview-cursor-sync"
+  },
+  {
+   "client": "apple",
+   "key": "reading_font_family",
+   "id": "appearance.prose-font",
+   "map": {
+    "system": "sans",
+    "monospace": "mono"
+   }
+  },
+  {
+   "client": "apple",
+   "key": "reading_scale",
+   "id": "appearance.reading-scale"
+  },
+  {
+   "client": "apple",
+   "key": "reading_width",
+   "id": "appearance.reading-width"
+  },
+  {
+   "client": "apple",
+   "key": "reduce_motion",
+   "id": "appearance.reduce-motion"
+  },
+  {
+   "client": "apple",
+   "key": "relative_line_numbers",
+   "id": "editor.relative-line-numbers"
+  },
+  {
+   "client": "apple",
+   "key": "reminders_enabled",
+   "id": "privacy.reminders"
+  },
+  {
+   "client": "apple",
+   "key": "show_keybinds_bar",
+   "id": "keyboard.legend"
+  },
+  {
+   "client": "apple",
+   "key": "show_line_numbers",
+   "id": "editor.line-numbers"
+  },
+  {
+   "client": "apple",
+   "key": "show_link_favicons",
+   "id": "privacy.link-favicons"
+  },
+  {
+   "client": "apple",
+   "key": "split_preview",
+   "id": "editor.split-preview"
+  },
+  {
+   "client": "apple",
+   "key": "split_preview_ratio",
+   "id": "editor.split-preview-ratio"
+  },
+  {
+   "client": "apple",
+   "key": "suggest_closers",
+   "id": "editor.suggest.closers"
+  },
+  {
+   "client": "apple",
+   "key": "suggest_in_live",
+   "id": "editor.suggest.live"
+  },
+  {
+   "client": "apple",
+   "key": "suggest_in_source",
+   "id": "editor.suggest.source"
+  },
+  {
+   "client": "apple",
+   "key": "suggest_snippets",
+   "id": "editor.suggest.snippets"
+  },
+  {
+   "client": "apple",
+   "key": "suggest_words",
+   "id": "editor.suggest.words"
+  },
+  {
+   "client": "apple",
+   "key": "theme_mode",
+   "id": "appearance.theme-mode"
+  },
+  {
+   "client": "apple",
+   "key": "vim_block_cursor",
+   "id": "editor.vim.block-cursor"
+  },
+  {
+   "client": "apple",
+   "key": "vim_enabled",
+   "id": "editor.vim"
+  },
+  {
+   "client": "apple",
+   "key": "vim_navigation_in_list",
+   "id": "editor.vim.nav-in-list"
+  },
+  {
+   "client": "apple",
+   "key": "vimrc",
+   "id": "editor.vimrc"
+  },
+  {
+   "client": "apple",
+   "key": "zen_mode",
+   "id": "appearance.zen"
+  },
+  {
+   "client": "tui",
+   "key": "autosave",
+   "id": "editor.autosave"
+  },
+  {
+   "client": "tui",
+   "key": "autosave_ms",
+   "id": "editor.autosave-ms"
+  },
+  {
+   "client": "tui",
+   "key": "background",
+   "id": "appearance.background"
+  },
+  {
+   "client": "tui",
+   "key": "books_dir",
+   "id": "general.books-dir"
+  },
+  {
+   "client": "tui",
+   "key": "clipboard_sync",
+   "id": "editor.clipboard-sync"
+  },
+  {
+   "client": "tui",
+   "key": "cursor_style",
+   "id": "editor.cursor-style"
+  },
+  {
+   "client": "tui",
+   "key": "dark_theme",
+   "id": "appearance.theme-dark"
+  },
+  {
+   "client": "tui",
+   "key": "default_editor",
+   "id": "editor.vim",
+   "map": {
+    "internal": true,
+    "external": false
+   }
+  },
+  {
+   "client": "tui",
+   "key": "default_search_type",
+   "id": "books.explorer.search-type"
+  },
+  {
+   "client": "tui",
+   "key": "editor",
+   "id": "editor.external-command"
+  },
+  {
+   "client": "tui",
+   "key": "escape_sequences",
+   "id": "editor.escape-sequences"
+  },
+  {
+   "client": "tui",
+   "key": "escape_timeout_ms",
+   "id": "editor.escape-timeout"
+  },
+  {
+   "client": "tui",
+   "key": "language",
+   "id": "general.language"
+  },
+  {
+   "client": "tui",
+   "key": "light_theme",
+   "id": "appearance.theme-light"
+  },
+  {
+   "client": "tui",
+   "key": "link_format",
+   "id": "books.link-format"
+  },
+  {
+   "client": "tui",
+   "key": "mouse",
+   "id": "general.mouse"
+  },
+  {
+   "client": "tui",
+   "key": "on_book_open",
+   "id": "general.on-book-open"
+  },
+  {
+   "client": "tui",
+   "key": "on_launch",
+   "id": "general.on-launch"
+  },
+  {
+   "client": "tui",
+   "key": "open_in",
+   "id": "general.open-in"
+  },
+  {
+   "client": "tui",
+   "key": "pane_nav",
+   "id": "keyboard.pane-nav"
+  },
+  {
+   "client": "tui",
+   "key": "preview_lines",
+   "id": "books.explorer.preview-lines"
+  },
+  {
+   "client": "tui",
+   "key": "reduce_motion",
+   "id": "appearance.reduce-motion"
+  },
+  {
+   "client": "tui",
+   "key": "show_hidden",
+   "id": "books.explorer.show-hidden"
+  },
+  {
+   "client": "tui",
+   "key": "show_legend",
+   "id": "keyboard.legend"
+  },
+  {
+   "client": "tui",
+   "key": "show_line_numbers",
+   "id": "editor.line-numbers"
+  },
+  {
+   "client": "tui",
+   "key": "show_preview",
+   "id": "books.explorer.show-preview"
+  },
+  {
+   "client": "tui",
+   "key": "theme_mode",
+   "id": "appearance.theme-mode"
+  },
+  {
+   "client": "tui",
+   "key": "vimrc",
+   "id": "editor.vimrc"
+  },
+  {
+   "client": "tui",
+   "key": "web_origins",
+   "id": "general.web-origins"
+  },
+  {
+   "client": "tui",
+   "key": "zen",
+   "id": "appearance.zen"
+  },
+  {
+   "client": "web",
+   "key": "book_settings#daily.folder",
+   "id": "books.daily.folder"
+  },
+  {
+   "client": "web",
+   "key": "book_settings#daily.format",
+   "id": "books.daily.format"
+  },
+  {
+   "client": "web",
+   "key": "book_settings#daily.template",
+   "id": "books.daily.template"
+  },
+  {
+   "client": "web",
+   "key": "book_settings#rules",
+   "id": "books.rules"
+  },
+  {
+   "client": "web",
+   "key": "book_settings#task_statuses",
+   "id": "books.task-statuses"
+  },
+  {
+   "client": "web",
+   "key": "book_settings#templates.folder",
+   "id": "books.templates.folder"
+  },
+  {
+   "client": "web",
+   "key": "book_settings#timezone",
+   "id": "books.timezone"
+  },
+  {
+   "client": "web",
+   "key": "lumi.ai.accounts.v1",
+   "id": "ai.accounts"
+  },
+  {
+   "client": "web",
+   "key": "lumi.ai.banner.v1",
+   "id": "ai.banner-dismissed"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#density",
+   "id": "appearance.density"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#editMode",
+   "id": "general.edit-mode"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#escapeSequences",
+   "id": "editor.escape-sequences"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#escapeTimeout",
+   "id": "editor.escape-timeout"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#fontSize",
+   "id": "editor.font-size"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#hoverPreview",
+   "id": "editor.hover-preview"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#hrStyle",
+   "id": "appearance.hr-style"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#language",
+   "id": "general.language"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#legend",
+   "id": "keyboard.legend"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#lineNumbers",
+   "id": "editor.line-numbers"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#lineNumbersInLive",
+   "id": "editor.line-numbers-live"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#lineWrapping",
+   "id": "editor.wrap"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#linkFavicons",
+   "id": "privacy.link-favicons"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#linkFormat",
+   "id": "books.link-format"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#mappings",
+   "id": "editor.mappings"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#motion",
+   "id": "appearance.motion"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#onBookOpen",
+   "id": "general.on-book-open"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#onLaunch",
+   "id": "general.on-launch"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#openIn",
+   "id": "general.open-in",
+   "map": {
+    "reading": "reader",
+    "editing": "source"
+   }
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#paneNav",
+   "id": "keyboard.pane-nav"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#previewCursorSync",
+   "id": "editor.preview-cursor-sync"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#previewRatio",
+   "id": "editor.split-preview-ratio"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#previewSplit",
+   "id": "editor.split-preview"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#proseFont",
+   "id": "appearance.prose-font"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#readingWidth",
+   "id": "appearance.reading-width"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#reduceMotion",
+   "id": "appearance.reduce-motion"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#relativeLineNumbers",
+   "id": "editor.relative-line-numbers"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#reminders",
+   "id": "privacy.reminders"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#suggestClosers",
+   "id": "editor.suggest.closers"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#suggestLive",
+   "id": "editor.suggest.live"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#suggestSnippets",
+   "id": "editor.suggest.snippets"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#suggestSource",
+   "id": "editor.suggest.source"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#suggestWords",
+   "id": "editor.suggest.words"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#tabSize",
+   "id": "editor.tab-size"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#vim",
+   "id": "editor.vim"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.editor#vimrc",
+   "id": "editor.vimrc"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.theme#darkName",
+   "id": "appearance.theme-dark"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.theme#lightName",
+   "id": "appearance.theme-light"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.theme#mode",
+   "id": "appearance.theme-mode"
+  },
+  {
+   "client": "web",
+   "key": "lumi.v2.zen",
+   "id": "appearance.zen"
+  }
+ ]
+}

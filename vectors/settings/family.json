@@ -1,0 +1,5 @@
+{
+  "family": "settings",
+  "description": "Legacy client settings keys to registry ids (docs/SPEC-SETTINGS.md §5.1). Generated from settings/registry.yaml.",
+  "rules": [{"glob": "legacy-map.json", "schema": "legacy-map.schema.json"}]
+}
