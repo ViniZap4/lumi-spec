@@ -115,6 +115,9 @@ func TestVectors(t *testing.T) {
 	if total < 120 || conc < 10 || nonBMP < 5 {
 		t.Errorf("vector floor not met: %d vectors (≥120), %d concurrency pairs (≥10), %d non-BMP (≥5)", total, conc, nonBMP)
 	}
+	for op := range projects2Covered(t) {
+		covered[op] = true
+	}
 	single, multi := Planners()
 	for _, n := range append(single, multi...) {
 		if !covered[n] {
