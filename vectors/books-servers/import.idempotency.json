@@ -1,5 +1,5 @@
 {
-  "$schema": "./import.schema.json",
+  "$schema": "./cases.schema.json",
   "source": "docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7, §11 (POST /api/vaults/:vault/import)",
   "description": "Replay by key and dry run equal to the real run.",
   "cases": [
@@ -165,7 +165,7 @@
                 "path": "b (importado).md",
                 "resolution": "keep_both",
                 "conflict": {
-                  "kind": "path",
+                  "kind": "id",
                   "other_note_id": "b",
                   "other_path": "b.md"
                 }
@@ -228,7 +228,7 @@
                 "path": "b (importado).md",
                 "resolution": "keep_both",
                 "conflict": {
-                  "kind": "path",
+                  "kind": "id",
                   "other_note_id": "b",
                   "other_path": "b.md"
                 }

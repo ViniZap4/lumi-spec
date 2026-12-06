@@ -1,0 +1,7 @@
+{
+  "family": "books-servers",
+  "description": "Batch import of a local book into a server vault (docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7, §11).",
+  "rules": [
+    {"glob": "import.*.json", "schema": "cases.schema.json"}
+  ]
+}
