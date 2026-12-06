@@ -716,6 +716,50 @@
     {
       "id": "app.quit",
       "label": "sair"
+    },
+    {
+      "id": "admin.goto",
+      "label": "ir para a seção"
+    },
+    {
+      "id": "admin.row.open",
+      "label": "abrir"
+    },
+    {
+      "id": "admin.back",
+      "label": "voltar"
+    },
+    {
+      "id": "admin.row.delete",
+      "label": "desativar / apagar / revogar (pede confirmação)"
+    },
+    {
+      "id": "admin.row.reset",
+      "label": "redefinir senha (pede confirmação)"
+    },
+    {
+      "id": "admin.row.enable",
+      "label": "reativar (pede confirmação)"
+    },
+    {
+      "id": "admin.row.unlock",
+      "label": "desbloquear (pede confirmação)"
+    },
+    {
+      "id": "admin.row.copy",
+      "label": "copiar o id"
+    },
+    {
+      "id": "admin.audit.export",
+      "label": "exportar CSV"
+    },
+    {
+      "id": "admin.rail.focus",
+      "label": "foco no menu"
+    },
+    {
+      "id": "admin.content.focus",
+      "label": "foco no conteúdo"
     }
   ],
   "bindings": [
@@ -9180,6 +9224,576 @@
         "web",
         "apple",
         "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "<C-f>"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": 1
+      },
+      "label": "página",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "<C-b>"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": -1
+      },
+      "label": "página",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.audit"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "explorer.filter",
+      "label": "filtrar",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.audit"
+      ],
+      "keys": [
+        "n"
+      ],
+      "command": "explorer.match.next",
+      "label": "próximo resultado",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.audit"
+      ],
+      "keys": [
+        "N"
+      ],
+      "command": "explorer.match.prev",
+      "label": "resultado anterior",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "admin.row.open",
+      "label": "abrir",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "admin.back",
+      "label": "voltar",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "admin.rail.focus",
+      "label": "menu",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "admin.content.focus",
+      "label": "conteúdo",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "command": "cmdline.open",
+      "label": "linha de comando",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "F"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "?"
+      ],
+      "command": "help.open",
+      "label": "ajuda",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        ","
+      ],
+      "command": "settings.open",
+      "label": "ajustes",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "d"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "overview"
+      },
+      "label": "ir para overview",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "u"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "users"
+      },
+      "label": "ir para users",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "s"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "sessions"
+      },
+      "label": "ir para sessions",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "b"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "vaults"
+      },
+      "label": "ir para vaults",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "i"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "invites"
+      },
+      "label": "ir para invites",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "f"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "federations"
+      },
+      "label": "ir para federations",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "t"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "tokens"
+      },
+      "label": "ir para tokens",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "l"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "audit"
+      },
+      "label": "ir para audit",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "d"
+      ],
+      "command": "admin.row.delete",
+      "label": "desativar / apagar / revogar",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "admin.row.reset",
+      "label": "redefinir senha",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "admin.row.enable",
+      "label": "reativar",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "admin.row.unlock",
+      "label": "desbloquear",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "y"
+      ],
+      "command": "admin.row.copy",
+      "label": "copiar id",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.audit"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "admin.audit.export",
+      "label": "exportar CSV",
+      "group": "admin",
+      "clients": [
+        "admin"
       ]
     }
   ]

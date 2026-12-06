@@ -75,7 +75,10 @@
                 "ai.proposal",
                 "home",
                 "project",
-                "calendar"
+                "calendar",
+                "admin.list",
+                "admin.detail",
+                "admin.audit"
               ]
             }
           },
@@ -268,7 +271,18 @@
               "calendar.item.cycle",
               "calendar.hours.toggle",
               "calendar.books.toggle",
-              "pane.view.close"
+              "pane.view.close",
+              "admin.goto",
+              "admin.row.open",
+              "admin.back",
+              "admin.row.delete",
+              "admin.row.reset",
+              "admin.row.enable",
+              "admin.row.unlock",
+              "admin.row.copy",
+              "admin.audit.export",
+              "admin.rail.focus",
+              "admin.content.focus"
             ]
           },
           "args": {
@@ -293,7 +307,8 @@
               "overlay",
               "home",
               "project",
-              "calendar"
+              "calendar",
+              "admin"
             ]
           },
           "clients": {
@@ -302,7 +317,8 @@
               "enum": [
                 "web",
                 "apple",
-                "tui"
+                "tui",
+                "admin"
               ]
             },
             "minItems": 1,
@@ -355,7 +371,8 @@
               "enum": [
                 "web",
                 "apple",
-                "tui"
+                "tui",
+                "admin"
               ]
             },
             "minItems": 1,

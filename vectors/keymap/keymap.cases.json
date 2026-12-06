@@ -11216,6 +11216,1769 @@
         "apple",
         "tui"
       ]
+    },
+    {
+      "id": "km.admin.list.j",
+      "context": "admin.list",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.j",
+      "context": "admin.detail",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.j",
+      "context": "admin.audit",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.k",
+      "context": "admin.list",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.k",
+      "context": "admin.detail",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.k",
+      "context": "admin.audit",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gg",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gg",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gg",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.G",
+      "context": "admin.list",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.G",
+      "context": "admin.detail",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.G",
+      "context": "admin.audit",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3c__43__2d__66__3e_",
+      "context": "admin.list",
+      "keys": [
+        "<C-f>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3c__43__2d__66__3e_",
+      "context": "admin.detail",
+      "keys": [
+        "<C-f>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3c__43__2d__66__3e_",
+      "context": "admin.audit",
+      "keys": [
+        "<C-f>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3c__43__2d__62__3e_",
+      "context": "admin.list",
+      "keys": [
+        "<C-b>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3c__43__2d__62__3e_",
+      "context": "admin.detail",
+      "keys": [
+        "<C-b>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3c__43__2d__62__3e_",
+      "context": "admin.audit",
+      "keys": [
+        "<C-b>"
+      ],
+      "expect": {
+        "command": "scroll.page",
+        "args": {
+          "n": -1
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._2f_",
+      "context": "admin.list",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "explorer.filter"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._2f_",
+      "context": "admin.audit",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "explorer.filter"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.n",
+      "context": "admin.list",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "explorer.match.next"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.n",
+      "context": "admin.audit",
+      "keys": [
+        "n"
+      ],
+      "expect": {
+        "command": "explorer.match.next"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.N",
+      "context": "admin.list",
+      "keys": [
+        "N"
+      ],
+      "expect": {
+        "command": "explorer.match.prev"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.N",
+      "context": "admin.audit",
+      "keys": [
+        "N"
+      ],
+      "expect": {
+        "command": "explorer.match.prev"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3c__43__52__3e_",
+      "context": "admin.list",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "admin.row.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3c__43__52__3e_",
+      "context": "admin.detail",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "admin.row.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3c__43__52__3e_",
+      "context": "admin.audit",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "admin.row.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3c__45__73__63__3e_",
+      "context": "admin.list",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "admin.back"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3c__45__73__63__3e_",
+      "context": "admin.detail",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "admin.back"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3c__45__73__63__3e_",
+      "context": "admin.audit",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "admin.back"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.h",
+      "context": "admin.list",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "admin.rail.focus"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.h",
+      "context": "admin.detail",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "admin.rail.focus"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.h",
+      "context": "admin.audit",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "admin.rail.focus"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.l",
+      "context": "admin.list",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "admin.content.focus"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.l",
+      "context": "admin.detail",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "admin.content.focus"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.l",
+      "context": "admin.audit",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "admin.content.focus"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3c__53__70__61__63__65__3e__3c__53__70__61__63__65__3e_",
+      "context": "admin.list",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3c__53__70__61__63__65__3e__3c__53__70__61__63__65__3e_",
+      "context": "admin.detail",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3c__53__70__61__63__65__3e__3c__53__70__61__63__65__3e_",
+      "context": "admin.audit",
+      "keys": [
+        "<Space>",
+        "<Space>"
+      ],
+      "expect": {
+        "command": "palette.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3c__53__70__61__63__65__3e__3b_",
+      "context": "admin.list",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3c__53__70__61__63__65__3e__3b_",
+      "context": "admin.detail",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3c__53__70__61__63__65__3e__3b_",
+      "context": "admin.audit",
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "expect": {
+        "command": "cmdline.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.f",
+      "context": "admin.list",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.f",
+      "context": "admin.detail",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.f",
+      "context": "admin.audit",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.F",
+      "context": "admin.list",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.F",
+      "context": "admin.detail",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.F",
+      "context": "admin.audit",
+      "keys": [
+        "F"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3f_",
+      "context": "admin.list",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3f_",
+      "context": "admin.detail",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3f_",
+      "context": "admin.audit",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._2c_",
+      "context": "admin.list",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._2c_",
+      "context": "admin.detail",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._2c_",
+      "context": "admin.audit",
+      "keys": [
+        ","
+      ],
+      "expect": {
+        "command": "settings.open"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gd",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "d"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "overview"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gd",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "d"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "overview"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gd",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "d"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "overview"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gu",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "u"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "users"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gu",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "u"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "users"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gu",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "u"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "users"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gs",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "sessions"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gs",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "sessions"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gs",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "s"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "sessions"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gb",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "vaults"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gb",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "vaults"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gb",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "b"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "vaults"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gi",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "i"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "invites"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gi",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "i"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "invites"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gi",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "i"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "invites"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gf",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "federations"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gf",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "federations"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gf",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "f"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "federations"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gt",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "tokens"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gt",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "tokens"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gt",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "tokens"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gl",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "l"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "audit"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gl",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "l"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "audit"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gl",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "l"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "audit"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.d",
+      "context": "admin.list",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "admin.row.delete"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.d",
+      "context": "admin.detail",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "admin.row.delete"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.d",
+      "context": "admin.audit",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": "admin.row.delete"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.r",
+      "context": "admin.list",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "admin.row.reset"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.r",
+      "context": "admin.detail",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "admin.row.reset"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.r",
+      "context": "admin.audit",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "admin.row.reset"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.e",
+      "context": "admin.list",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "admin.row.enable"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.e",
+      "context": "admin.detail",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "admin.row.enable"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.e",
+      "context": "admin.audit",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "admin.row.enable"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.u",
+      "context": "admin.list",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "admin.row.unlock"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.u",
+      "context": "admin.detail",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "admin.row.unlock"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.u",
+      "context": "admin.audit",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "admin.row.unlock"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.y",
+      "context": "admin.list",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": "admin.row.copy"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.y",
+      "context": "admin.detail",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": "admin.row.copy"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.y",
+      "context": "admin.audit",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": "admin.row.copy"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.x",
+      "context": "admin.audit",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "admin.audit.export"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.3j",
+      "context": "admin.list",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 3
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.2k",
+      "context": "admin.list",
+      "keys": [
+        "2",
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 2
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.g",
+      "context": "admin.list",
+      "keys": [
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._3c__53__70__61__63__65__3e_",
+      "context": "admin.list",
+      "keys": [
+        "<Space>"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "Space"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gj",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "Unknown second key: the prefix is dropped and the key is handled on its own (SPEC-KEYMAP §3)."
+    },
+    {
+      "id": "km.admin.list.gz",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "z"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "g z has no meaning anywhere; the keys pass through."
+    },
+    {
+      "id": "km.admin.list._3a_",
+      "context": "admin.list",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": ": is vim only; the admin has no editor, so it is unbound."
+    },
+    {
+      "id": "km.admin.list._3c__53__70__61__63__65__3e_x",
+      "context": "admin.list",
+      "keys": [
+        "<Space>",
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "After the leader an unknown key does nothing."
+    },
+    {
+      "id": "km.admin.detail.3j",
+      "context": "admin.detail",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 3
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.2k",
+      "context": "admin.detail",
+      "keys": [
+        "2",
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 2
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.g",
+      "context": "admin.detail",
+      "keys": [
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._3c__53__70__61__63__65__3e_",
+      "context": "admin.detail",
+      "keys": [
+        "<Space>"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "Space"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gj",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "Unknown second key: the prefix is dropped and the key is handled on its own (SPEC-KEYMAP §3)."
+    },
+    {
+      "id": "km.admin.detail.gz",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "z"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "g z has no meaning anywhere; the keys pass through."
+    },
+    {
+      "id": "km.admin.detail._3a_",
+      "context": "admin.detail",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": ": is vim only; the admin has no editor, so it is unbound."
+    },
+    {
+      "id": "km.admin.detail._3c__53__70__61__63__65__3e_x",
+      "context": "admin.detail",
+      "keys": [
+        "<Space>",
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "After the leader an unknown key does nothing."
+    },
+    {
+      "id": "km.admin.audit.3j",
+      "context": "admin.audit",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 3
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.2k",
+      "context": "admin.audit",
+      "keys": [
+        "2",
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up",
+        "args": {
+          "n": 2
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.g",
+      "context": "admin.audit",
+      "keys": [
+        "g"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._3c__53__70__61__63__65__3e_",
+      "context": "admin.audit",
+      "keys": [
+        "<Space>"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "Space"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gj",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "Unknown second key: the prefix is dropped and the key is handled on its own (SPEC-KEYMAP §3)."
+    },
+    {
+      "id": "km.admin.audit.gz",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "z"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "g z has no meaning anywhere; the keys pass through."
+    },
+    {
+      "id": "km.admin.audit._3a_",
+      "context": "admin.audit",
+      "keys": [
+        ":"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": ": is vim only; the admin has no editor, so it is unbound."
+    },
+    {
+      "id": "km.admin.audit._3c__53__70__61__63__65__3e_x",
+      "context": "admin.audit",
+      "keys": [
+        "<Space>",
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "After the leader an unknown key does nothing."
+    },
+    {
+      "id": "km.admin.list.x",
+      "context": "admin.list",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "x exports the audit CSV only on admin.audit."
+    },
+    {
+      "id": "km.admin.detail.x",
+      "context": "admin.detail",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "x exports the audit CSV only on admin.audit."
     }
   ]
 }
