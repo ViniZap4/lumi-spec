@@ -270,7 +270,9 @@ func Migrate(reg *Registry, store string, legacy map[string]any, existing *File,
 			}
 			val = Norm(v)
 		}
-		if s, isStr := val.(string); isStr {
+		// legacy_map keys are strings; a scalar that JSON-parsed to a number or
+		// bool (web '1') is looked up by its text.
+		if s, ok := legacyMapKey(val); ok {
 			if m, has := row.LegacyMap[client][s]; has {
 				val = m
 			}
@@ -561,4 +563,16 @@ func Resolve(row *Row, device, account, book map[string]any) Resolved {
 		return Resolved{Value: row.Default, Source: SrcDefault}
 	}
 	return *winner
+}
+
+// legacyMapKey returns the text a scalar legacy value is looked up by in
+// legacy_map.
+func legacyMapKey(v any) (string, bool) {
+	switch x := v.(type) {
+	case string:
+		return x, true
+	case bool, int, int64, float64:
+		return fmt.Sprint(x), true
+	}
+	return "", false
 }

@@ -237,8 +237,11 @@ func migrateCases() []mcase {
 				key := row.Legacy[client]
 				legacy := obj{key: raw}
 				if client == "web" {
-					box, field, _ := strings.Cut(key, "#")
-					legacy = obj{box: canonJSON(obj{field: raw})}
+					if box, field, ok := strings.Cut(key, "#"); ok {
+						legacy = obj{box: canonJSON(obj{field: raw})}
+					} else {
+						legacy = obj{key: fmt.Sprint(raw)} // plain key: raw localStorage text
+					}
 				}
 				c := mcase{Name: fmt.Sprintf("map/%s/%s/%s", client, row.ID, k), Store: st, Legacy: legacy, Expect: expectT{Settings: obj{row.ID: w}}}
 				fill(&c.Expect)
@@ -334,7 +337,7 @@ func migrateCases() []mcase {
 	hand(&cs, "web/field-out-of-range", W, `{"lumi.v2.editor":"{\"tabSize\":16,\"escapeTimeout\":100}"}`, "", false,
 		`{"settings":{"editor.escape-timeout":100},"legacy":{"web/lumi.v2.editor#tabSize":16}}`)
 	hand(&cs, "web/zen-plain-key", W, `{"lumi.v2.zen":"1"}`, "", false,
-		`{"legacy":{"web/lumi.v2.zen":1}}`)
+		`{"settings":{"appearance.zen":true}}`)
 	hand(&cs, "web/theme-object", W, `{"lumi.v2.theme":"{\"mode\":\"dark\",\"darkName\":\"dracula\",\"lightName\":7}"}`, "", false,
 		`{"settings":{"appearance.theme-mode":"dark","appearance.theme-dark":"dracula"},"legacy":{"web/lumi.v2.theme#lightName":7}}`)
 	hand(&cs, "web/theme-invalid-mode", W, `{"lumi.v2.theme":"{\"mode\":\"sepia\"}"}`, "", false,

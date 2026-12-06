@@ -280,6 +280,7 @@ settings:
     deprecated: null
     restart: false
     legacy: {"tui": "zen", "apple": "zen_mode", "web": "lumi.v2.zen"}
+    legacy_map: {"web": {"1": true, "0": false}}
   - id: "editor.vim"
     section: "editor"
     type: "bool"

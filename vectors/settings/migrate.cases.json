@@ -200,7 +200,7 @@
     "lumi.ai.banner.v1": "true",
     "lumi.v2.editor": "{\"density\":\"compact\",\"editMode\":\"source\",\"escapeSequences\":[\"jk\",\"jj\"],\"escapeTimeout\":100,\"fontSize\":10,\"hoverPreview\":false,\"hrStyle\":\"gradient\",\"language\":\"pt-BR\",\"legend\":false,\"lineNumbers\":true,\"lineNumbersInLive\":false,\"lineWrapping\":false,\"linkFavicons\":false,\"linkFormat\":\"wiki\",\"mappings\":[\"jk\",\"jj\"],\"motion\":\"soft\",\"onBookOpen\":\"last-folder\",\"onLaunch\":\"last\",\"openIn\":\"editing\",\"paneNav\":false,\"previewCursorSync\":true,\"previewRatio\":0.25,\"previewSplit\":true,\"proseFont\":\"serif\",\"readingWidth\":\"narrow\",\"reduceMotion\":true,\"relativeLineNumbers\":true,\"reminders\":false,\"suggestClosers\":false,\"suggestLive\":false,\"suggestSnippets\":false,\"suggestSource\":false,\"suggestWords\":false,\"tabSize\":2,\"vim\":false,\"vimrc\":\"custom\"}",
     "lumi.v2.theme": "{\"darkName\":\"custom\",\"lightName\":\"custom\",\"mode\":\"dark\"}",
-    "lumi.v2.zen": "true"
+    "lumi.v2.zen": "\"0\""
    },
    "existing": null,
    "expect": {
@@ -219,7 +219,7 @@
      "appearance.theme-dark": "custom",
      "appearance.theme-light": "custom",
      "appearance.theme-mode": "dark",
-     "appearance.zen": true,
+     "appearance.zen": false,
      "books.link-format": "wiki",
      "editor.escape-sequences": [
       "jk",
@@ -336,6 +336,22 @@
    "expect": {
     "settings": {
      "general.open-in": "reader"
+    },
+    "unknown": {},
+    "legacy": {},
+    "diagnostics": []
+   }
+  },
+  {
+   "name": "map/web/appearance.zen/1",
+   "store": "web-localstorage",
+   "legacy": {
+    "lumi.v2.zen": "1"
+   },
+   "existing": null,
+   "expect": {
+    "settings": {
+     "appearance.zen": true
     },
     "unknown": {},
     "legacy": {},
@@ -1032,11 +1048,11 @@
    },
    "existing": null,
    "expect": {
-    "settings": {},
-    "unknown": {},
-    "legacy": {
-     "web/lumi.v2.zen": 1
+    "settings": {
+     "appearance.zen": true
     },
+    "unknown": {},
+    "legacy": {},
     "diagnostics": []
    }
   },
