@@ -13004,11 +13004,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.3j",
@@ -13022,11 +13018,7 @@
         "args": {
           "n": 3
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Down",
@@ -13039,11 +13031,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.k",
@@ -13056,11 +13044,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.3k",
@@ -13074,11 +13058,7 @@
         "args": {
           "n": 3
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Up",
@@ -13091,11 +13071,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.gg",
@@ -13106,11 +13082,7 @@
       ],
       "expect": {
         "command": "cursor.top"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.G",
@@ -13120,11 +13092,7 @@
       ],
       "expect": {
         "command": "cursor.bottom"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Cd",
@@ -13137,11 +13105,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Cu",
@@ -13154,11 +13118,7 @@
         "args": {
           "n": -1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.h",
@@ -13171,11 +13131,7 @@
       },
       "expect": {
         "command": "settings.sections.focus"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Left",
@@ -13188,11 +13144,7 @@
       },
       "expect": {
         "command": "settings.sections.focus"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.l",
@@ -13205,11 +13157,7 @@
       },
       "expect": {
         "command": "settings.change"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Right",
@@ -13222,11 +13170,7 @@
       },
       "expect": {
         "command": "settings.change"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.CR",
@@ -13239,11 +13183,7 @@
       },
       "expect": {
         "command": "settings.change"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.h.step",
@@ -13259,11 +13199,7 @@
         "args": {
           "n": -1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Left.step",
@@ -13279,11 +13215,7 @@
         "args": {
           "n": -1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.minus.step",
@@ -13299,11 +13231,7 @@
         "args": {
           "n": -1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.l.step",
@@ -13319,11 +13247,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Right.step",
@@ -13339,11 +13263,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.plus.step",
@@ -13359,11 +13279,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.H.step",
@@ -13379,11 +13295,7 @@
         "args": {
           "n": -10
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.L.step",
@@ -13399,11 +13311,7 @@
         "args": {
           "n": 10
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.slash",
@@ -13413,11 +13321,7 @@
       ],
       "expect": {
         "command": "explorer.filter"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.n",
@@ -13427,11 +13331,7 @@
       ],
       "expect": {
         "command": "explorer.match.next"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.N",
@@ -13441,11 +13341,7 @@
       ],
       "expect": {
         "command": "explorer.match.prev"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.u",
@@ -13455,11 +13351,7 @@
       ],
       "expect": {
         "command": "settings.undo"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Cr",
@@ -13469,11 +13361,7 @@
       ],
       "expect": {
         "command": "settings.redo"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.R",
@@ -13483,11 +13371,7 @@
       ],
       "expect": {
         "command": "settings.reset"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Tab",
@@ -13500,11 +13384,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.STab",
@@ -13517,11 +13397,7 @@
         "args": {
           "n": -1
         }
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.Esc",
@@ -13531,11 +13407,7 @@
       ],
       "expect": {
         "command": "settings.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.palette",
@@ -13546,11 +13418,7 @@
       ],
       "expect": {
         "command": "palette.open"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.cmdline",
@@ -13561,11 +13429,7 @@
       ],
       "expect": {
         "command": "cmdline.open"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.help",
@@ -13575,11 +13439,7 @@
       ],
       "expect": {
         "command": "help.open"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.g",
@@ -13590,11 +13450,7 @@
       "expect": {
         "command": "pending",
         "pending": "g"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.3",
@@ -13605,11 +13461,7 @@
       "expect": {
         "command": "pending",
         "pending": "3"
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.H",
@@ -13623,10 +13475,6 @@
       "expect": {
         "command": null
       },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ],
       "note": "Big step exists only in the open stepper."
     },
     {
@@ -13641,10 +13489,6 @@
       "expect": {
         "command": null
       },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ],
       "note": "- opens the explorer elsewhere; here it is unbound unless the stepper is open."
     },
     {
@@ -13656,10 +13500,6 @@
       "expect": {
         "command": null
       },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ],
       "note": "Esc closes; q is not bound."
     },
     {
@@ -13671,10 +13511,6 @@
       "expect": {
         "command": null
       },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ],
       "note": "Settings never delete on one key; R resets after an inline confirm."
     },
     {
@@ -13685,11 +13521,7 @@
       ],
       "expect": {
         "command": null
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.y",
@@ -13699,11 +13531,7 @@
       ],
       "expect": {
         "command": null
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.p",
@@ -13713,11 +13541,7 @@
       ],
       "expect": {
         "command": null
-      },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      }
     },
     {
       "id": "km.settings.i",
@@ -13728,10 +13552,6 @@
       "expect": {
         "command": null
       },
-      "change": "parity",
-      "changes_for": [
-        "apple"
-      ],
       "note": "Values change with l/Enter; there is no insert mode."
     }
   ]
