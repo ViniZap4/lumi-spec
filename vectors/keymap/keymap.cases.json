@@ -13590,7 +13590,11 @@
       "expect": {
         "command": "reading.toggle"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.Esc",
@@ -13601,7 +13605,11 @@
       "expect": {
         "command": "reading.exit"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.q",
@@ -13612,7 +13620,11 @@
       "expect": {
         "command": "reading.exit"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.j",
@@ -13626,7 +13638,11 @@
           "n": 1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.Down",
@@ -13640,7 +13656,11 @@
           "n": 1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.l",
@@ -13654,7 +13674,11 @@
           "n": 1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.Right",
@@ -13668,7 +13692,11 @@
           "n": 1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.k",
@@ -13682,7 +13710,11 @@
           "n": -1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.Up",
@@ -13696,7 +13728,11 @@
           "n": -1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.h",
@@ -13710,7 +13746,11 @@
           "n": -1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.Left",
@@ -13724,7 +13764,11 @@
           "n": -1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.rb_rb",
@@ -13739,7 +13783,11 @@
           "n": 1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.lb_lb",
@@ -13754,7 +13802,11 @@
           "n": -1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.rcurly",
@@ -13768,7 +13820,11 @@
           "n": 1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.lcurly",
@@ -13782,7 +13838,11 @@
           "n": -1
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.plus",
@@ -13796,7 +13856,11 @@
           "d": 25
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.eq",
@@ -13810,7 +13874,11 @@
           "d": 25
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.minus",
@@ -13825,6 +13893,10 @@
         }
       },
       "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
       "note": "E13: while a reading mode is open '-' is wpm down, not explorer.open (reader and preview keep explorer.open)."
     },
     {
@@ -13839,7 +13911,11 @@
           "mode": "focus"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.2",
@@ -13853,7 +13929,11 @@
           "mode": "rsvp"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.3",
@@ -13867,7 +13947,11 @@
           "mode": "follow"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.4",
@@ -13881,7 +13965,11 @@
           "mode": "paced"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.s",
@@ -13892,7 +13980,11 @@
       "expect": {
         "command": "reading.tts.toggle"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.b",
@@ -13907,7 +13999,11 @@
         "web",
         "apple"
       ],
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.r",
@@ -13918,7 +14014,11 @@
       "expect": {
         "command": "reading.ramp.toggle"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.g_g",
@@ -13933,7 +14033,11 @@
           "to": "start"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.G",
@@ -13947,7 +14051,11 @@
           "to": "end"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.CR",
@@ -13958,7 +14066,11 @@
       "expect": {
         "command": "reading.open"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.a_s",
@@ -13970,7 +14082,11 @@
       "expect": {
         "command": "reading.ai.summary"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reader.Space_v_r",
@@ -13986,7 +14102,11 @@
           "mode": "last"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.preview.Space_v_r",
@@ -14002,7 +14122,11 @@
           "mode": "last"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.editor.normal.Space_v_r",
@@ -14018,7 +14142,11 @@
           "mode": "last"
         }
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.Space_Space",
@@ -14031,6 +14159,10 @@
         "command": "reading.toggle"
       },
       "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
       "note": "Space is a leaf in reading (exception E13): the leader is suspended, so a second Space pauses and resumes again; the palette is one cmd-K away (web, Mac) or Esc then Space Space."
     },
     {
@@ -14042,7 +14174,11 @@
       "expect": {
         "command": "help.open"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.f",
@@ -14053,7 +14189,11 @@
       "expect": {
         "command": "hints.start"
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.reading.3_j",
@@ -14069,6 +14209,10 @@
         }
       },
       "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
       "note": "Digits are mode keys in reading; there are no counts, so 3 picks Voz and j moves."
     },
     {
@@ -14080,7 +14224,11 @@
       "expect": {
         "command": null
       },
-      "change": "parity"
+      "change": "parity",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     }
   ]
 }
