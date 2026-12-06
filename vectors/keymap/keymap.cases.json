@@ -12990,7 +12990,34 @@
         "command": "books.people"
       },
       "clients": [
-        "web"
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.books.overview.m",
+      "context": "books.overview",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "menu.open"
+      },
+      "clients": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.books.overview.dot",
+      "context": "books.overview",
+      "keys": [
+        "."
+      ],
+      "expect": {
+        "command": "menu.open"
+      },
+      "clients": [
+        "apple"
       ]
     },
     {

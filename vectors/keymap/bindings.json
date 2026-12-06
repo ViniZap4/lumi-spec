@@ -9904,7 +9904,36 @@
       "label": "pessoas e acesso",
       "group": "books",
       "clients": [
-        "web"
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "books.overview"
+      ],
+      "keys": [
+        "m"
+      ],
+      "command": "menu.open",
+      "label": "menu de contexto",
+      "group": "books",
+      "clients": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "books.overview"
+      ],
+      "keys": [
+        "."
+      ],
+      "command": "menu.open",
+      "label": "menu de contexto",
+      "group": "books",
+      "clients": [
+        "apple"
       ]
     },
     {
