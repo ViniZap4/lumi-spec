@@ -78,7 +78,8 @@
                 "calendar",
                 "admin.list",
                 "admin.detail",
-                "admin.audit"
+                "admin.audit",
+                "books.overview"
               ]
             }
           },
@@ -282,7 +283,8 @@
               "admin.row.copy",
               "admin.audit.export",
               "admin.rail.focus",
-              "admin.content.focus"
+              "admin.content.focus",
+              "books.people"
             ]
           },
           "args": {

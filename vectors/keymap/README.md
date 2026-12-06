@@ -3,7 +3,7 @@
 Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple and TUI.
 
 - `bindings.json`: the allocation table as data, with pt-BR labels. Clients generate `?` help, the legend, the which-key popup and the palette "teclas" column from it.
-- `keymap.cases.json`: 871 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
+- `keymap.cases.json`: 872 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
 
 ## Running
 
@@ -18,3 +18,5 @@ Consumers: web (vitest), Apple (`swift test`), TUI (`go test`).
 Contexts `project` (the project note view, `state.tab` = home | backlog | sprint | roadmap | issues | reports) and `calendar` (the calendar/agenda pane) were added on 2026-12-03 (projects v2, calendar redesign; web and Apple). The TUI joined them the same day (keymap parity): every row but hint mode (`f`/`F`), `Space z` / `Space e` and the ⌘ chords in those two views; its pane views open in the focused pane, or on their own with no note open (the calendar). `state.project: true` marks a project board (backlog or sprint) for `g p`.
 
 Contexts `admin.list`, `admin.detail` and `admin.audit` (the admin panel, docs/SPEC-ADMIN.md §6; `group: admin`, `clients: ["admin"]`) were added on 2026-12-06 (wave A1). They run only on the admin panel (`web-client/admin`, vitest `src/lib/keys/keymap.vectors.test.ts`); web, Apple and the TUI skip them (the schema's `clients` enum gained `admin`). `admin.*` commands name actions on the focused row or page; none of them runs without an inline confirm.
+
+Context `books.overview` (the full-screen "Livros e servidores" list, SPEC-LIVROS-SERVIDORES §7; `clients: ["web"]`) was added on 2026-12-06 with one key, `p` = `books.people` (People and access for the highlighted book). Apple and the TUI skip it until their overview screens land (waves L2/L3).

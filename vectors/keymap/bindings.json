@@ -186,6 +186,10 @@
       "label": "ir ao livro"
     },
     {
+      "id": "books.people",
+      "label": "pessoas e acesso"
+    },
+    {
       "id": "hints.start",
       "label": "dicas"
     },
@@ -9794,6 +9798,20 @@
       "group": "admin",
       "clients": [
         "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "books.overview"
+      ],
+      "keys": [
+        "p"
+      ],
+      "command": "books.people",
+      "label": "pessoas e acesso",
+      "group": "books",
+      "clients": [
+        "web"
       ]
     }
   ]

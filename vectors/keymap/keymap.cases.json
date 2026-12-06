@@ -12979,6 +12979,19 @@
         "admin"
       ],
       "note": "x exports the audit CSV only on admin.audit."
+    },
+    {
+      "id": "km.books.overview.p",
+      "context": "books.overview",
+      "keys": [
+        "p"
+      ],
+      "expect": {
+        "command": "books.people"
+      },
+      "clients": [
+        "web"
+      ]
     }
   ]
 }
