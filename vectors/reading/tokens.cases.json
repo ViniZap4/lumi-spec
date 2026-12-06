@@ -1,0 +1,2475 @@
+{
+ "cases": [
+  {
+   "name": "plain-sentence",
+   "desc": "words, a clause mark and a sentence end",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Olá mundo, isto é um teste."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "a6436927",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Olá"
+     },
+     {
+      "delay": 360,
+      "end": 10,
+      "hash": "a6436927",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 4,
+      "text": "mundo,"
+     },
+     {
+      "delay": 240,
+      "end": 15,
+      "hash": "a6436927",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 11,
+      "text": "isto"
+     },
+     {
+      "delay": 240,
+      "end": 17,
+      "hash": "a6436927",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 16,
+      "text": "é"
+     },
+     {
+      "delay": 240,
+      "end": 20,
+      "hash": "a6436927",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 18,
+      "text": "um"
+     },
+     {
+      "delay": 720,
+      "end": 27,
+      "hash": "a6436927",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 21,
+      "text": "teste."
+     }
+    ],
+    "tokens": 6
+   }
+  },
+  {
+   "name": "sentence-inside-paragraph",
+   "desc": "a sentence end that is not the block end stays sentence",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Fim. Começo"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 528,
+      "end": 4,
+      "hash": "d192c9a0",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "sentence",
+      "seg": "token",
+      "start": 0,
+      "text": "Fim."
+     },
+     {
+      "delay": 720,
+      "end": 11,
+      "hash": "d192c9a0",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 5,
+      "text": "Começo"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "attached-quotes",
+   "desc": "quotes and brackets stay on the word; closing ones are ignored by the pause class",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Ele disse: \"fim.\" (talvez) sim"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "1addec73",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Ele"
+     },
+     {
+      "delay": 360,
+      "end": 10,
+      "hash": "1addec73",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 4,
+      "text": "disse:"
+     },
+     {
+      "delay": 528,
+      "end": 17,
+      "hash": "1addec73",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "sentence",
+      "seg": "token",
+      "start": 11,
+      "text": "\"fim.\""
+     },
+     {
+      "delay": 250,
+      "end": 26,
+      "hash": "1addec73",
+      "kind": "word",
+      "orp": 3,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 18,
+      "text": "(talvez)"
+     },
+     {
+      "delay": 720,
+      "end": 30,
+      "hash": "1addec73",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 27,
+      "text": "sim"
+     }
+    ],
+    "tokens": 5
+   }
+  },
+  {
+   "name": "marks",
+   "desc": "? ! … are sentence marks; ; : – — are clause marks",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a? b! c… d; e: f– g— h"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 528,
+      "end": 2,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "sentence",
+      "seg": "token",
+      "start": 0,
+      "text": "a?"
+     },
+     {
+      "delay": 528,
+      "end": 5,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "sentence",
+      "seg": "token",
+      "start": 3,
+      "text": "b!"
+     },
+     {
+      "delay": 528,
+      "end": 8,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "sentence",
+      "seg": "token",
+      "start": 6,
+      "text": "c…"
+     },
+     {
+      "delay": 360,
+      "end": 11,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 9,
+      "text": "d;"
+     },
+     {
+      "delay": 360,
+      "end": 14,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 12,
+      "text": "e:"
+     },
+     {
+      "delay": 360,
+      "end": 17,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 15,
+      "text": "f–"
+     },
+     {
+      "delay": 360,
+      "end": 20,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 18,
+      "text": "g—"
+     },
+     {
+      "delay": 720,
+      "end": 22,
+      "hash": "c969f4c3",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 21,
+      "text": "h"
+     }
+    ],
+    "tokens": 8
+   }
+  },
+  {
+   "name": "standalone-dash",
+   "desc": "a dash between spaces is a punct token with the clause class",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a — b"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "8e6a07d0",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     },
+     {
+      "delay": 360,
+      "end": 3,
+      "hash": "8e6a07d0",
+      "kind": "punct",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 2,
+      "text": "—"
+     },
+     {
+      "delay": 720,
+      "end": 5,
+      "hash": "8e6a07d0",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 4,
+      "text": "b"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "hyphen-short",
+   "desc": "a hyphenated word of up to 14 graphemes stays whole",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "mother-in-law"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 922,
+      "end": 13,
+      "hash": "ece4f6a7",
+      "kind": "word",
+      "orp": 3,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "mother-in-law"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "hyphen-long",
+   "desc": "over 14 graphemes the word splits after each hyphen",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "anti-inconstitucionalissimamente-sim"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "8e7ade31",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "anti-"
+     },
+     {
+      "delay": 384,
+      "end": 33,
+      "hash": "8e7ade31",
+      "kind": "word",
+      "orp": 4,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 5,
+      "text": "inconstitucionalissimamente-"
+     },
+     {
+      "delay": 720,
+      "end": 36,
+      "hash": "8e7ade31",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 33,
+      "text": "sim"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "formatting-merges",
+   "desc": "inline formatting never splits a word",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "un"
+       },
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "believ"
+         }
+        ],
+        "t": "strong"
+       },
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "a"
+         }
+        ],
+        "t": "em"
+       },
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "ble"
+         }
+        ],
+        "t": "mark"
+       },
+       {
+        "t": "text",
+        "v": " ok"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 298,
+      "end": 12,
+      "hash": "17b81a17",
+      "kind": "word",
+      "orp": 3,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "unbelievable"
+     },
+     {
+      "delay": 720,
+      "end": 15,
+      "hash": "17b81a17",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 13,
+      "text": "ok"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "link-and-wikilink",
+   "desc": "links read their display text and keep the target",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "ver "
+       },
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "o site"
+         }
+        ],
+        "href": "https://x.org",
+        "t": "link"
+       },
+       {
+        "t": "text",
+        "v": " e "
+       },
+       {
+        "embed": false,
+        "t": "wikilink",
+        "target": "Nota"
+       },
+       {
+        "t": "text",
+        "v": " ou "
+       },
+       {
+        "alias": "apelido",
+        "embed": false,
+        "t": "wikilink",
+        "target": "Outra"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "4a5248f3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "ver"
+     },
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "4a5248f3",
+      "kind": "word",
+      "link": {
+       "href": "https://x.org"
+      },
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 4,
+      "text": "o"
+     },
+     {
+      "delay": 240,
+      "end": 10,
+      "hash": "4a5248f3",
+      "kind": "word",
+      "link": {
+       "href": "https://x.org"
+      },
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 6,
+      "text": "site"
+     },
+     {
+      "delay": 240,
+      "end": 12,
+      "hash": "4a5248f3",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 11,
+      "text": "e"
+     },
+     {
+      "delay": 240,
+      "end": 17,
+      "hash": "4a5248f3",
+      "kind": "word",
+      "link": {
+       "wiki": "Nota"
+      },
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 13,
+      "text": "Nota"
+     },
+     {
+      "delay": 240,
+      "end": 20,
+      "hash": "4a5248f3",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 18,
+      "text": "ou"
+     },
+     {
+      "delay": 749,
+      "end": 28,
+      "hash": "4a5248f3",
+      "kind": "word",
+      "link": {
+       "wiki": "Outra"
+      },
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 21,
+      "text": "apelido"
+     }
+    ],
+    "tokens": 7
+   }
+  },
+  {
+   "name": "tag-kbd-img-fnref",
+   "desc": "tag reads without #, kbd and img alt read as text, fnref is skipped",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a "
+       },
+       {
+        "t": "tag",
+        "v": "lumi"
+       },
+       {
+        "t": "text",
+        "v": " "
+       },
+       {
+        "t": "kbd",
+        "v": "Ctrl"
+       },
+       {
+        "t": "text",
+        "v": " "
+       },
+       {
+        "alt": "foto",
+        "src": "a.png",
+        "t": "img"
+       },
+       {
+        "id": "1",
+        "n": 1,
+        "t": "fnref"
+       },
+       {
+        "t": "text",
+        "v": " fim"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "733ea534",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     },
+     {
+      "delay": 240,
+      "end": 6,
+      "hash": "733ea534",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 2,
+      "text": "lumi"
+     },
+     {
+      "delay": 240,
+      "end": 11,
+      "hash": "733ea534",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 7,
+      "text": "Ctrl"
+     },
+     {
+      "delay": 240,
+      "end": 16,
+      "hash": "733ea534",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 12,
+      "text": "foto"
+     },
+     {
+      "delay": 720,
+      "end": 20,
+      "hash": "733ea534",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 17,
+      "text": "fim"
+     }
+    ],
+    "tokens": 5
+   }
+  },
+  {
+   "name": "codespan-whole",
+   "desc": "an inline code span is one token with the code kind, its spaces kept",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "use "
+       },
+       {
+        "t": "codespan",
+        "v": "a b c"
+       },
+       {
+        "t": "text",
+        "v": ", sim"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "d051cadf",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "use"
+     },
+     {
+      "delay": 648,
+      "end": 10,
+      "hash": "d051cadf",
+      "kind": "code",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 4,
+      "text": "a b c,"
+     },
+     {
+      "delay": 720,
+      "end": 14,
+      "hash": "d051cadf",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 11,
+      "text": "sim"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "math-attached",
+   "desc": "inline math is one math token",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "vale "
+       },
+       {
+        "display": false,
+        "t": "math",
+        "v": "x^2"
+       },
+       {
+        "t": "text",
+        "v": "."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "ok"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 4,
+      "hash": "48368bfb",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "vale"
+     },
+     {
+      "delay": 1296,
+      "end": 9,
+      "hash": "48368bfb",
+      "kind": "math",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 5,
+      "text": "x^2."
+     },
+     {
+      "delay": 720,
+      "end": 2,
+      "hash": "663437af",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       1
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "ok"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "numbers",
+   "desc": "digits with separators are numbers; a final dot is still a sentence mark",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "são 3.14 e 10% ou $5,00 em R$7 x2."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "4c353e66",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "são"
+     },
+     {
+      "delay": 312,
+      "end": 8,
+      "hash": "4c353e66",
+      "kind": "number",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 4,
+      "text": "3.14"
+     },
+     {
+      "delay": 240,
+      "end": 10,
+      "hash": "4c353e66",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 9,
+      "text": "e"
+     },
+     {
+      "delay": 312,
+      "end": 14,
+      "hash": "4c353e66",
+      "kind": "number",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 11,
+      "text": "10%"
+     },
+     {
+      "delay": 240,
+      "end": 17,
+      "hash": "4c353e66",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 15,
+      "text": "ou"
+     },
+     {
+      "delay": 312,
+      "end": 23,
+      "hash": "4c353e66",
+      "kind": "number",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 18,
+      "text": "$5,00"
+     },
+     {
+      "delay": 240,
+      "end": 26,
+      "hash": "4c353e66",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 24,
+      "text": "em"
+     },
+     {
+      "delay": 240,
+      "end": 30,
+      "hash": "4c353e66",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 27,
+      "text": "R$7"
+     },
+     {
+      "delay": 720,
+      "end": 34,
+      "hash": "4c353e66",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 31,
+      "text": "x2."
+     }
+    ],
+    "tokens": 9
+   }
+  },
+  {
+   "name": "abbrev-pt",
+   "desc": "pt abbreviations and single capitals do not end a sentence",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": "pt-BR"
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "O Dr. Silva e A. B. Costa chegaram, p.ex. ontem etc. Fim."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "O"
+     },
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 2,
+      "text": "Dr."
+     },
+     {
+      "delay": 240,
+      "end": 11,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 6,
+      "text": "Silva"
+     },
+     {
+      "delay": 240,
+      "end": 13,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 12,
+      "text": "e"
+     },
+     {
+      "delay": 240,
+      "end": 16,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 14,
+      "text": "A."
+     },
+     {
+      "delay": 240,
+      "end": 19,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 17,
+      "text": "B."
+     },
+     {
+      "delay": 240,
+      "end": 25,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 20,
+      "text": "Costa"
+     },
+     {
+      "delay": 403,
+      "end": 35,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 26,
+      "text": "chegaram,"
+     },
+     {
+      "delay": 240,
+      "end": 41,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 36,
+      "text": "p.ex."
+     },
+     {
+      "delay": 240,
+      "end": 47,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 42,
+      "text": "ontem"
+     },
+     {
+      "delay": 240,
+      "end": 52,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 48,
+      "text": "etc."
+     },
+     {
+      "delay": 720,
+      "end": 57,
+      "hash": "2d5a2373",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 53,
+      "text": "Fim."
+     }
+    ],
+    "tokens": 12
+   }
+  },
+  {
+   "name": "abbrev-en-vs-pt",
+   "desc": "p.ex. is an abbreviation only in the pt list",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "p.ex. sim"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 528,
+      "end": 5,
+      "hash": "9e990077",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "sentence",
+      "seg": "token",
+      "start": 0,
+      "text": "p.ex."
+     },
+     {
+      "delay": 720,
+      "end": 9,
+      "hash": "9e990077",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 6,
+      "text": "sim"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "abbrev-en",
+   "desc": "en abbreviations",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": "en"
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Mr. Smith, e.g. Dr. Who vs. Prof. X."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Mr."
+     },
+     {
+      "delay": 360,
+      "end": 10,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "clause",
+      "seg": "token",
+      "start": 4,
+      "text": "Smith,"
+     },
+     {
+      "delay": 240,
+      "end": 15,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 11,
+      "text": "e.g."
+     },
+     {
+      "delay": 240,
+      "end": 19,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 16,
+      "text": "Dr."
+     },
+     {
+      "delay": 240,
+      "end": 23,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 20,
+      "text": "Who"
+     },
+     {
+      "delay": 240,
+      "end": 27,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 24,
+      "text": "vs."
+     },
+     {
+      "delay": 240,
+      "end": 33,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 28,
+      "text": "Prof."
+     },
+     {
+      "delay": 720,
+      "end": 36,
+      "hash": "31e79145",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 34,
+      "text": "X."
+     }
+    ],
+    "tokens": 8
+   }
+  },
+  {
+   "name": "hard-break",
+   "desc": "a br ends the token before it with a soft pause",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a"
+       },
+       {
+        "t": "br"
+       },
+       {
+        "t": "text",
+        "v": "b c"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 576,
+      "end": 1,
+      "hash": "de232e89",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     },
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "de232e89",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 2,
+      "text": "b"
+     },
+     {
+      "delay": 720,
+      "end": 5,
+      "hash": "de232e89",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 4,
+      "text": "c"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "utf16-offsets",
+   "desc": "offsets are UTF-16: an emoji counts two units",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "😀 ok é"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 2,
+      "hash": "8888839a",
+      "kind": "punct",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "😀"
+     },
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "8888839a",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 3,
+      "text": "ok"
+     },
+     {
+      "delay": 720,
+      "end": 7,
+      "hash": "8888839a",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 6,
+      "text": "é"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "no-break-space",
+   "desc": "NBSP does not split",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "10 km ok"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "50a0a60c",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "10 km"
+     },
+     {
+      "delay": 720,
+      "end": 8,
+      "hash": "50a0a60c",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 6,
+      "text": "ok"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "cjk-per-grapheme",
+   "desc": "CJK splits per grapheme and keeps closing punctuation on the grapheme",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "日本語です。 ok"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "266924b4",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "日"
+     },
+     {
+      "delay": 240,
+      "end": 2,
+      "hash": "266924b4",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 1,
+      "text": "本"
+     },
+     {
+      "delay": 240,
+      "end": 3,
+      "hash": "266924b4",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 2,
+      "text": "語"
+     },
+     {
+      "delay": 240,
+      "end": 4,
+      "hash": "266924b4",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 3,
+      "text": "で"
+     },
+     {
+      "delay": 528,
+      "end": 6,
+      "hash": "266924b4",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "sentence",
+      "seg": "token",
+      "start": 4,
+      "text": "す。"
+     },
+     {
+      "delay": 720,
+      "end": 9,
+      "hash": "266924b4",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 7,
+      "text": "ok"
+     }
+    ],
+    "tokens": 6
+   }
+  },
+  {
+   "name": "cjk-opening-bracket",
+   "desc": "an opening bracket attaches to the next grapheme",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "「日本」、"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 2,
+      "hash": "874bd08a",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "「日"
+     },
+     {
+      "delay": 720,
+      "end": 5,
+      "hash": "874bd08a",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 2,
+      "text": "本」、"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "cjk-mixed-latin",
+   "desc": "latin runs inside a CJK word stay together",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "日本ABC語"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "8a8e37d9",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "日"
+     },
+     {
+      "delay": 240,
+      "end": 2,
+      "hash": "8a8e37d9",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 1,
+      "text": "本"
+     },
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "8a8e37d9",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 2,
+      "text": "ABC"
+     },
+     {
+      "delay": 720,
+      "end": 6,
+      "hash": "8a8e37d9",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 5,
+      "text": "語"
+     }
+    ],
+    "tokens": 4
+   }
+  },
+  {
+   "name": "empty-and-blank",
+   "desc": "blocks without text yield nothing",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "   "
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": ""
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "x"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "fd0c5087",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       2
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "x"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "empty-doc",
+   "desc": "no blocks",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [],
+    "tokens": 0
+   }
+  },
+  {
+   "name": "paragraph-ends",
+   "desc": "the last token of a paragraph takes the paragraph class even after a sentence mark",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Um fim."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Outro"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 2,
+      "hash": "0109888b",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Um"
+     },
+     {
+      "delay": 720,
+      "end": 7,
+      "hash": "0109888b",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 3,
+      "text": "fim."
+     },
+     {
+      "delay": 720,
+      "end": 5,
+      "hash": "335a3648",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       1
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "Outro"
+     }
+    ],
+    "tokens": 3
+   }
+  }
+ ],
+ "reading": 1,
+ "suite": "tokens",
+ "title": "Tokenizer: splitting, attached punctuation, kinds, pause classes, offsets"
+}

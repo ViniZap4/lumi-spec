@@ -1,0 +1,904 @@
+{
+ "cases": [
+  {
+   "name": "chunk-1",
+   "desc": "every token its own step; pauses are part of the delay",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Olá mundo, isto é um teste."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 1,
+      "orp": 0,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 1,
+      "to": 2,
+      "orp": 1,
+      "ms": 360
+     },
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 3,
+      "orp": 2,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 3,
+      "to": 4,
+      "orp": 3,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 4,
+      "to": 5,
+      "orp": 4,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 5,
+      "to": 6,
+      "orp": 5,
+      "ms": 720
+     }
+    ],
+    "ms": 2040,
+    "shown_s": 10,
+    "read": 0,
+    "total": 6
+   }
+  },
+  {
+   "name": "chunk-2",
+   "desc": "two tokens at 0.85, never across a clause mark",
+   "config": {
+    "wpm": 250,
+    "chunk": 2,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Olá mundo, isto é um teste."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 2,
+      "orp": 1,
+      "ms": 510
+     },
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 4,
+      "orp": 2,
+      "ms": 408
+     },
+     {
+      "kind": "chunk",
+      "from": 4,
+      "to": 6,
+      "orp": 5,
+      "ms": 816
+     }
+    ],
+    "ms": 1734,
+    "shown_s": 10,
+    "read": 0,
+    "total": 6
+   }
+  },
+  {
+   "name": "chunk-4",
+   "desc": "up to four tokens at 0.614125",
+   "config": {
+    "wpm": 250,
+    "chunk": 4,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Olá mundo, isto é um teste."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 2,
+      "orp": 1,
+      "ms": 510
+     },
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 6,
+      "orp": 5,
+      "ms": 884
+     }
+    ],
+    "ms": 1394,
+    "shown_s": 10,
+    "read": 0,
+    "total": 6
+   }
+  },
+  {
+   "name": "chunk-3-atoms-alone",
+   "desc": "code and math tokens are always alone in a chunk",
+   "config": {
+    "wpm": 250,
+    "chunk": 3,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "use "
+       },
+       {
+        "t": "codespan",
+        "v": "a b"
+       },
+       {
+        "t": "text",
+        "v": " ok"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 1,
+      "orp": 0,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 1,
+      "to": 2,
+      "orp": 1,
+      "ms": 432
+     },
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 3,
+      "orp": 2,
+      "ms": 720
+     }
+    ],
+    "ms": 1392,
+    "shown_s": 10,
+    "read": 0,
+    "total": 3
+   }
+  },
+  {
+   "name": "chunk-stops-at-soft-break",
+   "desc": "a soft pause ends the chunk",
+   "config": {
+    "wpm": 250,
+    "chunk": 4,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a"
+       },
+       {
+        "t": "br"
+       },
+       {
+        "t": "text",
+        "v": "b c"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 1,
+      "orp": 0,
+      "ms": 576
+     },
+     {
+      "kind": "chunk",
+      "from": 1,
+      "to": 3,
+      "orp": 1,
+      "ms": 816
+     }
+    ],
+    "ms": 1392,
+    "shown_s": 10,
+    "read": 0,
+    "total": 3
+   }
+  },
+  {
+   "name": "chunk-orp-longest",
+   "desc": "the chunk's ORP is on its longest token",
+   "config": {
+    "wpm": 250,
+    "chunk": 2,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "um casaco"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 2,
+      "orp": 1,
+      "ms": 816
+     }
+    ],
+    "ms": 816,
+    "shown_s": 10,
+    "read": 0,
+    "total": 2
+   }
+  },
+  {
+   "name": "from-middle",
+   "desc": "time left from segment 2",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Olá mundo, isto é um teste."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 2,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 3,
+      "orp": 2,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 3,
+      "to": 4,
+      "orp": 3,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 4,
+      "to": 5,
+      "orp": 4,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 5,
+      "to": 6,
+      "orp": 5,
+      "ms": 720
+     }
+    ],
+    "ms": 1440,
+    "shown_s": 10,
+    "read": 2,
+    "total": 6
+   }
+  },
+  {
+   "name": "past-the-end",
+   "desc": "nothing left",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Olá mundo, isto é um teste."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 99,
+   "ramp_index": 0,
+   "expect": {
+    "ms": 0,
+    "shown_s": 0,
+    "read": 6,
+    "total": 6
+   }
+  },
+  {
+   "name": "ramp-from-start",
+   "desc": "the ramp lengthens the speed token by token",
+   "config": {
+    "wpm": 200,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": true,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a b c d"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 1,
+      "orp": 0,
+      "ms": 300
+     },
+     {
+      "kind": "chunk",
+      "from": 1,
+      "to": 2,
+      "orp": 1,
+      "ms": 299
+     },
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 3,
+      "orp": 2,
+      "ms": 298
+     },
+     {
+      "kind": "chunk",
+      "from": 3,
+      "to": 4,
+      "orp": 3,
+      "ms": 889
+     }
+    ],
+    "ms": 1786,
+    "shown_s": 10,
+    "read": 0,
+    "total": 4
+   }
+  },
+  {
+   "name": "ramp-already-full",
+   "desc": "ramp index 120 or more is full speed",
+   "config": {
+    "wpm": 200,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": true,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a b c d"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 120,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 1,
+      "orp": 0,
+      "ms": 200
+     },
+     {
+      "kind": "chunk",
+      "from": 1,
+      "to": 2,
+      "orp": 1,
+      "ms": 200
+     },
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 3,
+      "orp": 2,
+      "ms": 200
+     },
+     {
+      "kind": "chunk",
+      "from": 3,
+      "to": 4,
+      "orp": 3,
+      "ms": 600
+     }
+    ],
+    "ms": 1200,
+    "shown_s": 10,
+    "read": 0,
+    "total": 4
+   }
+  },
+  {
+   "name": "pause-scale-0",
+   "desc": "no pauses: every token one base delay",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 0,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Olá mundo, isto é um teste."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "chunk",
+      "from": 0,
+      "to": 1,
+      "orp": 0,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 1,
+      "to": 2,
+      "orp": 1,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 2,
+      "to": 3,
+      "orp": 2,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 3,
+      "to": 4,
+      "orp": 3,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 4,
+      "to": 5,
+      "orp": 4,
+      "ms": 240
+     },
+     {
+      "kind": "chunk",
+      "from": 5,
+      "to": 6,
+      "orp": 5,
+      "ms": 240
+     }
+    ],
+    "ms": 1440,
+    "shown_s": 10,
+    "read": 0,
+    "total": 6
+   }
+  },
+  {
+   "name": "structure",
+   "desc": "holds, markers and units count; markers are free",
+   "config": {
+    "wpm": 100,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Oi"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "a"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "lang": "x",
+      "t": "code",
+      "text": "y"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "fim"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "steps": [
+     {
+      "kind": "hold",
+      "from": 0,
+      "to": 1,
+      "orp": -1,
+      "ms": 700
+     },
+     {
+      "kind": "chunk",
+      "from": 1,
+      "to": 2,
+      "orp": 1,
+      "ms": 600
+     },
+     {
+      "kind": "hold",
+      "from": 2,
+      "to": 3,
+      "orp": -1,
+      "ms": 400
+     },
+     {
+      "kind": "marker",
+      "from": 3,
+      "to": 4,
+      "orp": -1,
+      "ms": 0
+     },
+     {
+      "kind": "chunk",
+      "from": 4,
+      "to": 5,
+      "orp": 4,
+      "ms": 1440
+     },
+     {
+      "kind": "unit",
+      "from": 5,
+      "to": 6,
+      "orp": -1,
+      "ms": 600
+     },
+     {
+      "kind": "chunk",
+      "from": 6,
+      "to": 7,
+      "orp": 6,
+      "ms": 1800
+     }
+    ],
+    "ms": 5540,
+    "shown_s": 10,
+    "read": 0,
+    "total": 3
+   }
+  },
+  {
+   "name": "shown-minutes",
+   "desc": "over 10 minutes the shown value is whole minutes rounded up",
+   "config": {
+    "wpm": 60,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra palavra"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "from": 0,
+   "ramp_index": 0,
+   "expect": {
+    "ms": 634400,
+    "shown_s": 660,
+    "read": 0,
+    "total": 600
+   }
+  }
+ ],
+ "reading": 1,
+ "suite": "eta",
+ "title": "Timeline (chunks, holds, units), progress and time left (SPEC-LEITURA §3.2, §3.5)"
+}

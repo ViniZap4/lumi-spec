@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "reading",
+    "suite",
+    "title",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reading": {
+      "const": 1
+    },
+    "suite": {
+      "const": "eta"
+    },
+    "title": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc",
+          "config",
+          "tree",
+          "from",
+          "ramp_index",
+          "expect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "desc": {
+            "type": "string"
+          },
+          "config": {
+            "type": "object",
+            "required": [
+              "wpm",
+              "chunk",
+              "pause_scale",
+              "ramp",
+              "ramp_max",
+              "code",
+              "table",
+              "footnotes",
+              "lang"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "wpm": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "chunk": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "pause_scale": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ramp": {
+                "type": "boolean"
+              },
+              "ramp_max": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "code": {
+                "enum": [
+                  "skip",
+                  "unit",
+                  "read"
+                ]
+              },
+              "table": {
+                "enum": [
+                  "skip",
+                  "unit",
+                  "read"
+                ]
+              },
+              "footnotes": {
+                "type": "boolean"
+              },
+              "lang": {
+                "type": "string"
+              }
+            }
+          },
+          "tree": {
+            "type": "object",
+            "required": [
+              "t",
+              "frontmatter",
+              "c"
+            ],
+            "properties": {
+              "t": {
+                "const": "doc"
+              },
+              "frontmatter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "c": {
+                "type": "array"
+              }
+            },
+            "description": "LFM render tree (spec/vectors/lfm/render-tree.schema.json); a note embed may carry `c`, its expanded blocks (SPEC-LEITURA 3.1)."
+          },
+          "from": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "first unread segment index"
+          },
+          "ramp_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expect": {
+            "type": "object",
+            "required": [
+              "ms",
+              "shown_s",
+              "read",
+              "total"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "from",
+                    "to",
+                    "orp",
+                    "ms"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "chunk",
+                        "hold",
+                        "unit",
+                        "marker"
+                      ]
+                    },
+                    "from": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "to": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "orp": {
+                      "type": "integer",
+                      "minimum": -1
+                    },
+                    "ms": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                },
+                "description": "omitted for very long cases"
+              },
+              "ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "shown_s": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "read": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

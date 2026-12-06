@@ -1,0 +1,112 @@
+{
+ "cases": [
+  {
+   "name": "len-1",
+   "text": "a",
+   "expect": 0
+  },
+  {
+   "name": "len-2",
+   "text": "ab",
+   "expect": 1
+  },
+  {
+   "name": "len-5",
+   "text": "cinco",
+   "expect": 1
+  },
+  {
+   "name": "len-6",
+   "text": "casaco",
+   "expect": 2
+  },
+  {
+   "name": "len-9",
+   "text": "palavrona",
+   "expect": 2
+  },
+  {
+   "name": "len-10",
+   "text": "palavrinha",
+   "expect": 3
+  },
+  {
+   "name": "len-13",
+   "text": "inconstitucio",
+   "expect": 3
+  },
+  {
+   "name": "len-14",
+   "text": "inconstitucion",
+   "expect": 4
+  },
+  {
+   "name": "len-30",
+   "text": "inconstitucionalissimamente",
+   "expect": 4
+  },
+  {
+   "name": "leading-quote-and-paren",
+   "text": "\"(olá",
+   "expect": 3
+  },
+  {
+   "name": "leading-guillemet-trailing-comma",
+   "text": "«olá»,",
+   "expect": 2
+  },
+  {
+   "name": "only-quote-keeps-all",
+   "text": "\"",
+   "expect": 0
+  },
+  {
+   "name": "only-openers-keep-all",
+   "text": "(((",
+   "expect": 1
+  },
+  {
+   "name": "dash",
+   "text": "—",
+   "expect": 0
+  },
+  {
+   "name": "combining-accent",
+   "text": "ée",
+   "expect": 1
+  },
+  {
+   "name": "emoji",
+   "text": "😀",
+   "expect": 0
+  },
+  {
+   "name": "zwj-family-and-letter",
+   "text": "👨‍👩‍👧x",
+   "expect": 1
+  },
+  {
+   "name": "flags",
+   "text": "🇧🇷🇧🇷",
+   "expect": 1
+  },
+  {
+   "name": "cjk",
+   "text": "日本",
+   "expect": 1
+  },
+  {
+   "name": "digits",
+   "text": "123456",
+   "expect": 2
+  },
+  {
+   "name": "accents-nfc",
+   "text": "ação",
+   "expect": 1
+  }
+ ],
+ "reading": 1,
+ "suite": "orp",
+ "title": "Optimal recognition point: grapheme index within the token (SPEC-LEITURA §3.2)"
+}

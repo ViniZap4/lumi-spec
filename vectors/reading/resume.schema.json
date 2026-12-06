@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "reading",
+    "suite",
+    "title",
+    "cases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reading": {
+      "const": 1
+    },
+    "suite": {
+      "const": "resume"
+    },
+    "title": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "desc",
+          "tree",
+          "anchor",
+          "expect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "desc": {
+            "type": "string"
+          },
+          "tree": {
+            "type": "object",
+            "required": [
+              "t",
+              "frontmatter",
+              "c"
+            ],
+            "properties": {
+              "t": {
+                "const": "doc"
+              },
+              "frontmatter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "c": {
+                "type": "array"
+              }
+            },
+            "description": "LFM render tree (spec/vectors/lfm/render-tree.schema.json); a note embed may carry `c`, its expanded blocks (SPEC-LEITURA 3.1)."
+          },
+          "anchor": {
+            "type": "object",
+            "required": [
+              "path",
+              "hash",
+              "offset"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "path": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": -1
+                }
+              },
+              "hash": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$"
+              },
+              "offset": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "required": [
+              "step",
+              "seg"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              },
+              "seg": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

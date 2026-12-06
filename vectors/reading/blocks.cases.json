@@ -1,0 +1,2379 @@
+{
+ "cases": [
+  {
+   "name": "heading-1",
+   "desc": "levels 1 and 2: hold 700 before, 400 after",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "x"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "at": "before",
+      "hash": "f0dabef5",
+      "ms": 700,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 240,
+      "end": 6,
+      "hash": "f0dabef5",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Título"
+     },
+     {
+      "at": "after",
+      "hash": "f0dabef5",
+      "ms": 400,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "fd0c5087",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       1
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "x"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "heading-4",
+   "desc": "levels 3 to 6: hold 400 before, 200 after",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Seção um"
+       }
+      ],
+      "level": 4,
+      "t": "heading"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "at": "before",
+      "hash": "ed6be3f0",
+      "ms": 400,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "ed6be3f0",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Seção"
+     },
+     {
+      "delay": 240,
+      "end": 8,
+      "hash": "ed6be3f0",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 6,
+      "text": "um"
+     },
+     {
+      "at": "after",
+      "hash": "ed6be3f0",
+      "ms": 200,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "heading-scale-0",
+   "desc": "pause-scale 0 drops every hold",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 0,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "A"
+       }
+      ],
+      "level": 2,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "b"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "c40bf6cc",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "A"
+     },
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "e70c2de5",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       1
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "b"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "heading-scale-half",
+   "desc": "holds scale with pause-scale",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 0.5,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "A"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "at": "before",
+      "hash": "c40bf6cc",
+      "ms": 350,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "c40bf6cc",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "A"
+     },
+     {
+      "at": "after",
+      "hash": "c40bf6cc",
+      "ms": 200,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "heading-scale-2",
+   "desc": "pause-scale 2 doubles holds",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 2,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "A"
+       }
+      ],
+      "level": 3,
+      "t": "heading"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "at": "before",
+      "hash": "c40bf6cc",
+      "ms": 800,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "c40bf6cc",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "A"
+     },
+     {
+      "at": "after",
+      "hash": "c40bf6cc",
+      "ms": 400,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "code-unit",
+   "desc": "a code block is one unit with its language and line count",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "lang": "js",
+      "t": "code",
+      "text": "a();\nb();\nc();\n"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "x"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "hash": "d72783e5",
+      "lang": "js",
+      "lines": 3,
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "seg": "unit",
+      "unit": "code"
+     },
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "fd0c5087",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       1
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "x"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "code-unit-no-lang",
+   "desc": "no language",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "lang": "",
+      "t": "code",
+      "text": "x"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "hash": "fd0c5087",
+      "lang": "",
+      "lines": 1,
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "seg": "unit",
+      "unit": "code"
+     }
+    ],
+    "tokens": 0
+   }
+  },
+  {
+   "name": "code-skip",
+   "desc": "code skip emits nothing",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "skip",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "lang": "js",
+      "t": "code",
+      "text": "a"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "x"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "fd0c5087",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       1
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "x"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "code-read",
+   "desc": "code read: hold 600 before, tokens of kind code, soft pause at line ends, no punctuation classes",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "read",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "a := f(x);\nb, c"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "at": "before",
+      "hash": "d2f72a90",
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 432,
+      "end": 1,
+      "hash": "d2f72a90",
+      "kind": "code",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     },
+     {
+      "delay": 432,
+      "end": 4,
+      "hash": "d2f72a90",
+      "kind": "code",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 2,
+      "text": ":="
+     },
+     {
+      "delay": 1037,
+      "end": 10,
+      "hash": "d2f72a90",
+      "kind": "code",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 5,
+      "text": "f(x);"
+     },
+     {
+      "delay": 432,
+      "end": 13,
+      "hash": "d2f72a90",
+      "kind": "code",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 11,
+      "text": "b,"
+     },
+     {
+      "delay": 1296,
+      "end": 15,
+      "hash": "d2f72a90",
+      "kind": "code",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 14,
+      "text": "c"
+     }
+    ],
+    "tokens": 5
+   }
+  },
+  {
+   "name": "math-block",
+   "desc": "a math code block is always a unit",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "skip",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "lang": "math",
+      "t": "code",
+      "text": "E=mc^2"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "hash": "72525d8b",
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "seg": "unit",
+      "unit": "math"
+     }
+    ],
+    "tokens": 0
+   }
+  },
+  {
+   "name": "table-unit",
+   "desc": "a table is one unit with rows (head included) and columns",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "align": [
+       "none",
+       "none"
+      ],
+      "head": [
+       [
+        {
+         "t": "text",
+         "v": "a"
+        }
+       ],
+       [
+        {
+         "t": "text",
+         "v": "b"
+        }
+       ]
+      ],
+      "rows": [
+       [
+        [
+         {
+          "t": "text",
+          "v": "1"
+         }
+        ],
+        [
+         {
+          "t": "text",
+          "v": "2"
+         }
+        ]
+       ],
+       [
+        [
+         {
+          "t": "text",
+          "v": "3"
+         }
+        ],
+        [
+         {
+          "t": "text",
+          "v": "4"
+         }
+        ]
+       ]
+      ],
+      "t": "table"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "x"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "cols": 2,
+      "hash": "e399d573",
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "rows": 3,
+      "seg": "unit",
+      "unit": "table"
+     },
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "fd0c5087",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       1
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "x"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "table-skip",
+   "desc": "table skip emits nothing",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "skip",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "align": [
+       "none"
+      ],
+      "head": [
+       [
+        {
+         "t": "text",
+         "v": "a"
+        }
+       ]
+      ],
+      "rows": [
+       [
+        [
+         {
+          "t": "text",
+          "v": "1"
+         }
+        ]
+       ]
+      ],
+      "t": "table"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [],
+    "tokens": 0
+   }
+  },
+  {
+   "name": "table-read",
+   "desc": "table read: hold, cells in order, soft pause at the end of each row",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "read",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "align": [
+       "none",
+       "none"
+      ],
+      "head": [
+       [
+        {
+         "t": "text",
+         "v": "nome"
+        }
+       ],
+       [
+        {
+         "t": "text",
+         "v": "qtd"
+        }
+       ]
+      ],
+      "rows": [
+       [
+        [
+         {
+          "t": "text",
+          "v": "maçã"
+         }
+        ],
+        [
+         {
+          "t": "text",
+          "v": "3"
+         }
+        ]
+       ],
+       [
+        [
+         {
+          "t": "text",
+          "v": "pera"
+         }
+        ],
+        [
+         {
+          "t": "text",
+          "v": "10"
+         }
+        ]
+       ]
+      ],
+      "t": "table"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "at": "before",
+      "hash": "3b7644a0",
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 240,
+      "end": 4,
+      "hash": "3b7644a0",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "nome"
+     },
+     {
+      "delay": 576,
+      "end": 8,
+      "hash": "3b7644a0",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 5,
+      "text": "qtd"
+     },
+     {
+      "delay": 240,
+      "end": 13,
+      "hash": "3b7644a0",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 9,
+      "text": "maçã"
+     },
+     {
+      "delay": 749,
+      "end": 15,
+      "hash": "3b7644a0",
+      "kind": "number",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 14,
+      "text": "3"
+     },
+     {
+      "delay": 240,
+      "end": 20,
+      "hash": "3b7644a0",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 16,
+      "text": "pera"
+     },
+     {
+      "delay": 936,
+      "end": 23,
+      "hash": "3b7644a0",
+      "kind": "number",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 21,
+      "text": "10"
+     }
+    ],
+    "tokens": 6
+   }
+  },
+  {
+   "name": "embed-image",
+   "desc": "an image is a unit; its alt text travels with it",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "alt": "um gato",
+      "kind": "image",
+      "src": "a.png",
+      "t": "embed"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "alt": "um gato",
+      "hash": "b01f2064",
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "seg": "unit",
+      "unit": "image"
+     }
+    ],
+    "tokens": 0
+   }
+  },
+  {
+   "name": "embed-kinds",
+   "desc": "video, youtube, audio and pdf are units",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "alt": "",
+      "kind": "video",
+      "src": "a.png",
+      "t": "embed"
+     },
+     {
+      "id": "abc",
+      "kind": "youtube",
+      "t": "embed"
+     },
+     {
+      "alt": "som",
+      "kind": "audio",
+      "src": "a.png",
+      "t": "embed"
+     },
+     {
+      "alt": "",
+      "kind": "pdf",
+      "src": "a.png",
+      "t": "embed"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "alt": "",
+      "hash": "811c9dc5",
+      "ms": 600,
+      "path": [
+       0
+      ],
+      "seg": "unit",
+      "unit": "video"
+     },
+     {
+      "alt": "",
+      "hash": "811c9dc5",
+      "ms": 600,
+      "path": [
+       1
+      ],
+      "seg": "unit",
+      "unit": "video"
+     },
+     {
+      "alt": "som",
+      "hash": "e1363c0e",
+      "ms": 600,
+      "path": [
+       2
+      ],
+      "seg": "unit",
+      "unit": "audio"
+     },
+     {
+      "alt": "",
+      "hash": "811c9dc5",
+      "ms": 600,
+      "path": [
+       3
+      ],
+      "seg": "unit",
+      "unit": "pdf"
+     }
+    ],
+    "tokens": 0
+   }
+  },
+  {
+   "name": "embed-note-expanded",
+   "desc": "an expanded note embed is read inline",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "antes"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "dentro"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "kind": "note",
+      "t": "embed",
+      "target": "Outra"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "depois"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 5,
+      "hash": "f54452ce",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "antes"
+     },
+     {
+      "delay": 720,
+      "end": 6,
+      "hash": "1d745e6b",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       1,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "dentro"
+     },
+     {
+      "delay": 720,
+      "end": 6,
+      "hash": "ec1a3dbf",
+      "kind": "word",
+      "orp": 2,
+      "path": [
+       2
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "depois"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "embed-note-unexpanded",
+   "desc": "an unexpanded embed (cycle, unresolved) is skipped",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "antes"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "kind": "note",
+      "t": "embed",
+      "target": "Outra"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 5,
+      "hash": "f54452ce",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "antes"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "callout-open",
+   "desc": "title first, hold 300 after it, then the body",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo aqui"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Aviso"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "59925537",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       -1
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Aviso"
+     },
+     {
+      "at": "after",
+      "hash": "59925537",
+      "ms": 300,
+      "path": [
+       0,
+       -1
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "05425eca",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "corpo"
+     },
+     {
+      "delay": 720,
+      "end": 10,
+      "hash": "05425eca",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 6,
+      "text": "aqui"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "callout-folded",
+   "desc": "a folded callout reads only its title",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "closed",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Aviso"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 5,
+      "hash": "59925537",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       -1
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "Aviso"
+     },
+     {
+      "at": "after",
+      "hash": "59925537",
+      "ms": 300,
+      "path": [
+       0,
+       -1
+      ],
+      "seg": "hold"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "callout-foldable-open",
+   "desc": "an open foldable callout reads its body",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "c"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "open",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "T"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 240,
+      "end": 1,
+      "hash": "d10c0b43",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0,
+       -1
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "T"
+     },
+     {
+      "at": "after",
+      "hash": "d10c0b43",
+      "ms": 300,
+      "path": [
+       0,
+       -1
+      ],
+      "seg": "hold"
+     },
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "e60c2c52",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "c"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "skipped-blocks",
+   "desc": "hr and html are skipped",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "t": "hr"
+     },
+     {
+      "t": "html"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "t": "hr"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "e40c292c",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       2
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "footnotes-off",
+   "desc": "footnotes are skipped by default",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a"
+       },
+       {
+        "id": "1",
+        "n": 1,
+        "t": "fnref"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "nota"
+         }
+        ],
+        "id": "1",
+        "n": 1
+       }
+      ],
+      "t": "footnotes"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "e40c292c",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     }
+    ],
+    "tokens": 1
+   }
+  },
+  {
+   "name": "footnotes-on",
+   "desc": "footnotes read last with a numbered marker when enabled",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": true,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "a"
+       },
+       {
+        "id": "1",
+        "n": 1,
+        "t": "fnref"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "nota"
+         }
+        ],
+        "id": "1",
+        "n": 1
+       }
+      ],
+      "t": "footnotes"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "e40c292c",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     },
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       1,
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "1."
+     },
+     {
+      "delay": 720,
+      "end": 4,
+      "hash": "8d9a05f1",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       1,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "nota"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "list-unordered-tight",
+   "desc": "markers are tokens of kind marker; a tight item ends with a soft pause",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       0,
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "•"
+     },
+     {
+      "delay": 576,
+      "end": 2,
+      "hash": "604338c7",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       0,
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 0,
+      "text": "um"
+     },
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       0,
+       1
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "•"
+     },
+     {
+      "delay": 576,
+      "end": 4,
+      "hash": "28fa3f5c",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       1,
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 0,
+      "text": "dois"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "list-ordered-loose",
+   "desc": "a loose item ends with the paragraph class",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": true,
+      "start": 1,
+      "t": "list",
+      "tight": false
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       0,
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "1."
+     },
+     {
+      "delay": 720,
+      "end": 2,
+      "hash": "604338c7",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       0,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "um"
+     },
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       0,
+       1
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "2."
+     },
+     {
+      "delay": 720,
+      "end": 4,
+      "hash": "28fa3f5c",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       1,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "dois"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "list-tasks-nested",
+   "desc": "task markers and a nested list inside an item",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "feito"
+           }
+          ],
+          "t": "para"
+         },
+         {
+          "items": [
+           {
+            "c": [
+             {
+              "c": [
+               {
+                "t": "text",
+                "v": "filho"
+               }
+              ],
+              "t": "para"
+             }
+            ],
+            "t": "item"
+           }
+          ],
+          "ordered": false,
+          "t": "list",
+          "tight": true
+         }
+        ],
+        "checked": true,
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "falta"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "checked": false,
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       0,
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "☑"
+     },
+     {
+      "delay": 576,
+      "end": 5,
+      "hash": "e8179c72",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       0,
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 0,
+      "text": "feito"
+     },
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       0,
+       0,
+       1,
+       0
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "•"
+     },
+     {
+      "delay": 576,
+      "end": 5,
+      "hash": "5b034321",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       0,
+       1,
+       0,
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 0,
+      "text": "filho"
+     },
+     {
+      "delay": 0,
+      "end": 0,
+      "hash": "811c9dc5",
+      "kind": "marker",
+      "orp": 0,
+      "path": [
+       0,
+       1
+      ],
+      "pause": "none",
+      "seg": "token",
+      "start": 0,
+      "text": "☐"
+     },
+     {
+      "delay": 576,
+      "end": 5,
+      "hash": "06f549eb",
+      "kind": "word",
+      "orp": 1,
+      "path": [
+       0,
+       1,
+       0
+      ],
+      "pause": "soft",
+      "seg": "token",
+      "start": 0,
+      "text": "falta"
+     }
+    ],
+    "tokens": 3
+   }
+  },
+  {
+   "name": "quote-nested",
+   "desc": "quote paragraphs end with the paragraph class",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 1,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "a"
+         }
+        ],
+        "t": "para"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "b"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "quote"
+       }
+      ],
+      "t": "quote"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "e40c292c",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "a"
+     },
+     {
+      "delay": 720,
+      "end": 1,
+      "hash": "e70c2de5",
+      "kind": "word",
+      "orp": 0,
+      "path": [
+       0,
+       1,
+       0
+      ],
+      "pause": "paragraph",
+      "seg": "token",
+      "start": 0,
+      "text": "b"
+     }
+    ],
+    "tokens": 2
+   }
+  },
+  {
+   "name": "scale-0-keeps-units",
+   "desc": "pause-scale 0 gives units 0 ms",
+   "config": {
+    "wpm": 250,
+    "chunk": 1,
+    "pause_scale": 0,
+    "ramp": false,
+    "ramp_max": 0,
+    "code": "unit",
+    "table": "unit",
+    "footnotes": false,
+    "lang": ""
+   },
+   "tree": {
+    "c": [
+     {
+      "lang": "js",
+      "t": "code",
+      "text": "a"
+     },
+     {
+      "alt": "x",
+      "kind": "image",
+      "src": "a.png",
+      "t": "embed"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "expect": {
+    "segments": [
+     {
+      "hash": "e40c292c",
+      "lang": "js",
+      "lines": 1,
+      "ms": 0,
+      "path": [
+       0
+      ],
+      "seg": "unit",
+      "unit": "code"
+     },
+     {
+      "alt": "x",
+      "hash": "fd0c5087",
+      "ms": 0,
+      "path": [
+       1
+      ],
+      "seg": "unit",
+      "unit": "image"
+     }
+    ],
+    "tokens": 0
+   }
+  }
+ ],
+ "reading": 1,
+ "suite": "blocks",
+ "title": "Block rules: holds, units, code, tables, embeds, callouts, lists"
+}

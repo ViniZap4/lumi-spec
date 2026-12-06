@@ -1,0 +1,1567 @@
+{
+ "cases": [
+  {
+   "name": "unchanged-mid-paragraph",
+   "desc": "same tree: step 1, same token",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 9
+   },
+   "expect": {
+    "step": 1,
+    "seg": 4
+   }
+  },
+  {
+   "name": "unchanged-nested-list",
+   "desc": "a token inside a list item",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     4,
+     1,
+     0
+    ],
+    "hash": "0418396b",
+    "offset": 5
+   },
+   "expect": {
+    "step": 1,
+    "seg": 14
+   }
+  },
+  {
+   "name": "unchanged-heading-hold",
+   "desc": "offset 0 of a heading lands on its first segment",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     0
+    ],
+    "hash": "f0dabef5",
+    "offset": 0
+   },
+   "expect": {
+    "step": 1,
+    "seg": 0
+   }
+  },
+  {
+   "name": "unchanged-paragraph-start",
+   "desc": "offset 0 lands on the block's first segment",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 0
+   },
+   "expect": {
+    "step": 1,
+    "seg": 3
+   }
+  },
+  {
+   "name": "unchanged-callout-title",
+   "desc": "the title block has path [i,-1]",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     5,
+     -1
+    ],
+    "hash": "c8935a42",
+    "offset": 0
+   },
+   "expect": {
+    "step": 1,
+    "seg": 15
+   }
+  },
+  {
+   "name": "unchanged-unit",
+   "desc": "a code unit",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     3
+    ],
+    "hash": "fd0c5087",
+    "offset": 0
+   },
+   "expect": {
+    "step": 1,
+    "seg": 8
+   }
+  },
+  {
+   "name": "block-inserted-before",
+   "desc": "same hash, new path: step 2",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Novo"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 9
+   },
+   "expect": {
+    "step": 2,
+    "seg": 5
+   }
+  },
+  {
+   "name": "blocks-reordered",
+   "desc": "paragraphs swapped: step 2",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 9
+   },
+   "expect": {
+    "step": 2,
+    "seg": 6
+   }
+  },
+  {
+   "name": "duplicate-hash-takes-first",
+   "desc": "two identical paragraphs: the first one wins in step 2",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "igual"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "x"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "igual"
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "35c285e9",
+    "offset": 0
+   },
+   "expect": {
+    "step": 2,
+    "seg": 0
+   }
+  },
+  {
+   "name": "block-edited",
+   "desc": "same path, new hash: offset kept",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo mudou bastante agora."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 9
+   },
+   "expect": {
+    "step": 3,
+    "seg": 4
+   }
+  },
+  {
+   "name": "block-edited-later-token",
+   "desc": "first token at or after the old offset",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo mudou bastante agora."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 19
+   },
+   "expect": {
+    "step": 3,
+    "seg": 5
+   }
+  },
+  {
+   "name": "block-shrunk",
+   "desc": "offset past the new length: the next block",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Curto"
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 19
+   },
+   "expect": {
+    "step": 3,
+    "seg": 4
+   }
+  },
+  {
+   "name": "unit-edited",
+   "desc": "a code block that changed: its unit",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "y"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       },
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item dois"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     3
+    ],
+    "hash": "fd0c5087",
+    "offset": 0
+   },
+   "expect": {
+    "step": 3,
+    "seg": 8
+   }
+  },
+  {
+   "name": "block-deleted",
+   "desc": "the nearest preceding block",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     3
+    ],
+    "hash": "fd0c5087",
+    "offset": 0
+   },
+   "expect": {
+    "step": 4,
+    "seg": 6
+   }
+  },
+  {
+   "name": "nested-block-deleted",
+   "desc": "a deleted list item falls back to the item before it",
+   "tree": {
+    "c": [
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Título"
+       }
+      ],
+      "level": 1,
+      "t": "heading"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Primeiro parágrafo aqui."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "c": [
+       {
+        "t": "text",
+        "v": "Segundo parágrafo."
+       }
+      ],
+      "t": "para"
+     },
+     {
+      "lang": "go",
+      "t": "code",
+      "text": "x"
+     },
+     {
+      "items": [
+       {
+        "c": [
+         {
+          "c": [
+           {
+            "t": "text",
+            "v": "item um"
+           }
+          ],
+          "t": "para"
+         }
+        ],
+        "t": "item"
+       }
+      ],
+      "ordered": false,
+      "t": "list",
+      "tight": true
+     },
+     {
+      "c": [
+       {
+        "c": [
+         {
+          "t": "text",
+          "v": "corpo da dica"
+         }
+        ],
+        "t": "para"
+       }
+      ],
+      "fold": "none",
+      "kind": "note",
+      "t": "callout",
+      "title": [
+       {
+        "t": "text",
+        "v": "Dica"
+       }
+      ]
+     }
+    ],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     4,
+     1,
+     0
+    ],
+    "hash": "0418396b",
+    "offset": 5
+   },
+   "expect": {
+    "step": 4,
+    "seg": 10
+   }
+  },
+  {
+   "name": "everything-deleted",
+   "desc": "an empty note: the start",
+   "tree": {
+    "c": [],
+    "frontmatter": null,
+    "t": "doc"
+   },
+   "anchor": {
+    "path": [
+     1
+    ],
+    "hash": "e9be2e30",
+    "offset": 9
+   },
+   "expect": {
+    "step": 5,
+    "seg": 0
+   }
+  }
+ ],
+ "reading": 1,
+ "suite": "resume",
+ "title": "Resume anchors resolved on a changed tree (SPEC-LEITURA §3.7)"
+}

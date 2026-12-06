@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "reading",
+    "suite",
+    "title",
+    "cases",
+    "holds"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "reading": {
+      "const": 1
+    },
+    "suite": {
+      "const": "delay"
+    },
+    "title": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "text",
+          "kind",
+          "pause",
+          "config",
+          "ramp_index",
+          "expect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "word",
+              "number",
+              "punct",
+              "code",
+              "math",
+              "marker"
+            ]
+          },
+          "pause": {
+            "enum": [
+              "none",
+              "clause",
+              "sentence",
+              "soft",
+              "paragraph"
+            ]
+          },
+          "config": {
+            "type": "object",
+            "required": [
+              "wpm",
+              "chunk",
+              "pause_scale",
+              "ramp",
+              "ramp_max",
+              "code",
+              "table",
+              "footnotes",
+              "lang"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "wpm": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "chunk": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "pause_scale": {
+                "type": "number",
+                "minimum": 0
+              },
+              "ramp": {
+                "type": "boolean"
+              },
+              "ramp_max": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "code": {
+                "enum": [
+                  "skip",
+                  "unit",
+                  "read"
+                ]
+              },
+              "table": {
+                "enum": [
+                  "skip",
+                  "unit",
+                  "read"
+                ]
+              },
+              "footnotes": {
+                "type": "boolean"
+              },
+              "lang": {
+                "type": "string"
+              }
+            }
+          },
+          "ramp_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "expect": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "holds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "ms",
+          "pause_scale",
+          "expect"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pause_scale": {
+            "type": "number",
+            "minimum": 0
+          },
+          "expect": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}
