@@ -14238,10 +14238,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14276,10 +14272,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14294,10 +14286,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14314,10 +14302,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14332,10 +14316,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14372,10 +14352,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14391,10 +14367,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14487,10 +14459,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14510,10 +14478,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14529,10 +14493,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14550,10 +14510,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14569,10 +14525,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14590,10 +14542,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14610,10 +14558,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14629,10 +14573,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14653,10 +14593,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14676,10 +14612,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14697,10 +14629,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14720,10 +14648,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14741,10 +14665,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14764,10 +14684,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14784,10 +14700,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14806,10 +14718,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14827,10 +14735,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14847,10 +14751,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14889,10 +14789,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14909,10 +14805,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14931,10 +14823,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14951,10 +14839,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -14973,10 +14857,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -14993,10 +14873,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15019,10 +14895,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15040,10 +14912,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15063,10 +14931,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15083,10 +14947,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15101,10 +14961,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15124,10 +14980,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15146,10 +14998,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15164,10 +15012,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15184,10 +15028,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15202,10 +15042,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15222,10 +15058,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15240,10 +15072,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15263,10 +15091,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15284,10 +15108,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15307,10 +15127,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15329,10 +15145,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15349,10 +15161,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15368,10 +15176,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15393,10 +15197,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15416,10 +15216,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15443,10 +15239,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15467,10 +15259,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15495,10 +15283,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15518,10 +15302,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15545,10 +15325,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15568,10 +15344,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15595,10 +15367,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15618,10 +15386,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15645,10 +15409,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15669,10 +15429,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15697,10 +15453,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15719,10 +15471,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15743,10 +15491,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15765,10 +15509,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15789,10 +15529,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15811,10 +15547,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15835,10 +15567,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15857,10 +15585,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15883,10 +15607,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15907,10 +15627,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15933,10 +15649,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -15957,10 +15669,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -15983,10 +15691,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16007,10 +15711,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16033,10 +15733,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16058,10 +15754,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16079,10 +15771,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16102,10 +15790,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16120,10 +15804,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16140,10 +15820,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16159,10 +15835,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16182,10 +15854,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16203,10 +15871,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16226,10 +15890,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16244,10 +15904,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16267,10 +15923,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16289,10 +15941,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16307,10 +15955,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16327,10 +15971,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16345,10 +15985,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16366,10 +16002,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16386,10 +16018,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16405,10 +16033,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16423,10 +16047,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16446,10 +16066,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16464,10 +16080,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16491,10 +16103,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16516,10 +16124,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16543,10 +16147,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16561,10 +16161,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16581,10 +16177,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16599,10 +16191,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16621,10 +16209,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16648,10 +16232,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16673,10 +16253,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16700,10 +16276,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16726,10 +16298,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16750,10 +16318,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16776,10 +16340,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16801,10 +16361,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16820,10 +16376,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16842,10 +16394,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16861,10 +16409,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16884,10 +16428,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16902,10 +16442,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16922,10 +16458,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16940,10 +16472,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16960,10 +16488,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -16978,10 +16502,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -16998,10 +16518,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -17016,10 +16532,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -17036,10 +16548,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -17054,10 +16562,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -17074,10 +16578,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -17092,10 +16592,6 @@
       "clients": [
         "web",
         "apple",
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -17321,10 +16817,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -17337,10 +16829,6 @@
         "command": "nav.forward"
       },
       "clients": [
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -17355,10 +16843,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -17371,10 +16855,6 @@
         "command": "nav.forward"
       },
       "clients": [
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -17425,11 +16905,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.preview._3c_Space_3e__5b_",
@@ -17440,11 +16916,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e__5b_",
@@ -17455,11 +16927,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e__5b_",
@@ -17470,11 +16938,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e__5b_",
@@ -17485,11 +16949,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e__5b_",
@@ -17500,11 +16960,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.home._3c_Space_3e__5b_",
@@ -17515,11 +16971,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3c_Space_3e__5b_",
@@ -17530,11 +16982,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.project._3c_Space_3e__5b_",
@@ -17545,11 +16993,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.calendar._3c_Space_3e__5b_",
@@ -17560,11 +17004,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.settings._3c_Space_3e__5b_",
@@ -17575,11 +17015,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.books.overview._3c_Space_3e__5b_",
@@ -17605,11 +17041,7 @@
       ],
       "expect": {
         "command": "nav.back"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.editor.visual._3c_Space_3e__5b_",
@@ -17635,11 +17067,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.preview._3c_Space_3e__5d_",
@@ -17650,11 +17078,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e__5d_",
@@ -17665,11 +17089,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e__5d_",
@@ -17680,11 +17100,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e__5d_",
@@ -17695,11 +17111,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e__5d_",
@@ -17710,11 +17122,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.home._3c_Space_3e__5d_",
@@ -17725,11 +17133,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3c_Space_3e__5d_",
@@ -17740,11 +17144,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.project._3c_Space_3e__5d_",
@@ -17755,11 +17155,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.calendar._3c_Space_3e__5d_",
@@ -17770,11 +17166,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.settings._3c_Space_3e__5d_",
@@ -17785,11 +17177,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.books.overview._3c_Space_3e__5d_",
@@ -17815,11 +17203,7 @@
       ],
       "expect": {
         "command": "nav.forward"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.editor.visual._3c_Space_3e__5d_",
@@ -18718,11 +18102,7 @@
       },
       "state": {
         "tab": "list"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.v.tabboard",
@@ -18738,11 +18118,7 @@
       },
       "state": {
         "tab": "board"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.v.tabtree",
@@ -18758,11 +18134,7 @@
       },
       "state": {
         "tab": "tree"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.books.f",
@@ -18899,10 +18271,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -18916,10 +18284,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -18932,10 +18296,6 @@
         "command": "hints.start"
       },
       "clients": [
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
@@ -18953,10 +18313,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -18973,10 +18329,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -18992,10 +18344,6 @@
         }
       },
       "clients": [
-        "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
         "tui"
       ]
     },
