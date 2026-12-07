@@ -183,7 +183,6 @@ func rankFile() any {
 		}
 	}
 
-	type orderRow = ops.RankRow
 	type order struct {
 		Name   string     `json:"name"`
 		Rows   []orderRow `json:"rows"`
@@ -198,7 +197,10 @@ func rankFile() any {
 		{"invalid-rank-reads-as-missing", []orderRow{{"bad", "I-1", "a0"}, {"ok", "I-2", "b"}}, []string{"ok", "bad"}},
 	}
 	for _, c := range ord {
-		rows := append([]orderRow(nil), c.Rows...)
+		rows := make([]ops.RankRow, len(c.Rows))
+		for i, r := range c.Rows {
+			rows[i] = ops.RankRow(r)
+		}
 		ops.SortRankRows(rows)
 		got := []string{}
 		for _, r := range rows {
@@ -237,7 +239,7 @@ func rankFile() any {
 			[]window{{[]string{"c"}, []string{"N"}}}},
 	}
 	for _, c := range rr {
-		got := ops.RerankPlan(c.Rows, c.Start, c.Limit)
+		got := ops.RerankPlan(toRankRows(c.Rows), c.Start, c.Limit)
 		if len(got) != len(c.Expect) {
 			fail("rerank %s: got %d windows %v, want %d", c.Name, len(got), got, len(c.Expect))
 			continue
@@ -281,4 +283,19 @@ func zeroV() []string {
 		out = append(out, string(c)+"V")
 	}
 	return out
+}
+
+func toRankRows(in []orderRow) []ops.RankRow {
+	out := make([]ops.RankRow, len(in))
+	for i, r := range in {
+		out[i] = ops.RankRow(r)
+	}
+	return out
+}
+
+// orderRow mirrors ops.RankRow (a local type keeps the literals unkeyed-safe for vet).
+type orderRow struct {
+	Path string `json:"path"`
+	Key  string `json:"key,omitempty"`
+	Rank string `json:"rank,omitempty"`
 }

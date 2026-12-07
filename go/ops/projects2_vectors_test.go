@@ -256,12 +256,13 @@ func TestProjects2Capture(t *testing.T) {
 		Cases []struct {
 			Name, Line string
 			Types      []IssueType
+			Labels     []IssueLabel `json:"labels_registry"`
 			Expect     Capture
 		} `json:"cases"`
 	}
 	p2load(t, "capture.json", &d)
 	for _, c := range d.Cases {
-		if got := ParseCapture(c.Line, c.Types); !p2eq(got, c.Expect) {
+		if got := ParseCaptureLabels(c.Line, c.Types, c.Labels); !p2eq(got, c.Expect) {
 			t.Errorf("%s: %v", c.Name, p2norm(got))
 		}
 	}
@@ -331,8 +332,18 @@ func TestProjects2Registry(t *testing.T) {
 			Removed []string       `json:"removed"`
 			Expect  map[string]int `json:"expect"`
 		} `json:"in_use"`
+		Labels []struct {
+			Name   string       `json:"name"`
+			List   []IssueLabel `json:"list"`
+			Expect bool         `json:"expect"`
+		} `json:"labels"`
 	}
 	p2load(t, "registry.json", &d)
+	for _, c := range d.Labels {
+		if (ValidateIssueLabels(c.List) == "") != c.Expect {
+			t.Errorf("labels %s", c.Name)
+		}
+	}
 	for _, c := range d.Statuses {
 		if (ValidateIssueStatuses(c.List) == "") != c.Expect {
 			t.Errorf("statuses %s", c.Name)
@@ -512,7 +523,7 @@ func TestProjects2Concurrency(t *testing.T) {
 func projects2Covered(t *testing.T) map[string]bool {
 	t.Helper()
 	out := map[string]bool{}
-	for _, f := range []string{"ops.json", "migrate.json"} {
+	for _, f := range []string{"ops.json", "migrate.json", "rules.json", "adopt.json", "relocate.json"} {
 		var d struct {
 			Cases []struct{ Op string } `json:"cases"`
 		}
@@ -522,4 +533,97 @@ func projects2Covered(t *testing.T) map[string]bool {
 		}
 	}
 	return out
+}
+
+func TestProjects2Shard(t *testing.T) {
+	var d struct {
+		Shard []struct {
+			Name, Instant, TZ, Root, Expect string
+			Invalid                         bool
+		} `json:"shard"`
+		Zones []struct {
+			TZ     string `json:"tz"`
+			Expect bool   `json:"expect"`
+		} `json:"zones"`
+		Patterns []struct {
+			Name, Pattern, Project, Instant, TZ string
+			Folder                              string `json:"templates_folder"`
+			Expect                              string
+			Valid                               bool
+		} `json:"patterns"`
+	}
+	p2load(t, "shard.json", &d)
+	for _, c := range d.Shard {
+		root := c.Root
+		if root == "" {
+			root = "Issues"
+		}
+		got, ok := ShardFolder(root, c.Instant, c.TZ)
+		if c.Invalid {
+			if ok {
+				t.Errorf("%s: want no instant, got %s", c.Name, got)
+			}
+			continue
+		}
+		if !ok || got != c.Expect {
+			t.Errorf("%s: got %q (%v) want %q", c.Name, got, ok, c.Expect)
+		}
+	}
+	for _, z := range d.Zones {
+		if ValidTimezone(z.TZ) != z.Expect {
+			t.Errorf("zone %q", z.TZ)
+		}
+	}
+	for _, c := range d.Patterns {
+		got, ok := RenderFolderPattern(c.Pattern, c.Project, c.Instant, c.TZ, c.Folder)
+		if ok != c.Valid || got != c.Expect {
+			t.Errorf("pattern %s: got %q (%v) want %q (%v)", c.Name, got, ok, c.Expect, c.Valid)
+		}
+	}
+	if len(d.Shard) < 20 {
+		t.Fatal("too few shard cases")
+	}
+}
+
+func p2OpsFile(t *testing.T, name string) {
+	t.Helper()
+	var d struct {
+		Fixture map[string]NoteIn `json:"fixture"`
+		Cases   []p2Case          `json:"cases"`
+	}
+	p2load(t, name, &d)
+	if len(d.Cases) == 0 {
+		t.Fatal("no cases")
+	}
+	for _, c := range d.Cases {
+		c := c
+		t.Run(c.Name, func(t *testing.T) { p2Replay(t, c, d.Fixture) })
+	}
+}
+
+func TestProjects2Rules(t *testing.T)    { p2OpsFile(t, "rules.json") }
+func TestProjects2Adopt(t *testing.T)    { p2OpsFile(t, "adopt.json") }
+func TestProjects2Relocate(t *testing.T) { p2OpsFile(t, "relocate.json") }
+
+func TestProjects2Index(t *testing.T) {
+	var d struct {
+		Cases []struct {
+			Name   string      `json:"name"`
+			Notes  []IndexNote `json:"notes"`
+			Since  int         `json:"since"`
+			Head   int         `json:"head"`
+			Floor  int         `json:"tombstone_floor"`
+			Limit  int         `json:"limit"`
+			Expect IndexDelta  `json:"expect"`
+		} `json:"cases"`
+	}
+	p2load(t, "index.json", &d)
+	for _, c := range d.Cases {
+		if got := ComputeIndexDelta(c.Notes, c.Since, c.Head, c.Floor, c.Limit); !p2eq(got, c.Expect) {
+			t.Errorf("%s: got %v want %v", c.Name, p2norm(got), p2norm(c.Expect))
+		}
+	}
+	if len(d.Cases) == 0 {
+		t.Fatal("no cases")
+	}
 }

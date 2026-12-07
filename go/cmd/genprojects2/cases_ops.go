@@ -7,7 +7,7 @@ import (
 )
 
 func opsFile() any {
-	return map[string]any{"version": 1, "today": "2026-12-08", "fixture": fx(), "cases": runCases(opsCases())}
+	return map[string]any{"version": 1, "today": "2026-12-08", "fixture": fx(), "cases": runCases(append(opsCases(), p01OpsCases()...))}
 }
 
 func inlineCtx() ops.Ctx {
@@ -41,20 +41,20 @@ func opsCases() []OC {
 	add(
 		OC{Name: "issue.create/basic", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1, Tags: []string{"create"},
 			Args: `{"title":"Novo item","projects":["Web"]}`,
-			Meta: map[string]M{"Issues/LUMI-101 Novo item.md": {"lumi": "issue", "title": "Novo item", "key": "LUMI-101", "type": "task", "status": "backlog",
-				"projects": L(wb), "rank": "M", "closed_at": nil}},
-			Result: M{"path": "Issues/LUMI-101 Novo item.md", "key": "LUMI-101", "seq": 101.0, "rank": "M"}},
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Novo item.md": {"lumi": "issue", "title": "Novo item", "key": "LUMI-101", "type": "task", "status": "backlog",
+				"projects": L(wb), "rank": "K", "closed_at": nil}},
+			Result: M{"path": "Issues/2026/12/LUMI-101 Novo item.md", "key": "LUMI-101", "seq": 101.0, "rank": "K"}},
 		OC{Name: "issue.create/key-is-max-of-seq-and-the-highest-suffix", Op: "issue.create", Ctx: m2(func(c *ops.Ctx) { c.Projects.Seq = 150 }), Notes: f, Steps: 1,
 			Args: `{"title":"Novo item","projects":["Web"]}`, Result: M{"key": "LUMI-151", "seq": 151.0}},
 		OC{Name: "issue.create/deleting-the-newest-never-recycles-its-key", Op: "issue.create", Ctx: m2(func(c *ops.Ctx) { c.Projects.Seq = 100 }),
 			Notes: without(f, i100), Steps: 1, Args: `{"title":"Novo item","projects":["Web"]}`, Result: M{"key": "LUMI-101"}},
 		OC{Name: "issue.create/multi-project-by-name-link-and-path", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
 			Args: `{"title":"Escopo","projects":["Web","[[Server]]","Projetos/Apple.md"]}`,
-			Meta: map[string]M{"Issues/LUMI-101 Escopo.md": {"projects": L(wb, sv, ap), "rank": "L"}}},
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Escopo.md": {"projects": L(wb, sv, ap), "rank": "K"}}},
 		OC{Name: "issue.create/context-project-is-the-default", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
-			Args: `{"title":"Escopo","project":"Server"}`, Meta: map[string]M{"Issues/LUMI-101 Escopo.md": {"projects": L(sv)}}},
+			Args: `{"title":"Escopo","project":"Server"}`, Meta: map[string]M{"Issues/2026/12/LUMI-101 Escopo.md": {"projects": L(sv)}}},
 		OC{Name: "issue.create/duplicate-projects-collapse", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
-			Args: `{"title":"Escopo","projects":["Web","[[Web]]","Projetos/Web.md"]}`, Meta: map[string]M{"Issues/LUMI-101 Escopo.md": {"projects": L(wb)}}},
+			Args: `{"title":"Escopo","projects":["Web","[[Web]]","Projetos/Web.md"]}`, Meta: map[string]M{"Issues/2026/12/LUMI-101 Escopo.md": {"projects": L(wb)}}},
 		OC{Name: "issue.create/the-overview-is-refused", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrInvalidArgs,
 			Args: `{"title":"X","projects":["Visão geral"]}`},
 		OC{Name: "issue.create/the-overview-as-context-needs-projects", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrInvalidArgs,
@@ -66,7 +66,7 @@ func opsCases() []OC {
 		OC{Name: "issue.create/unknown-status", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrInvalidArgs, Args: `{"title":"X","projects":["Web"],"status":"bloqueado"}`},
 		OC{Name: "issue.create/child-with-a-parent", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
 			Args: `{"title":"Filho","projects":["Web"],"parent":"LUMI-41"}`,
-			Meta: map[string]M{"Issues/LUMI-101 Filho.md": {"parent": "[[LUMI-41 S3 Escopo de conta]]", "rank": "K"}}},
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Filho.md": {"parent": "[[LUMI-41 S3 Escopo de conta]]", "rank": "K"}}},
 		OC{Name: "issue.create/parent-of-the-same-level-is-refused", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrInvalidArgs,
 			Args: `{"title":"X","projects":["Web"],"type":"feature","parent":"LUMI-41"}`},
 		OC{Name: "issue.create/an-epic-has-no-parent", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrInvalidArgs,
@@ -75,30 +75,30 @@ func opsCases() []OC {
 			Args: `{"title":"X","projects":["Web"],"parent":"LUMI-999"}`},
 		OC{Name: "issue.create/parent-by-path", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
 			Args: `{"title":"Filho","projects":["Web"],"parent":"` + i30 + `","type":"feature"}`,
-			Meta: map[string]M{"Issues/LUMI-101 Filho.md": {"parent": "[[LUMI-30 Configurações]]", "type": "feature"}}},
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Filho.md": {"parent": "[[LUMI-30 Configurações]]", "type": "feature"}}},
 		OC{Name: "issue.create/created-closed-gets-closed_at", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
 			Args: `{"title":"Feito","projects":["Web"],"status":"done"}`,
-			Meta: map[string]M{"Issues/LUMI-101 Feito.md": {"status": "done", "closed_at": "2026-12-08", "rank": "j"}}},
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Feito.md": {"status": "done", "closed_at": "2026-12-08", "rank": "Y"}}},
 		OC{Name: "issue.create/every-field", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
 			Args: `{"title":"Tudo","projects":["Web"],"type":"Bug","status":"Fazendo","priority":"p2","est":3,"assignee":"@ana","start":"2026-12-09","due":"2026-12-12","cycle":"2026-12 sem 3","release":"v0.3.0","labels":["a","#b","A"],"body":"Detalhes."}`,
-			Meta: map[string]M{"Issues/LUMI-101 Tudo.md": {"type": "bug", "status": "doing", "priority": "p2", "est": 3.0, "assignee": "ana", "start": "2026-12-09",
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Tudo.md": {"type": "bug", "status": "doing", "priority": "p2", "est": 3.0, "assignee": "ana", "start": "2026-12-09",
 				"due": "2026-12-12", "cycle": "[[2026-12 sem 3]]", "release": "[[v0.3.0]]", "labels": L("a", "b")}}},
 		OC{Name: "issue.create/bad-priority", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrInvalidArgs, Args: `{"title":"X","projects":["Web"],"priority":"p9"}`},
 		OC{Name: "issue.create/before-an-issue", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
-			Args: `{"title":"Antes","projects":["Web"],"before":"LUMI-42"}`, Meta: map[string]M{"Issues/LUMI-101 Antes.md": {"rank": "G"}}},
+			Args: `{"title":"Antes","projects":["Web"],"before":"LUMI-42"}`, Meta: map[string]M{"Issues/2026/12/LUMI-101 Antes.md": {"rank": "G"}}},
 		OC{Name: "issue.create/after-an-issue", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
-			Args: `{"title":"Depois","projects":["Web"],"after":"LUMI-42"}`, Meta: map[string]M{"Issues/LUMI-101 Depois.md": {"rank": "I"}}},
+			Args: `{"title":"Depois","projects":["Web"],"after":"LUMI-42"}`, Meta: map[string]M{"Issues/2026/12/LUMI-101 Depois.md": {"rank": "I"}}},
 		OC{Name: "issue.create/after-a-rankless-anchor-ranks-it-first", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 2,
 			Args: `{"title":"Depois do 45","projects":["Web"],"after":"LUMI-45"}`,
-			Meta: map[string]M{"Issues/LUMI-45 Sem projeto.md": {"rank": "i"}, "Issues/LUMI-101 Depois do 45.md": {"rank": "r"}}},
+			Meta: map[string]M{"Issues/LUMI-45 Sem projeto.md": {"rank": "i"}, "Issues/2026/12/LUMI-101 Depois do 45.md": {"rank": "n"}}},
 		OC{Name: "issue.create/executor-neighbors", Op: "issue.create", Ctx: m2(func(c *ops.Ctx) { c.Neighbors = &ops.Neighbors{AfterRank: "A", BeforeRank: "B"} }), Notes: f, Steps: 1,
-			Args: `{"title":"Vizinhos","projects":["Web"]}`, Meta: map[string]M{"Issues/LUMI-101 Vizinhos.md": {"rank": "AY"}}},
+			Args: `{"title":"Vizinhos","projects":["Web"]}`, Meta: map[string]M{"Issues/2026/12/LUMI-101 Vizinhos.md": {"rank": "AW"}}},
 		OC{Name: "issue.create/neighbors-in-the-wrong-order", Op: "issue.create", Ctx: m2(func(c *ops.Ctx) { c.Neighbors = &ops.Neighbors{AfterRank: "B", BeforeRank: "A"} }), Notes: f, Err: ops.ErrStaleAddress,
 			Args: `{"title":"X","projects":["Web"]}`},
 		OC{Name: "issue.create/title-is-made-file-safe-and-cut-at-80-units", Op: "issue.create", Ctx: m2(), Notes: f, Steps: 1,
 			Args: `{"title":"Revisar: o plano / do \"tema\" escuro e claro para o app inteiro em todas as telas do sistema e ainda mais","projects":["Web"]}`,
-			Meta: map[string]M{"Issues/LUMI-101 Revisar o plano do tema escuro e claro para o app inteiro em todas as telas do.md": {"key": "LUMI-101"}}},
-		OC{Name: "issue.create/path-exists", Op: "issue.create", Ctx: m2(), Notes: with(f, map[string]ops.NoteIn{"Issues/LUMI-101 X.md": N(M{})}), Err: ops.ErrConflict,
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Revisar o plano do tema escuro e claro para o app inteiro em todas as telas do.md": {"key": "LUMI-101"}}},
+		OC{Name: "issue.create/path-exists", Op: "issue.create", Ctx: m2(), Notes: with(f, map[string]ops.NoteIn{"Issues/2026/12/LUMI-101 X.md": N(M{})}), Err: ops.ErrConflict,
 			Args: `{"title":"X","projects":["Web"]}`},
 		OC{Name: "issue.create/invalid-prefix", Op: "issue.create", Ctx: m2(func(c *ops.Ctx) { c.Projects.Prefix = "lumi" }), Notes: f, Err: ops.ErrInvalidArgs,
 			Args: `{"title":"X","projects":["Web"]}`},
@@ -107,7 +107,7 @@ func opsCases() []OC {
 				c.Projects.Prefix = ""
 				c.Projects.Folders = &ops.ProjectFolders{Issues: "Trabalho/Tickets"}
 			}), Notes: without(f, i100), Steps: 1,
-			Args: `{"title":"X","projects":["Web"]}`, Result: M{"path": "Trabalho/Tickets/ISS-47 X.md", "key": "ISS-47"}},
+			Args: `{"title":"X","projects":["Web"]}`, Result: M{"path": "Trabalho/Tickets/2026/12/ISS-47 X.md", "key": "ISS-47"}},
 		OC{Name: "issue.create/v1-board-argument", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrUnsupportedModel,
 			Args: `{"title":"X","projects":["Web"],"board":"backlog"}`},
 		OC{Name: "issue.create/inline-mode-writes-the-yaml", Op: "issue.create", Ctx: inlineCtx(), Tags: []string{"inline"}, Steps: 1,
@@ -116,7 +116,7 @@ func opsCases() []OC {
 				"Issues/LUMI-1 A.md": inl([]string{"lumi: issue", "key: LUMI-1", "title: A", "type: task", "status: backlog", "projects:", `  - "[[Web]]"`, "rank: M"}, "# A\n"),
 			},
 			Args: `{"title":"Novo","projects":["Web"]}`,
-			Meta: map[string]M{"Issues/LUMI-2 Novo.md": {"lumi": "issue", "key": "LUMI-2", "projects": L(wb), "rank": "i", "status": "backlog"}}},
+			Meta: map[string]M{"Issues/2026/12/LUMI-2 Novo.md": {"lumi": "issue", "key": "LUMI-2", "projects": L(wb), "rank": "W", "status": "backlog"}}},
 	)
 	// ---- issue.set -------------------------------------------------------------
 	set := func(name, notes, issue, field, value string, c OC) OC {

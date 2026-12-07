@@ -62,6 +62,11 @@ func main() {
 		"ops.json":         opsFile(),
 		"migrate.json":     migrateFile(),
 		"concurrency.json": concurrencyFile(),
+		"shard.json":       shardFile(),
+		"rules.json":       p01File(rulesCases()),
+		"adopt.json":       p01File(adoptCases()),
+		"relocate.json":    p01File(relocateCases()),
+		"index.json":       indexFile(),
 	}
 	if failed > 0 {
 		fmt.Fprintf(os.Stderr, "%d hand case(s) disagree with the reference code: nothing written\n", failed)
