@@ -5610,7 +5610,6 @@
       "change": "Q7",
       "changes_for": [
         "web",
-        "apple",
         "tui"
       ],
       "note": "Duplicate of the hints row with the transition notice pinned."
@@ -9718,8 +9717,7 @@
       ],
       "change": "Q7",
       "changes_for": [
-        "web",
-        "apple"
+        "web"
       ]
     },
     {
@@ -9738,8 +9736,7 @@
       ],
       "change": "Q7",
       "changes_for": [
-        "web",
-        "apple"
+        "web"
       ],
       "note": "F labels the same rows and cards; a label opens beside."
     },
@@ -10988,8 +10985,7 @@
       ],
       "change": "Q7",
       "changes_for": [
-        "web",
-        "apple"
+        "web"
       ]
     },
     {
@@ -11008,8 +11004,7 @@
       ],
       "change": "Q7",
       "changes_for": [
-        "web",
-        "apple"
+        "web"
       ],
       "note": "F labels the same items; a label opens beside."
     },
@@ -14191,7 +14186,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -16912,7 +16906,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -16932,7 +16925,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -16952,7 +16944,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -16972,7 +16963,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -16992,7 +16982,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17012,7 +17001,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17032,8 +17020,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17053,7 +17039,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17073,7 +17058,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17093,7 +17077,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17113,8 +17096,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17134,8 +17115,6 @@
       ],
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17153,9 +17132,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_C_2d_i_3e_",
@@ -17171,9 +17148,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_C_2d_i_3e_",
@@ -17189,9 +17164,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_C_2d_i_3e_",
@@ -17207,9 +17180,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_C_2d_i_3e_",
@@ -17225,9 +17196,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_C_2d_i_3e_",
@@ -17243,9 +17212,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.home._3c_C_2d_i_3e_",
@@ -17261,10 +17228,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_C_2d_i_3e_",
@@ -17280,9 +17244,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.project._3c_C_2d_i_3e_",
@@ -17298,9 +17260,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.calendar._3c_C_2d_i_3e_",
@@ -17316,9 +17276,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.settings._3c_C_2d_i_3e_",
@@ -17334,10 +17292,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.books.overview._3c_C_2d_i_3e_",
@@ -17353,10 +17308,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_C_2d_i_3e_.tui",
@@ -17443,9 +17395,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_C_2d_i_3e_.jumpsFalse",
@@ -17464,9 +17414,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_Space_3e__5b_",
@@ -17480,7 +17428,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17496,7 +17443,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17512,7 +17458,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17528,7 +17473,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17544,7 +17488,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17560,7 +17503,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17576,8 +17518,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17593,7 +17533,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17609,7 +17548,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17625,7 +17563,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17641,8 +17578,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17658,8 +17593,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17675,7 +17608,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17691,7 +17623,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17707,7 +17638,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17723,7 +17653,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17739,7 +17668,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17755,7 +17683,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17771,7 +17698,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17787,7 +17713,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17803,8 +17728,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17820,7 +17743,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17836,7 +17758,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17852,7 +17773,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17868,8 +17788,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17885,8 +17803,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -17902,7 +17818,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17918,7 +17833,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -17936,9 +17850,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_D_2d__5b__3e_",
@@ -17954,9 +17866,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_D_2d__5b__3e_",
@@ -17972,9 +17882,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_D_2d__5b__3e_",
@@ -17990,9 +17898,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_D_2d__5b__3e_",
@@ -18008,9 +17914,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_D_2d__5b__3e_",
@@ -18026,9 +17930,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.home._3c_D_2d__5b__3e_",
@@ -18044,10 +17946,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_D_2d__5b__3e_",
@@ -18063,9 +17962,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.project._3c_D_2d__5b__3e_",
@@ -18081,9 +17978,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.calendar._3c_D_2d__5b__3e_",
@@ -18099,9 +17994,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.settings._3c_D_2d__5b__3e_",
@@ -18117,10 +18010,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.books.overview._3c_D_2d__5b__3e_",
@@ -18136,10 +18026,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_D_2d__5b__3e_",
@@ -18155,9 +18042,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.visual._3c_D_2d__5b__3e_",
@@ -18173,9 +18058,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_D_2d__5d__3e_",
@@ -18191,9 +18074,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_D_2d__5d__3e_",
@@ -18209,9 +18090,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_D_2d__5d__3e_",
@@ -18227,9 +18106,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_D_2d__5d__3e_",
@@ -18245,9 +18122,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_D_2d__5d__3e_",
@@ -18263,9 +18138,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_D_2d__5d__3e_",
@@ -18281,9 +18154,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.home._3c_D_2d__5d__3e_",
@@ -18299,10 +18170,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_D_2d__5d__3e_",
@@ -18318,9 +18186,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.project._3c_D_2d__5d__3e_",
@@ -18336,9 +18202,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.calendar._3c_D_2d__5d__3e_",
@@ -18354,9 +18218,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.settings._3c_D_2d__5d__3e_",
@@ -18372,10 +18234,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.books.overview._3c_D_2d__5d__3e_",
@@ -18391,10 +18250,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_D_2d__5d__3e_",
@@ -18410,9 +18266,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.visual._3c_D_2d__5d__3e_",
@@ -18428,9 +18282,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_A_2d_Left_3e_",
@@ -18535,9 +18387,7 @@
         "web"
       ],
       "change": "parity",
-      "changes_for": [
-        "web"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_A_2d_Left_3e_",
@@ -18597,9 +18447,7 @@
         "web"
       ],
       "change": "parity",
-      "changes_for": [
-        "web"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.books.overview._3c_A_2d_Left_3e_",
@@ -18614,9 +18462,7 @@
         "web"
       ],
       "change": "parity",
-      "changes_for": [
-        "web"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_A_2d_Left_3e_",
@@ -18751,9 +18597,7 @@
         "web"
       ],
       "change": "parity",
-      "changes_for": [
-        "web"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_A_2d_Right_3e_",
@@ -18813,9 +18657,7 @@
         "web"
       ],
       "change": "parity",
-      "changes_for": [
-        "web"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.books.overview._3c_A_2d_Right_3e_",
@@ -18830,9 +18672,7 @@
         "web"
       ],
       "change": "parity",
-      "changes_for": [
-        "web"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_A_2d_Right_3e_",
@@ -18881,7 +18721,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -18902,7 +18741,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -18923,7 +18761,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -18938,8 +18775,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -18954,8 +18789,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -18970,8 +18803,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -18986,7 +18817,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19004,8 +18834,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -19023,8 +18851,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -19042,8 +18868,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -19061,7 +18885,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19191,9 +19014,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.visual._3c_Space_3e_h",
@@ -19210,9 +19031,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_Space_3e_H",
@@ -19232,9 +19051,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.visual._3c_Space_3e_H",
@@ -19254,9 +19071,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_C_2d_S_2d_h_3e_",
@@ -19301,9 +19116,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.visual._3c_D_2d_S_2d_h_3e_",
@@ -19318,9 +19131,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_Tab_3e_.panelFalse",
@@ -19336,7 +19147,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19354,7 +19164,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19369,7 +19178,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19384,7 +19192,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19399,7 +19206,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19475,7 +19281,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19491,7 +19296,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19507,7 +19311,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19523,7 +19326,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19539,7 +19341,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19561,7 +19362,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19583,7 +19383,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19605,7 +19404,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19627,7 +19425,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19649,7 +19446,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19671,7 +19467,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19693,7 +19488,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19715,7 +19509,6 @@
       },
       "change": "parity",
       "changes_for": [
-        "apple",
         "tui"
       ]
     },
@@ -19734,9 +19527,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_C_2d_w_3e_N",
@@ -19753,9 +19544,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_C_2d_w_3e_N",
@@ -19772,9 +19561,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_C_2d_w_3e_N",
@@ -19791,9 +19578,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_C_2d_w_3e_N",
@@ -19810,9 +19595,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_C_2d_w_3e_N",
@@ -19829,9 +19612,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_C_2d_w_3e_N",
@@ -19848,9 +19629,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.home._3c_C_2d_w_3e_N",
@@ -19867,10 +19646,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_C_2d_w_3e_N",
@@ -19887,9 +19663,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_C_2d_w_3e_T",
@@ -19906,9 +19680,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_C_2d_w_3e_T",
@@ -19925,9 +19697,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_C_2d_w_3e_T",
@@ -19944,9 +19714,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_C_2d_w_3e_T",
@@ -19963,9 +19731,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_C_2d_w_3e_T",
@@ -19982,9 +19748,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_C_2d_w_3e_T",
@@ -20001,9 +19765,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_C_2d_w_3e_T",
@@ -20020,9 +19782,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_Space_3e_wN",
@@ -20040,9 +19800,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_Space_3e_wN",
@@ -20060,9 +19818,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_Space_3e_wN",
@@ -20080,9 +19836,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_Space_3e_wN",
@@ -20100,9 +19854,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_Space_3e_wN",
@@ -20120,9 +19872,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_Space_3e_wN",
@@ -20140,9 +19890,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_wN",
@@ -20160,9 +19908,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.home._3c_Space_3e_wN",
@@ -20180,10 +19926,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "web",
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_Space_3e_wN",
@@ -20201,9 +19944,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_Space_3e_wT",
@@ -20221,9 +19962,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_Space_3e_wT",
@@ -20241,9 +19980,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_Space_3e_wT",
@@ -20261,9 +19998,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_Space_3e_wT",
@@ -20281,9 +20016,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_Space_3e_wT",
@@ -20301,9 +20034,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_Space_3e_wT",
@@ -20321,9 +20052,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_wT",
@@ -20341,9 +20070,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_D_2d_S_2d_n_3e_",
@@ -20358,9 +20085,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_D_2d_S_2d_n_3e_",
@@ -20375,9 +20100,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_D_2d_S_2d_n_3e_",
@@ -20392,9 +20115,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_D_2d_S_2d_n_3e_",
@@ -20409,9 +20130,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_D_2d_S_2d_n_3e_",
@@ -20426,9 +20145,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_D_2d_S_2d_n_3e_",
@@ -20443,9 +20160,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_D_2d_S_2d_n_3e_",
@@ -20460,9 +20175,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.home._3c_D_2d_S_2d_n_3e_",
@@ -20477,9 +20190,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_D_2d_S_2d_n_3e_",
@@ -20494,9 +20205,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.explorer._3c_D_2d_S_2d_n_3e_",
@@ -20511,9 +20220,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.reader._3c_D_2d_o_3e_",
@@ -20528,9 +20235,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.preview._3c_D_2d_o_3e_",
@@ -20545,9 +20250,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.editor.normal._3c_D_2d_o_3e_",
@@ -20562,9 +20265,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.read._3c_D_2d_o_3e_",
@@ -20579,9 +20280,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.board.edit._3c_D_2d_o_3e_",
@@ -20596,9 +20295,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.read._3c_D_2d_o_3e_",
@@ -20613,9 +20310,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.canvas.edit._3c_D_2d_o_3e_",
@@ -20630,9 +20325,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.home._3c_D_2d_o_3e_",
@@ -20647,9 +20340,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.projects2._3c_D_2d_o_3e_",
@@ -20664,9 +20355,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     },
     {
       "id": "km.explorer._3c_D_2d_o_3e_",
@@ -20681,9 +20370,7 @@
         "apple"
       ],
       "change": "parity",
-      "changes_for": [
-        "apple"
-      ]
+      "changes_for": []
     }
   ]
 }
