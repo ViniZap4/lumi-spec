@@ -84,6 +84,18 @@ func queryFile() any {
 		{"field-names-fold-case", "TYPE:Bug", ops.Query{Terms: []ops.QueryTerm{t("type", false, "Bug")}}},
 		{"dates-and-priorities", "due:7d,overdue priority:p0,p1 assignee:me", ops.Query{Terms: []ops.QueryTerm{t("due", false, "7d", "overdue"), t("priority", false, "p0", "p1"), t("assignee", false, "me")}}},
 		{"two-terms-of-one-field-are-anded", "label:a label:b", ops.Query{Terms: []ops.QueryTerm{t("label", false, "a"), t("label", false, "b")}}},
+		// #tag is an alias of label:tag (§6.1)
+		{"hash-tag-is-a-label-term", "#sync", ops.Query{Terms: []ops.QueryTerm{t("label", false, "sync")}}},
+		{"negated-hash-tag", "-#sync", ops.Query{Terms: []ops.QueryTerm{t("label", true, "sync")}}},
+		{"hash-tags-are-anded", "#sync #spec", ops.Query{Terms: []ops.QueryTerm{t("label", false, "sync"), t("label", false, "spec")}}},
+		{"hash-tag-or-list", "#sync,spec", ops.Query{Terms: []ops.QueryTerm{t("label", false, "sync", "spec")}}},
+		{"hash-tag-or-list-with-hashes", "#sync,#spec", ops.Query{Terms: []ops.QueryTerm{t("label", false, "sync", "spec")}}},
+		{"quoted-hash-tag-with-a-space", `#"duas palavras"`, ops.Query{Terms: []ops.QueryTerm{t("label", false, "duas palavras")}}},
+		{"hash-tag-beside-other-terms", "type:bug #sync login", ops.Query{Terms: []ops.QueryTerm{t("type", false, "bug"), t("label", false, "sync")}, Text: []string{"login"}}},
+		{"hash-tag-and-label-term-are-the-same", "#a label:b -#c", ops.Query{Terms: []ops.QueryTerm{t("label", false, "a"), t("label", false, "b"), t("label", true, "c")}}},
+		{"a-lone-hash-is-text", "# x", ops.Query{Terms: []ops.QueryTerm{}, Text: []string{"#", "x"}}},
+		{"a-lone-minus-hash-is-text", "-#", ops.Query{Terms: []ops.QueryTerm{}, Text: []string{"-#"}}},
+		{"a-minus-word-is-text", "-sync", ops.Query{Terms: []ops.QueryTerm{}, Text: []string{"-sync"}}},
 	}
 	for _, c := range parse {
 		if got := ops.ParseQuery(c.Query); !eq(got, c.Expect) {
@@ -132,6 +144,17 @@ func queryFile() any {
 		{"terms-are-anded", "assignee:me type:feature", []string{"LUMI-41"}},
 		{"closed-tasks", "status:all type:task", []string{"LUMI-100", "LUMI-44", "LUMI-45", "LUMI-46"}},
 		{"roots-of-epics", "type:epic status:all parent:none", []string{"LUMI-30"}},
+		{"hash-tag", "#sync", []string{"LUMI-41", "LUMI-43"}},
+		{"hash-tag-folds-case", "#SYNC", []string{"LUMI-41", "LUMI-43"}},
+		{"hash-tag-single-holder", "#spec", []string{"LUMI-41"}},
+		{"negated-hash-tag", "-#sync", []string{"LUMI-30", "LUMI-42", "LUMI-100", "LUMI-45", "LUMI-46"}},
+		{"hash-tags-combine-with-and", "#sync #spec", []string{"LUMI-41"}},
+		{"hash-tag-or-list", "#spec,sync", []string{"LUMI-41", "LUMI-43"}},
+		{"hash-tag-with-a-negation", "#sync -#spec", []string{"LUMI-43"}},
+		{"hash-tag-equals-the-label-term", "label:sync", []string{"LUMI-41", "LUMI-43"}},
+		{"hash-tag-with-a-type-term", "#sync type:bug", []string{"LUMI-43"}},
+		{"hash-tag-nobody-has", "#nada", []string{}},
+		{"negation-of-a-tag-nobody-has-keeps-the-open-set", "-#nada", []string{"LUMI-30", "LUMI-41", "LUMI-42", "LUMI-43", "LUMI-100", "LUMI-45", "LUMI-46"}},
 	}
 	notes := fx()
 	for _, c := range mc {
@@ -167,10 +190,11 @@ func queryRows(notes map[string]ops.NoteIn, query string, tree bool) ([]map[stri
 
 func captureFile() any {
 	type capCase struct {
-		Name   string          `json:"name"`
-		Line   string          `json:"line"`
-		Types  []ops.IssueType `json:"types,omitempty"`
-		Expect ops.Capture     `json:"expect"`
+		Name   string           `json:"name"`
+		Line   string           `json:"line"`
+		Types  []ops.IssueType  `json:"types,omitempty"`
+		Labels []ops.IssueLabel `json:"labels_registry,omitempty"`
+		Expect ops.Capture      `json:"expect"`
 	}
 	est := func(f float64) *float64 { return &f }
 	e := func(c ops.Capture) ops.Capture {
@@ -210,9 +234,20 @@ func captureFile() any {
 		{Name: "empty", Line: "", Expect: e(ops.Capture{})},
 		{Name: "lone-plus-is-text", Line: "+ x", Expect: e(ops.Capture{Title: "+ x"})},
 		{Name: "type-only", Line: "!bug", Expect: e(ops.Capture{Type: "bug"})},
+		// #tag tokens become labels (§6.1)
+		{Name: "hash-tags-become-labels-in-order", Line: "Ajustar login #sync #spec", Expect: e(ops.Capture{Title: "Ajustar login", Labels: []string{"sync", "spec"}})},
+		{Name: "hash-tags-in-the-middle-of-the-title", Line: "Ajustar #sync o login", Expect: e(ops.Capture{Title: "Ajustar o login", Labels: []string{"sync"}})},
+		{Name: "hash-tags-fold-case-and-keep-the-first-spelling", Line: "x #Sync #sync #SYNC", Expect: e(ops.Capture{Title: "x", Labels: []string{"Sync"}})},
+		{Name: "an-escaped-hash-stays-in-the-title", Line: `Corrigir \#123 no login #sync`, Expect: e(ops.Capture{Title: "Corrigir #123 no login", Labels: []string{"sync"}})},
+		{Name: "a-lone-hash-is-text", Line: "# x", Expect: e(ops.Capture{Title: "# x"})},
+		{Name: "hash-tags-beside-every-other-token", Line: "!bug Crash @ana p1 #sync +Web ~2", Expect: e(ops.Capture{Title: "Crash", Type: "bug", Assignee: "ana", Priority: "p1", Labels: []string{"sync"}, Projects: []string{"Web"}, Est: est(2)})},
+		{Name: "registry-spelling-wins", Line: "x #sync #WEB #novo", Labels: []ops.IssueLabel{{ID: "Sync"}, {ID: "web", Color: "blue"}},
+			Expect: e(ops.Capture{Title: "x", Labels: []string{"Sync", "web", "novo"}})},
+		{Name: "registry-folds-accents", Line: "x #refinacao", Labels: []ops.IssueLabel{{ID: "refinação"}}, Expect: e(ops.Capture{Title: "x", Labels: []string{"refinação"}})},
+		{Name: "registry-collapses-two-spellings", Line: "x #sync #Sync", Labels: []ops.IssueLabel{{ID: "SYNC"}}, Expect: e(ops.Capture{Title: "x", Labels: []string{"SYNC"}})},
 	}
 	for _, c := range cs {
-		if got := ops.ParseCapture(c.Line, c.Types); !eq(got, c.Expect) {
+		if got := ops.ParseCaptureLabels(c.Line, c.Types, c.Labels); !eq(got, c.Expect) {
 			fail("capture %s: got %v want %v", c.Name, norm(got), norm(c.Expect))
 		}
 	}
@@ -430,5 +465,41 @@ func registryFile() any {
 			fail("registry.in_use %s: got %v want %v", c.Name, got, c.Expect)
 		}
 	}
-	return map[string]any{"version": 1, "statuses": statuses, "types": types, "reads": reads, "in_use": use}
+	// the optional label (tag) registry, issues.labels (§4.3)
+	type vl struct {
+		Name   string           `json:"name"`
+		List   []ops.IssueLabel `json:"list"`
+		Expect bool             `json:"expect"`
+	}
+	many := func(n int) []ops.IssueLabel {
+		var l []ops.IssueLabel
+		for i := 0; i < n; i++ {
+			l = append(l, ops.IssueLabel{ID: "l" + itoa(i)})
+		}
+		return l
+	}
+	labels := []vl{
+		{"empty-is-valid", nil, true},
+		{"ids-and-palette-colours", []ops.IssueLabel{{ID: "sync", Color: "blue"}, {ID: "spec", Color: "3"}, {ID: "refinação"}}, true},
+		{"hex-is-refused", []ops.IssueLabel{{ID: "sync", Color: "#ff0000"}}, false},
+		{"uppercase-colour-is-refused", []ops.IssueLabel{{ID: "sync", Color: "Blue"}}, false},
+		{"duplicate-ignoring-case", []ops.IssueLabel{{ID: "Sync"}, {ID: "sync"}}, false},
+		{"duplicate-ignoring-accents", []ops.IssueLabel{{ID: "refinação"}, {ID: "refinacao"}}, false},
+		{"id-with-a-space", []ops.IssueLabel{{ID: "duas palavras"}}, false},
+		{"id-with-a-comma", []ops.IssueLabel{{ID: "a,b"}}, false},
+		{"id-with-a-hash", []ops.IssueLabel{{ID: "#a"}}, false},
+		{"id-with-a-colon", []ops.IssueLabel{{ID: "a:b"}}, false},
+		{"empty-id", []ops.IssueLabel{{ID: ""}}, false},
+		{"id-over-32-characters", []ops.IssueLabel{{ID: "abcdefghijklmnopqrstuvwxyzabcdefg"}}, false},
+	}
+	// the 200-entry bound is checked here, not stored (400 entries would only bloat the file)
+	if ops.ValidateIssueLabels(many(200)) != "" || ops.ValidateIssueLabels(many(201)) == "" {
+		fail("registry.labels: the 200-entry bound")
+	}
+	for _, c := range labels {
+		if got := ops.ValidateIssueLabels(c.List) == ""; got != c.Expect {
+			fail("registry.labels %s: valid=%v want %v", c.Name, got, c.Expect)
+		}
+	}
+	return map[string]any{"version": 1, "statuses": statuses, "types": types, "reads": reads, "in_use": use, "labels": labels}
 }

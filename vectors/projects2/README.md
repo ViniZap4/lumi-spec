@@ -6,12 +6,19 @@ Conformance data for projects v2 ([`docs/SPEC-PROJECTS-V2.md`](../../../docs/SPE
 |---|---|
 | `rank.json` | `valid`, `between` (a, b, key → rank), `growth` (replay `inserts` placements; the key of insert i is `k<i>`, so the final rank and the longest length are exact), `respace`, `keys` (CompareKeys), `order` (global order), `rerank` (windows) |
 | `refs.json` | the reference resolution chain over `notes` (state ok / stale / ambiguous / broken) |
-| `query.json` | `parse` (query string → terms) and `match` (the keys an `issue.list` query returns, in order, on `notes`, with `today` and `me`) |
-| `capture.json` | the capture line grammar |
+| `query.json` | `parse` (query string → terms, `#tag` / `-#tag` as `label:` aliases) and `match` (the keys an `issue.list` query returns, in order, on `notes`, with `today` and `me`) |
+| `capture.json` | the capture line grammar (`#tag` tokens become labels; `labels_registry` canonical spelling) |
 | `tree.json` | `issue.list` with `tree: true`: depth, ghost, broken_parent, broken, rollup |
-| `registry.json` | status and type registry validation, reads of unknown values, `RegistryInUse` |
+| `registry.json` | status, type and label (`issues.labels`) registry validation, reads of unknown values, `RegistryInUse` |
 | `ops.json` | the v2 ops. A case is the `fixture` book (`base: "fixture"`, plus `notes` added or changed and `remove` dropped), `ctx`, `args`, and the expected steps, result, inverse round trip, optional re-run no-op and `absent` paths |
 | `migrate.json` | `project.migrate`: dry run, one project, merges, idempotent re-run, finish |
+| `shard.json` | v2.1: `shard` (instant + zone → `<root>/YYYY/MM`, month and year boundaries, DST, half-hour and far-east zones, 29 Feb, invalid instants), `zones` (`ValidTimezone`), `patterns` (rule folder patterns: `{{project}}` stem, `YYYY`/`MM`, refused results) |
+| `rules.json` | v2.1: `issue.create` with `ctx.now`/`ctx.tz` (shard, `created_at`), project `rules` (folder, template, defaults, precedence, multi-project, invalid rules, YAML-breaking titles) |
+| `adopt.json` | v2.1: `issue.adopt` (in place, valid/invalid existing fields, `legacy_key`, relocate) and `issue.release` (strip, retired keys, children) |
+| `relocate.json` | v2.1: `issue.relocate` (creation-instant sources, `flat`/`any`, placed shards, collisions, dry run, `limit`/`next`, link guarantee) |
+| `index.json` | v2.1: `issue.list since`, `ComputeIndexDelta` (rows, removed, cut by seq, `resync`) |
 | `concurrency.json` | two plans from one book: `lww` merges per key, `serial` runs the second on the first |
 
 A client runs a case by planning the op with the case's `ctx` (the `projects` block makes the book model 2) and comparing steps and result. Ops that need the executor (`neighbors`, `Me`, the key counter) receive them through `ctx`.
+
+The v2.1 files use `ctx.now` (an instant), `ctx.tz`, `ctx.project`, `ctx.issue_labels`, and notes may carry `created_at` (server row) and `mtime`. `issue.list since` is executor-served; `index.json` pins its contract (`ComputeIndexDelta`).
