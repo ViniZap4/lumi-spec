@@ -1,0 +1,227 @@
+{
+  "source": "docs/SPEC-NAVEGACAO.md §6",
+  "icons": [
+    {
+      "id": "note",
+      "sf": "doc.text",
+      "nerd": "f0f6",
+      "ascii": "#"
+    },
+    {
+      "id": "note.daily",
+      "sf": "calendar",
+      "nerd": "f274",
+      "ascii": "d"
+    },
+    {
+      "id": "note.template",
+      "sf": "doc.on.doc",
+      "nerd": "f0c5",
+      "ascii": "t"
+    },
+    {
+      "id": "folder",
+      "sf": "folder",
+      "nerd": "f07b",
+      "ascii": "/"
+    },
+    {
+      "id": "book",
+      "sf": "books.vertical",
+      "nerd": "f02d",
+      "ascii": "B"
+    },
+    {
+      "id": "book.bound",
+      "sf": "books.vertical.fill",
+      "nerd": "f02d",
+      "ascii": "B*"
+    },
+    {
+      "id": "book.mirror",
+      "sf": "rectangle.on.rectangle",
+      "nerd": "f02d",
+      "ascii": "B~"
+    },
+    {
+      "id": "project",
+      "sf": "square.stack.3d.up",
+      "nerd": "f135",
+      "ascii": "P"
+    },
+    {
+      "id": "project.overview",
+      "sf": "square.grid.2x2",
+      "nerd": "f009",
+      "ascii": "O"
+    },
+    {
+      "id": "issue.epic",
+      "sf": "flag",
+      "nerd": "f024",
+      "ascii": "E"
+    },
+    {
+      "id": "issue.feature",
+      "sf": "sparkles",
+      "nerd": "f005",
+      "ascii": "F"
+    },
+    {
+      "id": "issue.task",
+      "sf": "checkmark.circle",
+      "nerd": "f0ae",
+      "ascii": "T"
+    },
+    {
+      "id": "issue.bug",
+      "sf": "ladybug",
+      "nerd": "f188",
+      "ascii": "!"
+    },
+    {
+      "id": "issue.chore",
+      "sf": "wrench.and.screwdriver",
+      "nerd": "f0ad",
+      "ascii": "c"
+    },
+    {
+      "id": "issue.unknown",
+      "sf": "circle.dashed",
+      "nerd": "f128",
+      "ascii": "?"
+    },
+    {
+      "id": "cycle",
+      "sf": "arrow.triangle.2.circlepath",
+      "nerd": "f021",
+      "ascii": "@"
+    },
+    {
+      "id": "release",
+      "sf": "tag",
+      "nerd": "f02b",
+      "ascii": "r"
+    },
+    {
+      "id": "canvas",
+      "sf": "rectangle.connected.to.line.below",
+      "nerd": "f0e8",
+      "ascii": "%"
+    },
+    {
+      "id": "board",
+      "sf": "rectangle.split.3x1",
+      "nerd": "f0db",
+      "ascii": "K"
+    },
+    {
+      "id": "view.table",
+      "sf": "tablecells",
+      "nerd": "f0ce",
+      "ascii": "="
+    },
+    {
+      "id": "view.calendar",
+      "sf": "calendar.day.timeline.left",
+      "nerd": "f073",
+      "ascii": "C"
+    },
+    {
+      "id": "sheet",
+      "sf": "tablecells.badge.ellipsis",
+      "nerd": "f1c3",
+      "ascii": "S"
+    },
+    {
+      "id": "slides",
+      "sf": "rectangle.on.rectangle.angled",
+      "nerd": "f1c4",
+      "ascii": "s"
+    },
+    {
+      "id": "attachment.image",
+      "sf": "photo",
+      "nerd": "f1c5",
+      "ascii": "i"
+    },
+    {
+      "id": "attachment.pdf",
+      "sf": "doc.richtext",
+      "nerd": "f1c1",
+      "ascii": "p"
+    },
+    {
+      "id": "attachment.audio",
+      "sf": "waveform",
+      "nerd": "f1c7",
+      "ascii": "a"
+    },
+    {
+      "id": "attachment.video",
+      "sf": "film",
+      "nerd": "f1c8",
+      "ascii": "v"
+    },
+    {
+      "id": "attachment.archive",
+      "sf": "archivebox",
+      "nerd": "f1c6",
+      "ascii": "z"
+    },
+    {
+      "id": "attachment.other",
+      "sf": "paperclip",
+      "nerd": "f016",
+      "ascii": "."
+    },
+    {
+      "id": "link.external",
+      "sf": "arrow.up.right.square",
+      "nerd": "f08e",
+      "ascii": "^"
+    },
+    {
+      "id": "link.note",
+      "sf": "link",
+      "nerd": "f0c1",
+      "ascii": "["
+    }
+  ],
+  "attachment_extensions": {
+    "image": [
+      "png",
+      "jpg",
+      "jpeg",
+      "gif",
+      "webp",
+      "svg",
+      "heic",
+      "avif"
+    ],
+    "pdf": [
+      "pdf"
+    ],
+    "audio": [
+      "mp3",
+      "m4a",
+      "wav",
+      "ogg",
+      "flac"
+    ],
+    "video": [
+      "mp4",
+      "mov",
+      "webm",
+      "mkv"
+    ],
+    "archive": [
+      "zip",
+      "tar",
+      "gz",
+      "tgz",
+      "7z"
+    ]
+  },
+  "attachment_default": "attachment.other"
+}

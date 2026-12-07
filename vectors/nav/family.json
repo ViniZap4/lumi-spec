@@ -1,0 +1,10 @@
+{
+  "family": "nav",
+  "description": "Pane-local back/forward history: push, dedupe, truncate, limit, stale skip, split copy.",
+  "rules": [
+    {
+      "glob": "history.cases.json",
+      "schema": "history.schema.json"
+    }
+  ]
+}

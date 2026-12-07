@@ -884,6 +884,46 @@
     {
       "id": "project.reports",
       "label": "relatórios"
+    },
+    {
+      "id": "nav.back",
+      "label": "voltar"
+    },
+    {
+      "id": "nav.forward",
+      "label": "avançar"
+    },
+    {
+      "id": "project.display",
+      "label": "próximo modo de issues"
+    },
+    {
+      "id": "panel.toggle",
+      "label": "painel lateral"
+    },
+    {
+      "id": "panel.focus",
+      "label": "foco painel/quadro"
+    },
+    {
+      "id": "panel.close",
+      "label": "fechar painel"
+    },
+    {
+      "id": "panel.dock",
+      "label": "lado do painel"
+    },
+    {
+      "id": "window.new",
+      "label": "nova janela"
+    },
+    {
+      "id": "window.open.note",
+      "label": "abrir em nova janela"
+    },
+    {
+      "id": "file.open",
+      "label": "abrir arquivo"
     }
   ],
   "bindings": [
@@ -12920,6 +12960,970 @@
       "state": {
         "tab": "roadmap"
       }
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview"
+      ],
+      "keys": [
+        "<C-o>"
+      ],
+      "command": "nav.back",
+      "label": "voltar",
+      "group": "nav",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview"
+      ],
+      "keys": [
+        "<C-i>"
+      ],
+      "command": "nav.forward",
+      "label": "avançar",
+      "group": "nav",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "project",
+        "projects2"
+      ],
+      "keys": [
+        "<C-i>"
+      ],
+      "command": "nav.forward",
+      "label": "avançar",
+      "group": "nav",
+      "clients": [
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-o>"
+      ],
+      "command": "nav.back",
+      "label": "voltar",
+      "group": "nav",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "jumps": false
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-i>"
+      ],
+      "command": "nav.forward",
+      "label": "avançar",
+      "group": "nav",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "state": {
+        "jumps": false
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview",
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<Space>",
+        "["
+      ],
+      "command": "nav.back",
+      "label": "voltar",
+      "group": "nav",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview",
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<Space>",
+        "]"
+      ],
+      "command": "nav.forward",
+      "label": "avançar",
+      "group": "nav",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview",
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<D-[>"
+      ],
+      "command": "nav.back",
+      "label": "voltar",
+      "group": "nav",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview",
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<D-]>"
+      ],
+      "command": "nav.forward",
+      "label": "avançar",
+      "group": "nav",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview",
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<A-Left>"
+      ],
+      "command": "nav.back",
+      "label": "voltar",
+      "group": "nav",
+      "clients": [
+        "web"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "project",
+        "calendar",
+        "settings",
+        "books.overview",
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<A-Right>"
+      ],
+      "command": "nav.forward",
+      "label": "avançar",
+      "group": "nav",
+      "clients": [
+        "web"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "v"
+      ],
+      "command": "project.display",
+      "args": {
+        "mode": "next"
+      },
+      "label": "próximo modo",
+      "group": "project",
+      "state": {
+        "tab": "list"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "v"
+      ],
+      "command": "project.display",
+      "args": {
+        "mode": "next"
+      },
+      "label": "próximo modo",
+      "group": "project",
+      "state": {
+        "tab": "board"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "v"
+      ],
+      "command": "project.display",
+      "args": {
+        "mode": "next"
+      },
+      "label": "próximo modo",
+      "group": "project",
+      "state": {
+        "tab": "tree"
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "books",
+        "books.overview",
+        "settings",
+        "panel"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "books",
+        "books.overview",
+        "settings",
+        "panel"
+      ],
+      "keys": [
+        "F"
+      ],
+      "command": "hints.start",
+      "args": {
+        "split": true
+      },
+      "label": "dicas (ao lado)",
+      "group": "hints",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "projects2",
+        "calendar"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "clients": [
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "projects2",
+        "calendar"
+      ],
+      "keys": [
+        "F"
+      ],
+      "command": "hints.start",
+      "args": {
+        "split": true
+      },
+      "label": "dicas (ao lado)",
+      "group": "hints",
+      "clients": [
+        "tui"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<Space>",
+        "h"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<Space>",
+        "H"
+      ],
+      "command": "hints.start",
+      "args": {
+        "split": true
+      },
+      "label": "dicas (ao lado)",
+      "group": "hints",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<C-S-h>"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "clients": [
+        "web"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal",
+        "editor.visual"
+      ],
+      "keys": [
+        "<D-S-h>"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "clients": [
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "panel.toggle",
+      "label": "painel lateral",
+      "group": "panes",
+      "state": {
+        "panel": false
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "panel.focus",
+      "label": "foco painel/quadro",
+      "group": "panes",
+      "state": {
+        "panel": true
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "panel.focus",
+      "label": "foco painel/quadro",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "panel.close",
+      "label": "fechar painel",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "panel.close",
+      "label": "fechar painel",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "label": "descer",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "label": "subir",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "project.item.open",
+      "label": "abrir",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "project.item.edit",
+      "label": "editar",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2",
+        "project",
+        "board.read",
+        "board.edit",
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "P"
+      ],
+      "command": "panel.toggle",
+      "label": "painel lateral",
+      "group": "panes",
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2",
+        "board.read",
+        "board.edit",
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "L"
+      ],
+      "command": "panel.dock",
+      "args": {
+        "side": "right"
+      },
+      "label": "painel à direita",
+      "group": "panes",
+      "state": {
+        "panel": true
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2",
+        "board.read",
+        "board.edit",
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "H"
+      ],
+      "command": "panel.dock",
+      "args": {
+        "side": "left"
+      },
+      "label": "painel à esquerda",
+      "group": "panes",
+      "state": {
+        "panel": true
+      },
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2"
+      ],
+      "keys": [
+        "<C-w>",
+        "N"
+      ],
+      "command": "window.new",
+      "label": "nova janela",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "T"
+      ],
+      "command": "window.open.note",
+      "label": "abrir em nova janela",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "w",
+        "N"
+      ],
+      "command": "window.new",
+      "label": "nova janela",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Space>",
+        "w",
+        "T"
+      ],
+      "command": "window.open.note",
+      "label": "abrir em nova janela",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "explorer"
+      ],
+      "keys": [
+        "<D-S-n>"
+      ],
+      "command": "window.new",
+      "label": "nova janela",
+      "group": "panes",
+      "clients": [
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2",
+        "explorer"
+      ],
+      "keys": [
+        "<D-o>"
+      ],
+      "command": "file.open",
+      "label": "abrir arquivo",
+      "group": "global",
+      "clients": [
+        "apple"
+      ],
+      "change": "parity",
+      "changes_for": [
+        "apple"
+      ]
     }
   ]
 }

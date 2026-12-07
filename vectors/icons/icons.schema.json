@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/icons/icons.schema.json",
+  "title": "per-type icons (SPEC-NAVEGACAO §6)",
+  "type": "object",
+  "required": [
+    "source",
+    "icons",
+    "attachment_extensions",
+    "attachment_default"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  }
+}

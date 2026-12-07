@@ -1,0 +1,10 @@
+{
+  "family": "icons",
+  "description": "The type id to icon table (SF Symbol, Nerd Font codepoint, ASCII) and the attachment extension map.",
+  "rules": [
+    {
+      "glob": "icons.json",
+      "schema": "icons.schema.json"
+    }
+  ]
+}

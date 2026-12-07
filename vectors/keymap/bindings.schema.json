@@ -82,7 +82,8 @@
                 "admin.audit",
                 "books.overview",
                 "settings",
-                "reading"
+                "reading",
+                "panel"
               ]
             }
           },
@@ -317,7 +318,17 @@
               "issue.release",
               "project.fold",
               "project.lens",
-              "project.reports"
+              "project.reports",
+              "nav.back",
+              "nav.forward",
+              "project.display",
+              "panel.toggle",
+              "panel.focus",
+              "panel.close",
+              "panel.dock",
+              "window.new",
+              "window.open.note",
+              "file.open"
             ]
           },
           "args": {
@@ -345,7 +356,8 @@
               "calendar",
               "admin",
               "settings",
-              "readmode"
+              "readmode",
+              "nav"
             ]
           },
           "clients": {
@@ -400,6 +412,22 @@
               "stepper": {
                 "type": "boolean",
                 "description": "The settings screen's inline number stepper is open (context settings, SPEC-SETTINGS §7.2)."
+              },
+              "display": {
+                "enum": [
+                  "list",
+                  "board",
+                  "tree"
+                ],
+                "description": "The Issues display (SPEC-NAVEGACAO §2)."
+              },
+              "panel": {
+                "type": "boolean",
+                "description": "The floating issue panel is open (SPEC-NAVEGACAO §4)."
+              },
+              "jumps": {
+                "type": "boolean",
+                "description": "The vim jumplist has an older/newer entry in this buffer (SPEC-NAVEGACAO §1.4)."
               }
             }
           },

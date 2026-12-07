@@ -1,0 +1,10 @@
+{
+  "family": "hints",
+  "description": "Hint-mode label alphabet and the prefix-free label algorithm.",
+  "rules": [
+    {
+      "glob": "labels.json",
+      "schema": "labels.schema.json"
+    }
+  ]
+}

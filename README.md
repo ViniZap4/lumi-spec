@@ -39,6 +39,9 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/vim`](vectors/vim) | the three vim engines agree (Vim 9.1 behaviour plus the lumi markdown objects and motions) | web, Apple, TUI |
 | [`vectors/rest`](vectors/rest) | the rest-state machine and zen reveal timing (DESIGN-LANGUAGE §8.3, §9.2) | web, Apple, TUI |
 | [`vectors/syncglyph`](vectors/syncglyph) | the sync glyph per book status, pending edits, conflicts and events (DESIGN-LANGUAGE §8.5) | web, Apple, TUI |
+| [`vectors/nav`](vectors/nav) | pane-local back/forward history: push, dedupe, truncate, limit 100, stale skip, split copy (SPEC-NAVEGACAO §1) | web, Apple, TUI |
+| [`vectors/hints`](vectors/hints) | the hint-mode alphabet and the prefix-free label algorithm (SPEC-NAVEGACAO §3.4) | web, Apple, TUI |
+| [`vectors/icons`](vectors/icons) | the type id to icon table (SF Symbol, Nerd Font codepoint, ASCII) and the attachment extension map (SPEC-NAVEGACAO §6) | web, Apple, TUI |
 | [`vectors/motion`](vectors/motion) | the canonical spring table (DESIGN-LANGUAGE §6.1) | web, Apple, TUI |
 | [`vectors/tables`](vectors/tables) | canonical GFM table formatting, table operations, sort numbers and display widths (SPEC-LFM Table formatting) | web, Apple |
 | [`vectors/suggest`](vectors/suggest) | editor suggestions v2: `/` snippets, inline closers, words already used (SPEC-PARTE2 §13) | web, Apple |

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/nav/history.schema.json",
+  "title": "pane history (SPEC-NAVEGACAO §1)",
+  "type": "object",
+  "required": [
+    "source",
+    "limit",
+    "cases"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  }
+}

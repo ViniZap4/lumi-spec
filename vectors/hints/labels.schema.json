@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/hints/labels.schema.json",
+  "title": "hint labels (SPEC-NAVEGACAO §3.4)",
+  "type": "object",
+  "required": [
+    "source",
+    "alphabet",
+    "max",
+    "cases"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "$schema": {
+      "type": "string"
+    }
+  }
+}
