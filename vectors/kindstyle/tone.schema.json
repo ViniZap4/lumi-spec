@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/kindstyle/tone.schema.json",
+  "title": "issue type style, folder style, folder-style validation and rename rewrite (SPEC-CORES-TIPOS §5, §7)",
+  "type": "object",
+  "required": [
+    "source",
+    "issue",
+    "folder",
+    "validate_folders",
+    "rewrite"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "issue": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "type",
+          "registry",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "registry": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "level"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "level": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 3
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "tone": {
+                  "type": "string"
+                },
+                "default": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "icon",
+              "tone"
+            ],
+            "properties": {
+              "icon": {
+                "type": "string",
+                "pattern": "^[a-z]+(\\.[a-z]+)?$"
+              },
+              "tone": {
+                "type": "string",
+                "pattern": "^((ink|muted|primary|secondary|accent|success|warning|danger|info)(-strong)?|[1-6])$"
+              },
+              "unregistered": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "folder": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "path",
+          "folders",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "tone": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "inherit": {}
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "icon",
+              "tone"
+            ],
+            "properties": {
+              "icon": {
+                "type": "string",
+                "pattern": "^[a-z]+(\\.[a-z]+)?$"
+              },
+              "tone": {
+                "type": "string",
+                "pattern": "^((ink|muted|primary|secondary|accent|success|warning|danger|info)(-strong)?|[1-6])$"
+              },
+              "unregistered": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "validate_folders": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "folders",
+          "ok"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          },
+          "folders": {
+            "type": "array"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rewrite": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "folders",
+          "from",
+          "to",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string"
+          },
+          "folders": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "tone": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "inherit": {}
+              }
+            }
+          },
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expect": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string"
+                },
+                "tone": {
+                  "type": "string"
+                },
+                "icon": {
+                  "type": "string"
+                },
+                "inherit": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

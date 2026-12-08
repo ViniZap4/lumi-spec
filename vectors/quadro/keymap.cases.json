@@ -1,0 +1,830 @@
+{
+  "version": 1,
+  "description": "Proposed SPEC-KEYMAP rows for SPEC-QUADRO-VIVO §12, in the keymap case format (SPEC-KEYMAP §8.1). Merged into vectors/keymap/keymap.cases.json and bindings.json at QV0; new state keys card, row, composer.",
+  "new_commands": [
+    "card.advance",
+    "task.cancel",
+    "task.cycle",
+    "task.recurrence.edit",
+    "comment.new",
+    "comment.reply",
+    "comment.resolve.toggle",
+    "comment.expand",
+    "comment.send",
+    "board.card.pick"
+  ],
+  "cases": [
+    {
+      "id": "km.projects2.board.x.advance",
+      "context": "projects2",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "card.advance"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "E16: the next task advances; no-task cards keep concluir/reabrir"
+    },
+    {
+      "id": "km.projects2.board.gt.advance",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "card.advance"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.list.x.advance",
+      "context": "projects2",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "card.advance"
+      },
+      "state": {
+        "tab": "list"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.X",
+      "context": "projects2",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.C",
+      "context": "projects2",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "c stays issue.cycle"
+    },
+    {
+      "id": "km.projects2.board.c.cycle",
+      "context": "projects2",
+      "keys": [
+        "c"
+      ],
+      "expect": {
+        "command": "issue.cycle"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.H.flow",
+      "context": "projects2",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "follows transitions; reopen fallback"
+    },
+    {
+      "id": "km.projects2.board.L.flow",
+      "context": "projects2",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.J.stack",
+      "context": "projects2",
+      "keys": [
+        "J"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "past the edge into the stacked stage"
+    },
+    {
+      "id": "km.projects2.board.m",
+      "context": "projects2",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "flow-aware picker, 1-9 pick"
+    },
+    {
+      "id": "km.projects2.board.3l",
+      "context": "projects2",
+      "keys": [
+        "3",
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right",
+        "args": {
+          "n": 3
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.Space.tr",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "t",
+        "r"
+      ],
+      "expect": {
+        "command": "task.recurrence.edit"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.K.card",
+      "context": "board.read",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "up"
+        }
+      },
+      "state": {
+        "card": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "E17 / LUMI-259"
+    },
+    {
+      "id": "km.board.read.K.nocard",
+      "context": "board.read",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "hover.open"
+      },
+      "state": {
+        "card": false
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.gh",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "hover.open"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.h",
+      "context": "board.read",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "cursor.left"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "per-column memory by card id"
+    },
+    {
+      "id": "km.board.read.l",
+      "context": "board.read",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.gg",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.G",
+      "context": "board.read",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.m",
+      "context": "board.read",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "board.card.pick"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.x.advance",
+      "context": "board.read",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "card.advance"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.X",
+      "context": "board.read",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.C",
+      "context": "board.read",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit.mm",
+      "context": "board.edit",
+      "keys": [
+        "m",
+        "m"
+      ],
+      "expect": {
+        "command": "board.card.pick"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "BE keeps m* metadata (E2)"
+    },
+    {
+      "id": "km.panel.x.task",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "task.cycle"
+      },
+      "state": {
+        "row": "task"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.x.comment",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "comment.resolve.toggle"
+      },
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.x.field",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "project.item.toggle"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.X.task",
+      "context": "panel",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "state": {
+        "row": "task"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.r.comment",
+      "context": "panel",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "comment.reply"
+      },
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.r.field",
+      "context": "panel",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "issue.release"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.C",
+      "context": "panel",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.CR.comment",
+      "context": "panel",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "comment.expand"
+      },
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.Dcr.send",
+      "context": "panel",
+      "keys": [
+        "<D-CR>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.panel.Ccr.send",
+      "context": "panel",
+      "keys": [
+        "<C-CR>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "id": "km.panel.Cs.send",
+      "context": "panel",
+      "keys": [
+        "<C-s>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.u",
+      "context": "panel",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.minus.explorer",
+      "context": "panel",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "- stays the explorer; cancel is X"
+    },
+    {
+      "id": "km.editor.normal.Space.tc",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "t",
+        "c"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.normal.Space.tr",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "t",
+        "r"
+      ],
+      "expect": {
+        "command": "task.recurrence.edit"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader.X.task",
+      "context": "reader",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "state": {
+        "task": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.Tab.panel",
+      "context": "board.read",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "panel.toggle"
+      },
+      "state": {
+        "panel": false
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "was a cursor.down alias; j stays"
+    },
+    {
+      "id": "km.board.read.u",
+      "context": "board.read",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "E8 amended: board Reading writes, so u is undo"
+    },
+    {
+      "id": "km.panel.composer.x",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "composer": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "the composer swallows keys: x is text"
+    }
+  ]
+}

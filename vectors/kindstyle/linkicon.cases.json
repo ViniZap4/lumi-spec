@@ -1,0 +1,636 @@
+{
+  "source": "docs/SPEC-CORES-TIPOS.md §8",
+  "book": {
+    "files": [
+      {
+        "path": "Notas/Ideia.md"
+      },
+      {
+        "path": "Notas/Outra.md"
+      },
+      {
+        "path": "Projetos/Web.md",
+        "meta": {
+          "lumi": "project"
+        }
+      },
+      {
+        "path": "Projetos/Visão geral.md",
+        "meta": {
+          "lumi": "project",
+          "scope": "all"
+        }
+      },
+      {
+        "path": "Issues/LUMI-12 Bug.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "bug"
+        }
+      },
+      {
+        "path": "Issues/LUMI-13 Hot.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "hotfix"
+        }
+      },
+      {
+        "path": "Issues/LUMI-14 X.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "spike"
+        }
+      },
+      {
+        "path": "Ciclos/2026-12.md",
+        "meta": {
+          "lumi": "cycle"
+        }
+      },
+      {
+        "path": "Releases/v1.md",
+        "meta": {
+          "lumi": "release"
+        }
+      },
+      {
+        "path": "Mapas/Arq.canvas"
+      },
+      {
+        "path": "Quadros/Casa.md",
+        "meta": {
+          "kanban-plugin": "board"
+        }
+      },
+      {
+        "path": "Diário/2026-12-08.md"
+      },
+      {
+        "path": "Modelos/Reunião.md"
+      },
+      {
+        "path": "anexos/foto.png"
+      },
+      {
+        "path": "docs/manual.pdf"
+      },
+      {
+        "path": "Projetos",
+        "is_dir": true
+      }
+    ],
+    "templates_folder": "Modelos",
+    "daily_folder": "Diário",
+    "issue_types": [
+      {
+        "id": "epic",
+        "name": "Épico",
+        "level": 0
+      },
+      {
+        "id": "feature",
+        "name": "Feature",
+        "level": 1
+      },
+      {
+        "id": "task",
+        "name": "Tarefa",
+        "level": 2,
+        "default": true
+      },
+      {
+        "id": "bug",
+        "name": "Bug",
+        "level": 2
+      },
+      {
+        "id": "chore",
+        "name": "Manutenção",
+        "level": 2
+      },
+      {
+        "id": "hotfix",
+        "name": "Hotfix",
+        "level": 2
+      }
+    ],
+    "folders": [
+      {
+        "path": "Projetos",
+        "tone": "primary",
+        "icon": "folder.star"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "note-plain-wikilink",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Outra"
+      },
+      "resolution": {
+        "path": "Notas/Outra.md"
+      },
+      "expect": {
+        "icon": "note",
+        "tone": "link",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "note-markdown-link",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "Outra.md"
+      },
+      "resolution": {
+        "path": "Notas/Outra.md"
+      },
+      "expect": {
+        "icon": "note",
+        "tone": "link",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "note-with-heading",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Outra",
+        "heading": "Título"
+      },
+      "resolution": {
+        "path": "Notas/Outra.md"
+      },
+      "expect": {
+        "icon": "note",
+        "tone": "link",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "project",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "../Projetos/Web.md"
+      },
+      "resolution": {
+        "path": "Projetos/Web.md"
+      },
+      "expect": {
+        "icon": "project",
+        "tone": "primary",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "overview",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Visão geral"
+      },
+      "resolution": {
+        "path": "Projetos/Visão geral.md"
+      },
+      "expect": {
+        "icon": "project.overview",
+        "tone": "accent",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "issue-bug",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "../Issues/LUMI-12%20Bug.md"
+      },
+      "resolution": {
+        "path": "Issues/LUMI-12 Bug.md"
+      },
+      "expect": {
+        "icon": "issue.bug",
+        "tone": "danger",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "issue-hotfix-registered",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "LUMI-13 Hot"
+      },
+      "resolution": {
+        "path": "Issues/LUMI-13 Hot.md"
+      },
+      "expect": {
+        "icon": "issue.hotfix",
+        "tone": "danger-strong",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "issue-unregistered-type",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "LUMI-14 X"
+      },
+      "resolution": {
+        "path": "Issues/LUMI-14 X.md"
+      },
+      "expect": {
+        "icon": "issue.unknown",
+        "tone": "muted",
+        "style": "normal",
+        "dash": true
+      }
+    },
+    {
+      "name": "cycle",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "2026-12"
+      },
+      "resolution": {
+        "path": "Ciclos/2026-12.md"
+      },
+      "expect": {
+        "icon": "cycle",
+        "tone": "info",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "release",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "v1"
+      },
+      "resolution": {
+        "path": "Releases/v1.md"
+      },
+      "expect": {
+        "icon": "release",
+        "tone": "success",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "canvas",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Arq.canvas"
+      },
+      "resolution": {
+        "path": "Mapas/Arq.canvas"
+      },
+      "expect": {
+        "icon": "canvas",
+        "tone": "secondary",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "kanban",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Casa"
+      },
+      "resolution": {
+        "path": "Quadros/Casa.md"
+      },
+      "expect": {
+        "icon": "board",
+        "tone": "warning",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "daily",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "2026-12-08"
+      },
+      "resolution": {
+        "path": "Diário/2026-12-08.md"
+      },
+      "expect": {
+        "icon": "note.daily",
+        "tone": "info",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "template",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Reunião"
+      },
+      "resolution": {
+        "path": "Modelos/Reunião.md"
+      },
+      "expect": {
+        "icon": "note.template",
+        "tone": "muted",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "attachment-image-not-embedded",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "foto.png"
+      },
+      "resolution": {
+        "path": "anexos/foto.png"
+      },
+      "expect": {
+        "icon": "attachment.image",
+        "tone": "muted",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "attachment-pdf-markdown",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "../docs/manual.pdf"
+      },
+      "resolution": {
+        "path": "docs/manual.pdf"
+      },
+      "expect": {
+        "icon": "attachment.pdf",
+        "tone": "muted",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "folder-markdown-link",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "../Projetos/"
+      },
+      "resolution": {
+        "path": "Projetos"
+      },
+      "expect": {
+        "icon": "folder.star",
+        "tone": "primary",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "ambiguous-wikilink",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Outra"
+      },
+      "resolution": {
+        "path": "Notas/Outra.md",
+        "ambiguous": true
+      },
+      "expect": {
+        "icon": "note",
+        "tone": "link",
+        "style": "ambiguous"
+      }
+    },
+    {
+      "name": "unresolved-wikilink",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Nada"
+      },
+      "resolution": null,
+      "expect": {
+        "icon": "link.note",
+        "tone": "muted",
+        "style": "unresolved"
+      }
+    },
+    {
+      "name": "unresolved-markdown",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "nada.md"
+      },
+      "resolution": null,
+      "expect": {
+        "icon": "link.note",
+        "tone": "muted",
+        "style": "unresolved"
+      }
+    },
+    {
+      "name": "kind-not-yet-known",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "LUMI-12 Bug"
+      },
+      "resolution": {
+        "path": "Issues/LUMI-12 Bug.md",
+        "kind_known": false
+      },
+      "expect": {
+        "icon": "note",
+        "tone": "link",
+        "style": "normal"
+      },
+      "note": "index lacks meta: note icon in the link colour, swapped later in place"
+    },
+    {
+      "name": "self-link-heading",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "",
+        "heading": "Título"
+      },
+      "resolution": {
+        "path": "Notas/Ideia.md"
+      },
+      "expect": null
+    },
+    {
+      "name": "self-link-by-name",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Ideia"
+      },
+      "resolution": {
+        "path": "Notas/Ideia.md"
+      },
+      "expect": null
+    },
+    {
+      "name": "anchor-markdown",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "#titulo"
+      },
+      "resolution": {
+        "path": "Notas/Ideia.md"
+      },
+      "expect": null
+    },
+    {
+      "name": "external-https",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "https://example.org/x"
+      },
+      "resolution": null,
+      "expect": null,
+      "note": "site icon rule of SPEC-LFM §3.13 applies, not this one"
+    },
+    {
+      "name": "mailto",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "mailto:a@b.c"
+      },
+      "resolution": null,
+      "expect": null
+    },
+    {
+      "name": "lumi-scheme",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "lumi://open?book=x"
+      },
+      "resolution": null,
+      "expect": null
+    },
+    {
+      "name": "inside-code",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Outra",
+        "in_code": true
+      },
+      "resolution": {
+        "path": "Notas/Outra.md"
+      },
+      "expect": null
+    },
+    {
+      "name": "transclusion",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Outra",
+        "embed": true
+      },
+      "resolution": {
+        "path": "Notas/Outra.md"
+      },
+      "expect": null
+    },
+    {
+      "name": "image-embed",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "foto.png",
+        "embed": true
+      },
+      "resolution": {
+        "path": "anexos/foto.png"
+      },
+      "expect": null
+    },
+    {
+      "name": "image-only-link",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "link",
+        "href": "Outra.md",
+        "image_only": true
+      },
+      "resolution": {
+        "path": "Notas/Outra.md"
+      },
+      "expect": null
+    },
+    {
+      "name": "setting-off",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "LUMI-12 Bug"
+      },
+      "resolution": {
+        "path": "Issues/LUMI-12 Bug.md"
+      },
+      "settings": {
+        "link_kind_icons": false
+      },
+      "expect": null
+    },
+    {
+      "name": "kind-tones-off",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "LUMI-12 Bug"
+      },
+      "resolution": {
+        "path": "Issues/LUMI-12 Bug.md"
+      },
+      "settings": {
+        "kind_tones": false
+      },
+      "expect": {
+        "icon": "issue.bug",
+        "tone": "link",
+        "style": "normal"
+      }
+    },
+    {
+      "name": "unresolved-kind-tones-off",
+      "from": "Notas/Ideia.md",
+      "link": {
+        "t": "wikilink",
+        "target": "Nada"
+      },
+      "resolution": null,
+      "settings": {
+        "kind_tones": false
+      },
+      "expect": {
+        "icon": "link.note",
+        "tone": "muted",
+        "style": "unresolved"
+      }
+    }
+  ]
+}

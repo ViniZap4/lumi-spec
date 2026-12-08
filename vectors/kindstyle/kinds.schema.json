@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/kindstyle/kinds.schema.json",
+  "title": "kind table, issue type defaults and folder icons (SPEC-CORES-TIPOS §4, §5.1, §7.2)",
+  "type": "object",
+  "required": [
+    "source",
+    "note_extensions",
+    "kinds",
+    "issue_types",
+    "issue_unregistered",
+    "issue_registered_fallback",
+    "new_icons",
+    "folder_icons"
+  ],
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "note_extensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "icon",
+          "sf",
+          "nerd",
+          "ascii",
+          "tone"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z]+(\\.[a-z]+)?$"
+          },
+          "sf": {
+            "type": "string"
+          },
+          "nerd": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{4}$"
+          },
+          "ascii": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2
+          },
+          "tone": {
+            "type": "string",
+            "pattern": "^((ink|muted|primary|secondary|accent|success|warning|danger|info)(-strong)?|[1-6])$"
+          }
+        }
+      }
+    },
+    "issue_types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "icon",
+          "tone",
+          "registry"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string",
+            "pattern": "^[a-z]+(\\.[a-z]+)?$"
+          },
+          "tone": {
+            "type": "string",
+            "pattern": "^((ink|muted|primary|secondary|accent|success|warning|danger|info)(-strong)?|[1-6])$"
+          },
+          "registry": {
+            "enum": [
+              "default",
+              "preset",
+              "alias"
+            ]
+          },
+          "level": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "issue_unregistered": {
+      "type": "object"
+    },
+    "issue_registered_fallback": {
+      "type": "object"
+    },
+    "new_icons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sf",
+          "web",
+          "nerd",
+          "ascii"
+        ]
+      }
+    },
+    "folder_icons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "sf",
+          "web",
+          "nerd",
+          "ascii"
+        ]
+      }
+    }
+  }
+}

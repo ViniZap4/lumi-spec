@@ -424,6 +424,8 @@
             "enum": [
               "Q7",
               "HOME3",
+              "QV",
+              "CT",
               "parity"
             ]
           },

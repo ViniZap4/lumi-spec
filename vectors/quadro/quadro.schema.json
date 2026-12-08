@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/quadro/quadro.schema.json",
+  "title": "lumi Quadro vivo vectors",
+  "description": "Envelope shared by every file of vectors/quadro (docs/SPEC-QUADRO-VIVO.md §16): a version, a description and one or more arrays of named cases. Each section's case shape is documented in README.md.",
+  "type": "object",
+  "required": ["version", "description"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "description": { "type": "string" },
+    "registries": { "type": "object" },
+    "correction_ms": { "const": 30000 },
+    "cap": { "const": 16 },
+    "show": { "const": 6 },
+    "new_commands": { "type": "array", "items": { "type": "string" } }
+  },
+  "additionalProperties": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+      "type": "object",
+      "anyOf": [{ "required": ["name"] }, { "required": ["id"] }, { "required": ["registry"] }]
+    }
+  }
+}

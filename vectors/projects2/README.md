@@ -18,6 +18,7 @@ Conformance data for projects v2 ([`docs/SPEC-PROJECTS-V2.md`](../../../docs/SPE
 | `relocate.json` | v2.1: `issue.relocate` (creation-instant sources, `flat`/`any`, placed shards, collisions, dry run, `limit`/`next`, link guarantee) |
 | `index.json` | v2.1: `issue.list since`, `ComputeIndexDelta` (rows, removed, cut by seq, `resync`) |
 | `concurrency.json` | two plans from one book: `lww` merges per key, `serial` runs the second on the first |
+| `refpaths.json` | **pending** (`status: "pending"`, hand-written, not generated and not loaded by `go/ops` yet): owner decision 2026-12-08, references written as book-relative paths. `parse` (legacy wikilink, path, markdown link → same note and state), `write` (`issue.set` emits paths; inline: one hunk for the list value), `rename` (`note.move` rewrites frontmatter references), `migrate` (`links.convert {part: frontmatter}`: dry run, one changeset, idempotent re-run, refusals, inline hunks with the body untouched). The other files still pin the wikilink form until the planners change and `cmd/genprojects2` regenerates them. |
 
 A client runs a case by planning the op with the case's `ctx` (the `projects` block makes the book model 2) and comparing steps and result. Ops that need the executor (`neighbors`, `Me`, the key counter) receive them through `ctx`.
 

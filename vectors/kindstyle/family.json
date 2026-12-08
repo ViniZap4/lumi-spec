@@ -1,0 +1,26 @@
+{
+  "family": "kindstyle",
+  "description": "Colours and styles by kind (docs/SPEC-CORES-TIPOS.md): the tone vocabulary, the kind table, kind resolution from path and frontmatter, issue type and folder styles, folder-style validation and rename, and internal link kind icons.",
+  "rules": [
+    {
+      "glob": "tones.json",
+      "schema": "tones.schema.json"
+    },
+    {
+      "glob": "kinds.json",
+      "schema": "kinds.schema.json"
+    },
+    {
+      "glob": "resolve.cases.json",
+      "schema": "resolve.schema.json"
+    },
+    {
+      "glob": "tone.cases.json",
+      "schema": "tone.schema.json"
+    },
+    {
+      "glob": "linkicon.cases.json",
+      "schema": "linkicon.schema.json"
+    }
+  ]
+}

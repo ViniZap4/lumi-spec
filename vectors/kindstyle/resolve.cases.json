@@ -1,0 +1,1060 @@
+{
+  "source": "docs/SPEC-CORES-TIPOS.md §3",
+  "cases": [
+    {
+      "name": "plain-note",
+      "item": {
+        "path": "Notas/Ideia.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "no-frontmatter-txt",
+      "item": {
+        "path": "leia.txt"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "uppercase-md-ext",
+      "item": {
+        "path": "A/B.MD"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "folder",
+      "item": {
+        "path": "Notas",
+        "is_dir": true
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "folder",
+        "icon": "folder",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "folder-at-root-nested",
+      "item": {
+        "path": "Notas/2026",
+        "is_dir": true
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "folder",
+        "icon": "folder",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "canvas",
+      "item": {
+        "path": "Mapas/Arquitetura.canvas"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "canvas",
+        "icon": "canvas",
+        "tone": "secondary"
+      }
+    },
+    {
+      "name": "canvas-wins-over-templates",
+      "item": {
+        "path": "Modelos/Quadro base.canvas"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "canvas",
+        "icon": "canvas",
+        "tone": "secondary"
+      }
+    },
+    {
+      "name": "image-png",
+      "item": {
+        "path": "anexos/foto.PNG"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.image",
+        "icon": "attachment.image",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "image-heic",
+      "item": {
+        "path": "anexos/IMG_1.heic"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.image",
+        "icon": "attachment.image",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "pdf",
+      "item": {
+        "path": "docs/manual.pdf"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.pdf",
+        "icon": "attachment.pdf",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "audio",
+      "item": {
+        "path": "a/voz.m4a"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.audio",
+        "icon": "attachment.audio",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "video",
+      "item": {
+        "path": "a/clip.mov"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.video",
+        "icon": "attachment.video",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "archive",
+      "item": {
+        "path": "a/backup.tar"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.archive",
+        "icon": "attachment.archive",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "unknown-extension",
+      "item": {
+        "path": "dados/planilha.xlsx"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.other",
+        "icon": "attachment.other",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "json-is-attachment",
+      "item": {
+        "path": "dados/config.json"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.other",
+        "icon": "attachment.other",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "no-extension-is-note",
+      "item": {
+        "path": "LEIAME"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      },
+      "note": "no extension: falls through to the note rules"
+    },
+    {
+      "name": "attachment-in-templates-folder",
+      "item": {
+        "path": "Modelos/logo.svg"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "attachment.image",
+        "icon": "attachment.image",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "project",
+      "item": {
+        "path": "Projetos/Web.md",
+        "meta": {
+          "lumi": "project"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "project",
+        "icon": "project",
+        "tone": "primary"
+      }
+    },
+    {
+      "name": "overview-scope-all",
+      "item": {
+        "path": "Projetos/Visão geral.md",
+        "meta": {
+          "lumi": "project",
+          "scope": "all"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "project.overview",
+        "icon": "project.overview",
+        "tone": "accent"
+      }
+    },
+    {
+      "name": "overview-legacy-flag",
+      "item": {
+        "path": "Projetos/Visão geral.md",
+        "meta": {
+          "lumi": "project",
+          "overview": true
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "project.overview",
+        "icon": "project.overview",
+        "tone": "accent"
+      }
+    },
+    {
+      "name": "issue-bug",
+      "item": {
+        "path": "Issues/2026/12/LUMI-1 x.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "bug"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "bug",
+        "icon": "issue.bug",
+        "tone": "danger"
+      }
+    },
+    {
+      "name": "issue-feature",
+      "item": {
+        "path": "Issues/2026/12/LUMI-2 x.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "feature"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "feature",
+        "icon": "issue.feature",
+        "tone": "accent"
+      }
+    },
+    {
+      "name": "issue-epic",
+      "item": {
+        "path": "Issues/LUMI-3.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "epic"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "epic",
+        "icon": "issue.epic",
+        "tone": "secondary"
+      }
+    },
+    {
+      "name": "issue-chore",
+      "item": {
+        "path": "Issues/LUMI-4.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "chore"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "chore",
+        "icon": "issue.chore",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "issue-missing-type-uses-default",
+      "item": {
+        "path": "Issues/LUMI-5.md",
+        "meta": {
+          "lumi": "issue"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "task",
+        "icon": "issue.task",
+        "tone": "primary"
+      }
+    },
+    {
+      "name": "issue-blank-type-uses-default",
+      "item": {
+        "path": "Issues/LUMI-6.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "  "
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "task",
+        "icon": "issue.task",
+        "tone": "primary"
+      }
+    },
+    {
+      "name": "issue-type-trimmed",
+      "item": {
+        "path": "Issues/LUMI-7.md",
+        "meta": {
+          "lumi": "issue",
+          "type": " bug "
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "bug",
+        "icon": "issue.bug",
+        "tone": "danger"
+      }
+    },
+    {
+      "name": "issue-unregistered-type",
+      "item": {
+        "path": "Issues/LUMI-8.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "spike"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "spike",
+        "icon": "issue.unknown",
+        "tone": "muted",
+        "unregistered": true
+      }
+    },
+    {
+      "name": "issue-hotfix-not-in-default-registry",
+      "item": {
+        "path": "Issues/LUMI-9.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "hotfix"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "hotfix",
+        "icon": "issue.unknown",
+        "tone": "muted",
+        "unregistered": true
+      },
+      "note": "hotfix is a preset, not a default type: unregistered unless the book adds it"
+    },
+    {
+      "name": "issue-hotfix-registered",
+      "item": {
+        "path": "Issues/LUMI-10.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "hotfix"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário",
+        "issue_types": [
+          {
+            "id": "epic",
+            "name": "Épico",
+            "level": 0
+          },
+          {
+            "id": "feature",
+            "name": "Feature",
+            "level": 1
+          },
+          {
+            "id": "task",
+            "name": "Tarefa",
+            "level": 2,
+            "default": true
+          },
+          {
+            "id": "bug",
+            "name": "Bug",
+            "level": 2
+          },
+          {
+            "id": "chore",
+            "name": "Manutenção",
+            "level": 2
+          },
+          {
+            "id": "teste",
+            "name": "Teste",
+            "level": 3
+          },
+          {
+            "id": "hotfix",
+            "name": "Hotfix",
+            "level": 2
+          }
+        ]
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "hotfix",
+        "icon": "issue.hotfix",
+        "tone": "danger-strong"
+      }
+    },
+    {
+      "name": "issue-teste-registered-without-tone",
+      "item": {
+        "path": "Issues/LUMI-11.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "teste"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário",
+        "issue_types": [
+          {
+            "id": "epic",
+            "name": "Épico",
+            "level": 0
+          },
+          {
+            "id": "feature",
+            "name": "Feature",
+            "level": 1
+          },
+          {
+            "id": "task",
+            "name": "Tarefa",
+            "level": 2,
+            "default": true
+          },
+          {
+            "id": "bug",
+            "name": "Bug",
+            "level": 2
+          },
+          {
+            "id": "chore",
+            "name": "Manutenção",
+            "level": 2
+          },
+          {
+            "id": "teste",
+            "name": "Teste",
+            "level": 3
+          },
+          {
+            "id": "hotfix",
+            "name": "Hotfix",
+            "level": 2
+          }
+        ]
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "teste",
+        "icon": "issue.test",
+        "tone": "info"
+      }
+    },
+    {
+      "name": "issue-template-is-template",
+      "item": {
+        "path": "Modelos/Issue.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "bug"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note.template",
+        "icon": "note.template",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "template-plain",
+      "item": {
+        "path": "Modelos/Reunião.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note.template",
+        "icon": "note.template",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "templates-folder-custom",
+      "item": {
+        "path": "Templates/Reunião.md"
+      },
+      "book": {
+        "templates_folder": "Templates",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note.template",
+        "icon": "note.template",
+        "tone": "muted"
+      }
+    },
+    {
+      "name": "templates-folder-case-sensitive",
+      "item": {
+        "path": "modelos/Reunião.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "templates-folder-prefix-only",
+      "item": {
+        "path": "ModelosAntigos/x.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "cycle",
+      "item": {
+        "path": "Ciclos/2026-12.md",
+        "meta": {
+          "lumi": "cycle"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "cycle",
+        "icon": "cycle",
+        "tone": "info"
+      }
+    },
+    {
+      "name": "release",
+      "item": {
+        "path": "Releases/v1.md",
+        "meta": {
+          "lumi": "release"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "release",
+        "icon": "release",
+        "tone": "success"
+      }
+    },
+    {
+      "name": "v1-milestone-is-release",
+      "item": {
+        "path": "Projetos/Web/milestones/GA.md",
+        "meta": {
+          "lumi": "milestone"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "release",
+        "icon": "release",
+        "tone": "success"
+      }
+    },
+    {
+      "name": "v1-sprint-is-cycle",
+      "item": {
+        "path": "Projetos/Web/sprints/S1.md",
+        "meta": {
+          "lumi": "sprint"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "cycle",
+        "icon": "cycle",
+        "tone": "info"
+      }
+    },
+    {
+      "name": "v1-epic-is-issue-epic",
+      "item": {
+        "path": "Projetos/Web/epicos/Login.md",
+        "meta": {
+          "lumi": "epic"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "epic",
+        "icon": "issue.epic",
+        "tone": "secondary"
+      }
+    },
+    {
+      "name": "sheet",
+      "item": {
+        "path": "Planilhas/Custos.md",
+        "meta": {
+          "lumi": "sheet"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "sheet",
+        "icon": "sheet",
+        "tone": "success"
+      }
+    },
+    {
+      "name": "slides",
+      "item": {
+        "path": "Apresentações/Demo.md",
+        "meta": {
+          "lumi": "slides"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "slides",
+        "icon": "slides",
+        "tone": "accent"
+      }
+    },
+    {
+      "name": "unknown-lumi-value-falls-through",
+      "item": {
+        "path": "x.md",
+        "meta": {
+          "lumi": "whatever"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "table-view",
+      "item": {
+        "path": "Vistas/Tarefas.md",
+        "meta": {
+          "lumi-view": "table"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "view.table",
+        "icon": "view.table",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "kanban",
+      "item": {
+        "path": "Quadros/Casa.md",
+        "meta": {
+          "kanban-plugin": "board"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "board",
+        "icon": "board",
+        "tone": "warning"
+      }
+    },
+    {
+      "name": "kanban-basic",
+      "item": {
+        "path": "Quadros/Lista.md",
+        "meta": {
+          "kanban-plugin": "basic"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "board",
+        "icon": "board",
+        "tone": "warning"
+      }
+    },
+    {
+      "name": "kanban-empty-value-is-not-board",
+      "item": {
+        "path": "Quadros/Nada.md",
+        "meta": {
+          "kanban-plugin": ""
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "daily",
+      "item": {
+        "path": "Diário/2026-12-08.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note.daily",
+        "icon": "note.daily",
+        "tone": "info"
+      }
+    },
+    {
+      "name": "daily-nested",
+      "item": {
+        "path": "Diário/2026/12/2026-12-08.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note.daily",
+        "icon": "note.daily",
+        "tone": "info"
+      }
+    },
+    {
+      "name": "daily-without-setting-is-note",
+      "item": {
+        "path": "Diário/2026-12-08.md"
+      },
+      "book": {
+        "templates_folder": "Modelos"
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    },
+    {
+      "name": "issue-in-daily-folder-is-issue",
+      "item": {
+        "path": "Diário/LUMI-12.md",
+        "meta": {
+          "lumi": "issue",
+          "type": "task"
+        }
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "issue",
+        "type": "task",
+        "icon": "issue.task",
+        "tone": "primary"
+      }
+    },
+    {
+      "name": "nfd-path-normalised",
+      "item": {
+        "path": "Diário/2026-12-08.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário"
+      },
+      "expect": {
+        "kind": "note.daily",
+        "icon": "note.daily",
+        "tone": "info"
+      },
+      "note": "NFD input; compare after NFC"
+    },
+    {
+      "name": "styled-folder",
+      "item": {
+        "path": "Projetos",
+        "is_dir": true
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário",
+        "folders": [
+          {
+            "path": "Projetos",
+            "tone": "primary",
+            "icon": "folder.star"
+          }
+        ]
+      },
+      "expect": {
+        "kind": "folder",
+        "icon": "folder.star",
+        "tone": "primary"
+      }
+    },
+    {
+      "name": "styled-folder-inherited-tone",
+      "item": {
+        "path": "Projetos/Web",
+        "is_dir": true
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário",
+        "folders": [
+          {
+            "path": "Projetos",
+            "tone": "primary",
+            "icon": "folder.star"
+          }
+        ]
+      },
+      "expect": {
+        "kind": "folder",
+        "icon": "folder",
+        "tone": "primary"
+      }
+    },
+    {
+      "name": "file-in-styled-folder-keeps-kind",
+      "item": {
+        "path": "Projetos/Web/notas.md"
+      },
+      "book": {
+        "templates_folder": "Modelos",
+        "daily_folder": "Diário",
+        "folders": [
+          {
+            "path": "Projetos",
+            "tone": "primary"
+          }
+        ]
+      },
+      "expect": {
+        "kind": "note",
+        "icon": "note",
+        "tone": "ink"
+      }
+    }
+  ]
+}

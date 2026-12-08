@@ -1,0 +1,1536 @@
+{
+  "version": 1,
+  "description": "Branching flow: registry validation, columns, transitions, arrows, H/L/J/K resolution, policy, picker (SPEC-QUADRO-VIVO §2–§4).",
+  "registries": {
+    "flow": [
+      {
+        "id": "backlog",
+        "name": "Backlog",
+        "category": "backlog",
+        "default": true,
+        "step": 0
+      },
+      {
+        "id": "todo",
+        "name": "A fazer",
+        "category": "todo",
+        "step": 1
+      },
+      {
+        "id": "doing",
+        "name": "Fazendo",
+        "category": "active",
+        "step": 2,
+        "to": [
+          "review"
+        ]
+      },
+      {
+        "id": "review",
+        "name": "Revisão",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "done",
+          "rejected"
+        ]
+      },
+      {
+        "id": "rejected",
+        "name": "Reprovado",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "doing"
+        ],
+        "icon": "cross",
+        "tone": "danger"
+      },
+      {
+        "id": "done",
+        "name": "Feito",
+        "category": "done",
+        "step": 4
+      },
+      {
+        "id": "canceled",
+        "name": "Cancelado",
+        "category": "canceled"
+      }
+    ],
+    "legacy": [
+      {
+        "id": "backlog",
+        "name": "Backlog",
+        "category": "backlog",
+        "default": true
+      },
+      {
+        "id": "todo",
+        "name": "A fazer",
+        "category": "todo"
+      },
+      {
+        "id": "doing",
+        "name": "Fazendo",
+        "category": "active"
+      },
+      {
+        "id": "review",
+        "name": "Revisão",
+        "category": "active"
+      },
+      {
+        "id": "done",
+        "name": "Feito",
+        "category": "done"
+      },
+      {
+        "id": "canceled",
+        "name": "Cancelado",
+        "category": "canceled"
+      }
+    ],
+    "fork": [
+      {
+        "id": "backlog",
+        "name": "Backlog",
+        "category": "backlog",
+        "default": true,
+        "step": 0
+      },
+      {
+        "id": "todo",
+        "name": "A fazer",
+        "category": "todo",
+        "step": 1,
+        "to": [
+          "doing",
+          "review"
+        ]
+      },
+      {
+        "id": "doing",
+        "name": "Fazendo",
+        "category": "active",
+        "step": 2,
+        "to": [
+          "review"
+        ]
+      },
+      {
+        "id": "review",
+        "name": "Revisão",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "done",
+          "rejected"
+        ]
+      },
+      {
+        "id": "rejected",
+        "name": "Reprovado",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "doing"
+        ],
+        "icon": "cross",
+        "tone": "danger"
+      },
+      {
+        "id": "done",
+        "name": "Feito",
+        "category": "done",
+        "step": 4
+      },
+      {
+        "id": "canceled",
+        "name": "Cancelado",
+        "category": "canceled"
+      }
+    ]
+  },
+  "validate": [
+    {
+      "name": "flow-ok",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 1
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "legacy-ok",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo"
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active"
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done"
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "fork-ok",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 1,
+          "to": [
+            "doing",
+            "review"
+          ]
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "step-partial",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo"
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": "step_partial"
+    },
+    {
+      "name": "step-range",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 1
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 12
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": "step_range"
+    },
+    {
+      "name": "step-canceled",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 1
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled",
+          "step": 5
+        }
+      ],
+      "error": "step_canceled"
+    },
+    {
+      "name": "step-full",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 3
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 3
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": "step_full"
+    },
+    {
+      "name": "to-unknown",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 1
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4,
+          "to": [
+            "shipped"
+          ]
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": "to_unknown"
+    },
+    {
+      "name": "to-self",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 1
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4,
+          "to": [
+            "done"
+          ]
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": "to_self"
+    },
+    {
+      "name": "to-empty-is-valid",
+      "registry": [
+        {
+          "id": "backlog",
+          "name": "Backlog",
+          "category": "backlog",
+          "default": true,
+          "step": 0
+        },
+        {
+          "id": "todo",
+          "name": "A fazer",
+          "category": "todo",
+          "step": 1
+        },
+        {
+          "id": "doing",
+          "name": "Fazendo",
+          "category": "active",
+          "step": 2,
+          "to": [
+            "review"
+          ]
+        },
+        {
+          "id": "review",
+          "name": "Revisão",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "done",
+            "rejected"
+          ]
+        },
+        {
+          "id": "rejected",
+          "name": "Reprovado",
+          "category": "active",
+          "step": 3,
+          "to": [
+            "doing"
+          ],
+          "icon": "cross",
+          "tone": "danger"
+        },
+        {
+          "id": "done",
+          "name": "Feito",
+          "category": "done",
+          "step": 4,
+          "to": []
+        },
+        {
+          "id": "canceled",
+          "name": "Cancelado",
+          "category": "canceled"
+        }
+      ],
+      "error": null
+    }
+  ],
+  "columns": [
+    {
+      "registry": "flow",
+      "columns": [
+        [
+          "backlog"
+        ],
+        [
+          "todo"
+        ],
+        [
+          "doing"
+        ],
+        [
+          "review",
+          "rejected"
+        ],
+        [
+          "done"
+        ]
+      ]
+    },
+    {
+      "registry": "legacy",
+      "columns": [
+        [
+          "backlog"
+        ],
+        [
+          "todo"
+        ],
+        [
+          "doing"
+        ],
+        [
+          "review"
+        ],
+        [
+          "done"
+        ]
+      ]
+    },
+    {
+      "registry": "fork",
+      "columns": [
+        [
+          "backlog"
+        ],
+        [
+          "todo"
+        ],
+        [
+          "doing"
+        ],
+        [
+          "review",
+          "rejected"
+        ],
+        [
+          "done"
+        ]
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "registry": "flow",
+      "explicit": true,
+      "transitions": {
+        "backlog": {
+          "forward": [
+            "todo"
+          ],
+          "branch": [],
+          "return": []
+        },
+        "todo": {
+          "forward": [
+            "doing"
+          ],
+          "branch": [],
+          "return": []
+        },
+        "doing": {
+          "forward": [
+            "review"
+          ],
+          "branch": [],
+          "return": []
+        },
+        "review": {
+          "forward": [
+            "done"
+          ],
+          "branch": [
+            "rejected"
+          ],
+          "return": []
+        },
+        "rejected": {
+          "forward": [],
+          "branch": [],
+          "return": [
+            "doing"
+          ]
+        },
+        "done": {
+          "forward": [],
+          "branch": [],
+          "return": []
+        }
+      }
+    },
+    {
+      "registry": "legacy",
+      "explicit": false,
+      "transitions": {
+        "backlog": {
+          "forward": [
+            "todo"
+          ],
+          "branch": [],
+          "return": []
+        },
+        "todo": {
+          "forward": [
+            "doing"
+          ],
+          "branch": [],
+          "return": []
+        },
+        "doing": {
+          "forward": [
+            "review"
+          ],
+          "branch": [],
+          "return": []
+        },
+        "review": {
+          "forward": [
+            "done"
+          ],
+          "branch": [],
+          "return": []
+        },
+        "done": {
+          "forward": [],
+          "branch": [],
+          "return": []
+        }
+      }
+    }
+  ],
+  "arrows": [
+    {
+      "registry": "flow",
+      "arrows": [
+        {
+          "from": "review",
+          "to": "rejected",
+          "kind": "branch"
+        },
+        {
+          "from": "rejected",
+          "to": "doing",
+          "kind": "return"
+        }
+      ]
+    },
+    {
+      "registry": "legacy",
+      "arrows": []
+    },
+    {
+      "registry": "fork",
+      "arrows": [
+        {
+          "from": "review",
+          "to": "rejected",
+          "kind": "branch"
+        },
+        {
+          "from": "rejected",
+          "to": "doing",
+          "kind": "return"
+        }
+      ]
+    }
+  ],
+  "resolve": [
+    {
+      "name": "L-single-forward",
+      "registry": "flow",
+      "policy": "free",
+      "status": "doing",
+      "key": "L",
+      "trail": null,
+      "expect": {
+        "action": "move",
+        "to": "review",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      },
+      "note": "doing → review is the only later-step transition"
+    },
+    {
+      "name": "L-skips-same-step-branch",
+      "registry": "flow",
+      "policy": "free",
+      "status": "review",
+      "key": "L",
+      "trail": null,
+      "expect": {
+        "action": "move",
+        "to": "done",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      },
+      "note": "review → rejected is a branch (J), not L"
+    },
+    {
+      "name": "H-reopen-fallback-from-trail",
+      "registry": "flow",
+      "policy": "free",
+      "status": "review",
+      "key": "H",
+      "trail": {
+        "path": "todo doing review",
+        "visits": "doing:1 review:1 todo:1",
+        "returns": 0,
+        "at": "2026-12-08T14:00:00-03:00"
+      },
+      "expect": {
+        "action": "move",
+        "to": "doing",
+        "in_flow": false,
+        "return": true,
+        "warn": true,
+        "fallback": true
+      },
+      "note": "no return drawn from review: back to where it came from, out of flow, warned"
+    },
+    {
+      "name": "H-reopen-fallback-confirm",
+      "registry": "flow",
+      "policy": "confirm",
+      "status": "review",
+      "key": "H",
+      "trail": {
+        "path": "todo doing review",
+        "visits": "doing:1 review:1 todo:1",
+        "returns": 0,
+        "at": "2026-12-08T14:00:00-03:00"
+      },
+      "expect": {
+        "action": "confirm",
+        "to": "doing",
+        "in_flow": false,
+        "return": true,
+        "fallback": true
+      },
+      "note": "same, confirm policy asks inline"
+    },
+    {
+      "name": "H-reopen-fallback-block",
+      "registry": "flow",
+      "policy": "block",
+      "status": "review",
+      "key": "H",
+      "trail": {
+        "path": "todo doing review",
+        "visits": "doing:1 review:1 todo:1",
+        "returns": 0,
+        "at": "2026-12-08T14:00:00-03:00"
+      },
+      "expect": {
+        "action": "refuse",
+        "to": "doing",
+        "in_flow": false,
+        "return": true,
+        "fallback": true
+      },
+      "note": "same, block refuses (the only way to hold a card)"
+    },
+    {
+      "name": "H-drawn-return",
+      "registry": "flow",
+      "policy": "free",
+      "status": "rejected",
+      "key": "H",
+      "trail": null,
+      "expect": {
+        "action": "move",
+        "to": "doing",
+        "in_flow": true,
+        "return": true,
+        "warn": false
+      },
+      "note": "rejected → doing is a drawn return: in flow"
+    },
+    {
+      "name": "H-done-to-where-it-came-from",
+      "registry": "flow",
+      "policy": "free",
+      "status": "done",
+      "key": "H",
+      "trail": {
+        "path": "doing review done",
+        "visits": "doing:1 done:1 review:1",
+        "returns": 0,
+        "at": "2026-12-08T14:00:00-03:00"
+      },
+      "expect": {
+        "action": "move",
+        "to": "review",
+        "in_flow": false,
+        "return": true,
+        "warn": true,
+        "fallback": true
+      },
+      "note": "Concluído marked by mistake reopens to review"
+    },
+    {
+      "name": "H-done-after-follow-jump",
+      "registry": "flow",
+      "policy": "free",
+      "status": "done",
+      "key": "H",
+      "trail": {
+        "path": "doing done",
+        "visits": "doing:1 done:1",
+        "returns": 0,
+        "at": "2026-12-08T14:00:00-03:00"
+      },
+      "expect": {
+        "action": "move",
+        "to": "doing",
+        "in_flow": false,
+        "return": true,
+        "warn": true,
+        "fallback": true
+      },
+      "note": "a follow rule jumped doing → done: H goes back to doing"
+    },
+    {
+      "name": "H-done-no-trail",
+      "registry": "flow",
+      "policy": "free",
+      "status": "done",
+      "key": "H",
+      "trail": null,
+      "expect": {
+        "action": "move",
+        "to": "review",
+        "in_flow": false,
+        "return": true,
+        "warn": true,
+        "fallback": true
+      },
+      "note": "no trail: the first stage of the previous step"
+    },
+    {
+      "name": "H-done-stale-trail",
+      "registry": "flow",
+      "policy": "free",
+      "status": "done",
+      "key": "H",
+      "trail": {
+        "path": "backlog todo doing",
+        "visits": "backlog:1 doing:1 todo:1",
+        "returns": 0,
+        "at": "2026-12-08T14:00:00-03:00"
+      },
+      "expect": {
+        "action": "move",
+        "to": "review",
+        "in_flow": false,
+        "return": true,
+        "warn": true,
+        "fallback": true
+      },
+      "note": "the trail does not end at the current status: previous step"
+    },
+    {
+      "name": "H-at-start",
+      "registry": "flow",
+      "policy": "free",
+      "status": "backlog",
+      "key": "H",
+      "trail": null,
+      "expect": {
+        "action": "none",
+        "reason": "start"
+      },
+      "note": "nothing before step 0"
+    },
+    {
+      "name": "L-at-end",
+      "registry": "flow",
+      "policy": "free",
+      "status": "done",
+      "key": "L",
+      "trail": null,
+      "expect": {
+        "action": "none",
+        "reason": "no_forward"
+      },
+      "note": "nothing after the last step"
+    },
+    {
+      "name": "L-only-returns",
+      "registry": "flow",
+      "policy": "free",
+      "status": "rejected",
+      "key": "L",
+      "trail": null,
+      "expect": {
+        "action": "none",
+        "reason": "no_forward"
+      },
+      "note": "rejected only returns"
+    },
+    {
+      "name": "L-fork-picker",
+      "registry": "fork",
+      "policy": "free",
+      "status": "todo",
+      "key": "L",
+      "trail": null,
+      "expect": {
+        "action": "pick",
+        "targets": [
+          "doing",
+          "review"
+        ]
+      },
+      "note": "two later-step targets open the picker"
+    },
+    {
+      "name": "H-legacy-implicit",
+      "registry": "legacy",
+      "policy": "block",
+      "status": "doing",
+      "key": "H",
+      "trail": null,
+      "expect": {
+        "action": "move",
+        "to": "todo",
+        "in_flow": true,
+        "return": true,
+        "warn": false,
+        "fallback": true
+      },
+      "note": "implicit flow: every move is in flow, even under block"
+    },
+    {
+      "name": "L-legacy-implicit",
+      "registry": "legacy",
+      "policy": "free",
+      "status": "review",
+      "key": "L",
+      "trail": null,
+      "expect": {
+        "action": "move",
+        "to": "done",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      },
+      "note": "implicit transition to the next step"
+    },
+    {
+      "name": "unknown-status",
+      "registry": "flow",
+      "policy": "free",
+      "status": "bloqueado",
+      "key": "L",
+      "trail": null,
+      "expect": {
+        "action": "none",
+        "reason": "unknown_status"
+      },
+      "note": "Outros is outside the flow"
+    }
+  ],
+  "vertical": [
+    {
+      "name": "J-into-stacked",
+      "registry": "flow",
+      "policy": "free",
+      "status": "review",
+      "key": "J",
+      "at_edge": true,
+      "expect": {
+        "action": "move",
+        "to": "rejected",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      }
+    },
+    {
+      "name": "K-up-out-of-flow",
+      "registry": "flow",
+      "policy": "free",
+      "status": "rejected",
+      "key": "K",
+      "at_edge": true,
+      "expect": {
+        "action": "move",
+        "to": "review",
+        "in_flow": false,
+        "return": false,
+        "warn": true
+      }
+    },
+    {
+      "name": "K-up-out-of-flow-block",
+      "registry": "flow",
+      "policy": "block",
+      "status": "rejected",
+      "key": "K",
+      "at_edge": true,
+      "expect": {
+        "action": "refuse",
+        "to": "review",
+        "in_flow": false,
+        "return": false
+      }
+    },
+    {
+      "name": "J-bottom-of-stack",
+      "registry": "flow",
+      "policy": "free",
+      "status": "rejected",
+      "key": "J",
+      "at_edge": true,
+      "expect": {
+        "action": "none",
+        "reason": "stack_edge"
+      }
+    },
+    {
+      "name": "J-single-stage-step",
+      "registry": "flow",
+      "policy": "free",
+      "status": "doing",
+      "key": "J",
+      "at_edge": true,
+      "expect": {
+        "action": "none",
+        "reason": "stack_edge"
+      }
+    }
+  ],
+  "check": [
+    {
+      "name": "forward-skip-free",
+      "registry": "flow",
+      "policy": "free",
+      "from": "todo",
+      "to": "done",
+      "expect": {
+        "action": "move",
+        "to": "done",
+        "in_flow": false,
+        "return": false,
+        "warn": true
+      }
+    },
+    {
+      "name": "return-off-flow-free",
+      "registry": "flow",
+      "policy": "free",
+      "from": "review",
+      "to": "backlog",
+      "expect": {
+        "action": "move",
+        "to": "backlog",
+        "in_flow": false,
+        "return": true,
+        "warn": true
+      }
+    },
+    {
+      "name": "in-flow-branch",
+      "registry": "flow",
+      "policy": "block",
+      "from": "review",
+      "to": "rejected",
+      "expect": {
+        "action": "move",
+        "to": "rejected",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      }
+    },
+    {
+      "name": "to-canceled-confirm",
+      "registry": "flow",
+      "policy": "confirm",
+      "from": "doing",
+      "to": "canceled",
+      "expect": {
+        "action": "move",
+        "to": "canceled",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      },
+      "note": "cancel is never policed (SPEC-QUADRO-VIVO §4.1): dd keeps its own confirmation"
+    },
+    {
+      "name": "reopen-from-canceled-block",
+      "registry": "flow",
+      "policy": "block",
+      "from": "canceled",
+      "to": "todo",
+      "expect": {
+        "action": "move",
+        "to": "todo",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      },
+      "note": "a cancelled issue can always be reopened, even under block (never trap a card)"
+    },
+    {
+      "name": "cancel-under-block",
+      "registry": "flow",
+      "policy": "block",
+      "from": "review",
+      "to": "canceled",
+      "expect": {
+        "action": "move",
+        "to": "canceled",
+        "in_flow": true,
+        "return": false,
+        "warn": false
+      }
+    },
+    {
+      "name": "legacy-anything",
+      "registry": "legacy",
+      "policy": "block",
+      "from": "done",
+      "to": "backlog",
+      "expect": {
+        "action": "move",
+        "to": "backlog",
+        "in_flow": true,
+        "return": true,
+        "warn": false
+      }
+    }
+  ],
+  "picker": [
+    {
+      "name": "from-review",
+      "registry": "flow",
+      "status": "review",
+      "expect": [
+        {
+          "id": "rejected",
+          "off": false
+        },
+        {
+          "id": "done",
+          "off": false
+        },
+        {
+          "id": "backlog",
+          "off": true
+        },
+        {
+          "id": "todo",
+          "off": true
+        },
+        {
+          "id": "doing",
+          "off": true
+        },
+        {
+          "id": "canceled",
+          "off": false
+        }
+      ]
+    },
+    {
+      "name": "from-todo-legacy",
+      "registry": "legacy",
+      "status": "todo",
+      "expect": [
+        {
+          "id": "backlog",
+          "off": false
+        },
+        {
+          "id": "doing",
+          "off": false
+        },
+        {
+          "id": "review",
+          "off": false
+        },
+        {
+          "id": "done",
+          "off": false
+        },
+        {
+          "id": "canceled",
+          "off": false
+        }
+      ]
+    }
+  ],
+  "note_board": [
+    {
+      "name": "note-board-lumi-flow",
+      "frontmatter": "kanban-plugin: board\nlumi-flow:\n  steps: [[Backlog], [A fazer], [Fazendo], [Revisão, Reprovado], [Concluído]]\n  to: {Revisão: [Concluído, Reprovado], Reprovado: [Fazendo]}\n  policy: free\n",
+      "lanes_in_file": [
+        "Backlog",
+        "A fazer",
+        "Fazendo",
+        "Revisão",
+        "Reprovado",
+        "Concluído",
+        "Ideias"
+      ],
+      "columns": [
+        [
+          "Backlog"
+        ],
+        [
+          "A fazer"
+        ],
+        [
+          "Fazendo"
+        ],
+        [
+          "Revisão",
+          "Reprovado"
+        ],
+        [
+          "Concluído"
+        ],
+        [
+          "Ideias"
+        ]
+      ],
+      "note": "lanes keep their file order; a lane missing from steps is its own step after the listed ones; this input uses the non-canonical `[[` spacing, which readers accept"
+    },
+    {
+      "name": "note-board-lumi-flow-canonical",
+      "frontmatter": "kanban-plugin: board\nlumi-flow:\n  steps: [ [Backlog], [A fazer], [Fazendo], [Revisão, Reprovado], [Concluído] ]\n  to: {Revisão: [Concluído, Reprovado], Reprovado: [Fazendo]}\n  policy: free\n",
+      "lanes_in_file": [
+        "Backlog",
+        "A fazer",
+        "Fazendo",
+        "Revisão",
+        "Reprovado",
+        "Concluído",
+        "Ideias"
+      ],
+      "columns": [
+        [
+          "Backlog"
+        ],
+        [
+          "A fazer"
+        ],
+        [
+          "Fazendo"
+        ],
+        [
+          "Revisão",
+          "Reprovado"
+        ],
+        [
+          "Concluído"
+        ],
+        [
+          "Ideias"
+        ]
+      ],
+      "note": "the canonical form lumi writes: never `[[` or `]]` (SPEC-QUADRO-VIVO §2.2)"
+    }
+  ]
+}

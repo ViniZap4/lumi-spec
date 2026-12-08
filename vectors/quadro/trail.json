@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "description": "Stage history `trail`: TrailRecord (append, 30 s correction, stale trails, cap) and TrailDisplay (SPEC-QUADRO-VIVO §5).",
+  "registries": {
+    "flow": [
+      {
+        "id": "backlog",
+        "name": "Backlog",
+        "category": "backlog",
+        "default": true,
+        "step": 0
+      },
+      {
+        "id": "todo",
+        "name": "A fazer",
+        "category": "todo",
+        "step": 1
+      },
+      {
+        "id": "doing",
+        "name": "Fazendo",
+        "category": "active",
+        "step": 2,
+        "to": [
+          "review"
+        ]
+      },
+      {
+        "id": "review",
+        "name": "Revisão",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "done",
+          "rejected"
+        ]
+      },
+      {
+        "id": "rejected",
+        "name": "Reprovado",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "doing"
+        ],
+        "icon": "cross",
+        "tone": "danger"
+      },
+      {
+        "id": "done",
+        "name": "Feito",
+        "category": "done",
+        "step": 4
+      },
+      {
+        "id": "canceled",
+        "name": "Cancelado",
+        "category": "canceled"
+      }
+    ],
+    "legacy": [
+      {
+        "id": "backlog",
+        "name": "Backlog",
+        "category": "backlog",
+        "default": true
+      },
+      {
+        "id": "todo",
+        "name": "A fazer",
+        "category": "todo"
+      },
+      {
+        "id": "doing",
+        "name": "Fazendo",
+        "category": "active"
+      },
+      {
+        "id": "review",
+        "name": "Revisão",
+        "category": "active"
+      },
+      {
+        "id": "done",
+        "name": "Feito",
+        "category": "done"
+      },
+      {
+        "id": "canceled",
+        "name": "Cancelado",
+        "category": "canceled"
+      }
+    ]
+  },
+  "correction_ms": 30000,
+  "cap": 16,
+  "show": 6,
+  "record": [
+    {
+      "name": "first-move",
+      "registry": "flow",
+      "trail": null,
+      "status": "todo",
+      "to": "doing",
+      "now": "2026-12-08T14:00:00-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing",
+        "returns": 0,
+        "visits": "doing:1 todo:1"
+      },
+      "note": "no trail: the current status is the first stop"
+    },
+    {
+      "name": "correction-10s",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing review",
+        "returns": 0,
+        "visits": "doing:1 review:1 todo:1"
+      },
+      "status": "review",
+      "to": "doing",
+      "now": "2026-12-08T14:00:10-03:00",
+      "expect": {
+        "path": "todo doing",
+        "returns": 0,
+        "visits": "doing:1 todo:1"
+      },
+      "note": "A→B→A within 30 s erases the hop; at is removed"
+    },
+    {
+      "name": "boundary-30s-is-not-correction",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing review",
+        "returns": 0,
+        "visits": "doing:1 review:1 todo:1"
+      },
+      "status": "review",
+      "to": "doing",
+      "now": "2026-12-08T14:00:30-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:30-03:00",
+        "path": "todo doing review doing",
+        "returns": 1,
+        "visits": "doing:2 review:1 todo:1"
+      },
+      "note": "strictly less than 30 s"
+    },
+    {
+      "name": "after-31s-is-a-return",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing review",
+        "returns": 0,
+        "visits": "doing:1 review:1 todo:1"
+      },
+      "status": "review",
+      "to": "doing",
+      "now": "2026-12-08T14:00:31-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:31-03:00",
+        "path": "todo doing review doing",
+        "returns": 1,
+        "visits": "doing:2 review:1 todo:1"
+      },
+      "note": "a real return counts"
+    },
+    {
+      "name": "correction-of-a-return",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "doing review rejected doing",
+        "returns": 1,
+        "visits": "doing:2 rejected:1 review:1"
+      },
+      "status": "doing",
+      "to": "rejected",
+      "now": "2026-12-08T14:00:05-03:00",
+      "expect": {
+        "path": "doing review rejected",
+        "returns": 0,
+        "visits": "doing:1 rejected:1 review:1"
+      },
+      "note": "the removed hop rejected→doing was a return: returns goes back down"
+    },
+    {
+      "name": "no-chaining-after-correction",
+      "registry": "flow",
+      "trail": {
+        "path": "todo doing",
+        "returns": 0,
+        "visits": "doing:1 todo:1"
+      },
+      "status": "doing",
+      "to": "review",
+      "now": "2026-12-08T14:00:12-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:12-03:00",
+        "path": "todo doing review",
+        "returns": 0,
+        "visits": "doing:1 review:1 todo:1"
+      },
+      "note": "after a correction there is no at: the next move is recorded"
+    },
+    {
+      "name": "stale-trail-hand-edit",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-01T10:00:00-03:00",
+        "path": "todo doing review",
+        "returns": 0,
+        "visits": "doing:1 review:1 todo:1"
+      },
+      "status": "doing",
+      "to": "review",
+      "now": "2026-12-08T14:00:00-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing review doing review",
+        "returns": 1,
+        "visits": "doing:2 review:2 todo:1"
+      },
+      "note": "the file says doing (Obsidian edit): an unrecorded hop review→doing is appended first"
+    },
+    {
+      "name": "same-status-is-no-op",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing review",
+        "returns": 0,
+        "visits": "doing:1 review:1 todo:1"
+      },
+      "status": "review",
+      "to": "review",
+      "now": "2026-12-08T14:00:00-03:00",
+      "expect": null,
+      "note": "nothing written"
+    },
+    {
+      "name": "cap-16-stops",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-01T10:00:00-03:00",
+        "path": "backlog todo doing review rejected doing review rejected doing review rejected doing review rejected doing review",
+        "returns": 4,
+        "visits": "backlog:1 doing:5 rejected:4 review:5 todo:1"
+      },
+      "status": "review",
+      "to": "done",
+      "now": "2026-12-08T14:00:00-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing review rejected doing review rejected doing review rejected doing review rejected doing review done",
+        "returns": 4,
+        "visits": "backlog:1 doing:5 done:1 rejected:4 review:5 todo:1"
+      },
+      "note": "the oldest stop drops; visits keep the totals"
+    },
+    {
+      "name": "legacy-backwards",
+      "registry": "legacy",
+      "trail": null,
+      "status": "doing",
+      "to": "todo",
+      "now": "2026-12-08T14:00:00-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "doing todo",
+        "returns": 1,
+        "visits": "doing:1 todo:1"
+      },
+      "note": "implicit flow: a backwards hop still counts as a return"
+    },
+    {
+      "name": "invalid-trail-restarts",
+      "registry": "flow",
+      "trail": {
+        "path": "",
+        "returns": "x",
+        "visits": "?"
+      },
+      "status": "todo",
+      "to": "doing",
+      "now": "2026-12-08T14:00:00-03:00",
+      "expect": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing",
+        "returns": 0,
+        "visits": "doing:1 todo:1"
+      },
+      "note": "unparsable trail is replaced"
+    }
+  ],
+  "display": [
+    {
+      "name": "short",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing",
+        "returns": 0,
+        "visits": "doing:1 todo:1"
+      },
+      "expect": {
+        "shown": [
+          "todo",
+          "doing"
+        ],
+        "before": 0,
+        "return_hops": [
+          false
+        ],
+        "visits": null,
+        "returns": 0
+      }
+    },
+    {
+      "name": "long-with-visits",
+      "registry": "flow",
+      "trail": {
+        "at": "2026-12-08T14:00:00-03:00",
+        "path": "todo doing review rejected doing review rejected doing review rejected doing review rejected doing review done",
+        "returns": 4,
+        "visits": "backlog:1 doing:5 done:1 rejected:4 review:5 todo:1"
+      },
+      "expect": {
+        "shown": [
+          "doing",
+          "review",
+          "rejected",
+          "doing",
+          "review",
+          "done"
+        ],
+        "before": 11,
+        "return_hops": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "visits": [
+          {
+            "id": "backlog",
+            "n": 1
+          },
+          {
+            "id": "todo",
+            "n": 1
+          },
+          {
+            "id": "doing",
+            "n": 5
+          },
+          {
+            "id": "review",
+            "n": 5
+          },
+          {
+            "id": "rejected",
+            "n": 4
+          },
+          {
+            "id": "done",
+            "n": 1
+          }
+        ],
+        "returns": 4
+      }
+    },
+    {
+      "name": "with-return",
+      "registry": "flow",
+      "trail": {
+        "path": "todo doing review rejected doing",
+        "returns": 1,
+        "visits": "doing:2 rejected:1 review:1 todo:1"
+      },
+      "expect": {
+        "shown": [
+          "todo",
+          "doing",
+          "review",
+          "rejected",
+          "doing"
+        ],
+        "before": 0,
+        "return_hops": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "visits": null,
+        "returns": 1
+      }
+    }
+  ]
+}

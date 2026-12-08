@@ -1,0 +1,410 @@
+{
+  "version": 1,
+  "description": "Comments as [!comment] callouts: parse, serialize, round trip, next id, comment.* planner outcomes (SPEC-QUADRO-VIVO §10).",
+  "parse": [
+    {
+      "name": "thread-resolved-and-open",
+      "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+      "expect": {
+        "comments": [
+          {
+            "line": 7,
+            "end_line": 8,
+            "id": "c1",
+            "author": "vinizap",
+            "agent": false,
+            "at": "2026-12-07 21:02",
+            "edited": false,
+            "fold": "-",
+            "body": "Movi para Revisão e a issue sumiu do quadro."
+          },
+          {
+            "line": 10,
+            "end_line": 12,
+            "id": "c2",
+            "author": "vinizap",
+            "agent": true,
+            "at": "2026-12-07 21:20",
+            "edited": false,
+            "fold": "-",
+            "body": "As aspas de `projects` eram removidas ao salvar.\nCorrigido (8817556).",
+            "re": "c1"
+          },
+          {
+            "line": 14,
+            "end_line": 15,
+            "id": "c3",
+            "author": "vinizap",
+            "agent": false,
+            "at": "2026-12-08 09:10",
+            "edited": true,
+            "fold": "",
+            "body": "Voltou depois de reabrir o app."
+          }
+        ],
+        "threads": [
+          {
+            "root": "c1",
+            "replies": [
+              "c2"
+            ],
+            "resolved": true
+          },
+          {
+            "root": "c3",
+            "replies": [],
+            "resolved": false
+          }
+        ]
+      },
+      "note": "flat threads; resolved = folded root; agent marker; edited"
+    },
+    {
+      "name": "kind-case-insensitive-and-plus",
+      "text": "> [!COMMENT]+ @ana · 2026-12-08 10:00 ^c1\n> Oi\n",
+      "expect": {
+        "comments": [
+          {
+            "line": 1,
+            "end_line": 2,
+            "id": "c1",
+            "author": "ana",
+            "agent": false,
+            "at": "2026-12-08 10:00",
+            "edited": false,
+            "fold": "+",
+            "body": "Oi"
+          }
+        ],
+        "threads": [
+          {
+            "root": "c1",
+            "replies": [],
+            "resolved": false
+          }
+        ]
+      },
+      "note": "+ is open"
+    },
+    {
+      "name": "malformed-no-author",
+      "text": "> [!comment] sem autor ^c1\n> texto\n",
+      "expect": {
+        "comments": [
+          {
+            "line": 1,
+            "end_line": 2,
+            "malformed": true
+          }
+        ],
+        "threads": []
+      },
+      "note": "rendered as a plain comment callout, never edited by ops"
+    },
+    {
+      "name": "malformed-no-id",
+      "text": "> [!comment] @ana · 2026-12-08 10:00\n> texto\n",
+      "expect": {
+        "comments": [
+          {
+            "line": 1,
+            "end_line": 2,
+            "malformed": true
+          }
+        ],
+        "threads": []
+      },
+      "note": ""
+    },
+    {
+      "name": "other-kind-is-not-a-comment",
+      "text": "> [!note] @ana · 2026-12-08 10:00 ^c1\n> texto\n",
+      "expect": {
+        "comments": [],
+        "threads": []
+      },
+      "note": ""
+    },
+    {
+      "name": "nested-is-not-a-comment",
+      "text": "- item\n  > [!comment] @ana · 2026-12-08 10:00 ^c1\n  > texto\n",
+      "expect": {
+        "comments": [],
+        "threads": []
+      },
+      "note": "comments are top-level callouts only"
+    },
+    {
+      "name": "multi-paragraph-body",
+      "text": "> [!comment] @ana · 2026-12-08 10:00 ^c1\n> a\n>\n> b\n",
+      "expect": {
+        "comments": [
+          {
+            "line": 1,
+            "end_line": 4,
+            "id": "c1",
+            "author": "ana",
+            "agent": false,
+            "at": "2026-12-08 10:00",
+            "edited": false,
+            "fold": "",
+            "body": "a\n\nb"
+          }
+        ],
+        "threads": [
+          {
+            "root": "c1",
+            "replies": [],
+            "resolved": false
+          }
+        ]
+      },
+      "note": ""
+    }
+  ],
+  "serialize": [
+    {
+      "name": "root",
+      "comment": {
+        "id": "c4",
+        "author": "vinizap",
+        "at": "2026-12-08 10:00",
+        "body": "Olá **mundo**"
+      },
+      "expect": "> [!comment] @vinizap · 2026-12-08 10:00 ^c4\n> Olá **mundo**",
+      "note": ""
+    },
+    {
+      "name": "reply-agent-multiline",
+      "comment": {
+        "id": "c5",
+        "author": "vinizap",
+        "agent": true,
+        "at": "2026-12-08 10:01",
+        "re": "c4",
+        "body": "a\n\nb"
+      },
+      "expect": "> [!comment] @vinizap (agente) · 2026-12-08 10:01 · re ^c4 ^c5\n> a\n>\n> b",
+      "note": "blank lines become a bare >"
+    },
+    {
+      "name": "resolved-edited",
+      "comment": {
+        "id": "c6",
+        "author": "ana.m",
+        "at": "2026-12-08 10:02",
+        "fold": "-",
+        "edited": true,
+        "body": "ok"
+      },
+      "expect": "> [!comment]- @ana.m · 2026-12-08 10:02 · editado ^c6\n> ok",
+      "note": ""
+    },
+    {
+      "name": "body-ending-in-block-id-is-escaped",
+      "comment": {
+        "id": "c7",
+        "author": "ana",
+        "at": "2026-12-08 10:03",
+        "body": "veja isto ^x"
+      },
+      "expect": "> [!comment] @ana · 2026-12-08 10:03 ^c7\n> veja isto \\^x",
+      "note": "a body never names the callout"
+    }
+  ],
+  "roundtrip": [
+    {
+      "name": "document",
+      "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n"
+    }
+  ],
+  "next_id": [
+    {
+      "name": "none",
+      "text": "# n\n",
+      "expect": "c1"
+    },
+    {
+      "name": "max-plus-one",
+      "text": "> [!comment] @a · 2026-12-08 10:00 ^c2\n> x\n\n> [!comment] @a · 2026-12-08 10:00 ^c7\n> y\n",
+      "expect": "c8"
+    },
+    {
+      "name": "malformed-ignored",
+      "text": "> [!comment] @a · 2026-12-08 10:00 ^cx\n> x\n\n> [!comment] @a · 2026-12-08 10:00 ^c1\n> y\n",
+      "expect": "c2"
+    }
+  ],
+  "plan": [
+    {
+      "name": "add-creates-section",
+      "op": "comment.add",
+      "text": "# N\n\nCorpo.\n",
+      "args": {
+        "body": "Oi"
+      },
+      "ctx": {
+        "author": "vinizap",
+        "now": "2026-12-08T10:00"
+      },
+      "expect": {
+        "text": "# N\n\nCorpo.\n\n## Comentários\n\n> [!comment] @vinizap · 2026-12-08 10:00 ^c1\n> Oi\n",
+        "result": {
+          "id": "c1"
+        }
+      },
+      "note": "the first comment appends ## Comentários"
+    },
+    {
+      "name": "add-appends-to-section",
+      "op": "comment.add",
+      "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+      "args": {
+        "body": "Testei de novo."
+      },
+      "ctx": {
+        "author": "vinizap",
+        "now": "2026-12-08T10:00"
+      },
+      "expect": {
+        "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n\n> [!comment] @vinizap · 2026-12-08 10:00 ^c4\n> Testei de novo.\n",
+        "result": {
+          "id": "c4"
+        }
+      },
+      "note": "a new root goes to the end of the section"
+    },
+    {
+      "name": "add-before-next-heading",
+      "op": "comment.add",
+      "text": "# N\n\n## Comments\n\n> [!comment] @ana · 2026-12-08 09:00 ^c1\n> first\n## Depois\n\ntexto\n",
+      "args": {
+        "body": "Oi"
+      },
+      "ctx": {
+        "author": "vinizap",
+        "now": "2026-12-08T10:00"
+      },
+      "expect": {
+        "text": "# N\n\n## Comments\n\n> [!comment] @ana · 2026-12-08 09:00 ^c1\n> first\n\n> [!comment] @vinizap · 2026-12-08 10:00 ^c2\n> Oi\n\n## Depois\n\ntexto\n",
+        "result": {
+          "id": "c2"
+        }
+      },
+      "note": "an English heading is a section too; a blank line keeps the next heading apart"
+    },
+    {
+      "name": "reply-goes-after-thread",
+      "op": "comment.reply",
+      "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+      "args": {
+        "re": "c1",
+        "body": "Confirmo."
+      },
+      "ctx": {
+        "author": "vinizap",
+        "now": "2026-12-08T10:00"
+      },
+      "expect": {
+        "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment] @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment] @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 10:00 · re ^c1 ^c4\n> Confirmo.\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+        "result": {
+          "id": "c4"
+        }
+      },
+      "note": "after c2 (the thread's last), before c3; replying reopens the resolved thread"
+    },
+    {
+      "name": "reply-to-a-reply-targets-root",
+      "op": "comment.reply",
+      "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+      "args": {
+        "re": "c2",
+        "body": "Valeu."
+      },
+      "ctx": {
+        "author": "vinizap",
+        "now": "2026-12-08T10:00"
+      },
+      "expect": {
+        "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment] @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment] @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 10:00 · re ^c1 ^c4\n> Valeu.\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+        "result": {
+          "id": "c4"
+        }
+      },
+      "note": "re always names the root"
+    },
+    {
+      "name": "resolve-thread",
+      "op": "comment.resolve",
+      "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+      "args": {
+        "id": "c3"
+      },
+      "ctx": {
+        "author": "vinizap",
+        "now": "2026-12-08T10:00"
+      },
+      "expect": {
+        "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment]- @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+        "result": {}
+      },
+      "note": "one character per comment of the thread"
+    },
+    {
+      "name": "reopen-from-reply-id",
+      "op": "comment.reopen",
+      "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+      "args": {
+        "id": "c2"
+      },
+      "ctx": {
+        "author": "vinizap",
+        "now": "2026-12-08T10:00"
+      },
+      "expect": {
+        "text": "# Nota\n\nTexto.\n\n## Comentários\n\n> [!comment] @vinizap · 2026-12-07 21:02 ^c1\n> Movi para Revisão e a issue sumiu do quadro.\n\n> [!comment] @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> As aspas de `projects` eram removidas ao salvar.\n> Corrigido (8817556).\n\n> [!comment] @vinizap · 2026-12-08 09:10 · editado ^c3\n> Voltou depois de reabrir o app.\n",
+        "result": {}
+      },
+      "note": "a reply id names its thread"
+    },
+    {
+      "name": "agent-author",
+      "op": "comment.add",
+      "text": "# N\n",
+      "args": {
+        "body": "Resumo pronto."
+      },
+      "ctx": {
+        "author": "vinizap",
+        "agent": true,
+        "now": "2026-12-08T10:05"
+      },
+      "expect": {
+        "text": "# N\n\n## Comentários\n\n> [!comment] @vinizap (agente) · 2026-12-08 10:05 ^c1\n> Resumo pronto.\n",
+        "result": {
+          "id": "c1"
+        }
+      },
+      "note": "ctx.agent writes (agente)"
+    },
+    {
+      "name": "local-book-author",
+      "op": "comment.add",
+      "text": "# N\n",
+      "args": {
+        "body": "nota"
+      },
+      "ctx": {
+        "author": "vini",
+        "now": "2026-12-08T10:06"
+      },
+      "expect": {
+        "text": "# N\n\n## Comentários\n\n> [!comment] @vini · 2026-12-08 10:06 ^c1\n> nota\n",
+        "result": {
+          "id": "c1"
+        }
+      },
+      "note": "local books: the configured name"
+    }
+  ]
+}

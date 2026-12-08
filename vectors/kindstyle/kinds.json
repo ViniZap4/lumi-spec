@@ -1,0 +1,362 @@
+{
+  "source": "docs/SPEC-CORES-TIPOS.md §4, §5.1, §7.2",
+  "note_extensions": [
+    "markdown",
+    "md",
+    "mdown",
+    "txt"
+  ],
+  "kinds": [
+    {
+      "kind": "note",
+      "icon": "note",
+      "sf": "doc.text",
+      "nerd": "f0f6",
+      "ascii": "#",
+      "tone": "ink"
+    },
+    {
+      "kind": "note.daily",
+      "icon": "note.daily",
+      "sf": "calendar",
+      "nerd": "f274",
+      "ascii": "d",
+      "tone": "info"
+    },
+    {
+      "kind": "note.template",
+      "icon": "note.template",
+      "sf": "doc.on.doc",
+      "nerd": "f0c5",
+      "ascii": "t",
+      "tone": "muted"
+    },
+    {
+      "kind": "project",
+      "icon": "project",
+      "sf": "square.stack.3d.up",
+      "nerd": "f135",
+      "ascii": "P",
+      "tone": "primary"
+    },
+    {
+      "kind": "project.overview",
+      "icon": "project.overview",
+      "sf": "square.grid.2x2",
+      "nerd": "f009",
+      "ascii": "O",
+      "tone": "accent"
+    },
+    {
+      "kind": "cycle",
+      "icon": "cycle",
+      "sf": "arrow.triangle.2.circlepath",
+      "nerd": "f021",
+      "ascii": "@",
+      "tone": "info"
+    },
+    {
+      "kind": "release",
+      "icon": "release",
+      "sf": "tag",
+      "nerd": "f02b",
+      "ascii": "r",
+      "tone": "success"
+    },
+    {
+      "kind": "canvas",
+      "icon": "canvas",
+      "sf": "rectangle.connected.to.line.below",
+      "nerd": "f0e8",
+      "ascii": "%",
+      "tone": "secondary"
+    },
+    {
+      "kind": "board",
+      "icon": "board",
+      "sf": "rectangle.split.3x1",
+      "nerd": "f0db",
+      "ascii": "K",
+      "tone": "warning"
+    },
+    {
+      "kind": "view.table",
+      "icon": "view.table",
+      "sf": "tablecells",
+      "nerd": "f0ce",
+      "ascii": "=",
+      "tone": "ink"
+    },
+    {
+      "kind": "view.calendar",
+      "icon": "view.calendar",
+      "sf": "calendar.day.timeline.left",
+      "nerd": "f073",
+      "ascii": "C",
+      "tone": "ink"
+    },
+    {
+      "kind": "sheet",
+      "icon": "sheet",
+      "sf": "tablecells.badge.ellipsis",
+      "nerd": "f1c3",
+      "ascii": "S",
+      "tone": "success"
+    },
+    {
+      "kind": "slides",
+      "icon": "slides",
+      "sf": "rectangle.on.rectangle.angled",
+      "nerd": "f1c4",
+      "ascii": "s",
+      "tone": "accent"
+    },
+    {
+      "kind": "folder",
+      "icon": "folder",
+      "sf": "folder",
+      "nerd": "f07b",
+      "ascii": "/",
+      "tone": "muted"
+    },
+    {
+      "kind": "attachment.image",
+      "icon": "attachment.image",
+      "sf": "photo",
+      "nerd": "f1c5",
+      "ascii": "i",
+      "tone": "muted"
+    },
+    {
+      "kind": "attachment.pdf",
+      "icon": "attachment.pdf",
+      "sf": "doc.richtext",
+      "nerd": "f1c1",
+      "ascii": "p",
+      "tone": "muted"
+    },
+    {
+      "kind": "attachment.audio",
+      "icon": "attachment.audio",
+      "sf": "waveform",
+      "nerd": "f1c7",
+      "ascii": "a",
+      "tone": "muted"
+    },
+    {
+      "kind": "attachment.video",
+      "icon": "attachment.video",
+      "sf": "film",
+      "nerd": "f1c8",
+      "ascii": "v",
+      "tone": "muted"
+    },
+    {
+      "kind": "attachment.archive",
+      "icon": "attachment.archive",
+      "sf": "archivebox",
+      "nerd": "f1c6",
+      "ascii": "z",
+      "tone": "muted"
+    },
+    {
+      "kind": "attachment.other",
+      "icon": "attachment.other",
+      "sf": "paperclip",
+      "nerd": "f016",
+      "ascii": ".",
+      "tone": "muted"
+    },
+    {
+      "kind": "book",
+      "icon": "book",
+      "sf": "books.vertical",
+      "nerd": "f02d",
+      "ascii": "B",
+      "tone": "ink"
+    },
+    {
+      "kind": "book.bound",
+      "icon": "book.bound",
+      "sf": "books.vertical.fill",
+      "nerd": "f02d",
+      "ascii": "B*",
+      "tone": "ink"
+    },
+    {
+      "kind": "book.mirror",
+      "icon": "book.mirror",
+      "sf": "rectangle.on.rectangle",
+      "nerd": "f02d",
+      "ascii": "B~",
+      "tone": "ink"
+    },
+    {
+      "kind": "link.unresolved",
+      "icon": "link.note",
+      "sf": "link",
+      "nerd": "f0c1",
+      "ascii": "[",
+      "tone": "muted"
+    }
+  ],
+  "issue_types": [
+    {
+      "id": "epic",
+      "name": "Épico",
+      "icon": "issue.epic",
+      "tone": "secondary",
+      "registry": "default"
+    },
+    {
+      "id": "feature",
+      "name": "Feature",
+      "icon": "issue.feature",
+      "tone": "accent",
+      "registry": "default"
+    },
+    {
+      "id": "task",
+      "name": "Tarefa",
+      "icon": "issue.task",
+      "tone": "primary",
+      "registry": "default"
+    },
+    {
+      "id": "bug",
+      "name": "Bug",
+      "icon": "issue.bug",
+      "tone": "danger",
+      "registry": "default"
+    },
+    {
+      "id": "chore",
+      "name": "Manutenção",
+      "icon": "issue.chore",
+      "tone": "muted",
+      "registry": "default"
+    },
+    {
+      "id": "hotfix",
+      "name": "Hotfix",
+      "icon": "issue.hotfix",
+      "tone": "danger-strong",
+      "registry": "preset",
+      "level": 2
+    },
+    {
+      "id": "test",
+      "name": "Teste",
+      "icon": "issue.test",
+      "tone": "info",
+      "registry": "preset",
+      "level": 2
+    },
+    {
+      "id": "teste",
+      "name": "Teste",
+      "icon": "issue.test",
+      "tone": "info",
+      "registry": "alias"
+    },
+    {
+      "id": "docs",
+      "name": "Documentação",
+      "icon": "issue.docs",
+      "tone": "ink",
+      "registry": "preset",
+      "level": 2
+    }
+  ],
+  "issue_unregistered": {
+    "icon": "issue.unknown",
+    "dash": true,
+    "tone": "muted"
+  },
+  "issue_registered_fallback": {
+    "icon": "issue.unknown",
+    "dash": false,
+    "tone": "muted"
+  },
+  "new_icons": [
+    {
+      "id": "issue.hotfix",
+      "sf": "flame",
+      "web": "issue-hotfix",
+      "nerd": "f06d",
+      "ascii": "H"
+    },
+    {
+      "id": "issue.test",
+      "sf": "testtube.2",
+      "web": "issue-test",
+      "nerd": "f0c3",
+      "ascii": "Q"
+    },
+    {
+      "id": "issue.docs",
+      "sf": "book.pages",
+      "web": "issue-docs",
+      "nerd": "f15c",
+      "ascii": "D"
+    }
+  ],
+  "folder_icons": [
+    {
+      "id": "folder",
+      "sf": "folder",
+      "web": "folder",
+      "nerd": "f07b",
+      "ascii": "/"
+    },
+    {
+      "id": "folder.star",
+      "sf": "star",
+      "web": "folder-star",
+      "nerd": "f006",
+      "ascii": "/"
+    },
+    {
+      "id": "folder.archive",
+      "sf": "archivebox.fill",
+      "web": "folder-archive",
+      "nerd": "f187",
+      "ascii": "/"
+    },
+    {
+      "id": "folder.inbox",
+      "sf": "tray",
+      "web": "folder-inbox",
+      "nerd": "f01c",
+      "ascii": "/"
+    },
+    {
+      "id": "folder.people",
+      "sf": "person.2",
+      "web": "folder-people",
+      "nerd": "f0c0",
+      "ascii": "/"
+    },
+    {
+      "id": "folder.code",
+      "sf": "chevron.left.forwardslash.chevron.right",
+      "web": "folder-code",
+      "nerd": "f121",
+      "ascii": "/"
+    },
+    {
+      "id": "folder.media",
+      "sf": "photo.on.rectangle",
+      "web": "folder-media",
+      "nerd": "f03e",
+      "ascii": "/"
+    },
+    {
+      "id": "folder.journal",
+      "sf": "book.closed",
+      "web": "folder-journal",
+      "nerd": "f02e",
+      "ascii": "/"
+    }
+  ]
+}

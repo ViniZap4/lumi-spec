@@ -1,0 +1,554 @@
+{
+  "version": 1,
+  "description": "FollowTasks: an issue follows its tasks, forward only (SPEC-QUADRO-VIVO §8).",
+  "registries": {
+    "flow": [
+      {
+        "id": "backlog",
+        "name": "Backlog",
+        "category": "backlog",
+        "default": true,
+        "step": 0
+      },
+      {
+        "id": "todo",
+        "name": "A fazer",
+        "category": "todo",
+        "step": 1
+      },
+      {
+        "id": "doing",
+        "name": "Fazendo",
+        "category": "active",
+        "step": 2,
+        "to": [
+          "review"
+        ]
+      },
+      {
+        "id": "review",
+        "name": "Revisão",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "done",
+          "rejected"
+        ]
+      },
+      {
+        "id": "rejected",
+        "name": "Reprovado",
+        "category": "active",
+        "step": 3,
+        "to": [
+          "doing"
+        ],
+        "icon": "cross",
+        "tone": "danger"
+      },
+      {
+        "id": "done",
+        "name": "Feito",
+        "category": "done",
+        "step": 4
+      },
+      {
+        "id": "canceled",
+        "name": "Cancelado",
+        "category": "canceled"
+      }
+    ],
+    "legacy": [
+      {
+        "id": "backlog",
+        "name": "Backlog",
+        "category": "backlog",
+        "default": true
+      },
+      {
+        "id": "todo",
+        "name": "A fazer",
+        "category": "todo"
+      },
+      {
+        "id": "doing",
+        "name": "Fazendo",
+        "category": "active"
+      },
+      {
+        "id": "review",
+        "name": "Revisão",
+        "category": "active"
+      },
+      {
+        "id": "done",
+        "name": "Feito",
+        "category": "done"
+      },
+      {
+        "id": "canceled",
+        "name": "Cancelado",
+        "category": "canceled"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "first-started-moves-to-doing",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "todo",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 3,
+        "canceled": 0,
+        "total": 3
+      },
+      "after": {
+        "done": 0,
+        "doing": 1,
+        "todo": 2,
+        "canceled": 0,
+        "total": 3
+      },
+      "expect": {
+        "to": "doing",
+        "trigger": "started"
+      },
+      "note": ""
+    },
+    {
+      "name": "a-done-task-also-starts",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "backlog",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 2,
+        "canceled": 0,
+        "total": 2
+      },
+      "after": {
+        "done": 1,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 2
+      },
+      "expect": {
+        "to": "doing",
+        "trigger": "started"
+      },
+      "note": "done ≥ 1 counts as started"
+    },
+    {
+      "name": "never-pulls-back",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "review",
+      "before": {
+        "done": 1,
+        "doing": 0,
+        "todo": 2,
+        "canceled": 0,
+        "total": 3
+      },
+      "after": {
+        "done": 1,
+        "doing": 1,
+        "todo": 1,
+        "canceled": 0,
+        "total": 3
+      },
+      "expect": null,
+      "note": "review is later than doing: no-op",
+      "reason": "not_forward"
+    },
+    {
+      "name": "all-done-moves-to-done",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "doing",
+      "before": {
+        "done": 2,
+        "doing": 1,
+        "todo": 0,
+        "canceled": 0,
+        "total": 3
+      },
+      "after": {
+        "done": 3,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 3
+      },
+      "expect": {
+        "to": "done",
+        "trigger": "all_done"
+      },
+      "note": ""
+    },
+    {
+      "name": "all-done-from-rejected",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "rejected",
+      "before": {
+        "done": 2,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 3
+      },
+      "after": {
+        "done": 3,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 3
+      },
+      "expect": {
+        "to": "done",
+        "trigger": "all_done"
+      },
+      "note": "step 4 > 3; out of flow is fine under free"
+    },
+    {
+      "name": "all-done-same-step-no-op",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "review"
+      },
+      "policy": "free",
+      "status": "rejected",
+      "before": {
+        "done": 2,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 3
+      },
+      "after": {
+        "done": 3,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 3
+      },
+      "expect": null,
+      "note": "review shares rejected's step",
+      "reason": "not_forward"
+    },
+    {
+      "name": "cancelled-never-fire",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "todo",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 1
+      },
+      "after": {
+        "done": 0,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 1,
+        "total": 0
+      },
+      "expect": null,
+      "note": "only cancelled tasks: total 0",
+      "reason": "no_trigger"
+    },
+    {
+      "name": "nothing-started",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "todo",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 2,
+        "canceled": 0,
+        "total": 2
+      },
+      "after": {
+        "done": 0,
+        "doing": 0,
+        "todo": 2,
+        "canceled": 0,
+        "total": 2
+      },
+      "expect": null,
+      "note": "",
+      "reason": "no_trigger"
+    },
+    {
+      "name": "reopen-off-by-default",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "done",
+      "before": {
+        "done": 3,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 3
+      },
+      "after": {
+        "done": 2,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 3
+      },
+      "expect": null,
+      "note": "",
+      "reason": "not_forward"
+    },
+    {
+      "name": "reopen-when-configured",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": "doing"
+      },
+      "policy": "free",
+      "status": "done",
+      "before": {
+        "done": 3,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 3
+      },
+      "after": {
+        "done": 2,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 3
+      },
+      "expect": {
+        "to": "doing",
+        "trigger": "reopened"
+      },
+      "note": "the single backward rule"
+    },
+    {
+      "name": "canceled-issue-never-moves",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "canceled",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 1
+      },
+      "after": {
+        "done": 1,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 1
+      },
+      "expect": null,
+      "note": "",
+      "reason": "not_on_flow"
+    },
+    {
+      "name": "unknown-status-never-moves",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "bloqueado",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 1
+      },
+      "after": {
+        "done": 0,
+        "doing": 1,
+        "todo": 0,
+        "canceled": 0,
+        "total": 1
+      },
+      "expect": null,
+      "note": "Outros",
+      "reason": "not_on_flow"
+    },
+    {
+      "name": "block-skips-out-of-flow",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "block",
+      "status": "todo",
+      "before": {
+        "done": 1,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 2
+      },
+      "after": {
+        "done": 2,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 2
+      },
+      "expect": null,
+      "note": "todo → done is not a transition",
+      "reason": "blocked"
+    },
+    {
+      "name": "free-allows-out-of-flow",
+      "registry": "flow",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "free",
+      "status": "todo",
+      "before": {
+        "done": 1,
+        "doing": 0,
+        "todo": 1,
+        "canceled": 0,
+        "total": 2
+      },
+      "after": {
+        "done": 2,
+        "doing": 0,
+        "todo": 0,
+        "canceled": 0,
+        "total": 2
+      },
+      "expect": {
+        "to": "done",
+        "trigger": "all_done"
+      },
+      "note": ""
+    },
+    {
+      "name": "legacy-implicit",
+      "registry": "legacy",
+      "rule": {
+        "started": "doing",
+        "all_done": "done",
+        "reopened": null
+      },
+      "policy": "block",
+      "status": "todo",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 2,
+        "canceled": 0,
+        "total": 2
+      },
+      "after": {
+        "done": 0,
+        "doing": 1,
+        "todo": 1,
+        "canceled": 0,
+        "total": 2
+      },
+      "expect": {
+        "to": "doing",
+        "trigger": "started"
+      },
+      "note": "implicit flow: in flow even under block"
+    },
+    {
+      "name": "rule-off",
+      "registry": "flow",
+      "rule": null,
+      "policy": "free",
+      "status": "todo",
+      "before": {
+        "done": 0,
+        "doing": 0,
+        "todo": 2,
+        "canceled": 0,
+        "total": 2
+      },
+      "after": {
+        "done": 0,
+        "doing": 1,
+        "todo": 1,
+        "canceled": 0,
+        "total": 2
+      },
+      "expect": null,
+      "note": "follow: false",
+      "reason": "off"
+    }
+  ]
+}

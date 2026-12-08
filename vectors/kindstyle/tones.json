@@ -1,0 +1,203 @@
+{
+  "source": "docs/SPEC-CORES-TIPOS.md §2",
+  "grammar": "^(ink|muted)$|^(primary|secondary|accent|success|warning|danger|info)(-strong)?$|^[1-6]$",
+  "excluded": [
+    "ink-strong",
+    "muted-strong"
+  ],
+  "tones": [
+    {
+      "tone": "ink",
+      "slot": "text",
+      "web": "--ink-1",
+      "ansi16": null,
+      "no_color": null
+    },
+    {
+      "tone": "muted",
+      "slot": "textDim",
+      "web": "--ink-3",
+      "ansi16": 8,
+      "no_color": "dim"
+    },
+    {
+      "tone": "primary",
+      "slot": "primary",
+      "web": "--color-primary",
+      "ansi16": 4,
+      "no_color": null
+    },
+    {
+      "tone": "secondary",
+      "slot": "secondary",
+      "web": "--color-secondary",
+      "ansi16": 5,
+      "no_color": null
+    },
+    {
+      "tone": "accent",
+      "slot": "accent",
+      "web": "--color-accent",
+      "ansi16": 6,
+      "no_color": null
+    },
+    {
+      "tone": "success",
+      "slot": "success",
+      "web": "--ok",
+      "ansi16": 2,
+      "no_color": null
+    },
+    {
+      "tone": "warning",
+      "slot": "warning",
+      "web": "--color-warning",
+      "ansi16": 3,
+      "no_color": null
+    },
+    {
+      "tone": "danger",
+      "slot": "error",
+      "web": "--color-error",
+      "ansi16": 1,
+      "no_color": null
+    },
+    {
+      "tone": "info",
+      "slot": "info",
+      "web": "--color-info",
+      "ansi16": 12,
+      "no_color": null
+    }
+  ],
+  "strong": {
+    "applies_to": [
+      "primary",
+      "secondary",
+      "accent",
+      "success",
+      "warning",
+      "danger",
+      "info"
+    ],
+    "web": "--tone-<t>-strong",
+    "ansi16": {
+      "primary": 12,
+      "secondary": 13,
+      "accent": 14,
+      "success": 10,
+      "warning": 11,
+      "danger": 9,
+      "info": 12
+    },
+    "ansi16_bold": true,
+    "no_color": "bold",
+    "chip": "filled"
+  },
+  "palette": {
+    "tokens": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "slot": "logoColors[n-1]",
+    "web": "--palette-<n>",
+    "ansi16": {
+      "1": 1,
+      "2": 2,
+      "3": 3,
+      "4": 4,
+      "5": 5,
+      "6": 6
+    }
+  },
+  "validate": [
+    {
+      "v": "ink",
+      "ok": true
+    },
+    {
+      "v": "muted",
+      "ok": true
+    },
+    {
+      "v": "primary",
+      "ok": true
+    },
+    {
+      "v": "danger",
+      "ok": true
+    },
+    {
+      "v": "danger-strong",
+      "ok": true
+    },
+    {
+      "v": "info-strong",
+      "ok": true
+    },
+    {
+      "v": "1",
+      "ok": true
+    },
+    {
+      "v": "6",
+      "ok": true
+    },
+    {
+      "v": "ink-strong",
+      "ok": false
+    },
+    {
+      "v": "muted-strong",
+      "ok": false
+    },
+    {
+      "v": "0",
+      "ok": false
+    },
+    {
+      "v": "7",
+      "ok": false
+    },
+    {
+      "v": "12",
+      "ok": false
+    },
+    {
+      "v": "#ff0000",
+      "ok": false
+    },
+    {
+      "v": "#f00",
+      "ok": false
+    },
+    {
+      "v": "red",
+      "ok": false
+    },
+    {
+      "v": "Danger",
+      "ok": false
+    },
+    {
+      "v": "danger-soft",
+      "ok": false
+    },
+    {
+      "v": "",
+      "ok": false
+    },
+    {
+      "v": " danger",
+      "ok": false
+    },
+    {
+      "v": "warning-strong",
+      "ok": true
+    }
+  ]
+}
