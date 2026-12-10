@@ -43,9 +43,9 @@ func migrateFile() any {
 		plain("needs-a-mapping-for-an-unknown-status", `{"project":"proj/app"}`, OC{Err: ops.ErrConflict}),
 		plain("converts-one-project-in-place", `{"project":"proj/app","map":{"Bloqueado":"review"}}`, OC{Steps: -1, Rerun: true,
 			Meta: map[string]M{
-				"proj/app/notas/APP-1 Login.md": {"key": "APP-1", "status": "done", "type": "task", "projects": L("[[Projetos/App]]"), "parent": "[[Auth]]", "release": "[[Releases/Beta]]", "cycle": "[[Ciclos/2026-S48]]"},
-				"proj/app/notas/APP-2 Bug.md":   {"status": "doing", "type": "bug", "projects": L("[[Projetos/App]]")},
-				"proj/app/notas/APP-3 Odd.md":   {"status": "review", "type": "task", "projects": L("[[Projetos/App]]")},
+				"proj/app/notas/APP-1 Login.md": {"key": "APP-1", "status": "done", "type": "task", "projects": L("Projetos/App.md"), "parent": "proj/app/epicos/Auth.md", "release": "Releases/Beta.md", "cycle": "Ciclos/2026-S48.md"},
+				"proj/app/notas/APP-2 Bug.md":   {"status": "doing", "type": "bug", "projects": L("Projetos/App.md")},
+				"proj/app/notas/APP-3 Odd.md":   {"status": "review", "type": "task", "projects": L("Projetos/App.md")},
 				"Releases/Beta.md":              {"lumi": "release", "title": "Beta", "due": "2026-12-01", "status": "open"},
 				"Ciclos/2026-S48.md":            {"lumi": "cycle", "title": "2026-S48", "start": "2026-11-23", "end": "2026-11-29", "status": "closed"},
 			}}),
@@ -53,7 +53,7 @@ func migrateFile() any {
 		plain("unknown-project", `{"project":"proj/nada"}`, OC{Err: ops.ErrNotFound}),
 		plain("already-on-model-2", `{}`, OC{Err: ops.ErrUnsupportedModel, Ctx: m2()}),
 		plain("second-project-merges-the-release-by-name", `{"project":"web"}`, OC{Steps: -1, Rerun: true,
-			Meta: map[string]M{"web/notas/WEB-1 Tema.md": {"status": "todo", "projects": L("[[Projetos/Web]]"), "release": "[[Releases/Beta]]"}, "Releases/Beta.md": {"lumi": "release", "title": "Beta", "due": "2026-11-30"}}}),
+			Meta: map[string]M{"web/notas/WEB-1 Tema.md": {"status": "todo", "projects": L("Projetos/Web.md"), "release": "Releases/Beta.md"}, "Releases/Beta.md": {"lumi": "release", "title": "Beta", "due": "2026-11-30"}}}),
 	}
 	// the finishing phase, run on a book already converted by phase 1
 	conv := convertedBook(convertedBook(b, ctx, "", `{"project":"proj/app","map":{"Bloqueado":"review"}}`), ctx, "", `{"project":"web"}`)

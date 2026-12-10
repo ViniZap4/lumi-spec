@@ -83,7 +83,8 @@
               "books.overview",
               "settings",
               "reading",
-              "panel"
+              "panel",
+              "folderstyle"
             ]
           },
           "keys": {
@@ -142,6 +143,10 @@
                 ],
                 "description": "The Issues display (SPEC-NAVEGACAO §2)."
               },
+              "folder": {
+                "type": "boolean",
+                "description": "The explorer cursor is on a folder row (SPEC-CORES-TIPOS §7.5)."
+              },
               "panel": {
                 "type": "boolean",
                 "description": "The floating issue panel is open (SPEC-NAVEGACAO §4)."
@@ -149,6 +154,22 @@
               "jumps": {
                 "type": "boolean",
                 "description": "The vim jumplist has an older/newer entry in this buffer (SPEC-NAVEGACAO §1.4)."
+              },
+              "card": {
+                "type": "boolean",
+                "description": "A card is focused and the board is writable (board Reading, SPEC-QUADRO-VIVO §12, E17)."
+              },
+              "row": {
+                "enum": [
+                  "field",
+                  "task",
+                  "comment"
+                ],
+                "description": "The kind of the focused panel row (SPEC-QUADRO-VIVO §11, E18)."
+              },
+              "composer": {
+                "type": "boolean",
+                "description": "The comment composer has the focus: every panel and global key is text (SPEC-QUADRO-VIVO §12)."
               }
             }
           },
@@ -289,6 +310,16 @@
                   "link.copy.heading",
                   "link.copy.block",
                   "pending",
+                  "card.advance",
+                  "task.cancel",
+                  "task.cycle",
+                  "task.recurrence.edit",
+                  "comment.new",
+                  "comment.reply",
+                  "comment.resolve.toggle",
+                  "comment.expand",
+                  "comment.send",
+                  "board.card.pick",
                   null,
                   "agenda.open",
                   "calendar.open",

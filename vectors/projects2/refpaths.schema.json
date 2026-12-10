@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lumi.dev/spec/vectors/projects2/refpaths.schema.json",
   "title": "lumi projects v2 vectors: refpaths",
-  "description": "Reference keys as book-relative paths (SPEC-PROJECTS-V2 3.4, owner decision 2026-12-08): parse, write, rename, migrate. Pending: not yet wired to the Go runner.",
+  "description": "Reference keys as book-relative paths (SPEC-PROJECTS-V2 3.4, owner decision 2026-12-08): parse, write, rename, migrate. Replayed by go/ops TestProjects2RefPaths.",
   "type": "object",
   "required": [
     "version",

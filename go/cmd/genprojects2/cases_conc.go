@@ -82,7 +82,7 @@ func concurrencyFile() any {
 			map[string]M{}),
 		mk("add-and-remove-projects-compose-serially", "serial",
 			pe("issue.set", `{"issue":"LUMI-41","field":"projects","value":{"remove":["Web"]}}`), pe("issue.set", `{"issue":"LUMI-41","field":"projects","value":{"add":["Web"],"remove":["Server"]}}`),
-			map[string]M{i41: {"projects": L(ap, wb)}}),
+			map[string]M{i41: {"projects": L(apP, wbP)}}),
 	}
 	return map[string]any{"version": 1, "today": "2026-12-08", "cases": cs}
 }

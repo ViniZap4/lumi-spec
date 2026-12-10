@@ -1,8 +1,7 @@
 {
   "version": 1,
-  "status": "pending",
+  "status": "active",
   "decision": "Owner decision 2026-12-08 (Option A): lumi never writes wikilinks; frontmatter references are quoted book-relative paths with .md (SPEC-PROJECTS-V2 §3.4, §12 decision 4; SPEC-OPS §7.8 links.convert part: frontmatter and note.move).",
-  "pending": "Hand-written expectations, not yet produced by cmd/genprojects2 and not loaded by go/ops/projects2_vectors_test.go. The current reference planners still write wikilinks (ops.json, migrate.json, refs.json and others pin that and must be regenerated when the planners change). Wire this file and drop status when they do.",
   "today": "2026-12-08",
   "fixture": {
     "Projetos/Web.md": {
@@ -729,6 +728,7 @@
           {
             "note": "Projetos/Web.md",
             "move_to": "Projetos/Web App.md",
+            "kind": "markdown",
             "edits": [],
             "inverse": [],
             "meta": {
@@ -876,6 +876,7 @@
           {
             "note": "Issues/2026/11/LUMI-30 Configurações.md",
             "move_to": "Issues/2026/12/LUMI-30 Configurações.md",
+            "kind": "markdown",
             "edits": [],
             "inverse": []
           },
@@ -944,6 +945,7 @@
           {
             "note": "Projetos/Web.md",
             "move_to": "Projetos/Web App.md",
+            "kind": "markdown",
             "edits": [
               {
                 "from": 29,

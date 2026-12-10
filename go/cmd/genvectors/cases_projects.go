@@ -77,7 +77,7 @@ func init() {
 
 		// ---- epic.create
 		{Name: "epic.create/markdown-link", Op: "epic.create", Ctx: ext, Notes: pmNotes(),
-			Args: `{"project":"proj/app","name":"Pagamentos","milestone":"GA","owner":"@bia","color":"#ff8800","start":"2026-12-07","target":"2026-12-20"}`,
+			Args: `{"project":"proj/app","name":"Pagamentos","milestone":"GA","owner":"@bia","color":"warning","start":"2026-12-07","target":"2026-12-20"}`,
 			Outs: map[string]string{"proj/app/epicos/Pagamentos.md": "# Pagamentos\n"}},
 		{Name: "epic.create/wiki-link", Op: "epic.create", Ctx: wiki, Notes: pmNotes(),
 			Args: `{"project":"proj/app","name":"Busca","milestone":"proj/app/milestones/GA.md"}`,

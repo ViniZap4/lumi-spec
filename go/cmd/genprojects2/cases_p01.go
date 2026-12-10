@@ -238,10 +238,10 @@ func rulesCases() []OC {
 			Result: M{"rule_warnings": L("default_dropped:parent")}},
 		OC{Name: "rules/a-valid-parent-default-applies", Op: "issue.create", Ctx: rc,
 			Notes: rulesBook(M{"defaults": M{"parent": "LUMI-41"}}), Steps: 1, Args: create,
-			Meta: map[string]M{nov("Issues/2026/12"): {"parent": "[[LUMI-41 S3 Escopo de conta]]"}}},
+			Meta: map[string]M{nov("Issues/2026/12"): {"parent": i41}}},
 		OC{Name: "rules/multi-project-the-context-project-rules", Op: "issue.create", Ctx: rc,
 			Notes: rulesBook(M{"defaults": M{"type": "bug"}}), Steps: 1, Args: `{"title":"Novo","project":"Web","projects":["Server","Web"]}`,
-			Meta: map[string]M{nov("Issues/2026/12"): {"type": "bug", "projects": L(sv, wb)}}},
+			Meta: map[string]M{nov("Issues/2026/12"): {"type": "bug", "projects": L(svP, wbP)}}},
 		OC{Name: "rules/multi-project-first-explicit-without-a-context", Op: "issue.create", Ctx: rc,
 			Notes: rulesBook(M{"defaults": M{"type": "bug"}}), Steps: 1, Args: `{"title":"Novo","projects":["Server","Web"]}`,
 			Meta: map[string]M{nov("Issues/2026/12"): {"type": "chore"}}},
@@ -287,7 +287,7 @@ func rulesCases() []OC {
 		OC{Name: "rules/adding-a-project-later-reapplies-nothing", Op: "issue.set", Ctx: rc,
 			Notes: rulesBook(M{"defaults": M{"type": "bug", "priority": "p0", "labels": L("web")}}), Steps: 1, Rerun: true,
 			Args: `{"issue":"LUMI-42","field":"projects","value":{"add":["Server"]}}`,
-			Meta: map[string]M{i42: {"projects": L(wb, sv), "type": "chore", "priority": nil, "labels": nil}}},
+			Meta: map[string]M{i42: {"projects": L(wbP, svP), "type": "chore", "priority": nil, "labels": nil}}},
 	)
 	return cs
 }
@@ -318,7 +318,7 @@ func adoptCases() []OC {
 	const ad = `{"note":"Notas/Ideia.md","project":"Web"}`
 	add(
 		OC{Name: "adopt/a-plain-note-is-patched-in-place", Op: "issue.adopt", Ctx: c2, Notes: adoptBook(nil), Steps: 1, Rerun: true, Args: ad,
-			Meta:   map[string]M{"Notas/Ideia.md": {"lumi": "issue", "title": "Ideia", "key": "LUMI-101", "type": "task", "status": "backlog", "projects": L(wb)}},
+			Meta:   map[string]M{"Notas/Ideia.md": {"lumi": "issue", "title": "Ideia", "key": "LUMI-101", "type": "task", "status": "backlog", "projects": L(wbP)}},
 			Result: M{"path": "Notas/Ideia.md", "key": "LUMI-101", "seq": 101.0}},
 		OC{Name: "adopt/title-from-the-first-h1", Op: "issue.adopt", Ctx: c2, Notes: adoptBook(nil), Steps: 1, Args: `{"note":"Notas/Sem título.md","project":"Web"}`,
 			Meta: map[string]M{"Notas/Sem título.md": {"title": "Plano de voo"}}},
@@ -351,12 +351,12 @@ func adoptCases() []OC {
 		OC{Name: "adopt/an-issue-without-a-key-gets-one", Op: "issue.adopt", Ctx: c2, Steps: 1, Rerun: true,
 			Notes: adoptBook(map[string]ops.NoteIn{"Notas/Ideia.md": plainNote("# Ideia\n", M{"lumi": "issue", "title": "Ideia", "type": "task", "status": "todo", "projects": L(wb), "rank": "M"})}),
 			Args:  `{"note":"Notas/Ideia.md"}`, Meta: map[string]M{"Notas/Ideia.md": {"key": "LUMI-101", "status": "todo", "rank": "M"}}},
-		OC{Name: "adopt/existing-projects-are-unioned-and-unresolved-ones-stay", Op: "issue.adopt", Ctx: c2, Steps: 1,
+		OC{Name: "adopt/existing-projects-are-unioned-as-paths-and-unresolved-ones-stay", Op: "issue.adopt", Ctx: c2, Steps: 1,
 			Notes: adoptBook(map[string]ops.NoteIn{"Notas/Ideia.md": plainNote("# Ideia\n", M{"projects": L(sv, "[[Nada]]")})}), Args: ad,
-			Meta: map[string]M{"Notas/Ideia.md": {"projects": L(sv, "[[Nada]]", wb)}}},
+			Meta: map[string]M{"Notas/Ideia.md": {"projects": L(svP, "[[Nada]]", wbP)}}},
 		OC{Name: "adopt/the-overview-entry-is-dropped-and-reported", Op: "issue.adopt", Ctx: c2, Steps: 1,
 			Notes: adoptBook(map[string]ops.NoteIn{"Notas/Ideia.md": plainNote("# Ideia\n", M{"projects": L("[[Visão geral]]")})}), Args: ad,
-			Meta: map[string]M{"Notas/Ideia.md": {"projects": L(wb)}}, Result: M{"replaced": M{"projects": L("[[Visão geral]]")}}},
+			Meta: map[string]M{"Notas/Ideia.md": {"projects": L(wbP)}}, Result: M{"replaced": M{"projects": L("[[Visão geral]]")}}},
 		OC{Name: "adopt/the-rule-defaults-fill-only-what-is-absent", Op: "issue.adopt", Ctx: c2, Steps: 1,
 			Notes: with(adoptBook(map[string]ops.NoteIn{"Notas/Ideia.md": plainNote("# Ideia\n", M{"status": "doing"})}), map[string]ops.NoteIn{
 				"Projetos/Web.md": N(M{"lumi": "project", "title": "Web", "rules": M{"folder": "Issues/{{project}}/YYYY/MM", "template": tplNote,
@@ -381,7 +381,7 @@ func adoptCases() []OC {
 		OC{Name: "adopt/the-overview-as-target-is-refused", Op: "issue.adopt", Ctx: c2, Notes: adoptBook(nil), Err: ops.ErrInvalidArgs, Args: `{"note":"Notas/Ideia.md","project":"Visão geral"}`},
 		OC{Name: "adopt/a-project-is-needed", Op: "issue.adopt", Ctx: c2, Notes: adoptBook(nil), Err: ops.ErrInvalidArgs, Args: `{"note":"Notas/Ideia.md"}`},
 		OC{Name: "adopt/the-project-context-is-the-default", Op: "issue.adopt", Ctx: m2(func(c *ops.Ctx) { c.Project = "Server" }), Notes: adoptBook(nil), Steps: 1, Args: `{"note":"Notas/Ideia.md"}`,
-			Meta: map[string]M{"Notas/Ideia.md": {"projects": L(sv)}}},
+			Meta: map[string]M{"Notas/Ideia.md": {"projects": L(svP)}}},
 		OC{Name: "adopt/an-unknown-note", Op: "issue.adopt", Ctx: c2, Notes: adoptBook(nil), Err: ops.ErrNotFound, Args: `{"note":"Notas/Nada.md","project":"Web"}`},
 		OC{Name: "adopt/an-unknown-project", Op: "issue.adopt", Ctx: c2, Notes: adoptBook(nil), Err: ops.ErrNotFound, Args: `{"note":"Notas/Ideia.md","project":"Nada"}`},
 		OC{Name: "adopt/needs-model-2", Op: "issue.adopt", Ctx: ops.Ctx{}, Notes: adoptBook(nil), Err: ops.ErrUnsupportedModel, Args: ad},
@@ -523,10 +523,10 @@ func relocateCases() []OC {
 			Notes: with(rb, map[string]ops.NoteIn{
 				"Notas/Resumo.md": plainNote("stem [[LUMI-50 Antiga]], path [[Issues/LUMI-50 Antiga]], md [x](../Issues/LUMI-50%20Antiga.md)\n", nil)}),
 			Args: `{"issues":["LUMI-50"]}`, Result: M{"rewritten": 1.0}},
-		OC{Name: "relocate/a-parent-with-a-stale-path-still-resolves-by-key", Op: "issue.relocate", Ctx: rc, Steps: 1,
+		OC{Name: "relocate/a-parent-wikilink-that-would-break-follows-the-move", Op: "issue.relocate", Ctx: rc, Steps: 2,
 			Notes: with(rb, map[string]ops.NoteIn{
 				"Issues/LUMI-55 Filha.md": iss("LUMI-55", "Filha", "task", "todo", L(wb), M{"rank": "V", "parent": "[[Issues/LUMI-50 Antiga]]"})}),
-			Args: `{"issues":["LUMI-50"]}`, Meta: map[string]M{"Issues/LUMI-55 Filha.md": {"parent": "[[Issues/LUMI-50 Antiga]]"}}},
+			Args: `{"issues":["LUMI-50"]}`, Meta: map[string]M{"Issues/LUMI-55 Filha.md": {"parent": "Issues/2026/11/LUMI-50 Antiga.md"}}},
 		OC{Name: "relocate/an-issue-without-an-instant-is-skipped", Op: "issue.relocate", Ctx: rc, Steps: 0, Notes: fx(), Args: `{}`, Meta: map[string]M{}, Result: M{"skipped": 8.0}},
 		OC{Name: "relocate/bad-from", Op: "issue.relocate", Ctx: rc, Notes: rb, Err: ops.ErrInvalidArgs, Args: `{"from":"nowhere"}`},
 		OC{Name: "relocate/from-any-with-issues-is-refused", Op: "issue.relocate", Ctx: rc, Notes: rb, Err: ops.ErrInvalidArgs, Args: `{"from":"any","issues":["LUMI-50"]}`},
@@ -669,12 +669,12 @@ func p01OpsCases() []OC {
 	add(
 		OC{Name: "card.promote/model-2-creates-a-v2-issue", Op: "card.promote", Ctx: cp, Notes: pbook, Steps: 2,
 			Args: `{"board":"Quadros/Dia.md","card":{"id":"abc123"},"projects":["Web"],"type":"bug"}`,
-			Meta: map[string]M{"Issues/2026/12/LUMI-101 Corrigir login.md": {"lumi": "issue", "key": "LUMI-101", "type": "bug", "status": "todo", "projects": L(wb),
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Corrigir login.md": {"lumi": "issue", "key": "LUMI-101", "type": "bug", "status": "todo", "projects": L(wbP),
 				"assignee": "ana", "due": "2026-12-20", "title": "Corrigir login", "created_at": "2026-12-08T10:00:00-03:00"}},
 			Result: M{"note": "Issues/2026/12/LUMI-101 Corrigir login.md", "key": "LUMI-101"}},
 		OC{Name: "card.promote/model-2-lane-without-a-status-uses-the-default", Op: "card.promote", Ctx: cp, Notes: pbook, Steps: 2,
 			Args: `{"board":"Quadros/Dia.md","card":{"id":"def456"},"project":"Server","title":"Terceiro"}`,
-			Meta: map[string]M{"Issues/2026/12/LUMI-101 Terceiro.md": {"type": "task", "status": "doing", "projects": L(sv)}}},
+			Meta: map[string]M{"Issues/2026/12/LUMI-101 Terceiro.md": {"type": "task", "status": "doing", "projects": L(svP)}}},
 		OC{Name: "card.promote/model-2-needs-a-project", Op: "card.promote", Ctx: cp, Notes: pbook, Err: ops.ErrInvalidArgs, Args: `{"board":"Quadros/Dia.md","card":{"id":"abc123"}}`},
 		OC{Name: "card.promote/model-2-refuses-the-v1-key", Op: "card.promote", Ctx: cp, Notes: pbook, Err: ops.ErrUnsupportedModel, Args: `{"board":"Quadros/Dia.md","card":{"id":"abc123"},"key":"WEB","projects":["Web"]}`},
 		OC{Name: "card.promote/model-2-rule-folder-and-defaults", Op: "card.promote", Ctx: cp, Steps: 2,

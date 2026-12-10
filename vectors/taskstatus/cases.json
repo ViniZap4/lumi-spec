@@ -5,7 +5,7 @@
       "symbol": " ",
       "name": "A fazer",
       "type": "TODO",
-      "next": "x",
+      "next": "/",
       "icon": "circle",
       "tone": "muted"
     },
@@ -388,7 +388,7 @@
   "cycle": [
     {
       "symbol": " ",
-      "next": "x"
+      "next": "/"
     },
     {
       "symbol": "x",

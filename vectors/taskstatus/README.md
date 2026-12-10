@@ -10,7 +10,7 @@ scanner and the board card parser. TS and Swift ports run it too.
 | `defaults` | the default registry | equal to its own default list, in order (symbol, pt-BR name, type, next, icon, tone) |
 | `modifiers` | `!` `?` `*` | equal to its modifier table |
 | `parse` | one list-item line | `task`; when a task: `symbol`, `modifier`, `type` and `done` under the default registry, and `text` (the content after the marker) |
-| `cycle` | a symbol | the symbol a click advances to (`next`; unknown symbols → `x`, `X` → space) |
+| `cycle` | a symbol | the symbol a click advances to (`next`; space → `/` since SPEC-QUADRO-VIVO §9.1, unknown symbols → `x`, `X` → space) |
 | `toggle` | a symbol | what the `x` toggle writes (`null`: NON_TASK, refused with `invalid_args`) |
 | `validate` | a registry | `ok` of `ValidateTaskStatuses` |
 

@@ -627,3 +627,95 @@ func TestProjects2Index(t *testing.T) {
 		t.Fatal("no cases")
 	}
 }
+
+// refpaths.json (owner decision 2026-12-08, SPEC-PROJECTS-V2 §3.4):
+// references written as book-relative paths. Hand-written, replayed here.
+type p2RefPathCase struct {
+	p2Case
+	DryRun       bool              `json:"dry_run"`
+	NotesReplace map[string]NoteIn `json:"notes_replace"`
+}
+
+func TestProjects2RefPaths(t *testing.T) {
+	var d struct {
+		Status  string            `json:"status"`
+		Fixture map[string]NoteIn `json:"fixture"`
+		Parse   []struct {
+			Name, Kind, From, Ref string
+			Refs                  []string
+			Expect                struct {
+				State, Path string
+				Same        bool
+			}
+		} `json:"parse"`
+		Write, Rename, Migrate []json.RawMessage
+	}
+	p2load(t, "refpaths.json", &d)
+	if d.Status != "active" {
+		t.Fatalf("refpaths.json status %q", d.Status)
+	}
+	ctx := Ctx{Projects: &ProjectsConfig{Model: 2}}
+	for _, c := range d.Parse {
+		refs := c.Refs
+		if c.Ref != "" {
+			refs = append(refs, c.Ref)
+		}
+		for _, r := range refs {
+			got, err := ResolveRefInBook(c.Kind, c.From, r, d.Fixture, ctx)
+			if err != nil || got.State != c.Expect.State || got.Path != c.Expect.Path {
+				t.Errorf("parse %s (%s): %+v %v", c.Name, r, got, err)
+			}
+		}
+	}
+	all := append(append(append([]json.RawMessage{}, d.Write...), d.Rename...), d.Migrate...)
+	if len(d.Parse) == 0 || len(all) == 0 {
+		t.Fatal("no cases")
+	}
+	for _, raw := range all {
+		var c p2RefPathCase
+		if err := json.Unmarshal(raw, &c); err != nil {
+			t.Fatal(err)
+		}
+		var ex struct {
+			Expect struct {
+				Output  *string           `json:"output"`
+				Outputs map[string]string `json:"outputs"`
+			} `json:"expect"`
+		}
+		_ = json.Unmarshal(raw, &ex)
+		t.Run(c.Name, func(t *testing.T) {
+			if c.NotesReplace != nil {
+				c.Base, c.Notes = "", c.NotesReplace
+			}
+			if c.DryRun {
+				var a map[string]any
+				_ = json.Unmarshal(c.Args, &a)
+				a["dry_run"] = true
+				c.Args, _ = json.Marshal(a)
+			}
+			p2Replay(t, c.p2Case, d.Fixture)
+			if ex.Expect.Output == nil && ex.Expect.Outputs == nil {
+				return
+			}
+			notes := p2Book(d.Fixture, c.Notes, c.Remove, c.Base == "fixture")
+			out, err := RunMulti(c.Op, MultiIn{Notes: notes}, c.Args, p2Ctx(t, c.Ctx))
+			if err != nil {
+				t.Fatal(err)
+			}
+			after, aerr := ApplyMultiOutput(notes, out)
+			if aerr != nil {
+				t.Fatal(aerr)
+			}
+			if ex.Expect.Output != nil {
+				if len(out.Steps) != 1 || after[out.Steps[0].Note].Text != *ex.Expect.Output {
+					t.Errorf("output differs: %q", after[out.Steps[0].Note].Text)
+				}
+			}
+			for p, want := range ex.Expect.Outputs {
+				if after[p].Text != want {
+					t.Errorf("output of %s differs: %q", p, after[p].Text)
+				}
+			}
+		})
+	}
+}

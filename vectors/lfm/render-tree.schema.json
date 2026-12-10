@@ -239,7 +239,8 @@
             "warning",
             "danger",
             "example",
-            "quote"
+            "quote",
+            "comment"
           ]
         },
         "fold": {

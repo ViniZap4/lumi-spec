@@ -924,6 +924,50 @@
     {
       "id": "file.open",
       "label": "abrir arquivo"
+    },
+    {
+      "id": "folder.style",
+      "label": "estilo da pasta"
+    },
+    {
+      "id": "card.advance",
+      "label": "avançar tarefa"
+    },
+    {
+      "id": "task.cancel",
+      "label": "cancelar / reabrir"
+    },
+    {
+      "id": "task.cycle",
+      "label": "status da tarefa"
+    },
+    {
+      "id": "task.recurrence.edit",
+      "label": "repetir"
+    },
+    {
+      "id": "comment.new",
+      "label": "comentar"
+    },
+    {
+      "id": "comment.reply",
+      "label": "responder"
+    },
+    {
+      "id": "comment.resolve.toggle",
+      "label": "resolver"
+    },
+    {
+      "id": "comment.expand",
+      "label": "abrir conversa"
+    },
+    {
+      "id": "comment.send",
+      "label": "enviar"
+    },
+    {
+      "id": "board.card.pick",
+      "label": "mover para"
     }
   ],
   "bindings": [
@@ -2359,6 +2403,25 @@
         "explorer"
       ],
       "keys": [
+        "s"
+      ],
+      "command": "folder.style",
+      "label": "estilo da pasta",
+      "group": "explorer",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "folder": true
+      }
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
         "g",
         "a"
       ],
@@ -3080,12 +3143,18 @@
       "keys": [
         "<Tab>"
       ],
-      "command": "cursor.down",
-      "args": {
-        "n": 1
+      "command": "panel.toggle",
+      "label": "painel",
+      "group": "board",
+      "state": {
+        "panel": false
       },
-      "label": "descer",
-      "group": "board"
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [
@@ -3096,7 +3165,16 @@
       ],
       "command": "hover.open",
       "label": "prévia do link",
-      "group": "board"
+      "group": "board",
+      "state": {
+        "card": false
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [
@@ -3141,11 +3219,13 @@
       "keys": [
         "x"
       ],
-      "command": "board.card.toggle",
-      "label": "concluir",
+      "command": "card.advance",
+      "label": "avançar tarefa",
       "group": "board",
-      "change": "parity",
+      "change": "QV",
       "changes_for": [
+        "web",
+        "apple",
         "tui"
       ]
     },
@@ -3157,11 +3237,13 @@
         "g",
         "t"
       ],
-      "command": "board.card.toggle",
-      "label": "concluir",
+      "command": "card.advance",
+      "label": "avançar tarefa",
       "group": "board",
-      "change": "parity",
+      "change": "QV",
       "changes_for": [
+        "web",
+        "apple",
         "tui"
       ]
     },
@@ -3547,9 +3629,15 @@
       "keys": [
         "x"
       ],
-      "command": "board.card.toggle",
-      "label": "concluir",
-      "group": "board"
+      "command": "card.advance",
+      "label": "avançar tarefa",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [
@@ -3559,10 +3647,15 @@
         "g",
         "t"
       ],
-      "command": "board.card.toggle",
-      "label": "concluir",
+      "command": "card.advance",
+      "label": "avançar tarefa",
       "group": "board",
-      "change": "Q7"
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [
@@ -12153,12 +12246,15 @@
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "QV",
       "changes_for": [
         "web",
         "apple",
         "tui"
-      ]
+      ],
+      "state": {
+        "tab": "tree"
+      }
     },
     {
       "contexts": [
@@ -13923,6 +14019,651 @@
       "change": "parity",
       "changes_for": [
         "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "card.advance",
+      "label": "avançar tarefa",
+      "group": "project",
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "g",
+        "t"
+      ],
+      "command": "card.advance",
+      "label": "avançar tarefa",
+      "group": "project",
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "g",
+        "t"
+      ],
+      "command": "card.advance",
+      "label": "avançar tarefa",
+      "group": "project",
+      "state": {
+        "tab": "list"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "card.advance",
+      "label": "avançar tarefa",
+      "group": "project",
+      "state": {
+        "tab": "list"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "X"
+      ],
+      "command": "task.cancel",
+      "label": "cancelar / reabrir",
+      "group": "project",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "C"
+      ],
+      "command": "comment.new",
+      "label": "comentar",
+      "group": "project",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "t",
+        "r"
+      ],
+      "command": "task.recurrence.edit",
+      "label": "repetir",
+      "group": "project",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "reordenar; na borda, etapa empilhada",
+      "group": "board",
+      "state": {
+        "card": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "g",
+        "h"
+      ],
+      "command": "hover.open",
+      "label": "prévia do link",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "cursor.left",
+      "label": "passo",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "cursor.right",
+      "label": "passo",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "primeiro",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "último",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "m"
+      ],
+      "command": "board.card.pick",
+      "label": "mover para",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "X"
+      ],
+      "command": "task.cancel",
+      "label": "cancelar / reabrir",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "C"
+      ],
+      "command": "comment.new",
+      "label": "comentar",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
+        "m",
+        "m"
+      ],
+      "command": "board.card.pick",
+      "label": "mover para",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "task.cycle",
+      "label": "status da tarefa",
+      "group": "panes",
+      "state": {
+        "row": "task"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "comment.resolve.toggle",
+      "label": "resolver",
+      "group": "panes",
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "project.item.toggle",
+      "label": "concluir",
+      "group": "panes",
+      "state": {
+        "row": "field"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "X"
+      ],
+      "command": "task.cancel",
+      "label": "cancelar / reabrir",
+      "group": "panes",
+      "state": {
+        "row": "task"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "comment.reply",
+      "label": "responder",
+      "group": "panes",
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "issue.release",
+      "label": "release",
+      "group": "panes",
+      "state": {
+        "row": "field"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "C"
+      ],
+      "command": "comment.new",
+      "label": "comentar",
+      "group": "panes",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "comment.expand",
+      "label": "abrir conversa",
+      "group": "panes",
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<D-CR>"
+      ],
+      "command": "comment.send",
+      "label": "enviar",
+      "group": "panes",
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-CR>"
+      ],
+      "command": "comment.send",
+      "label": "enviar",
+      "group": "panes",
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-s>"
+      ],
+      "command": "comment.send",
+      "label": "enviar",
+      "group": "panes",
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "history.undo",
+      "label": "desfazer",
+      "group": "panes",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "-"
+      ],
+      "command": "explorer.open",
+      "label": "explorador",
+      "group": "panes",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "t",
+        "c"
+      ],
+      "command": "task.cancel",
+      "label": "cancelar / reabrir",
+      "group": "editor",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "t",
+        "r"
+      ],
+      "command": "task.recurrence.edit",
+      "label": "repetir",
+      "group": "editor",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "X"
+      ],
+      "command": "task.cancel",
+      "label": "cancelar / reabrir",
+      "group": "reading",
+      "state": {
+        "task": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "history.undo",
+      "label": "desfazer",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
       ]
     }
   ]

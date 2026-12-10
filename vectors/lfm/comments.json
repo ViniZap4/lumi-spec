@@ -1,0 +1,368 @@
+{
+  "$schema": "./vectors.schema.json",
+  "lfm": "1.4",
+  "suite": "comments",
+  "title": "Comment callouts: kind comment, title-line block ids, folded = resolved (SPEC-QUADRO-VIVO §10.1)",
+  "cases": [
+    {
+      "id": "comment-kind",
+      "desc": "kind comment with a default title",
+      "md": "> [!comment]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "comment",
+            "title": [
+              {
+                "t": "text",
+                "v": "Comment"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-kind-case",
+      "desc": "kind is case-insensitive",
+      "md": "> [!COMMENT]\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "comment",
+            "title": [
+              {
+                "t": "text",
+                "v": "Comment"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-title-id",
+      "desc": "a block id ending the title line names the callout",
+      "md": "> [!comment] @vinizap · 2026-12-08 09:10 ^c1\n> Texto do comentário.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "comment",
+            "id": "c1",
+            "title": [
+              {
+                "t": "text",
+                "v": "@vinizap · 2026-12-08 09:10"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Texto do comentário."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-resolved-folded",
+      "desc": "folded [!comment]- is a resolved thread",
+      "md": "> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Resolvido.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "closed",
+            "kind": "comment",
+            "id": "c1",
+            "title": [
+              {
+                "t": "text",
+                "v": "@vinizap · 2026-12-07 21:02"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Resolvido."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-open-plus",
+      "desc": "[!comment]+ is open and foldable",
+      "md": "> [!comment]+ @vinizap · 2026-12-08 09:10 · editado ^c3\n> Aberto.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "open",
+            "kind": "comment",
+            "id": "c3",
+            "title": [
+              {
+                "t": "text",
+                "v": "@vinizap · 2026-12-08 09:10 · editado"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Aberto."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-reply-header",
+      "desc": "only the last token is the id; the middle ^c1 stays text",
+      "md": "> [!comment]- @vinizap (agente) · 2026-12-07 21:20 · re ^c1 ^c2\n> Resposta.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "closed",
+            "kind": "comment",
+            "id": "c2",
+            "title": [
+              {
+                "t": "text",
+                "v": "@vinizap (agente) · 2026-12-07 21:20 · re ^c1"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Resposta."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-reply-one-parent",
+      "desc": "a reply header naming one parent keeps the id of the comment",
+      "md": "> [!comment] @ana · 2026-12-08 10:00 · re ^c1 ^c2\n> Ok.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "comment",
+            "id": "c2",
+            "title": [
+              {
+                "t": "text",
+                "v": "@ana · 2026-12-08 10:00 · re ^c1"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Ok."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-thread-flat",
+      "desc": "a flat thread: root then reply, two sibling callouts",
+      "md": "> [!comment]- @vinizap · 2026-12-07 21:02 ^c1\n> Raiz.\n\n> [!comment]- @ana · 2026-12-07 21:10 · re ^c1 ^c2\n> Resposta.",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "closed",
+            "kind": "comment",
+            "id": "c1",
+            "title": [
+              {
+                "t": "text",
+                "v": "@vinizap · 2026-12-07 21:02"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Raiz."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "callout",
+            "fold": "closed",
+            "kind": "comment",
+            "id": "c2",
+            "title": [
+              {
+                "t": "text",
+                "v": "@ana · 2026-12-07 21:10 · re ^c1"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "Resposta."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "comment-malformed-no-id",
+      "desc": "a comment callout without metadata is a plain comment callout",
+      "md": "> [!comment] sem metadados\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "comment",
+            "title": [
+              {
+                "t": "text",
+                "v": "sem metadados"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tip-title-id",
+      "desc": "a title-line id names any callout, not only comments",
+      "md": "> [!tip] Dica ^d1\n> body",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "callout",
+            "fold": "none",
+            "kind": "tip",
+            "id": "d1",
+            "title": [
+              {
+                "t": "text",
+                "v": "Dica"
+              }
+            ],
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "body"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

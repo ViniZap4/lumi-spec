@@ -3579,27 +3579,42 @@
       }
     },
     {
-      "id": "km.board.read._3c_Tab_3e_",
+      "id": "km.board.read.Tab.panel",
       "context": "board.read",
       "keys": [
         "<Tab>"
       ],
       "expect": {
-        "command": "cursor.down",
-        "args": {
-          "n": 1
-        }
-      }
+        "command": "panel.toggle"
+      },
+      "state": {
+        "panel": false
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "was a cursor.down alias; j stays"
     },
     {
-      "id": "km.board.read.K",
+      "id": "km.board.read.K.nocard",
       "context": "board.read",
       "keys": [
         "K"
       ],
       "expect": {
         "command": "hover.open"
-      }
+      },
+      "state": {
+        "card": false
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.board.read._3c_CR_3e_",
@@ -3636,15 +3651,19 @@
       }
     },
     {
-      "id": "km.board.read.x",
+      "id": "km.board.read.x.advance",
       "context": "board.read",
       "keys": [
         "x"
       ],
       "expect": {
-        "command": "board.card.toggle"
+        "command": "card.advance"
       },
-      "note": "Owner 2026-12-02: Reading toggles the card checkbox and moves cards (explicit, undoable gestures); text edits, adds and deletes stay in Edit (SPEC-PARTE2 §5)."
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.board.edit.h",
@@ -3870,8 +3889,14 @@
         "x"
       ],
       "expect": {
-        "command": "board.card.toggle"
-      }
+        "command": "card.advance"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "E16 (SPEC-QUADRO-VIVO §12): the next task advances; no-task cards keep concluir/reabrir"
     },
     {
       "id": "km.board.edit.gt",
@@ -3881,9 +3906,14 @@
         "t"
       ],
       "expect": {
-        "command": "board.card.toggle"
+        "command": "card.advance"
       },
-      "change": "Q7"
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "E16 (SPEC-QUADRO-VIVO §12): the next task advances; no-task cards keep concluir/reabrir"
     },
     {
       "id": "km.board.edit.dd",
@@ -6268,8 +6298,14 @@
         "t"
       ],
       "expect": {
-        "command": "board.card.toggle"
-      }
+        "command": "card.advance"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "E16 (SPEC-QUADRO-VIVO §12): the next task advances; no-task cards keep concluir/reabrir"
     },
     {
       "id": "km.board.read._3c_S_2d_Up_3e_",
@@ -15805,7 +15841,16 @@
         "web",
         "apple",
         "tui"
-      ]
+      ],
+      "state": {
+        "tab": "tree"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "E16: x advances the next task on list and board; tree keeps concluir/reabrir"
     },
     {
       "id": "km.projects2.m",
@@ -16626,9 +16671,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_C_2d_i_3e_",
@@ -16642,9 +16685,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_C_2d_i_3e_",
@@ -16658,9 +16699,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_C_2d_i_3e_",
@@ -16674,9 +16713,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_C_2d_i_3e_",
@@ -16690,9 +16727,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_C_2d_i_3e_",
@@ -16706,9 +16741,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_C_2d_i_3e_",
@@ -16722,9 +16755,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_C_2d_i_3e_",
@@ -16738,9 +16769,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.project._3c_C_2d_i_3e_",
@@ -16754,9 +16783,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.calendar._3c_C_2d_i_3e_",
@@ -16770,9 +16797,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.settings._3c_C_2d_i_3e_",
@@ -16786,9 +16811,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.books.overview._3c_C_2d_i_3e_",
@@ -16802,9 +16825,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_C_2d_i_3e_.tui",
@@ -16873,9 +16894,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_C_2d_i_3e_.jumpsFalse",
@@ -16892,9 +16911,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_Space_3e__5b_",
@@ -17232,9 +17249,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_D_2d__5b__3e_",
@@ -17248,9 +17263,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_D_2d__5b__3e_",
@@ -17264,9 +17277,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_D_2d__5b__3e_",
@@ -17280,9 +17291,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_D_2d__5b__3e_",
@@ -17296,9 +17305,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_D_2d__5b__3e_",
@@ -17312,9 +17319,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_D_2d__5b__3e_",
@@ -17328,9 +17333,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_D_2d__5b__3e_",
@@ -17344,9 +17347,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.project._3c_D_2d__5b__3e_",
@@ -17360,9 +17361,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.calendar._3c_D_2d__5b__3e_",
@@ -17376,9 +17375,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.settings._3c_D_2d__5b__3e_",
@@ -17392,9 +17389,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.books.overview._3c_D_2d__5b__3e_",
@@ -17408,9 +17403,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_D_2d__5b__3e_",
@@ -17424,9 +17417,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_D_2d__5b__3e_",
@@ -17440,9 +17431,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_D_2d__5d__3e_",
@@ -17456,9 +17445,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_D_2d__5d__3e_",
@@ -17472,9 +17459,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_D_2d__5d__3e_",
@@ -17488,9 +17473,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_D_2d__5d__3e_",
@@ -17504,9 +17487,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_D_2d__5d__3e_",
@@ -17520,9 +17501,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_D_2d__5d__3e_",
@@ -17536,9 +17515,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_D_2d__5d__3e_",
@@ -17552,9 +17529,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_D_2d__5d__3e_",
@@ -17568,9 +17543,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.project._3c_D_2d__5d__3e_",
@@ -17584,9 +17557,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.calendar._3c_D_2d__5d__3e_",
@@ -17600,9 +17571,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.settings._3c_D_2d__5d__3e_",
@@ -17616,9 +17585,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.books.overview._3c_D_2d__5d__3e_",
@@ -17632,9 +17599,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_D_2d__5d__3e_",
@@ -17648,9 +17613,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_D_2d__5d__3e_",
@@ -17664,9 +17627,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_A_2d_Left_3e_",
@@ -17679,9 +17640,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_A_2d_Left_3e_",
@@ -17694,9 +17653,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_A_2d_Left_3e_",
@@ -17709,9 +17666,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_A_2d_Left_3e_",
@@ -17724,9 +17679,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_A_2d_Left_3e_",
@@ -17739,9 +17692,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_A_2d_Left_3e_",
@@ -17754,9 +17705,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_A_2d_Left_3e_",
@@ -17769,9 +17718,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_A_2d_Left_3e_",
@@ -17784,9 +17731,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.project._3c_A_2d_Left_3e_",
@@ -17799,9 +17744,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.calendar._3c_A_2d_Left_3e_",
@@ -17814,9 +17757,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.settings._3c_A_2d_Left_3e_",
@@ -17829,9 +17770,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.books.overview._3c_A_2d_Left_3e_",
@@ -17844,9 +17783,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_A_2d_Left_3e_",
@@ -17859,9 +17796,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_A_2d_Left_3e_",
@@ -17874,9 +17809,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_A_2d_Right_3e_",
@@ -17889,9 +17822,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_A_2d_Right_3e_",
@@ -17904,9 +17835,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_A_2d_Right_3e_",
@@ -17919,9 +17848,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_A_2d_Right_3e_",
@@ -17934,9 +17861,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_A_2d_Right_3e_",
@@ -17949,9 +17874,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_A_2d_Right_3e_",
@@ -17964,9 +17887,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_A_2d_Right_3e_",
@@ -17979,9 +17900,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_A_2d_Right_3e_",
@@ -17994,9 +17913,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.project._3c_A_2d_Right_3e_",
@@ -18009,9 +17926,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.calendar._3c_A_2d_Right_3e_",
@@ -18024,9 +17939,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.settings._3c_A_2d_Right_3e_",
@@ -18039,9 +17952,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.books.overview._3c_A_2d_Right_3e_",
@@ -18054,9 +17965,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_A_2d_Right_3e_",
@@ -18069,9 +17978,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_A_2d_Right_3e_",
@@ -18084,9 +17991,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2.v.tablist",
@@ -18360,9 +18265,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_Space_3e_h",
@@ -18377,9 +18280,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_Space_3e_H",
@@ -18397,9 +18298,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_Space_3e_H",
@@ -18417,9 +18316,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_C_2d_S_2d_h_3e_",
@@ -18432,9 +18329,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_C_2d_S_2d_h_3e_",
@@ -18447,9 +18342,7 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_D_2d_S_2d_h_3e_",
@@ -18462,9 +18355,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.visual._3c_D_2d_S_2d_h_3e_",
@@ -18477,9 +18368,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_Tab_3e_.panelFalse",
@@ -18873,9 +18762,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_C_2d_w_3e_N",
@@ -18890,9 +18777,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_C_2d_w_3e_N",
@@ -18907,9 +18792,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_C_2d_w_3e_N",
@@ -18924,9 +18807,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_C_2d_w_3e_N",
@@ -18941,9 +18822,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_C_2d_w_3e_N",
@@ -18958,9 +18837,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_C_2d_w_3e_N",
@@ -18975,9 +18852,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_C_2d_w_3e_N",
@@ -18992,9 +18867,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_C_2d_w_3e_N",
@@ -19009,9 +18882,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_C_2d_w_3e_T",
@@ -19026,9 +18897,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_C_2d_w_3e_T",
@@ -19043,9 +18912,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_C_2d_w_3e_T",
@@ -19060,9 +18927,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_C_2d_w_3e_T",
@@ -19077,9 +18942,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_C_2d_w_3e_T",
@@ -19094,9 +18957,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_C_2d_w_3e_T",
@@ -19111,9 +18972,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_C_2d_w_3e_T",
@@ -19128,9 +18987,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_Space_3e_wN",
@@ -19146,9 +19003,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_Space_3e_wN",
@@ -19164,9 +19019,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_Space_3e_wN",
@@ -19182,9 +19035,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_Space_3e_wN",
@@ -19200,9 +19051,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_Space_3e_wN",
@@ -19218,9 +19067,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_Space_3e_wN",
@@ -19236,9 +19083,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_wN",
@@ -19254,9 +19099,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_Space_3e_wN",
@@ -19272,9 +19115,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_Space_3e_wN",
@@ -19290,9 +19131,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_Space_3e_wT",
@@ -19308,9 +19147,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_Space_3e_wT",
@@ -19326,9 +19163,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_Space_3e_wT",
@@ -19344,9 +19179,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_Space_3e_wT",
@@ -19362,9 +19195,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_Space_3e_wT",
@@ -19380,9 +19211,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_Space_3e_wT",
@@ -19398,9 +19227,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_wT",
@@ -19416,9 +19243,7 @@
       "clients": [
         "web",
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_D_2d_S_2d_n_3e_",
@@ -19431,9 +19256,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_D_2d_S_2d_n_3e_",
@@ -19446,9 +19269,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_D_2d_S_2d_n_3e_",
@@ -19461,9 +19282,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_D_2d_S_2d_n_3e_",
@@ -19476,9 +19295,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_D_2d_S_2d_n_3e_",
@@ -19491,9 +19308,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_D_2d_S_2d_n_3e_",
@@ -19506,9 +19321,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_D_2d_S_2d_n_3e_",
@@ -19521,9 +19334,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_D_2d_S_2d_n_3e_",
@@ -19536,9 +19347,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_D_2d_S_2d_n_3e_",
@@ -19551,9 +19360,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.explorer._3c_D_2d_S_2d_n_3e_",
@@ -19566,9 +19373,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.reader._3c_D_2d_o_3e_",
@@ -19581,9 +19386,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.preview._3c_D_2d_o_3e_",
@@ -19596,9 +19399,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.editor.normal._3c_D_2d_o_3e_",
@@ -19611,9 +19412,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.read._3c_D_2d_o_3e_",
@@ -19626,9 +19425,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.board.edit._3c_D_2d_o_3e_",
@@ -19641,9 +19438,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.read._3c_D_2d_o_3e_",
@@ -19656,9 +19451,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.canvas.edit._3c_D_2d_o_3e_",
@@ -19671,9 +19464,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.home._3c_D_2d_o_3e_",
@@ -19686,9 +19477,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.projects2._3c_D_2d_o_3e_",
@@ -19701,9 +19490,7 @@
       },
       "clients": [
         "apple"
-      ],
-      "change": "parity",
-      "changes_for": []
+      ]
     },
     {
       "id": "km.explorer._3c_D_2d_o_3e_",
@@ -19716,9 +19503,850 @@
       },
       "clients": [
         "apple"
+      ]
+    },
+    {
+      "id": "km.projects2.board.x.advance",
+      "context": "projects2",
+      "keys": [
+        "x"
       ],
-      "change": "parity",
-      "changes_for": []
+      "expect": {
+        "command": "card.advance"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "E16: the next task advances; no-task cards keep concluir/reabrir"
+    },
+    {
+      "id": "km.projects2.board.gt.advance",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "t"
+      ],
+      "expect": {
+        "command": "card.advance"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.list.x.advance",
+      "context": "projects2",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "card.advance"
+      },
+      "state": {
+        "tab": "list"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.X",
+      "context": "projects2",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.C",
+      "context": "projects2",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "c stays issue.cycle"
+    },
+    {
+      "id": "km.projects2.board.c.cycle",
+      "context": "projects2",
+      "keys": [
+        "c"
+      ],
+      "expect": {
+        "command": "issue.cycle"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.H.flow",
+      "context": "projects2",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "follows transitions; reopen fallback"
+    },
+    {
+      "id": "km.projects2.board.L.flow",
+      "context": "projects2",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.J.stack",
+      "context": "projects2",
+      "keys": [
+        "J"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "past the edge into the stacked stage"
+    },
+    {
+      "id": "km.projects2.board.m",
+      "context": "projects2",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "task.status.pick"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "flow-aware picker, 1-9 pick"
+    },
+    {
+      "id": "km.projects2.board.3l",
+      "context": "projects2",
+      "keys": [
+        "3",
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right",
+        "args": {
+          "n": 3
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.board.Space.tr",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "t",
+        "r"
+      ],
+      "expect": {
+        "command": "task.recurrence.edit"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.K.card",
+      "context": "board.read",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "up"
+        }
+      },
+      "state": {
+        "card": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "E17 / LUMI-259"
+    },
+    {
+      "id": "km.board.read.gh",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "h"
+      ],
+      "expect": {
+        "command": "hover.open"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.h",
+      "context": "board.read",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "cursor.left"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "per-column memory by card id"
+    },
+    {
+      "id": "km.board.read.l",
+      "context": "board.read",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.gg",
+      "context": "board.read",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.G",
+      "context": "board.read",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.m",
+      "context": "board.read",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "board.card.pick"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.X",
+      "context": "board.read",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.C",
+      "context": "board.read",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit.mm",
+      "context": "board.edit",
+      "keys": [
+        "m",
+        "m"
+      ],
+      "expect": {
+        "command": "board.card.pick"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "BE keeps m* metadata (E2)"
+    },
+    {
+      "id": "km.panel.x.task",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "task.cycle"
+      },
+      "state": {
+        "row": "task"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.x.comment",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "comment.resolve.toggle"
+      },
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.x.field",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "project.item.toggle"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.X.task",
+      "context": "panel",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "state": {
+        "row": "task"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.r.comment",
+      "context": "panel",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "comment.reply"
+      },
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.r.field",
+      "context": "panel",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "issue.release"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.C",
+      "context": "panel",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.CR.comment",
+      "context": "panel",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "comment.expand"
+      },
+      "state": {
+        "row": "comment"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.Dcr.send",
+      "context": "panel",
+      "keys": [
+        "<D-CR>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "id": "km.panel.Ccr.send",
+      "context": "panel",
+      "keys": [
+        "<C-CR>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web"
+      ],
+      "change": "QV"
+    },
+    {
+      "id": "km.panel.Cs.send",
+      "context": "panel",
+      "keys": [
+        "<C-s>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "QV",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.u",
+      "context": "panel",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.minus.explorer",
+      "context": "panel",
+      "keys": [
+        "-"
+      ],
+      "expect": {
+        "command": "explorer.open"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "- stays the explorer; cancel is X"
+    },
+    {
+      "id": "km.editor.normal.Space.tc",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "t",
+        "c"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.normal.Space.tr",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "t",
+        "r"
+      ],
+      "expect": {
+        "command": "task.recurrence.edit"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader.X.task",
+      "context": "reader",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "task.cancel"
+      },
+      "state": {
+        "task": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read.u",
+      "context": "board.read",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "E8 amended: board Reading writes, so u is undo"
+    },
+    {
+      "id": "km.panel.composer.x",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "composer": true
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "note": "the composer swallows keys: x is text"
+    },
+    {
+      "id": "km.explorer.s",
+      "context": "explorer",
+      "keys": [
+        "s"
+      ],
+      "expect": {
+        "command": "folder.style"
+      },
+      "state": {
+        "folder": true
+      },
+      "change": "CT",
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: s on a folder opens the folder style picker."
+    },
+    {
+      "id": "km.folderstyle.h",
+      "context": "folderstyle",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "cursor.left"
+      },
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: h steps the focused line back (Cor or Ícone)."
+    },
+    {
+      "id": "km.folderstyle.l",
+      "context": "folderstyle",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "cursor.right"
+      },
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: l steps the focused line forward."
+    },
+    {
+      "id": "km.folderstyle.j",
+      "context": "folderstyle",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down"
+      },
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: j switches to the other line (Cor / Ícone)."
+    },
+    {
+      "id": "km.folderstyle.k",
+      "context": "folderstyle",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up"
+      },
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ],
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: k switches to the other line."
+    },
+    {
+      "id": "km.folderstyle.i",
+      "context": "folderstyle",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "folder.style.inherit"
+      },
+      "change": "CT",
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: i toggles Aplicar às subpastas (inherit)."
+    },
+    {
+      "id": "km.folderstyle.x",
+      "context": "folderstyle",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "folder.style.clear"
+      },
+      "change": "CT",
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: x clears the style and applies it."
+    },
+    {
+      "id": "km.folderstyle._3c_CR_3e_",
+      "context": "folderstyle",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "folder.style.apply"
+      },
+      "change": "CT",
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: Enter applies the style (one settings write)."
+    },
+    {
+      "id": "km.folderstyle._3c_Esc_3e_",
+      "context": "folderstyle",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "folder.style.cancel"
+      },
+      "change": "CT",
+      "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: Esc reverts the live preview and closes the picker."
     }
   ]
 }

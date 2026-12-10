@@ -46,8 +46,8 @@ func opsCases2() []OC {
 		"Issues/LUMI-42 Y.md": iss("LUMI-42", "Y", "task", "todo", L(wb), M{"rank": "H", "parent": "[[LUMI-30 Novo título]]"}),
 	}
 	add(
-		OC{Name: "issue.relink/rewrites-stale-references-to-wikilinks", Op: "issue.relink", Ctx: c2, Notes: stale, Steps: 1, Rerun: true,
-			Meta: map[string]M{"Issues/LUMI-41 X.md": {"parent": "[[LUMI-30 Novo título]]", "projects": L(ap, wb), "cycle": "[[Sem 3]]"},
+		OC{Name: "issue.relink/rewrites-stale-references-to-paths", Op: "issue.relink", Ctx: c2, Notes: stale, Steps: 1, Rerun: true,
+			Meta: map[string]M{"Issues/LUMI-41 X.md": {"parent": "Issues/LUMI-30 Novo título.md", "projects": L(apP, wb), "cycle": "Ciclos/Sem 3.md"},
 				"Issues/LUMI-42 Y.md": {"parent": "[[LUMI-30 Novo título]]"}}, Result: M{"rewritten": 1.0}},
 		OC{Name: "issue.relink/fresh-references-are-untouched", Op: "issue.relink", Ctx: c2, Notes: f, Meta: map[string]M{}, Result: M{"rewritten": 0.0}},
 		OC{Name: "issue.relink/after-a-cursor-skips-earlier-notes", Op: "issue.relink", Ctx: c2, Notes: stale, Args: `{"after":"Issues/LUMI-41 X.md"}`, Meta: map[string]M{}, Result: M{"rewritten": 0.0}},
@@ -122,18 +122,18 @@ func opsCases2() []OC {
 		OC{Name: "cycle.set/goal-unset", Op: "cycle.set", Ctx: c2, Notes: with(f, map[string]ops.NoteIn{"Ciclos/2026-12 sem 3.md": N(M{"lumi": "cycle", "title": "2026-12 sem 3", "start": "2026-12-14", "end": "2026-12-20", "goal": "x"})}),
 			Steps: 1, Args: `{"cycle":"2026-12 sem 3","field":"goal","value":null}`, Meta: map[string]M{"Ciclos/2026-12 sem 3.md": {"goal": nil}}},
 		OC{Name: "cycle.plan/adds-the-link", Op: "cycle.plan", Ctx: c2, Notes: f, Steps: 2, Rerun: true, Args: `{"cycle":"2026-12 sem 3","issues":["LUMI-42","LUMI-43","LUMI-42"]}`,
-			Meta: map[string]M{i42: {"cycle": "[[2026-12 sem 3]]"}, i43: {"cycle": "[[2026-12 sem 3]]"}}, Result: M{"planned": 2.0}},
+			Meta: map[string]M{i42: {"cycle": "Ciclos/2026-12 sem 3.md"}, i43: {"cycle": "Ciclos/2026-12 sem 3.md"}}, Result: M{"planned": 2.0}},
 		OC{Name: "cycle.plan/remove-only-what-points-at-it", Op: "cycle.plan", Ctx: c2, Notes: f, Steps: 1, Rerun: true, Args: `{"cycle":"2026-12 sem 2","issues":["LUMI-41","LUMI-42"],"mode":"remove"}`,
 			Meta: map[string]M{i41: {"cycle": nil}, i42: {"cycle": nil}}},
 		OC{Name: "cycle.plan/unknown-issue", Op: "cycle.plan", Ctx: c2, Notes: f, Err: ops.ErrNotFound, Args: `{"cycle":"2026-12 sem 3","issues":["LUMI-999"]}`},
 		OC{Name: "cycle.close/carries-open-issues-to-the-next-cycle", Op: "cycle.close", Ctx: c2, Notes: f, Steps: 2, Rerun: true, Args: `{"cycle":"2026-12 sem 2"}`,
-			Meta: map[string]M{"Ciclos/2026-12 sem 2.md": {"status": "closed"}, i41: {"cycle": "[[2026-12 sem 3]]", "status": "doing"}}, Result: M{"carried": 1.0, "to": "Ciclos/2026-12 sem 3.md"}},
+			Meta: map[string]M{"Ciclos/2026-12 sem 2.md": {"status": "closed"}, i41: {"cycle": "Ciclos/2026-12 sem 3.md", "status": "doing"}}, Result: M{"carried": 1.0, "to": "Ciclos/2026-12 sem 3.md"}},
 		OC{Name: "cycle.close/carry-to-the-backlog", Op: "cycle.close", Ctx: c2, Notes: f, Steps: 2, Rerun: true, Args: `{"cycle":"2026-12 sem 2","carry":"backlog"}`,
 			Meta: map[string]M{i41: {"cycle": nil, "status": "backlog"}}},
 		OC{Name: "cycle.close/already-closed-is-a-no-op", Op: "cycle.close", Ctx: c2, Notes: f, Steps: 0, Args: `{"cycle":"2026-11 sem 4","carry":"backlog"}`, Meta: map[string]M{}},
 		OC{Name: "cycle.close/closed-issues-stay", Op: "cycle.close", Ctx: c2, Steps: 2, Args: `{"cycle":"2026-12 sem 2"}`,
 			Notes: with(f, map[string]ops.NoteIn{"Issues/LUMI-47 Pronta.md": iss("LUMI-47", "Pronta", "task", "done", L(wb), M{"rank": "P", "cycle": "[[2026-12 sem 2]]", "closed_at": "2026-12-08"})}),
-			Meta:  map[string]M{"Issues/LUMI-47 Pronta.md": {"cycle": "[[2026-12 sem 2]]", "status": "done"}, i41: {"cycle": "[[2026-12 sem 3]]"}}},
+			Meta:  map[string]M{"Issues/LUMI-47 Pronta.md": {"cycle": "[[2026-12 sem 2]]", "status": "done"}, i41: {"cycle": "Ciclos/2026-12 sem 3.md"}}},
 		OC{Name: "cycle.close/no-next-cycle", Op: "cycle.close", Ctx: c2, Notes: without(f, "Ciclos/2026-12 sem 3.md"), Err: ops.ErrInvalidArgs, Args: `{"cycle":"2026-12 sem 2"}`},
 		OC{Name: "release.create/basic", Op: "release.create", Ctx: c2, Notes: f, Steps: 1, Args: `{"title":"v0.4.0","due":"2027-01-31","goal":"Sync v2"}`,
 			Meta: map[string]M{"Releases/v0.4.0.md": {"lumi": "release", "title": "v0.4.0", "due": "2027-01-31", "status": "open", "goal": "Sync v2", "released_at": nil}}},
@@ -176,18 +176,18 @@ func opsCases3() []OC {
 	} {
 		add(OC{Name: "unsupported_model/" + v2.op + "-on-a-model-1-book", Op: v2.op, Ctx: ops.Ctx{Today: "2026-12-08"}, Notes: f, Err: ops.ErrUnsupportedModel, Args: v2.args})
 	}
-	// ---- note.move keeps references alive through aliases -------------------------------
+	// ---- note.move rewrites the references as paths and aliases the old name ------------
 	add(
-		OC{Name: "note.move/a-project-keeps-its-old-name-as-an-alias", Op: "note.move", Ctx: c2, Notes: f, Steps: 1, Args: `{"path":"Projetos/Web.md","to":"Projetos/Web App.md"}`,
-			Meta: map[string]M{"Projetos/Web App.md": {"aliases": L("Web"), "lumi": "project"}}, Absent: []string{"Projetos/Web.md"}},
-		OC{Name: "note.move/a-cycle-and-a-release-too", Op: "note.move", Ctx: c2, Notes: f, Steps: 1, Args: `{"path":"Releases/v0.3.0.md","to":"Releases/Lançamento 0.3.md"}`,
+		OC{Name: "note.move/a-project-keeps-its-old-name-as-an-alias", Op: "note.move", Ctx: c2, Notes: f, Steps: 6, Args: `{"path":"Projetos/Web.md","to":"Projetos/Web App.md"}`,
+			Meta: map[string]M{"Projetos/Web App.md": {"aliases": L("Web"), "lumi": "project"}, i42: {"projects": L("Projetos/Web App.md")}}, Absent: []string{"Projetos/Web.md"}},
+		OC{Name: "note.move/a-cycle-and-a-release-too", Op: "note.move", Ctx: c2, Notes: f, Steps: 2, Args: `{"path":"Releases/v0.3.0.md","to":"Releases/Lançamento 0.3.md"}`,
 			Meta: map[string]M{"Releases/Lançamento 0.3.md": {"aliases": L("v0.3.0")}}},
-		OC{Name: "note.move/aliases-accumulate-without-duplicates", Op: "note.move", Ctx: c2, Steps: 1, Args: `{"path":"Projetos/Web.md","to":"Projetos/Novo.md"}`,
+		OC{Name: "note.move/aliases-accumulate-without-duplicates", Op: "note.move", Ctx: c2, Steps: 6, Args: `{"path":"Projetos/Web.md","to":"Projetos/Novo.md"}`,
 			Notes: with(f, map[string]ops.NoteIn{"Projetos/Web.md": N(M{"lumi": "project", "title": "Web", "aliases": L("Antigo", "Web")})}),
 			Meta:  map[string]M{"Projetos/Novo.md": {"aliases": L("Antigo", "Web")}}},
 		OC{Name: "note.move/an-issue-needs-nothing", Op: "note.move", Ctx: c2, Notes: f, Steps: 1, Args: `{"path":"` + i42 + `","to":"Issues/Renomeada.md"}`,
 			Meta: map[string]M{"Issues/Renomeada.md": {"aliases": nil, "key": "LUMI-42"}}},
-		OC{Name: "note.move/model-1-books-are-unchanged", Op: "note.move", Ctx: ops.Ctx{Today: "2026-12-08"}, Notes: f, Steps: 1, Args: `{"path":"Projetos/Web.md","to":"Projetos/Web App.md"}`,
+		OC{Name: "note.move/model-1-books-get-no-alias", Op: "note.move", Ctx: ops.Ctx{Today: "2026-12-08"}, Notes: f, Steps: 6, Args: `{"path":"Projetos/Web.md","to":"Projetos/Web App.md"}`,
 			Meta: map[string]M{"Projetos/Web App.md": {"aliases": nil}}},
 	)
 	return cs

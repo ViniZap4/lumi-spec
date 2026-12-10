@@ -1,8 +1,9 @@
 # Quadro vivo vectors
 
 Proves [`docs/SPEC-QUADRO-VIVO.md`](../../../docs/SPEC-QUADRO-VIVO.md) (umbrella; epic LUMI-267) on the
-server, the TUI and the web and Apple clients. The Go reference lands at QV0 in `go/ops/flow.go`,
-`go/ops/progress.go` and `go/ops/comments.go`; TS and Swift ports run the same files. Vectors win where
+server, the TUI and the web and Apple clients. The Go reference (QV0) is `go/ops/flow.go`, `trail.go`,
+`boardflow.go`, `progress.go` and `comments.go`, run by `go/ops/quadro_vectors_test.go`; the op-level vectors of
+the new and changed ops are `ops/vectors/quadro.json` and `quadro-issues.json`. TS and Swift ports run the same files. Vectors win where
 they are more precise than the prose.
 
 Registries used by the cases are inlined (`registries`): `flow` (the default `issue_statuses` plus
@@ -29,7 +30,7 @@ linear flow) and `fork` (`flow` with `todo → [doing, review]`).
 | | `roundtrip` | a note text | parse → serialize of every well-formed comment reproduces its lines byte for byte |
 | | `next_id` | a note text | the next comment id |
 | | `plan` | `op`, `text`, `args`, `ctx` (`author`, `agent?`, `now`) | the text after applying the planner's edits, and its result. Runners also check the planner contract (SPEC-OPS §4.1): minimal, disjoint edits; `resolve`/`reopen` change one character per comment header |
-| `keymap.cases.json` | `cases` | SPEC-KEYMAP §8.1 cases | the proposed rows of SPEC-QUADRO-VIVO §12; merged into `vectors/keymap/keymap.cases.json` (and `bindings.json`) at QV0, after which this file is deleted. New state keys: `card`, `row` (`field` \| `task` \| `comment`), `composer` |
+| (keymap) | | | the §12 rows were merged into `vectors/keymap/keymap.cases.json` and `bindings.json` at QV0 (`change: "QV"`, every client in `changes_for`); this package's own file is gone. New state keys there: `card`, `row` (`field` \| `task` \| `comment`), `composer` |
 
 Notes:
 - `trail` is stored as one frontmatter map of strings and a number: `path` and `visits` are
@@ -40,7 +41,7 @@ Notes:
   §9.1), and `vectors/lfm` gains the LFM 1.4 cases (`comment` callout kind, a title-line block id).
 - `follow.json`: triggers read the counts **after** the gesture; order `all_done`, `reopened`, `started`; the first
   trigger that fires decides, with no fall-through (SPEC-QUADRO-VIVO §8.2).
-- `keymap.cases.json` uses `change: "QV"` (this package's own marker, like `HOME3`); `keymap.schema.json`'s `change`
-  enum gains `"QV"` when the cases merge.
+- The keymap cases carry `change: "QV"` (this package's own marker, like `HOME3`) in `vectors/keymap`; both keymap
+  schemas' `change` enums have `"QV"`.
 - Reviewed 2026-12-08: canceled moves never policed (`flow.json` `check`/`picker`), follow counts fixed, `QV` marker,
   canonical `lumi-flow` spacing case, three keymap cases (BR `Tab`, BR `u`, composer).

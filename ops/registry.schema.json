@@ -24,7 +24,7 @@
         "version": {"type": "integer", "minimum": 1},
         "summary": {"type": "string", "minLength": 1},
         "summary_pt": {"type": "string", "minLength": 1},
-        "caps": {"type": "array", "minItems": 1, "items": {"enum": ["note.read", "note.edit", "note.create", "note.delete", "note.move"]}},
+        "caps": {"type": "array", "minItems": 1, "items": {"enum": ["note.read", "note.edit", "note.comment", "note.create", "note.delete", "note.move"]}},
         "read": {"type": "boolean"},
         "destructive": {"type": "boolean"},
         "idempotent": {"type": "boolean"},

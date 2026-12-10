@@ -1,6 +1,6 @@
 {
   "family": "lfm",
-  "description": "LFM 1.3 render-tree vectors: markdown file text to the pinned render tree, shared by web, Apple and TUI (docs/SPEC-LFM.md).",
+  "description": "LFM 1.4 render-tree vectors: markdown file text to the pinned render tree, shared by web, Apple and TUI (docs/SPEC-LFM.md).",
   "rules": [
     {
       "glob": "[a-z]*[a-z].json",

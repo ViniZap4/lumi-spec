@@ -1,12 +1,11 @@
 {
   "family": "quadro",
-  "description": "Quadro vivo (docs/SPEC-QUADRO-VIVO.md, epic LUMI-267): branching flow (steps, stacked stages, transitions, H/L/J/K resolution, policy, picker), the stage history `trail`, task progress and overdue, issues that follow their tasks, comments as [!comment] callouts, and the proposed keymap rows. Shared by the server, TUI, web and Apple clients.",
+  "description": "Quadro vivo (docs/SPEC-QUADRO-VIVO.md, epic LUMI-267): branching flow (steps, stacked stages, transitions, H/L/J/K resolution, policy, picker), the stage history `trail`, task progress and overdue, issues that follow their tasks, comments as [!comment] callouts (the keymap rows merged into vectors/keymap at QV0). Shared by the server, TUI, web and Apple clients.",
   "rules": [
     { "glob": "flow.json", "schema": "quadro.schema.json" },
     { "glob": "trail.json", "schema": "quadro.schema.json" },
     { "glob": "progress.json", "schema": "quadro.schema.json" },
     { "glob": "follow.json", "schema": "quadro.schema.json" },
-    { "glob": "comments.json", "schema": "quadro.schema.json" },
-    { "glob": "keymap.cases.json", "schema": "quadro.schema.json" }
+    { "glob": "comments.json", "schema": "quadro.schema.json" }
   ]
 }
