@@ -984,6 +984,10 @@
     {
       "id": "board.card.pick",
       "label": "mover para"
+    },
+    {
+      "id": "issue.props.toggle",
+      "label": "propriedades"
     }
   ],
   "bindings": [
@@ -14585,6 +14589,28 @@
         "web",
         "apple",
         "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<Space>",
+        "v",
+        "p"
+      ],
+      "command": "issue.props.toggle",
+      "label": "propriedades",
+      "group": "panes",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple"
+      ],
+      "clients": [
+        "web",
+        "apple"
       ]
     }
   ]

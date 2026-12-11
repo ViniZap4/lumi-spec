@@ -20177,6 +20177,26 @@
       },
       "change": "CT",
       "note": "SPEC-CORES-TIPOS §7.5 / SPEC-KEYMAP A6: Esc reverts the live preview and closes the picker."
+    },
+    {
+      "id": "km.panel.Space.vp",
+      "context": "panel",
+      "keys": [
+        "<Space>",
+        "v",
+        "p"
+      ],
+      "expect": {
+        "command": "issue.props.toggle"
+      },
+      "change": "QV",
+      "changes_for": [
+        "apple"
+      ],
+      "clients": [
+        "web",
+        "apple"
+      ]
     }
   ]
 }
