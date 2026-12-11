@@ -1,0 +1,911 @@
+{
+  "version": 1,
+  "description": "Typed properties (docs/SPEC-PROPRIEDADES.md): PropResolve (built-in issue fields, the book schema, known keys, inference), NoteRef and ParseDateInput. Go reference: go/ops/props.go.",
+  "today": "2026-12-11",
+  "notes": [
+    "Notas/LUMI-137 Explorador do Mac.md",
+    "Projetos/Meus testes.md",
+    "Projetos/Web.md",
+    "Arquivo/Web.md",
+    "Ideias.md"
+  ],
+  "schema": {
+    "cliente": {
+      "type": "select",
+      "options": [
+        "Acme",
+        "Globex"
+      ]
+    },
+    "revisor": "person",
+    "relacionados": {
+      "type": "note",
+      "multi": true
+    },
+    "nota": "number",
+    "ruim": "cor",
+    "fase": {
+      "type": "multiselect",
+      "options": [
+        "a",
+        "b",
+        3
+      ]
+    },
+    "status": "select"
+  },
+  "resolve": [
+    {
+      "name": "issue status is the registry's",
+      "key": "status",
+      "value": "doing",
+      "expect": {
+        "type": "status",
+        "source": "builtin",
+        "options": [
+          "registry:issue_statuses"
+        ]
+      },
+      "issue": true,
+      "schema": true
+    },
+    {
+      "name": "issue type is a select over issue_types",
+      "key": "type",
+      "value": "bug",
+      "expect": {
+        "type": "select",
+        "source": "builtin",
+        "options": [
+          "registry:issue_types"
+        ]
+      },
+      "issue": true
+    },
+    {
+      "name": "issue priority is a select over p0..p3",
+      "key": "priority",
+      "value": "p1",
+      "expect": {
+        "type": "select",
+        "source": "builtin",
+        "options": [
+          "registry:priority"
+        ]
+      },
+      "issue": true
+    },
+    {
+      "name": "issue assignee is a person",
+      "key": "assignee",
+      "value": "ana",
+      "expect": {
+        "type": "person",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "issue due is a date",
+      "key": "due",
+      "value": "2026-12-24",
+      "expect": {
+        "type": "date",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "issue start is a date even when empty",
+      "key": "start",
+      "value": null,
+      "expect": {
+        "type": "date",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "issue labels are tags",
+      "key": "labels",
+      "value": [
+        "web"
+      ],
+      "expect": {
+        "type": "tags",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "issue projects are a note list",
+      "key": "projects",
+      "value": [
+        "Projetos/Web.md"
+      ],
+      "expect": {
+        "type": "note",
+        "multi": true,
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "issue parent is a note",
+      "key": "parent",
+      "value": "Issues/LUMI-1 Raiz.md",
+      "expect": {
+        "type": "note",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "issue cycle is a note",
+      "key": "cycle",
+      "value": null,
+      "expect": {
+        "type": "note",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "issue est is a number",
+      "key": "est",
+      "value": 3,
+      "expect": {
+        "type": "number",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "the schema never overrides a built-in field",
+      "key": "status",
+      "value": "doing",
+      "expect": {
+        "type": "status",
+        "source": "builtin",
+        "options": [
+          "registry:issue_statuses"
+        ]
+      },
+      "issue": true,
+      "schema": true
+    },
+    {
+      "name": "off issues the schema types status",
+      "key": "status",
+      "value": "ativo",
+      "expect": {
+        "type": "select",
+        "source": "schema"
+      },
+      "schema": true
+    },
+    {
+      "name": "title is the header, never a row",
+      "key": "title",
+      "value": "Nota",
+      "expect": {
+        "type": "hidden",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "id is hidden",
+      "key": "id",
+      "value": "x",
+      "expect": {
+        "type": "hidden",
+        "source": "builtin"
+      }
+    },
+    {
+      "name": "trail is op-owned and hidden",
+      "key": "trail",
+      "value": {
+        "path": "todo"
+      },
+      "expect": {
+        "type": "hidden",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "lumi-* keys are hidden",
+      "key": "lumi-flow",
+      "value": {
+        "steps": []
+      },
+      "expect": {
+        "type": "hidden",
+        "source": "builtin"
+      }
+    },
+    {
+      "name": "rank is hidden",
+      "key": "rank",
+      "value": "a001",
+      "expect": {
+        "type": "hidden",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "schema select with options",
+      "key": "cliente",
+      "value": "Acme",
+      "expect": {
+        "type": "select",
+        "source": "schema",
+        "options": [
+          "Acme",
+          "Globex"
+        ]
+      },
+      "schema": true
+    },
+    {
+      "name": "schema shorthand: a type name",
+      "key": "revisor",
+      "value": "@ana",
+      "expect": {
+        "type": "person",
+        "source": "schema"
+      },
+      "schema": true
+    },
+    {
+      "name": "schema note list",
+      "key": "relacionados",
+      "value": [],
+      "expect": {
+        "type": "note",
+        "multi": true,
+        "source": "schema"
+      },
+      "schema": true
+    },
+    {
+      "name": "schema wins over inference",
+      "key": "nota",
+      "value": "7",
+      "expect": {
+        "type": "number",
+        "source": "schema"
+      },
+      "schema": true
+    },
+    {
+      "name": "schema options are read as strings",
+      "key": "fase",
+      "value": [
+        "a"
+      ],
+      "expect": {
+        "type": "multiselect",
+        "source": "schema",
+        "options": [
+          "a",
+          "b",
+          "3"
+        ]
+      },
+      "schema": true
+    },
+    {
+      "name": "an unknown schema type is ignored",
+      "key": "ruim",
+      "value": "azul",
+      "expect": {
+        "type": "text",
+        "source": "default"
+      },
+      "schema": true
+    },
+    {
+      "name": "tags are tags on every note",
+      "key": "tags",
+      "value": [
+        "a",
+        "b"
+      ],
+      "expect": {
+        "type": "tags",
+        "source": "known"
+      }
+    },
+    {
+      "name": "aliases are a list",
+      "key": "aliases",
+      "value": [
+        "x"
+      ],
+      "expect": {
+        "type": "list",
+        "source": "known"
+      }
+    },
+    {
+      "name": "a known date key with a time is a datetime",
+      "key": "scheduled",
+      "value": "2026-12-24T09:00",
+      "expect": {
+        "type": "datetime",
+        "source": "known"
+      }
+    },
+    {
+      "name": "a known date key without a value is a date",
+      "key": "end",
+      "value": null,
+      "expect": {
+        "type": "date",
+        "source": "known"
+      }
+    },
+    {
+      "name": "remind is a datetime",
+      "key": "remind",
+      "value": "2026-12-24 09:00",
+      "expect": {
+        "type": "datetime",
+        "source": "known"
+      }
+    },
+    {
+      "name": "recurrence is text",
+      "key": "recurrence",
+      "value": "every week",
+      "expect": {
+        "type": "text",
+        "source": "known"
+      }
+    },
+    {
+      "name": "true is a checkbox",
+      "key": "aprovado",
+      "value": true,
+      "expect": {
+        "type": "checkbox",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "false is a checkbox",
+      "key": "pago",
+      "value": false,
+      "expect": {
+        "type": "checkbox",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a number",
+      "key": "horas",
+      "value": 12.5,
+      "expect": {
+        "type": "number",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "an integer",
+      "key": "paginas",
+      "value": 300,
+      "expect": {
+        "type": "number",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "an ISO date",
+      "key": "revisao",
+      "value": "2026-12-24",
+      "expect": {
+        "type": "date",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "an ISO datetime",
+      "key": "reuniao",
+      "value": "2026-12-24T14:30",
+      "expect": {
+        "type": "datetime",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "an invalid calendar day stays text",
+      "key": "quando",
+      "value": "2026-02-30",
+      "expect": {
+        "type": "text",
+        "source": "default"
+      }
+    },
+    {
+      "name": "a quoted number string stays text",
+      "key": "codigo",
+      "value": "0042",
+      "expect": {
+        "type": "text",
+        "source": "default"
+      }
+    },
+    {
+      "name": "@user is a person",
+      "key": "revisor",
+      "value": "@ana",
+      "expect": {
+        "type": "person",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a list of @users is a person list",
+      "key": "time",
+      "value": [
+        "@ana",
+        "@bruno"
+      ],
+      "expect": {
+        "type": "person",
+        "multi": true,
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a book path is a note",
+      "key": "relacionado",
+      "value": "Notas/LUMI-137 Explorador do Mac.md",
+      "expect": {
+        "type": "note",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a path without .md is a note",
+      "key": "relacionado",
+      "value": "Projetos/Web",
+      "expect": {
+        "type": "note",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a markdown link is a note",
+      "key": "fonte",
+      "value": "[Web](<Projetos/Web.md>)",
+      "expect": {
+        "type": "note",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "an Obsidian wikilink reads as a note",
+      "key": "fonte",
+      "value": "[[Ideias]]",
+      "expect": {
+        "type": "note",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "an ambiguous stem is not a note",
+      "key": "fonte",
+      "value": "[[Web]]",
+      "expect": {
+        "type": "text",
+        "source": "default"
+      }
+    },
+    {
+      "name": "a bare note name stays text (inference needs a path or a link)",
+      "key": "fonte",
+      "value": "Ideias",
+      "expect": {
+        "type": "text",
+        "source": "default"
+      }
+    },
+    {
+      "name": "a path to a missing note is text",
+      "key": "fonte",
+      "value": "Notas/Nada.md",
+      "expect": {
+        "type": "text",
+        "source": "default"
+      }
+    },
+    {
+      "name": "a list of note paths is a note list",
+      "key": "ver",
+      "value": [
+        "Projetos/Web.md",
+        "Ideias.md"
+      ],
+      "expect": {
+        "type": "note",
+        "multi": true,
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a list of words is a list",
+      "key": "areas",
+      "value": [
+        "web",
+        "mac"
+      ],
+      "expect": {
+        "type": "list",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a mixed scalar list is a list",
+      "key": "misto",
+      "value": [
+        "a",
+        1,
+        true
+      ],
+      "expect": {
+        "type": "list",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "an empty list is a list",
+      "key": "vazio",
+      "value": [],
+      "expect": {
+        "type": "list",
+        "source": "inferred"
+      }
+    },
+    {
+      "name": "a map is raw and read-only",
+      "key": "extra",
+      "value": {
+        "a": 1
+      },
+      "expect": {
+        "type": "raw",
+        "source": "inferred",
+        "readonly": true
+      }
+    },
+    {
+      "name": "a list holding a map is raw",
+      "key": "extra",
+      "value": [
+        {
+          "a": 1
+        }
+      ],
+      "expect": {
+        "type": "raw",
+        "source": "inferred",
+        "readonly": true
+      }
+    },
+    {
+      "name": "null is text",
+      "key": "nada",
+      "value": null,
+      "expect": {
+        "type": "text",
+        "source": "default"
+      }
+    },
+    {
+      "name": "plain text",
+      "key": "cliente",
+      "value": "Acme",
+      "expect": {
+        "type": "text",
+        "source": "default"
+      }
+    },
+    {
+      "name": "a non-ASCII key is read-only",
+      "key": "revisão",
+      "value": "2026-12-24",
+      "expect": {
+        "type": "date",
+        "source": "inferred",
+        "readonly": true
+      }
+    },
+    {
+      "name": "a lumi-like key outside the namespace rules is read-only",
+      "key": "lumi_x",
+      "value": "a",
+      "expect": {
+        "type": "text",
+        "source": "default",
+        "readonly": true
+      }
+    }
+  ],
+  "note_ref": [
+    {
+      "name": "a full path",
+      "value": "Projetos/Web.md",
+      "expect": "Projetos/Web.md"
+    },
+    {
+      "name": "without .md",
+      "value": "Projetos/Web",
+      "expect": "Projetos/Web.md"
+    },
+    {
+      "name": "leading ./",
+      "value": "./Ideias.md",
+      "expect": "Ideias.md"
+    },
+    {
+      "name": "a markdown link with <>",
+      "value": "[Web](<Projetos/Web.md>)",
+      "expect": "Projetos/Web.md"
+    },
+    {
+      "name": "a percent-encoded markdown link",
+      "value": "[Ex](Notas/LUMI-137%20Explorador%20do%20Mac.md)",
+      "expect": "Notas/LUMI-137 Explorador do Mac.md"
+    },
+    {
+      "name": "a wikilink by stem",
+      "value": "[[Ideias]]",
+      "expect": "Ideias.md"
+    },
+    {
+      "name": "a wikilink with heading and alias",
+      "value": "[[LUMI-137 Explorador do Mac#Bug|o bug]]",
+      "expect": "Notas/LUMI-137 Explorador do Mac.md"
+    },
+    {
+      "name": "a bare unique stem",
+      "value": "ideias",
+      "expect": "Ideias.md"
+    },
+    {
+      "name": "an ambiguous stem",
+      "value": "Web",
+      "expect": null
+    },
+    {
+      "name": "a missing path",
+      "value": "Notas/Nada.md",
+      "expect": null
+    },
+    {
+      "name": "a path never resolves by stem",
+      "value": "Outro/Ideias.md",
+      "expect": null
+    },
+    {
+      "name": "a URL",
+      "value": "https://example.com",
+      "expect": null
+    }
+  ],
+  "date_input": [
+    {
+      "name": "hoje",
+      "input": "hoje",
+      "expect": "2026-12-11"
+    },
+    {
+      "name": "today",
+      "input": "Today",
+      "expect": "2026-12-11"
+    },
+    {
+      "name": "amanhã",
+      "input": "amanhã",
+      "expect": "2026-12-12"
+    },
+    {
+      "name": "amanha without accent",
+      "input": "amanha",
+      "expect": "2026-12-12"
+    },
+    {
+      "name": "tomorrow",
+      "input": "tomorrow",
+      "expect": "2026-12-12"
+    },
+    {
+      "name": "ontem",
+      "input": "ontem",
+      "expect": "2026-12-10"
+    },
+    {
+      "name": "spaces are trimmed",
+      "input": "  amanhã ",
+      "expect": "2026-12-12"
+    },
+    {
+      "name": "+3 days",
+      "input": "+3",
+      "expect": "2026-12-14"
+    },
+    {
+      "name": "+3d",
+      "input": "+3d",
+      "expect": "2026-12-14"
+    },
+    {
+      "name": "-1",
+      "input": "-1",
+      "expect": "2026-12-10"
+    },
+    {
+      "name": "+2w weeks",
+      "input": "+2w",
+      "expect": "2026-12-25"
+    },
+    {
+      "name": "+1s semana",
+      "input": "+1s",
+      "expect": "2026-12-18"
+    },
+    {
+      "name": "+1sem",
+      "input": "+1sem",
+      "expect": "2026-12-18"
+    },
+    {
+      "name": "seg: the next Monday",
+      "input": "seg",
+      "expect": "2026-12-14"
+    },
+    {
+      "name": "segunda-feira",
+      "input": "segunda-feira",
+      "expect": "2026-12-14"
+    },
+    {
+      "name": "sex on a Friday is next week's",
+      "input": "sex",
+      "expect": "2026-12-18"
+    },
+    {
+      "name": "sáb",
+      "input": "sáb",
+      "expect": "2026-12-12"
+    },
+    {
+      "name": "sab",
+      "input": "sab",
+      "expect": "2026-12-12"
+    },
+    {
+      "name": "dom",
+      "input": "dom",
+      "expect": "2026-12-13"
+    },
+    {
+      "name": "monday",
+      "input": "monday",
+      "expect": "2026-12-14"
+    },
+    {
+      "name": "thu",
+      "input": "thu",
+      "expect": "2026-12-17"
+    },
+    {
+      "name": "24/12 this year",
+      "input": "24/12",
+      "expect": "2026-12-24"
+    },
+    {
+      "name": "1/2 this year",
+      "input": "1/2",
+      "expect": "2026-02-01"
+    },
+    {
+      "name": "24/12/2027",
+      "input": "24/12/2027",
+      "expect": "2027-12-24"
+    },
+    {
+      "name": "01/01/27 two-digit year",
+      "input": "01/01/27",
+      "expect": "2027-01-01"
+    },
+    {
+      "name": "31/02 is not a day",
+      "input": "31/02",
+      "expect": null
+    },
+    {
+      "name": "ISO",
+      "input": "2027-01-05",
+      "expect": "2027-01-05"
+    },
+    {
+      "name": "ISO not a day",
+      "input": "2027-02-30",
+      "expect": null
+    },
+    {
+      "name": "free text is refused",
+      "input": "semana que vem",
+      "expect": null
+    },
+    {
+      "name": "empty",
+      "input": "",
+      "expect": null
+    },
+    {
+      "name": "a time in a date field is refused",
+      "input": "amanhã 14:30",
+      "expect": null
+    },
+    {
+      "name": "an ISO datetime in a date field is refused",
+      "input": "2026-12-24T14:30",
+      "expect": null
+    },
+    {
+      "name": "datetime: a date word and a time",
+      "input": "amanhã 14:30",
+      "expect": "2026-12-12T14:30",
+      "time": true
+    },
+    {
+      "name": "datetime: às",
+      "input": "sex às 9:00",
+      "expect": "2026-12-18T09:00",
+      "time": true
+    },
+    {
+      "name": "datetime: a lone time is today",
+      "input": "14:30",
+      "expect": "2026-12-11T14:30",
+      "time": true
+    },
+    {
+      "name": "datetime: a date alone stays a date",
+      "input": "24/12",
+      "expect": "2026-12-24",
+      "time": true
+    },
+    {
+      "name": "datetime: ISO datetime",
+      "input": "2026-12-24T14:30",
+      "expect": "2026-12-24T14:30",
+      "time": true
+    },
+    {
+      "name": "datetime: ISO with a space",
+      "input": "2026-12-24 08:05",
+      "expect": "2026-12-24T08:05",
+      "time": true
+    },
+    {
+      "name": "datetime: an invalid time",
+      "input": "amanhã 25:00",
+      "expect": null,
+      "time": true
+    },
+    {
+      "name": "datetime: at",
+      "input": "tomorrow at 7:15",
+      "expect": "2026-12-12T07:15",
+      "time": true
+    }
+  ]
+}

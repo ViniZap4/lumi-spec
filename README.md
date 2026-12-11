@@ -40,6 +40,8 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/rest`](vectors/rest) | the rest-state machine and zen reveal timing (DESIGN-LANGUAGE §8.3, §9.2) | web, Apple, TUI |
 | [`vectors/syncglyph`](vectors/syncglyph) | the sync glyph per book status, pending edits, conflicts and events (DESIGN-LANGUAGE §8.5) | web, Apple, TUI |
 | [`vectors/nav`](vectors/nav) | pane-local back/forward history: push, dedupe, truncate, limit 100, stale skip, split copy (SPEC-NAVEGACAO §1) | web, Apple, TUI |
+| [`vectors/home`](vectors/home) | Início book order: manual (books.yaml) order grouped by account, `J`/`K` within the account group, filter disables reordering, last opened never reorders (SPEC-PARTE2 §2.1) | web, Apple, TUI |
+| [`vectors/props`](vectors/props) | typed properties: `PropResolve` (built-ins, the book's `properties:` schema, well-known keys, inference, hidden and read-only keys), `NoteRef` and `ParseDateInput` (SPEC-PROPRIEDADES §2, §6, §8) | web, Apple, TUI |
 | [`vectors/hints`](vectors/hints) | the hint-mode alphabet and the prefix-free label algorithm (SPEC-NAVEGACAO §3.4) | web, Apple, TUI |
 | [`vectors/icons`](vectors/icons) | the type id to icon table (SF Symbol, Nerd Font codepoint, ASCII) and the attachment extension map (SPEC-NAVEGACAO §6) | web, Apple, TUI |
 | [`vectors/motion`](vectors/motion) | the canonical spring table (DESIGN-LANGUAGE §6.1) | web, Apple, TUI |

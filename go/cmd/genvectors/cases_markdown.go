@@ -176,8 +176,22 @@ func init() {
 			Out: "---\ncapacity: 8\ndue: 2026-12-05\n---\n# Título\n"},
 		{Name: "note.meta.set/immutable", Op: "note.meta.set", Ctx: md, In: "x\n",
 			Args: `{"set":{"id":"outro"}}`, Err: ops.ErrImmutable},
+		// 1.11.0: keys outside the allow-list are user properties (SPEC-PROPRIEDADES §5);
+		// lumi's own namespace, non-ASCII keys and maps stay refused
 		{Name: "note.meta.set/not-allowed", Op: "note.meta.set", Ctx: md, In: "x\n",
-			Args: `{"set":{"senha":"123"}}`, Err: ops.ErrInvalidArgs},
+			Args: `{"set":{"lumi-segredo":"123"}}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.meta.set/user-property", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Frontmatter: "inline"}, Tags: []string{"inline"},
+			In: "---\ntitle: Nota\ncliente: Acme\n---\ncorpo\n", Args: `{"set":{"cliente":"Globex","revisao":"2026-12-24","aprovado":true,"horas":12.5,"relacionado":"Notas/Outra.md"}}`,
+			Out: "---\ntitle: Nota\ncliente: Globex\naprovado: true\nhoras: 12.5\nrelacionado: \"Notas/Outra.md\"\nrevisao: 2026-12-24\n---\ncorpo\n"},
+		{Name: "note.meta.set/user-property-list-and-unset", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Frontmatter: "inline"}, Tags: []string{"inline"},
+			In: "---\ntitle: Nota\ncliente: Acme\n---\ncorpo\n", Args: `{"set":{"areas":["web","mac"]},"unset":["cliente"]}`,
+			Out: "---\ntitle: Nota\nareas:\n  - web\n  - mac\n---\ncorpo\n"},
+		{Name: "note.meta.set/user-property-non-ascii-key", Op: "note.meta.set", Ctx: md, In: "x\n",
+			Args: `{"set":{"revisão":"2026-12-24"}}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.meta.set/user-property-map", Op: "note.meta.set", Ctx: md, In: "x\n",
+			Args: `{"set":{"extra":{"a":1}}}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.meta.set/user-property-yaml-keyword", Op: "note.meta.set", Ctx: md, In: "x\n",
+			Args: `{"set":{"yes":"x"}}`, Err: ops.ErrInvalidArgs},
 		// LUMI-289: `type` is allowed; on an issue it names a type of the book's registry and is written as its id
 		{Name: "note.meta.set/issue-type-by-name", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Frontmatter: "inline"}, Tags: []string{"inline"},
 			In: "---\nlumi: issue\ntitle: Erro\n---\n", Args: `{"set":{"type":"Bug"}}`,

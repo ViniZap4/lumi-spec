@@ -1,0 +1,10 @@
+{
+  "family": "props",
+  "description": "Typed properties (docs/SPEC-PROPRIEDADES.md): which editor a frontmatter key gets (built-in issue fields, the book's `properties:` schema, well-known keys, inference from the value), how a note reference reads and how a typed date reads. Shared by the web, Apple and TUI clients.",
+  "rules": [
+    {
+      "glob": "cases.json",
+      "schema": "cases.schema.json"
+    }
+  ]
+}

@@ -6841,7 +6841,7 @@
           "dir": "down"
         }
       },
-      "note": "LUMI-144 (SPEC-PARTE2 §2.1 Reorder, 2026-12-10): J / K move the book under the cursor down / up within its account group (per-device books.yaml order); disabled while the filter is active."
+      "note": "LUMI-144 (SPEC-PARTE2 §2.1, 2026-12-10; one rule since LUMI-292): J / K trade the book under the cursor with the next / previous book of its account group in the device's manual order (books.yaml / sort), which is also the order Início lists; never touches last_opened_at; disabled while the filter is active. Order vectors: spec/vectors/home."
     },
     {
       "id": "km.home.K",
@@ -6855,7 +6855,7 @@
           "dir": "up"
         }
       },
-      "note": "LUMI-144 (SPEC-PARTE2 §2.1 Reorder, 2026-12-10): J / K move the book under the cursor down / up within its account group (per-device books.yaml order); disabled while the filter is active."
+      "note": "LUMI-144 (SPEC-PARTE2 §2.1, 2026-12-10; one rule since LUMI-292): J / K trade the book under the cursor with the next / previous book of its account group in the device's manual order (books.yaml / sort), which is also the order Início lists; never touches last_opened_at; disabled while the filter is active. Order vectors: spec/vectors/home."
     },
     {
       "id": "km.home.g1",
@@ -20197,6 +20197,818 @@
         "web",
         "apple"
       ]
+    },
+    {
+      "id": "km.panel._3c_CR_3e_.field",
+      "context": "panel",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "prop.edit"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.panel.e.field",
+      "context": "panel",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "prop.edit"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.panel.a.field",
+      "context": "panel",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "prop.add"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.panel.dd.field",
+      "context": "panel",
+      "keys": [
+        "d",
+        "d"
+      ],
+      "expect": {
+        "command": "prop.remove"
+      },
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Esc_3e_.text",
+      "context": "prop.editor",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "prop.cancel"
+      },
+      "state": {
+        "editor": "text"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Esc_3e_.combobox",
+      "context": "prop.editor",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "prop.cancel"
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Esc_3e_.date",
+      "context": "prop.editor",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "prop.cancel"
+      },
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Esc_3e_.grid",
+      "context": "prop.editor",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "prop.cancel"
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_CR_3e_.text",
+      "context": "prop.editor",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "prop.accept"
+      },
+      "state": {
+        "editor": "text"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_CR_3e_.combobox",
+      "context": "prop.editor",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "prop.accept"
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_CR_3e_.date",
+      "context": "prop.editor",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "prop.accept"
+      },
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Down_3e_.combobox",
+      "context": "prop.editor",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "prop.suggest.next"
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_C_2d_n_3e_.combobox",
+      "context": "prop.editor",
+      "keys": [
+        "<C-n>"
+      ],
+      "expect": {
+        "command": "prop.suggest.next"
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Up_3e_.combobox",
+      "context": "prop.editor",
+      "keys": [
+        "<Up>"
+      ],
+      "expect": {
+        "command": "prop.suggest.prev"
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_C_2d_p_3e_.combobox",
+      "context": "prop.editor",
+      "keys": [
+        "<C-p>"
+      ],
+      "expect": {
+        "command": "prop.suggest.prev"
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Tab_3e_.combobox.multiFalse",
+      "context": "prop.editor",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "prop.accept"
+      },
+      "state": {
+        "editor": "combobox",
+        "multi": false
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Tab_3e_.combobox.multiTrue",
+      "context": "prop.editor",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "prop.chip.add"
+      },
+      "state": {
+        "editor": "combobox",
+        "multi": true
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_BS_3e_.combobox.multiTrue.emptyTrue",
+      "context": "prop.editor",
+      "keys": [
+        "<BS>"
+      ],
+      "expect": {
+        "command": "prop.chip.remove"
+      },
+      "state": {
+        "editor": "combobox",
+        "multi": true,
+        "empty": true
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Down_3e_.date",
+      "context": "prop.editor",
+      "keys": [
+        "<Down>"
+      ],
+      "expect": {
+        "command": "prop.date.grid"
+      },
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_Tab_3e_.date.emptyTrue",
+      "context": "prop.editor",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "prop.date.grid"
+      },
+      "state": {
+        "editor": "date",
+        "empty": true
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.h.grid",
+      "context": "prop.editor",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "prop.date.move",
+        "args": {
+          "unit": "day",
+          "by": -1
+        }
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.l.grid",
+      "context": "prop.editor",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "prop.date.move",
+        "args": {
+          "unit": "day",
+          "by": 1
+        }
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.k.grid",
+      "context": "prop.editor",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "prop.date.move",
+        "args": {
+          "unit": "week",
+          "by": -1
+        }
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.j.grid",
+      "context": "prop.editor",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "prop.date.move",
+        "args": {
+          "unit": "week",
+          "by": 1
+        }
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.H.grid",
+      "context": "prop.editor",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "prop.date.move",
+        "args": {
+          "unit": "month",
+          "by": -1
+        }
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.L.grid",
+      "context": "prop.editor",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "prop.date.move",
+        "args": {
+          "unit": "month",
+          "by": 1
+        }
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.t.grid",
+      "context": "prop.editor",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": "prop.date.today"
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.x.grid",
+      "context": "prop.editor",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "prop.date.clear"
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._3c_CR_3e_.grid",
+      "context": "prop.editor",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "prop.date.pick"
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.i.grid",
+      "context": "prop.editor",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "prop.date.box"
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor._2f_.grid",
+      "context": "prop.editor",
+      "keys": [
+        "/"
+      ],
+      "expect": {
+        "command": "prop.date.box"
+      },
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.prop.editor.x.text.text",
+      "context": "prop.editor",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "text"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): typing is text in the box"
+    },
+    {
+      "id": "km.prop.editor.j.text.text",
+      "context": "prop.editor",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "text"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): typing is text in the box"
+    },
+    {
+      "id": "km.prop.editor.j.combobox.text",
+      "context": "prop.editor",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): typing is text in the box"
+    },
+    {
+      "id": "km.prop.editor.d.combobox.text",
+      "context": "prop.editor",
+      "keys": [
+        "d"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): typing is text in the box"
+    },
+    {
+      "id": "km.prop.editor.h.date.text",
+      "context": "prop.editor",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): typing is text in the box"
+    },
+    {
+      "id": "km.prop.editor.t.date.text",
+      "context": "prop.editor",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): typing is text in the box"
+    },
+    {
+      "id": "km.prop.editor.q.combobox.text",
+      "context": "prop.editor",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): typing is text in the box"
+    },
+    {
+      "id": "km.prop.editor._3c_BS_3e_.combobox.multiTrue.emptyFalse",
+      "context": "prop.editor",
+      "keys": [
+        "<BS>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "editor": "combobox",
+        "multi": true,
+        "empty": false
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): Backspace edits the text while the box has some"
     }
   ]
 }

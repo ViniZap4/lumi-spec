@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/props/cases.schema.json",
+  "title": "lumi typed-property vectors (SPEC-PROPRIEDADES)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "description", "today", "notes", "schema", "resolve", "note_ref", "date_input"],
+  "$defs": {
+    "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "type": { "enum": ["text", "number", "date", "datetime", "checkbox", "list", "tags", "select", "multiselect", "person", "note", "status", "raw", "hidden"] }
+  },
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "description": { "type": "string" },
+    "today": { "$ref": "#/$defs/date" },
+    "notes": { "type": "array", "items": { "type": "string" } },
+    "schema": { "type": "object" },
+    "resolve": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "key", "value", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "key": { "type": "string" },
+          "value": {},
+          "issue": { "type": "boolean" },
+          "schema": { "type": "boolean" },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "source"],
+            "properties": {
+              "type": { "$ref": "#/$defs/type" },
+              "source": { "enum": ["builtin", "schema", "known", "inferred", "default"] },
+              "multi": { "type": "boolean" },
+              "options": { "type": "array", "items": { "type": "string" } },
+              "readonly": { "type": "boolean" }
+            }
+          }
+        }
+      }
+    },
+    "note_ref": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "value", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": "string" },
+          "expect": { "oneOf": [{ "type": "string" }, { "type": "null" }] }
+        }
+      }
+    },
+    "date_input": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "input", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "input": { "type": "string" },
+          "time": { "type": "boolean" },
+          "expect": { "oneOf": [{ "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2})?$" }, { "type": "null" }] }
+        }
+      }
+    }
+  }
+}

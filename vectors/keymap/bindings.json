@@ -988,6 +988,66 @@
     {
       "id": "issue.props.toggle",
       "label": "propriedades"
+    },
+    {
+      "id": "prop.edit",
+      "label": "editar propriedade"
+    },
+    {
+      "id": "prop.add",
+      "label": "nova propriedade"
+    },
+    {
+      "id": "prop.remove",
+      "label": "remover propriedade"
+    },
+    {
+      "id": "prop.suggest.next",
+      "label": "próxima sugestão"
+    },
+    {
+      "id": "prop.suggest.prev",
+      "label": "sugestão anterior"
+    },
+    {
+      "id": "prop.accept",
+      "label": "aceitar"
+    },
+    {
+      "id": "prop.chip.add",
+      "label": "adicionar valor"
+    },
+    {
+      "id": "prop.chip.remove",
+      "label": "remover último valor"
+    },
+    {
+      "id": "prop.cancel",
+      "label": "cancelar"
+    },
+    {
+      "id": "prop.date.grid",
+      "label": "ir ao calendário"
+    },
+    {
+      "id": "prop.date.box",
+      "label": "voltar à caixa"
+    },
+    {
+      "id": "prop.date.move",
+      "label": "mover data"
+    },
+    {
+      "id": "prop.date.today",
+      "label": "hoje"
+    },
+    {
+      "id": "prop.date.pick",
+      "label": "escolher data"
+    },
+    {
+      "id": "prop.date.clear",
+      "label": "limpar data"
     }
   ],
   "bindings": [
@@ -14611,6 +14671,656 @@
       "clients": [
         "web",
         "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "prop.edit",
+      "label": "editar propriedade",
+      "group": "panes",
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "prop.edit",
+      "label": "editar propriedade",
+      "group": "panes",
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "prop.add",
+      "label": "nova propriedade",
+      "group": "panes",
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "d",
+        "d"
+      ],
+      "command": "prop.remove",
+      "label": "remover propriedade",
+      "group": "panes",
+      "state": {
+        "row": "field"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "prop.cancel",
+      "label": "cancelar",
+      "group": "panes",
+      "state": {
+        "editor": "text"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "prop.cancel",
+      "label": "cancelar",
+      "group": "panes",
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "prop.cancel",
+      "label": "cancelar",
+      "group": "panes",
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "prop.cancel",
+      "label": "cancelar",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "prop.accept",
+      "label": "aceitar",
+      "group": "panes",
+      "state": {
+        "editor": "text"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "prop.accept",
+      "label": "aceitar",
+      "group": "panes",
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "prop.accept",
+      "label": "aceitar",
+      "group": "panes",
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "prop.suggest.next",
+      "label": "próxima sugestão",
+      "group": "panes",
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<C-n>"
+      ],
+      "command": "prop.suggest.next",
+      "label": "próxima sugestão",
+      "group": "panes",
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Up>"
+      ],
+      "command": "prop.suggest.prev",
+      "label": "sugestão anterior",
+      "group": "panes",
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<C-p>"
+      ],
+      "command": "prop.suggest.prev",
+      "label": "sugestão anterior",
+      "group": "panes",
+      "state": {
+        "editor": "combobox"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "prop.accept",
+      "label": "aceitar",
+      "group": "panes",
+      "state": {
+        "editor": "combobox",
+        "multi": false
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "prop.chip.add",
+      "label": "adicionar valor",
+      "group": "panes",
+      "state": {
+        "editor": "combobox",
+        "multi": true
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<BS>"
+      ],
+      "command": "prop.chip.remove",
+      "label": "remover último valor",
+      "group": "panes",
+      "state": {
+        "editor": "combobox",
+        "multi": true,
+        "empty": true
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "prop.date.grid",
+      "label": "ir ao calendário",
+      "group": "panes",
+      "state": {
+        "editor": "date"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "prop.date.grid",
+      "label": "ir ao calendário",
+      "group": "panes",
+      "state": {
+        "editor": "date",
+        "empty": true
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "prop.date.move",
+      "args": {
+        "unit": "day",
+        "by": -1
+      },
+      "label": "dia anterior",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "prop.date.move",
+      "args": {
+        "unit": "day",
+        "by": 1
+      },
+      "label": "próximo dia",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "prop.date.move",
+      "args": {
+        "unit": "week",
+        "by": -1
+      },
+      "label": "semana anterior",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "prop.date.move",
+      "args": {
+        "unit": "week",
+        "by": 1
+      },
+      "label": "próxima semana",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "prop.date.move",
+      "args": {
+        "unit": "month",
+        "by": -1
+      },
+      "label": "mês anterior",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "prop.date.move",
+      "args": {
+        "unit": "month",
+        "by": 1
+      },
+      "label": "próximo mês",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "t"
+      ],
+      "command": "prop.date.today",
+      "label": "hoje",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "prop.date.clear",
+      "label": "limpar data",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "prop.date.pick",
+      "label": "escolher data",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "prop.date.box",
+      "label": "voltar à caixa",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "prop.editor"
+      ],
+      "keys": [
+        "/"
+      ],
+      "command": "prop.date.box",
+      "label": "voltar à caixa",
+      "group": "panes",
+      "state": {
+        "editor": "grid"
+      },
+      "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
       ]
     }
   ]

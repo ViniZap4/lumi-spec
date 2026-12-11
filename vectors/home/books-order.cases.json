@@ -1,0 +1,88 @@
+{
+  "source": "docs/SPEC-PARTE2.md §2.1 (LUMI-292)",
+  "cases": [
+    {
+      "id": "home.order.manual",
+      "note": "The list is the manual order (books.yaml order / sort), never last opened.",
+      "books": [
+        { "id": "a", "account": "ana@a.example", "sort": 10, "last_opened_at": "2026-12-01T10:00:00Z" },
+        { "id": "b", "account": "ana@a.example", "sort": 20, "last_opened_at": "2026-12-09T10:00:00Z" },
+        { "id": "c", "account": "ana@a.example", "sort": 30, "last_opened_at": null }
+      ],
+      "expect": { "order": ["a", "b", "c"] }
+    },
+    {
+      "id": "home.order.grouped",
+      "note": "Grouped by account; groups in the order of their first book in the manual order, manual order inside.",
+      "books": [
+        { "id": "a", "account": "ana@a.example", "sort": 10 },
+        { "id": "l", "account": "", "sort": 20, "last_opened_at": "2026-12-10T10:00:00Z" },
+        { "id": "b", "account": "bia@b.example", "sort": 30 },
+        { "id": "c", "account": "ana@a.example", "sort": 40 }
+      ],
+      "expect": { "order": ["a", "c", "l", "b"] }
+    },
+    {
+      "id": "home.move.down",
+      "note": "J: the book trades places with the next book of its account group; books of other accounts in between do not count.",
+      "books": [
+        { "id": "a", "account": "ana@a.example", "sort": 10 },
+        { "id": "b", "account": "bia@b.example", "sort": 20 },
+        { "id": "c", "account": "ana@a.example", "sort": 30 }
+      ],
+      "move": { "id": "a", "dir": "down" },
+      "expect": { "order": ["c", "a", "b"], "moved": true }
+    },
+    {
+      "id": "home.move.up",
+      "books": [
+        { "id": "a", "account": "ana@a.example", "sort": 10 },
+        { "id": "b", "account": "ana@a.example", "sort": 20 },
+        { "id": "c", "account": "ana@a.example", "sort": 30 }
+      ],
+      "move": { "id": "c", "dir": "up" },
+      "expect": { "order": ["a", "c", "b"], "moved": true }
+    },
+    {
+      "id": "home.move.edge",
+      "note": "K on the first book of its group (and J on the last) does nothing; it never jumps to another account.",
+      "books": [
+        { "id": "a", "account": "ana@a.example", "sort": 10 },
+        { "id": "b", "account": "bia@b.example", "sort": 20 }
+      ],
+      "move": { "id": "b", "dir": "up" },
+      "expect": { "order": ["a", "b"], "moved": false }
+    },
+    {
+      "id": "home.move.last_opened_ignored",
+      "note": "Moving never reads or writes last_opened_at; a recently opened book does not jump back.",
+      "books": [
+        { "id": "a", "account": "", "sort": 10, "last_opened_at": "2026-12-10T10:00:00Z" },
+        { "id": "b", "account": "", "sort": 20, "last_opened_at": null }
+      ],
+      "move": { "id": "a", "dir": "down" },
+      "expect": { "order": ["b", "a"], "moved": true }
+    },
+    {
+      "id": "home.move.filtering",
+      "note": "The `/` filter disables reordering.",
+      "books": [
+        { "id": "a", "account": "", "sort": 10 },
+        { "id": "b", "account": "", "sort": 20 }
+      ],
+      "filtering": true,
+      "move": { "id": "a", "dir": "down" },
+      "expect": { "order": ["a", "b"], "moved": false }
+    },
+    {
+      "id": "home.move.equal_sort",
+      "note": "Equal sort values tie-break by id (bytewise); a move still moves.",
+      "books": [
+        { "id": "a", "account": "", "sort": 10 },
+        { "id": "b", "account": "", "sort": 10 }
+      ],
+      "move": { "id": "b", "dir": "up" },
+      "expect": { "order": ["b", "a"], "moved": true }
+    }
+  ]
+}

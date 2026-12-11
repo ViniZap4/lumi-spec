@@ -1,0 +1,10 @@
+{
+  "family": "home",
+  "description": "Início book order: the device's manual order grouped by account, J/K (books.move) within the account group, the filter disables reordering, last opened never reorders.",
+  "rules": [
+    {
+      "glob": "books-order.cases.json",
+      "schema": "books-order.schema.json"
+    }
+  ]
+}

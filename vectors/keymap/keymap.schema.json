@@ -83,7 +83,8 @@
               "settings",
               "reading",
               "panel",
-              "folderstyle"
+              "folderstyle",
+              "prop.editor"
             ]
           },
           "keys": {
@@ -169,6 +170,23 @@
               "composer": {
                 "type": "boolean",
                 "description": "The comment composer has the focus: every panel and global key is text (SPEC-QUADRO-VIVO §12)."
+              },
+              "editor": {
+                "enum": [
+                  "text",
+                  "combobox",
+                  "date",
+                  "grid"
+                ],
+                "description": "The open property editor (context prop.editor, SPEC-PROPRIEDADES §9): inline text / number, a combobox (list, tags, select, person, note picker), the date picker box, or the date picker grid."
+              },
+              "multi": {
+                "type": "boolean",
+                "description": "The property editor holds a multi value (chips; SPEC-PROPRIEDADES §9)."
+              },
+              "empty": {
+                "type": "boolean",
+                "description": "The property editor box is empty (Backspace removes the last chip, Tab enters the date grid; SPEC-PROPRIEDADES §9)."
               }
             }
           },
@@ -410,6 +428,7 @@
                   "issue.parent",
                   "issue.cycle",
                   "issue.release",
+                  "issue.props.toggle",
                   "project.fold",
                   "project.lens",
                   "project.reports",
@@ -428,7 +447,22 @@
                   "folder.style.apply",
                   "folder.style.cancel",
                   "folder.style.clear",
-                  "folder.style.inherit"
+                  "folder.style.inherit",
+                  "prop.edit",
+                  "prop.add",
+                  "prop.remove",
+                  "prop.suggest.next",
+                  "prop.suggest.prev",
+                  "prop.accept",
+                  "prop.chip.add",
+                  "prop.chip.remove",
+                  "prop.cancel",
+                  "prop.date.grid",
+                  "prop.date.box",
+                  "prop.date.move",
+                  "prop.date.today",
+                  "prop.date.pick",
+                  "prop.date.clear"
                 ]
               },
               "args": {
@@ -465,7 +499,8 @@
               "QV",
               "CT",
               "parity",
-              "LUMI-144"
+              "LUMI-144",
+              "PROPS"
             ]
           },
           "changes_for": {
