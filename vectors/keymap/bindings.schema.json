@@ -63,7 +63,6 @@
                 "reader",
                 "preview",
                 "explorer",
-                "books",
                 "editor.normal",
                 "editor.visual",
                 "board.read",
@@ -144,6 +143,9 @@
               "books.prev",
               "books.next",
               "books.goto",
+              "books.link",
+              "books.move",
+              "books.create",
               "hints.start",
               "hover.open",
               "link.follow",
@@ -336,6 +338,7 @@
               "panel.focus",
               "panel.close",
               "panel.dock",
+              "panel.zoom",
               "window.new",
               "window.open.note",
               "file.open",
@@ -465,8 +468,10 @@
           "change": {
             "enum": [
               "Q7",
+              "HOME3",
               "parity",
-              "QV"
+              "QV",
+              "LUMI-144"
             ]
           },
           "changes_for": {

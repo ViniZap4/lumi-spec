@@ -106,20 +106,6 @@
       "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
     },
     {
-      "id": "km.books._3c_Space_3e3c_Space_3e_",
-      "context": "books",
-      "keys": [
-        "<Space>",
-        "<Space>"
-      ],
-      "expect": {
-        "command": "palette.open",
-        "notice": "Space Space abre comandos"
-      },
-      "change": "Q7",
-      "note": "Space is the leader in every context; Space Space opens the palette. During the transition release a lone Space that gets no second key within 1000 ms still opens the palette, with the legend notice."
-    },
-    {
       "id": "km.editor.normal._3c_Space_3e3c_Space_3e_",
       "context": "editor.normal",
       "keys": [
@@ -2636,73 +2622,6 @@
       "change": "Q7",
       "transitional": true,
       "note": "Transition release only, then unbound: accounts are the first level of gb."
-    },
-    {
-      "id": "km.books.j",
-      "context": "books",
-      "keys": [
-        "j"
-      ],
-      "expect": {
-        "command": "cursor.down",
-        "args": {
-          "n": 1
-        }
-      }
-    },
-    {
-      "id": "km.books.k",
-      "context": "books",
-      "keys": [
-        "k"
-      ],
-      "expect": {
-        "command": "cursor.up",
-        "args": {
-          "n": 1
-        }
-      }
-    },
-    {
-      "id": "km.books.l",
-      "context": "books",
-      "keys": [
-        "l"
-      ],
-      "expect": {
-        "command": "explorer.enter"
-      }
-    },
-    {
-      "id": "km.books._3c_CR_3e_",
-      "context": "books",
-      "keys": [
-        "<CR>"
-      ],
-      "expect": {
-        "command": "explorer.enter"
-      }
-    },
-    {
-      "id": "km.books.h",
-      "context": "books",
-      "keys": [
-        "h"
-      ],
-      "expect": {
-        "command": "explorer.parent"
-      },
-      "note": "Book switcher list (owner 2026-12-04): nothing above it, the accounts are its group headers; the command id stays and is a no-op."
-    },
-    {
-      "id": "km.books._3c_Esc_3e_",
-      "context": "books",
-      "keys": [
-        "<Esc>"
-      ],
-      "expect": {
-        "command": "explorer.back"
-      }
     },
     {
       "id": "km.reader._3c_C_2d_w_3e_v",
@@ -5756,19 +5675,6 @@
       "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
     },
     {
-      "id": "km.books._3c_Space_3e3b_",
-      "context": "books",
-      "keys": [
-        "<Space>",
-        ";"
-      ],
-      "expect": {
-        "command": "cmdline.open"
-      },
-      "change": "Q7",
-      "note": "Owner decision 2026-12-01: lumi's own command line is Space ; in every context; ':' belongs to vim only (the editor's ex line) and is unbound elsewhere."
-    },
-    {
       "id": "km.editor.normal.table._3c_Space_3e7c_o",
       "context": "editor.normal",
       "keys": [
@@ -6723,118 +6629,6 @@
       ]
     },
     {
-      "id": "km.books._3c_Space_3e_gh",
-      "context": "books",
-      "keys": [
-        "<Space>",
-        "g",
-        "h"
-      ],
-      "expect": {
-        "command": "home.open"
-      },
-      "note": "Space g h = Início (HOME.md, owner 2026-12-03; also :inicio and the palette)."
-    },
-    {
-      "id": "km.books.3j",
-      "context": "books",
-      "keys": [
-        "3",
-        "j"
-      ],
-      "expect": {
-        "command": "cursor.down",
-        "args": {
-          "n": 3
-        }
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.books.gg",
-      "context": "books",
-      "keys": [
-        "g",
-        "g"
-      ],
-      "expect": {
-        "command": "cursor.top"
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.books.G",
-      "context": "books",
-      "keys": [
-        "G"
-      ],
-      "expect": {
-        "command": "cursor.bottom"
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.books._3c_C_2d_d_3e_",
-      "context": "books",
-      "keys": [
-        "<C-d>"
-      ],
-      "expect": {
-        "command": "scroll.half",
-        "args": {
-          "n": 1
-        }
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.books._3c_C_2d_u_3e_",
-      "context": "books",
-      "keys": [
-        "<C-u>"
-      ],
-      "expect": {
-        "command": "scroll.half",
-        "args": {
-          "n": -1
-        }
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.books._2f_",
-      "context": "books",
-      "keys": [
-        "/"
-      ],
-      "expect": {
-        "command": "explorer.filter"
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.books.n",
-      "context": "books",
-      "keys": [
-        "n"
-      ],
-      "expect": {
-        "command": "explorer.match.next"
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
-      "id": "km.books.N",
-      "context": "books",
-      "keys": [
-        "N"
-      ],
-      "expect": {
-        "command": "explorer.match.prev"
-      },
-      "note": "HOME2 (owner 2026-12-03): Início and the books level get the explorer's motions."
-    },
-    {
       "id": "km.board.read._3c_Space_3e_gh",
       "context": "board.read",
       "keys": [
@@ -7010,7 +6804,58 @@
       ],
       "expect": {
         "command": "books.open"
-      }
+      },
+      "note": "LUMI-144 (owner 2026-12-07): the book switcher is gone; books.open opens Início with the cursor on the open book's row (from Início: clears the filter and returns there). Same id in every context."
+    },
+    {
+      "id": "km.home.u",
+      "context": "home",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "books.link"
+      },
+      "note": "LUMI-144 (owner 2026-12-07, SPEC-PARTE2 §2.1): Início carries the book actions that lived in the removed switcher."
+    },
+    {
+      "id": "km.home.s",
+      "context": "home",
+      "keys": [
+        "s"
+      ],
+      "expect": {
+        "command": "accounts.open"
+      },
+      "note": "LUMI-144 (owner 2026-12-07, SPEC-PARTE2 §2.1): Início carries the book actions that lived in the removed switcher."
+    },
+    {
+      "id": "km.home.J",
+      "context": "home",
+      "keys": [
+        "J"
+      ],
+      "expect": {
+        "command": "books.move",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "note": "LUMI-144 (SPEC-PARTE2 §2.1 Reorder, 2026-12-10): J / K move the book under the cursor down / up within its account group (per-device books.yaml order); disabled while the filter is active."
+    },
+    {
+      "id": "km.home.K",
+      "context": "home",
+      "keys": [
+        "K"
+      ],
+      "expect": {
+        "command": "books.move",
+        "args": {
+          "dir": "up"
+        }
+      },
+      "note": "LUMI-144 (SPEC-PARTE2 §2.1 Reorder, 2026-12-10): J / K move the book under the cursor down / up within its account group (per-device books.yaml order); disabled while the filter is active."
     },
     {
       "id": "km.home.g1",
@@ -18042,20 +17887,6 @@
       }
     },
     {
-      "id": "km.books.f",
-      "context": "books",
-      "keys": [
-        "f"
-      ],
-      "expect": {
-        "command": "hints.start"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
-    },
-    {
       "id": "km.books.overview.f",
       "context": "books.overview",
       "keys": [
@@ -18091,23 +17922,6 @@
       ],
       "expect": {
         "command": "hints.start"
-      },
-      "change": "parity",
-      "changes_for": [
-        "tui"
-      ]
-    },
-    {
-      "id": "km.books.F",
-      "context": "books",
-      "keys": [
-        "F"
-      ],
-      "expect": {
-        "command": "hints.start",
-        "args": {
-          "split": true
-        }
       },
       "change": "parity",
       "changes_for": [
@@ -18748,6 +18562,22 @@
       "changes_for": [
         "tui"
       ]
+    },
+    {
+      "id": "km.panel._3c_C_2d_w_3e_z",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "z"
+      ],
+      "expect": {
+        "command": "panel.zoom"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "SPEC-QUADRO-VIVO §11: panel full screen (toggle)"
     },
     {
       "id": "km.reader._3c_C_2d_w_3e_N",

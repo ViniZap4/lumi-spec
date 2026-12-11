@@ -3,7 +3,7 @@
 Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple and TUI.
 
 - `bindings.json`: the allocation table as data, with pt-BR labels. Clients generate `?` help, the legend, the which-key popup and the palette "teclas" column from it.
-- `keymap.cases.json`: 1340 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
+- `keymap.cases.json`: 1323 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text) or `null` (unbound: the key passes through).
 
 ## Running
 
@@ -38,3 +38,7 @@ Navigation wave (docs/SPEC-NAVEGACAO.md, SPEC-KEYMAP §4.10; 2026-12-06): every 
 The TUI enforces the navigation cases (`nav.back`, `nav.forward`, `project.display`) and the `projects2` cases since its navigation and projects v2 waves (2026-12-07): `ui/keymap_p2_test.go` feeds them through the real screen over the go/ops planners. Still report-only for the TUI: the `panel` context and every `panel.*` command (SPEC-NAVEGACAO §4 is not built there), `Space h` editor hints, and the `books.overview` and `editor.visual` nav cases (no TUI fixture yet).
 
 Quadro vivo (docs/SPEC-QUADRO-VIVO.md §12, wave QV0, 2026-12-10): the proposed rows of `vectors/quadro/keymap.cases.json` were merged here with `change: "QV"` and every client in `changes_for` (report-only until each client's QV wave gates them), and that file was removed. New command ids: `card.advance`, `task.cancel`, `task.cycle`, `task.recurrence.edit`, `comment.new`, `comment.reply`, `comment.resolve.toggle`, `comment.expand`, `comment.send`, `board.card.pick`. New state keys: `card` (a writable card is focused: board Reading `K` moves it, else hover, E17), `row` (`field|task|comment`, the focused panel row: `x`/`r` are row-scoped, E18) and `composer` (the comment composer swallows keys). Changed in place: board Reading `<Tab>` is `panel.toggle` (was a `cursor.down` alias), `K` is hover only with `card: false`, and `x` / `g t` in board Reading and Edit are `card.advance` (E16); `projects2` `x` keeps `project.item.toggle` only on the `tree` tab. The same day, cases whose `changes_for` had emptied (every client gates) lost their `change` marker, as §8.1 says.
+
+Panel full screen (SPEC-QUADRO-VIVO §11, LUMI-291, 2026-12-10): `<C-w> z` in `panel` is `panel.zoom` (a toggle; `Esc` leaves full screen before it closes the panel), with `clients: ["web", "apple"]` (the TUI has no panel full screen). New command id `panel.zoom`.
+
+Book switcher removed (LUMI-144, owner 2026-12-07; SPEC-PARTE2 §2 "Books", 2026-12-10): the `books` context (the dropdown under the book chip) and its 19 cases are gone, and `books` left both schemas' context enums. `books.open` keeps its id everywhere (`gb`, the chip click, `h` at the explorer's book root) and now opens Início with the cursor on the open book's row. Início gained `u` = `books.link` (ligar livro de um servidor) and `s` = `accounts.open` (Contas e servidores) with `change: "LUMI-144"` and every client in `changes_for`; `a` = `books.create` and `[`/`]` are unchanged. The same day the cases schema's command enum gained the `folder.style*` ids that the `folderstyle` cases already used.

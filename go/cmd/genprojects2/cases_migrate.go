@@ -55,6 +55,20 @@ func migrateFile() any {
 		plain("second-project-merges-the-release-by-name", `{"project":"web"}`, OC{Steps: -1, Rerun: true,
 			Meta: map[string]M{"web/notas/WEB-1 Tema.md": {"status": "todo", "projects": L("Projetos/Web.md"), "release": "Releases/Beta.md"}, "Releases/Beta.md": {"lumi": "release", "title": "Beta", "due": "2026-11-30"}}}),
 	}
+	// LUMI-287: a v1 project folder nested in the v2 projects folder is still v1
+	nested := map[string]ops.NoteIn{
+		"Projetos/Lumi App/project.md":           {Text: "# Lumi App\n", Meta: M{"key": "LUMI", "lumi": "project", "status": "active", "title": "Lumi App"}},
+		"Projetos/Lumi App/notas/LUMI-1 Tema.md": {Text: "# Tema\n", Meta: M{"lumi": "issue", "status": "Feito", "title": "Tema"}},
+		"Projetos/project.md":                    {Text: "# project\n", Meta: M{"lumi": "project", "title": "project"}},
+	}
+	nctx := ops.Ctx{Today: "2026-12-08"}
+	cs = append(cs,
+		OC{Name: "nested-in-the-projects-folder-is-still-v1", Op: "project.migrate", Ctx: nctx, Args: `{}`, Notes: nested, Steps: 0, Meta: map[string]M{}, Result: M{"dry_run": true, "prefix": "LUMI"}},
+		OC{Name: "nested-in-the-projects-folder-dry-run-one", Op: "project.migrate", Ctx: nctx, Args: `{"project":"Projetos/Lumi App","dry_run":true}`, Notes: nested, Steps: 0, Meta: map[string]M{}, Result: M{"dry_run": true}},
+		OC{Name: "nested-in-the-projects-folder-converts", Op: "project.migrate", Ctx: nctx, Args: `{"project":"Projetos/Lumi App/project.md"}`, Notes: nested, Steps: -1,
+			Meta: map[string]M{"Projetos/Lumi App/notas/LUMI-1 Tema.md": {"status": "done", "projects": L("Projetos/Lumi App.md")}}},
+		OC{Name: "direct-child-of-the-projects-folder-is-not-v1", Op: "project.migrate", Ctx: nctx, Args: `{"project":"Projetos"}`, Notes: nested, Err: ops.ErrNotFound},
+	)
 	// the finishing phase, run on a book already converted by phase 1
 	conv := convertedBook(convertedBook(b, ctx, "", `{"project":"proj/app","map":{"Bloqueado":"review"}}`), ctx, "", `{"project":"web"}`)
 	cs = append(cs, OC{Name: "finish-moves-the-project-notes-and-flips-the-book", Op: "project.migrate", Ctx: ctx, Args: `{"finish":true}`, Notes: conv, Steps: -1, Result: M{}})

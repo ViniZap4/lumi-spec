@@ -1,0 +1,10 @@
+{
+  "family": "hover",
+  "description": "Hover card lifecycle (docs/SPEC-PARTE2.md \u00a74.1): one card per window, show/grace/handoff timing and the close-at-once events.",
+  "rules": [
+    {
+      "glob": "lifecycle.cases.json",
+      "schema": "lifecycle.schema.json"
+    }
+  ]
+}

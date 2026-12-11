@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/hover/lifecycle.schema.json",
+  "title": "hover card lifecycle (SPEC-PARTE2 §4.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "timing",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "delay_ms",
+        "grace_ms",
+        "handoff_ms",
+        "scroll_threshold_px"
+      ],
+      "properties": {
+        "delay_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "grace_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "handoff_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scroll_threshold_px": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "events",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^hover\\.[a-z0-9_]+$"
+          },
+          "note": {
+            "type": "string"
+          },
+          "clients": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "web",
+                "apple",
+                "tui"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "events": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ev"
+              ],
+              "properties": {
+                "ev": {
+                  "enum": [
+                    "enter",
+                    "leave",
+                    "enter_card",
+                    "leave_card",
+                    "wait",
+                    "key",
+                    "click",
+                    "scroll",
+                    "navigate",
+                    "blur",
+                    "detach",
+                    "layer"
+                  ]
+                },
+                "link": {
+                  "type": "string"
+                },
+                "ms": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "key": {
+                  "type": "string"
+                },
+                "target": {
+                  "enum": [
+                    "link",
+                    "outside",
+                    "card",
+                    "card_open",
+                    "ancestor"
+                  ]
+                },
+                "dy": {
+                  "type": "integer"
+                },
+                "name": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "card",
+              "state"
+            ],
+            "properties": {
+              "card": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "idle",
+                  "pending",
+                  "shown",
+                  "closing"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

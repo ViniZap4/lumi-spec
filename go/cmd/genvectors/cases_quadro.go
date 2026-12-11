@@ -163,6 +163,14 @@ func init() {
 				"")), "## Revisão\n\n\n", ""), Tags: []string{"inline"}},
 		{Name: "board.flow.set/unknown-lane", Op: "board.flow.set", Ctx: bq, In: qvBoard,
 			Args: `{"flow":{"steps":[["A fazer"],["Bloqueado"]]}}`, Err: "invalid_args"},
+		// LUMI-288: lane tones are SPEC-CORES-TIPOS §2 theme tone names (or palette 1-6), never hex
+		{Name: "board.flow.set/theme-tones", Op: "board.flow.set", Ctx: bq, In: qvBoard,
+			Args: `{"flow":{"steps":[["A fazer"],["Fazendo"],["Revisão"],["Feito"]],"tones":{"Feito":"success","Revisão":"danger-strong","Fazendo":"3"}}}`,
+			Out:  rep(qvBoard, "kanban-plugin: board\n", "kanban-plugin: board\nlumi-flow:\n  steps: [ [A fazer], [Fazendo], [Revisão], [Feito] ]\n  tones: {Fazendo: 3, Revisão: danger-strong, Feito: success}\n"), Tags: []string{"inline"}},
+		{Name: "board.flow.set/hex-tone-refused", Op: "board.flow.set", Ctx: bq, In: qvBoard,
+			Args: `{"flow":{"steps":[["A fazer"],["Feito"]],"tones":{"Feito":"#22aa55"}}}`, Err: "invalid_args"},
+		{Name: "board.flow.set/unknown-tone-refused", Op: "board.flow.set", Ctx: bq, In: qvBoard,
+			Args: `{"flow":{"steps":[["A fazer"],["Feito"]],"tones":{"Feito":"verde"}}}`, Err: "invalid_args"},
 		// ---- task gestures carry the follow step on an issue (projects.model 2)
 		{Name: "task.toggle/issue-follow-started", Op: "task.toggle", Ctx: issueCtx("todo", nil), In: issueText,
 			Args: `{"task":{"h":"{{h:- [ ] a}}","n":0}}`, Out: rep(issueText, "- [ ] a", "- [x] a")},

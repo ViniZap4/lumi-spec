@@ -171,7 +171,7 @@
     },
     {
       "id": "books.open",
-      "label": "livros"
+      "label": "livros (início)"
     },
     {
       "id": "books.prev",
@@ -184,6 +184,18 @@
     {
       "id": "books.goto",
       "label": "ir ao livro"
+    },
+    {
+      "id": "books.create",
+      "label": "novo livro"
+    },
+    {
+      "id": "books.link",
+      "label": "ligar livro de um servidor"
+    },
+    {
+      "id": "books.move",
+      "label": "mover livro (dentro da conta)"
     },
     {
       "id": "books.people",
@@ -467,7 +479,7 @@
     },
     {
       "id": "accounts.open",
-      "label": "contas"
+      "label": "contas e servidores"
     },
     {
       "id": "pending",
@@ -914,6 +926,10 @@
       "label": "lado do painel"
     },
     {
+      "id": "panel.zoom",
+      "label": "tela cheia"
+    },
+    {
       "id": "window.new",
       "label": "nova janela"
     },
@@ -980,7 +996,6 @@
         "board.edit",
         "canvas.read",
         "canvas.edit",
-        "books",
         "settings"
       ],
       "keys": [
@@ -1038,7 +1053,6 @@
         "board.edit",
         "canvas.read",
         "canvas.edit",
-        "books",
         "editor.normal",
         "editor.visual",
         "settings"
@@ -1145,7 +1159,7 @@
         "b"
       ],
       "command": "books.open",
-      "label": "livros",
+      "label": "livros (início)",
       "group": "global"
     },
     {
@@ -1157,7 +1171,7 @@
         "b"
       ],
       "command": "books.open",
-      "label": "livros",
+      "label": "livros (início)",
       "group": "global"
     },
     {
@@ -2434,78 +2448,6 @@
       "change": "Q7",
       "transitional": true,
       "notice": "contas agora em gb"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "j"
-      ],
-      "command": "cursor.down",
-      "args": {
-        "n": 1
-      },
-      "label": "descer",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "k"
-      ],
-      "command": "cursor.up",
-      "args": {
-        "n": 1
-      },
-      "label": "subir",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "l"
-      ],
-      "command": "explorer.enter",
-      "label": "abrir",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "<CR>"
-      ],
-      "command": "explorer.enter",
-      "label": "abrir",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "h"
-      ],
-      "command": "explorer.parent",
-      "label": "nada acima",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "<Esc>"
-      ],
-      "command": "explorer.back",
-      "label": "voltar / fechar",
-      "group": "books"
     },
     {
       "contexts": [
@@ -5305,7 +5247,6 @@
         "reader",
         "preview",
         "explorer",
-        "books",
         "board.read",
         "board.edit",
         "canvas.read",
@@ -5320,105 +5261,6 @@
       "command": "home.open",
       "label": "início",
       "group": "global"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "3",
-        "j"
-      ],
-      "command": "cursor.down",
-      "args": {
-        "n": 3
-      },
-      "label": "descer",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "g",
-        "g"
-      ],
-      "command": "cursor.top",
-      "label": "início",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "G"
-      ],
-      "command": "cursor.bottom",
-      "label": "fim",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "<C-d>"
-      ],
-      "command": "scroll.half",
-      "args": {
-        "n": 1
-      },
-      "label": "meia página",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "<C-u>"
-      ],
-      "command": "scroll.half",
-      "args": {
-        "n": -1
-      },
-      "label": "meia página",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "/"
-      ],
-      "command": "explorer.filter",
-      "label": "filtrar",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "n"
-      ],
-      "command": "explorer.match.next",
-      "label": "próximo resultado",
-      "group": "books"
-    },
-    {
-      "contexts": [
-        "books"
-      ],
-      "keys": [
-        "N"
-      ],
-      "command": "explorer.match.prev",
-      "label": "resultado anterior",
-      "group": "books"
     },
     {
       "contexts": [
@@ -5524,7 +5366,72 @@
         "b"
       ],
       "command": "books.open",
-      "label": "livros",
+      "label": "livros (início)",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "books.create",
+      "label": "novo livro",
+      "group": "home",
+      "change": "HOME3",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "books.link",
+      "label": "ligar livro de um servidor",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "s"
+      ],
+      "command": "accounts.open",
+      "label": "contas e servidores",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "books.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover livro (dentro da conta)",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "books.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "mover livro (dentro da conta)",
       "group": "home"
     },
     {
@@ -6386,7 +6293,7 @@
         "b"
       ],
       "command": "books.open",
-      "label": "livros",
+      "label": "livros (início)",
       "group": "global",
       "clients": [
         "web",
@@ -13449,7 +13356,6 @@
     },
     {
       "contexts": [
-        "books",
         "books.overview",
         "settings",
         "panel"
@@ -13469,7 +13375,6 @@
     },
     {
       "contexts": [
-        "books",
         "books.overview",
         "settings",
         "panel"
@@ -13851,6 +13756,22 @@
         "web",
         "apple",
         "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "z"
+      ],
+      "command": "panel.zoom",
+      "label": "tela cheia",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple"
       ]
     },
     {

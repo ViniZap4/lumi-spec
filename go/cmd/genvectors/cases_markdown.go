@@ -178,6 +178,17 @@ func init() {
 			Args: `{"set":{"id":"outro"}}`, Err: ops.ErrImmutable},
 		{Name: "note.meta.set/not-allowed", Op: "note.meta.set", Ctx: md, In: "x\n",
 			Args: `{"set":{"senha":"123"}}`, Err: ops.ErrInvalidArgs},
+		// LUMI-289: `type` is allowed; on an issue it names a type of the book's registry and is written as its id
+		{Name: "note.meta.set/issue-type-by-name", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Frontmatter: "inline"}, Tags: []string{"inline"},
+			In: "---\nlumi: issue\ntitle: Erro\n---\n", Args: `{"set":{"type":"Bug"}}`,
+			Out: "---\nlumi: issue\ntitle: Erro\ntype: bug\n---\n"},
+		{Name: "note.meta.set/issue-type-unknown", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Meta: map[string]any{"lumi": "issue"}}, In: "x\n",
+			Args: `{"set":{"type":"lenda"}}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.meta.set/issue-type-from-the-book-registry", Op: "note.meta.set",
+			Ctx: ops.Ctx{Kind: "markdown", Meta: map[string]any{"lumi": "issue"}, IssueTypes: []ops.IssueType{{ID: "story", Name: "História", Default: true}, {ID: "spike", Name: "Spike"}}}, In: "x\n",
+			Args: `{"set":{"type":"spike"}}`, Out: "x\n"},
+		{Name: "note.meta.set/type-is-free-off-issues", Op: "note.meta.set", Ctx: md, In: "x\n",
+			Args: `{"set":{"type":"receita"}}`, Out: "x\n"},
 		{Name: "note.meta.set/canvas", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "canvas"}, In: "{}",
 			Args: `{"set":{"status":"x"}}`, Err: ops.ErrWrongKind},
 	})

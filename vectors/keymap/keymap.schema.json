@@ -63,7 +63,6 @@
               "reader",
               "preview",
               "explorer",
-              "books",
               "editor.normal",
               "editor.visual",
               "board.read",
@@ -230,6 +229,8 @@
                   "books.prev",
                   "books.next",
                   "books.goto",
+                  "books.link",
+                  "books.move",
                   "hints.start",
                   "hover.open",
                   "link.follow",
@@ -419,9 +420,15 @@
                   "panel.focus",
                   "panel.close",
                   "panel.dock",
+                  "panel.zoom",
                   "window.new",
                   "window.open.note",
-                  "file.open"
+                  "file.open",
+                  "folder.style",
+                  "folder.style.apply",
+                  "folder.style.cancel",
+                  "folder.style.clear",
+                  "folder.style.inherit"
                 ]
               },
               "args": {
@@ -457,7 +464,8 @@
               "HOME3",
               "QV",
               "CT",
-              "parity"
+              "parity",
+              "LUMI-144"
             ]
           },
           "changes_for": {

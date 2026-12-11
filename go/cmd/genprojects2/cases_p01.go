@@ -472,6 +472,11 @@ func relocateCases() []OC {
 			Meta: map[string]M{"Issues/2026/11/LUMI-50 Antiga.md": {"key": "LUMI-50"}, "Issues/2026/12/LUMI-51 Virada.md": {"key": "LUMI-51"}}, Args: `{}`,
 			Absent: []string{"Issues/LUMI-50 Antiga.md", "Issues/LUMI-51 Virada.md"},
 			Result: M{"skipped": 8.0, "dry_run": false}},
+		// LUMI-132: limit bounds one request (1 to 500); the rest comes back through next
+		OC{Name: "relocate/limit-bounds-the-batch", Op: "issue.relocate", Ctx: rc, Notes: rb, Steps: 1, Args: `{"limit":1}`,
+			Meta:   map[string]M{"Issues/2026/11/LUMI-50 Antiga.md": {"key": "LUMI-50"}},
+			Result: M{"next": "Issues/LUMI-50 Antiga.md"}},
+		OC{Name: "relocate/limit-above-500-is-refused", Op: "issue.relocate", Ctx: rc, Notes: rb, Args: `{"limit":501}`, Err: ops.ErrInvalidArgs},
 		OC{Name: "relocate/the-month-follows-the-book-zone", Op: "issue.relocate", Ctx: at("2026-12-08T10:00:00-03:00", "UTC"), Notes: rb, Steps: 2, Args: `{}`,
 			Meta: map[string]M{"Issues/2026/12/LUMI-50 Antiga.md": {"key": "LUMI-50"}, "Issues/2027/01/LUMI-51 Virada.md": {"key": "LUMI-51"}}},
 		OC{Name: "relocate/dry-run-lists-the-moves-and-writes-nothing", Op: "issue.relocate", Ctx: rc, Notes: rb, Steps: 0, Args: `{"dry_run":true}`,

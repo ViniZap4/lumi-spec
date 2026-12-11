@@ -1,0 +1,957 @@
+{
+  "source": "docs/SPEC-PARTE2.md §4.1",
+  "timing": {
+    "delay_ms": 350,
+    "grace_ms": 300,
+    "handoff_ms": 150,
+    "scroll_threshold_px": 4
+  },
+  "note": "Replay events in order on a controller with a fake clock. `wait` advances the clock. expect.card is the one visible card's link id or null; expect.state is the controller state. Cases without `clients` run on every client (the TUI runs only those: it has no pointer).",
+  "cases": [
+    {
+      "id": "hover.delay_shows",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.before_delay_none",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 349
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "pending"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.leave_while_pending",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 200
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 400
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.grace_keeps",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 299
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "closing"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.grace_ends",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 300
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.into_card_keeps",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 100
+        },
+        {
+          "ev": "enter_card"
+        },
+        {
+          "ev": "wait",
+          "ms": 1000
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.leave_card_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "enter_card"
+        },
+        {
+          "ev": "leave_card"
+        },
+        {
+          "ev": "wait",
+          "ms": 300
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.click_link_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "click",
+          "target": "link",
+          "link": "A"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Owner symptom 1: the card must not stay on the new screen."
+    },
+    {
+      "id": "hover.click_other_link_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "enter",
+          "link": "B"
+        },
+        {
+          "ev": "click",
+          "target": "link",
+          "link": "B"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.card_action_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "enter_card"
+        },
+        {
+          "ev": "click",
+          "target": "card_open"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.navigate_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "navigate"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.navigate_cancels_pending",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 200
+        },
+        {
+          "ev": "navigate"
+        },
+        {
+          "ev": "wait",
+          "ms": 500
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "A pending card never shows on the next screen."
+    },
+    {
+      "id": "hover.scroll_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "scroll",
+          "target": "ancestor",
+          "dy": 5
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Owner symptom: the card stayed while scrolling."
+    },
+    {
+      "id": "hover.scroll_small_keeps",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "scroll",
+          "target": "ancestor",
+          "dy": 4
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Threshold: more than 4 px."
+    },
+    {
+      "id": "hover.scroll_inside_card_keeps",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "enter_card"
+        },
+        {
+          "ev": "scroll",
+          "target": "card",
+          "dy": 200
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.typing_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "key",
+          "key": "x"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.card_key_keeps",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "key",
+          "key": "j"
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.modifier_keeps",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "key",
+          "key": "<Shift>"
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.esc_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "key",
+          "key": "<Esc>"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.pointerdown_outside_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "click",
+          "target": "outside"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.blur_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "blur"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.detach_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "detach",
+          "link": "A"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.layer_closes",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "layer",
+          "name": "palette"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.replace_never_two",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "enter",
+          "link": "B"
+        },
+        {
+          "ev": "wait",
+          "ms": 100
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "closing"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "While B is pending, A is closing (one card at most)."
+    },
+    {
+      "id": "hover.replace_after_delay",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "enter",
+          "link": "B"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        }
+      ],
+      "expect": {
+        "card": "B",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Owner symptom: never old and new at once."
+    },
+    {
+      "id": "hover.handoff_fast",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 300
+        },
+        {
+          "ev": "wait",
+          "ms": 100
+        },
+        {
+          "ev": "enter",
+          "link": "B"
+        }
+      ],
+      "expect": {
+        "card": "B",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "note": "Within 150 ms of the last close, the next link shows at once."
+    },
+    {
+      "id": "hover.handoff_expired",
+      "events": [
+        {
+          "ev": "enter",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 350
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 300
+        },
+        {
+          "ev": "wait",
+          "ms": 150
+        },
+        {
+          "ev": "enter",
+          "link": "B"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "pending"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.k_opens",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      }
+    },
+    {
+      "id": "hover.k_ignores_leave",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "leave",
+          "link": "A"
+        },
+        {
+          "ev": "wait",
+          "ms": 2000
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.k_not_replaced_by_pointer",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "enter",
+          "link": "B"
+        },
+        {
+          "ev": "wait",
+          "ms": 1000
+        }
+      ],
+      "expect": {
+        "card": "A",
+        "state": "shown"
+      },
+      "clients": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "hover.k_toggle",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      }
+    },
+    {
+      "id": "hover.k_other_link_replaces",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "B"
+        }
+      ],
+      "expect": {
+        "card": "B",
+        "state": "shown"
+      },
+      "note": "K on another link replaces the card (one per window)."
+    },
+    {
+      "id": "hover.k_esc",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "key",
+          "key": "<Esc>"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      }
+    },
+    {
+      "id": "hover.k_navigate",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "navigate"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      }
+    },
+    {
+      "id": "hover.k_scroll",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "scroll",
+          "target": "ancestor",
+          "dy": 20
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      }
+    },
+    {
+      "id": "hover.k_follow",
+      "events": [
+        {
+          "ev": "key",
+          "key": "K",
+          "link": "A"
+        },
+        {
+          "ev": "key",
+          "key": "<CR>"
+        }
+      ],
+      "expect": {
+        "card": null,
+        "state": "idle"
+      },
+      "note": "Enter on the card follows the link and the card closes before routing."
+    }
+  ]
+}
