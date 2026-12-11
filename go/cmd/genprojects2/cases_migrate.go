@@ -69,6 +69,37 @@ func migrateFile() any {
 			Meta: map[string]M{"Projetos/Lumi App/notas/LUMI-1 Tema.md": {"status": "done", "projects": L("Projetos/Lumi App.md")}}},
 		OC{Name: "direct-child-of-the-projects-folder-is-not-v1", Op: "project.migrate", Ctx: nctx, Args: `{"project":"Projetos"}`, Notes: nested, Err: ops.ErrNotFound},
 	)
+	// LUMI-288 (Exemplos): a nested v1 project whose milestones and sprints
+	// become same-named releases and cycles. Phase 1 converges: the second
+	// run over its own result writes nothing and reports no merge, and the
+	// finish finds nothing unconverted.
+	ex := map[string]ops.NoteIn{
+		"Projetos/Lumi App/project.md": {Text: "# Lumi App\n", Meta: M{"key": "LUMI", "lumi": "project", "status": "active", "title": "Lumi App", "workflow": L("A fazer", "Fazendo", "Feito")}},
+		"Projetos/Lumi App/milestones/Beta fechado.md": {Text: "# Beta fechado\n\nConvites e onboarding.\n",
+			Meta: M{"due": "2026-12-18", "goal": "10 pessoas", "lumi": "milestone", "status": "aberto", "title": "Beta fechado"}},
+		"Projetos/Lumi App/milestones/Protótipo.md": {Text: "# Protótipo\n\nSó para o time.\n",
+			Meta: M{"due": "2026-11-26", "lumi": "milestone", "status": "concluído", "title": "Protótipo"}},
+		"Projetos/Lumi App/sprints/Sprint 1 · Fundação.md": {Text: "## A fazer\n\n\n## Feito\n\n**Complete**\n- [x] [LUMI-1 Editor](<../notas/LUMI-1 Editor.md>) ^a1\n", Kind: "board",
+			Meta: M{"end": "2026-11-27", "goal": "Editor básico", "lumi": "sprint", "start": "2026-11-16", "status": "closed", "title": "Sprint 1 · Fundação"}},
+		"Projetos/Lumi App/notas/LUMI-1 Editor.md":   {Text: "# Editor\n", Meta: M{"lumi": "issue", "milestone": "[Protótipo](../milestones/Protótipo.md)", "status": "Feito", "title": "Editor"}},
+		"Projetos/Lumi App/notas/LUMI-2 Convites.md": {Text: "# Convites\n", Meta: M{"lumi": "issue", "milestone": "[Beta fechado](<../milestones/Beta fechado.md>)", "status": "A fazer", "title": "Convites"}},
+	}
+	exMerged := convertedBook(ex, nctx, "", `{"project":"Projetos/Lumi App/project.md"}`)
+	cs = append(cs,
+		OC{Name: "nested-milestones-become-same-named-releases", Op: "project.migrate", Ctx: nctx, Args: `{"project":"Projetos/Lumi App/project.md"}`, Notes: ex, Steps: -1, Rerun: true,
+			Meta: map[string]M{
+				"Releases/Beta fechado.md":                     {"lumi": "release", "due": "2026-12-18", "goal": "10 pessoas", "status": "open"},
+				"Releases/Protótipo.md":                        {"lumi": "release", "due": "2026-11-26", "status": "released"},
+				"Ciclos/Sprint 1 · Fundação.md":                {"lumi": "cycle", "start": "2026-11-16", "end": "2026-11-27", "status": "closed"},
+				"Projetos/Lumi App/milestones/Beta fechado.md": {"legacy": "release", "release": "Releases/Beta fechado.md"},
+				"Projetos/Lumi App/notas/LUMI-1 Editor.md":     {"status": "done", "release": "Releases/Protótipo.md", "cycle": "Ciclos/Sprint 1 · Fundação.md"},
+				"Projetos/Lumi App/notas/LUMI-2 Convites.md":   {"status": "todo", "release": "Releases/Beta fechado.md"},
+			}},
+		OC{Name: "nested-milestones-merged-into-same-named-releases-rerun-is-a-no-op", Op: "project.migrate", Ctx: nctx, Args: `{"project":"Projetos/Lumi App/project.md"}`, Notes: exMerged, Steps: 0,
+			Meta: map[string]M{}, Result: M{"edits": []any{}, "creates": []any{}, "merges": []any{}}},
+		OC{Name: "nested-milestones-merged-into-same-named-releases-finish", Op: "project.migrate", Ctx: nctx, Args: `{"finish":true}`, Notes: exMerged, Steps: -1,
+			Meta: map[string]M{"Projetos/Lumi App.md": {"legacy_key": "LUMI", "key": nil}}, Absent: []string{"Projetos/Lumi App/project.md"}},
+	)
 	// the finishing phase, run on a book already converted by phase 1
 	conv := convertedBook(convertedBook(b, ctx, "", `{"project":"proj/app","map":{"Bloqueado":"review"}}`), ctx, "", `{"project":"web"}`)
 	cs = append(cs, OC{Name: "finish-moves-the-project-notes-and-flips-the-book", Op: "project.migrate", Ctx: ctx, Args: `{"finish":true}`, Notes: conv, Steps: -1, Result: M{}})
