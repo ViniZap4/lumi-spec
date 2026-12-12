@@ -1108,6 +1108,22 @@
     {
       "id": "picker.clear",
       "label": "limpar busca"
+    },
+    {
+      "id": "comment.sheet.toggle",
+      "label": "conversas"
+    },
+    {
+      "id": "comment.sheet.close",
+      "label": "fechar conversas"
+    },
+    {
+      "id": "comment.back",
+      "label": "voltar às conversas"
+    },
+    {
+      "id": "comment.compose.leave",
+      "label": "sair e guardar o rascunho"
     }
   ],
   "bindings": [
@@ -17645,6 +17661,472 @@
         "editor": "grid"
       },
       "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel",
+        "reader",
+        "preview",
+        "editor.normal",
+        "comments"
+      ],
+      "keys": [
+        "<Space>",
+        "v",
+        "c"
+      ],
+      "command": "comment.sheet.toggle",
+      "label": "conversas",
+      "group": "panes",
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "editor.normal"
+      ],
+      "keys": [
+        "<Space>",
+        "v",
+        "p"
+      ],
+      "command": "issue.props.toggle",
+      "label": "propriedades",
+      "group": "panes",
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<Space>",
+        "v",
+        "p"
+      ],
+      "command": "issue.props.toggle",
+      "label": "propriedades",
+      "group": "panes",
+      "clients": [
+        "tui"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader"
+      ],
+      "keys": [
+        "C"
+      ],
+      "command": "comment.new",
+      "label": "comentar",
+      "group": "reading",
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "label": "descer",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "label": "subir",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "g",
+        "g"
+      ],
+      "command": "cursor.top",
+      "label": "início",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "comment.expand",
+      "label": "abrir conversa",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "comment.expand",
+      "label": "abrir conversa",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "comment.back",
+      "label": "voltar às conversas",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "<BS>"
+      ],
+      "command": "comment.back",
+      "label": "voltar às conversas",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "comment.resolve.toggle",
+      "label": "resolver",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "r"
+      ],
+      "command": "comment.reply",
+      "label": "responder",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "C"
+      ],
+      "command": "comment.new",
+      "label": "comentar",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "comment.sheet.close",
+      "label": "fechar conversas",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "history.undo",
+      "label": "desfazer",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "f"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "?"
+      ],
+      "command": "help.open",
+      "label": "ajuda",
+      "group": "panes",
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "<D-CR>"
+      ],
+      "command": "comment.send",
+      "label": "enviar",
+      "group": "panes",
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "<C-CR>"
+      ],
+      "command": "comment.send",
+      "label": "enviar",
+      "group": "panes",
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "<C-s>"
+      ],
+      "command": "comment.send",
+      "label": "enviar",
+      "group": "panes",
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "comments"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "comment.compose.leave",
+      "label": "sair e guardar o rascunho",
+      "group": "panes",
+      "state": {
+        "composer": true
+      },
+      "change": "NOTA",
       "changes_for": [
         "web",
         "apple",

@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/notaline/convline.schema.json",
+  "title": "the conversation line (SPEC-QUADRO-VIVO \u00a710.5)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "me",
+              "last_seen",
+              "draft",
+              "pending",
+              "can_comment",
+              "threads"
+            ],
+            "properties": {
+              "me": {
+                "type": "string"
+              },
+              "last_seen": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$"
+                  }
+                ]
+              },
+              "draft": {
+                "type": "boolean"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "can_comment": {
+                "type": "boolean"
+              },
+              "threads": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "root",
+                    "resolved",
+                    "comments"
+                  ],
+                  "properties": {
+                    "root": {
+                      "type": "string"
+                    },
+                    "resolved": {
+                      "type": "boolean"
+                    },
+                    "comments": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "author",
+                          "at"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "pattern": "^c[1-9][0-9]*$"
+                          },
+                          "author": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z0-9._-]{1,64}$"
+                          },
+                          "agent": {
+                            "type": "boolean"
+                          },
+                          "at": {
+                            "type": "string",
+                            "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "show",
+              "open",
+              "resolved",
+              "last",
+              "unread",
+              "draft",
+              "pending",
+              "hint"
+            ],
+            "properties": {
+              "show": {
+                "type": "boolean"
+              },
+              "open": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "resolved": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "last": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "author",
+                      "agent",
+                      "at"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "author": {
+                        "type": "string"
+                      },
+                      "agent": {
+                        "type": "boolean"
+                      },
+                      "at": {
+                        "type": "string",
+                        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$"
+                      }
+                    }
+                  }
+                ]
+              },
+              "unread": {
+                "type": "boolean"
+              },
+              "draft": {
+                "type": "boolean"
+              },
+              "pending": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "hint": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

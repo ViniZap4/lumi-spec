@@ -85,7 +85,8 @@
               "panel",
               "folderstyle",
               "prop.editor",
-              "picker"
+              "picker",
+              "comments"
             ]
           },
           "keys": {
@@ -509,7 +510,11 @@
                   "project.adopt",
                   "picker.clear",
                   "refuse",
-                  "noop"
+                  "noop",
+                  "comment.sheet.toggle",
+                  "comment.sheet.close",
+                  "comment.back",
+                  "comment.compose.leave"
                 ]
               },
               "args": {
@@ -548,7 +553,8 @@
               "parity",
               "LUMI-144",
               "PROPS",
-              "PNAV"
+              "PNAV",
+              "NOTA"
             ]
           },
           "changes_for": {

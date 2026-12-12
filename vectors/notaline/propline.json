@@ -1,0 +1,1411 @@
+{
+ "source": "docs/SPEC-QUADRO-VIVO.md §11.1 (properties line) and docs/SPEC-PROPRIEDADES.md §7 (umbrella)",
+ "compose": [
+  {
+   "name": "issue: the prototype issue",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "revisao"
+     },
+     {
+      "key": "type",
+      "type": "select",
+      "value": "bug"
+     },
+     {
+      "key": "priority",
+      "type": "select",
+      "value": "p1"
+     },
+     {
+      "key": "assignee",
+      "type": "person",
+      "value": "ana"
+     },
+     {
+      "key": "due",
+      "type": "date",
+      "value": "2026-12-13"
+     },
+     {
+      "key": "start",
+      "type": "date",
+      "value": ""
+     },
+     {
+      "key": "target",
+      "type": "date",
+      "value": null
+     },
+     {
+      "key": "projects",
+      "type": "note",
+      "value": [
+       "projetos/lumi-0.5.md"
+      ]
+     },
+     {
+      "key": "cycle",
+      "type": "note",
+      "value": "ciclos/ciclo-42.md"
+     },
+     {
+      "key": "release",
+      "type": "note",
+      "value": null
+     },
+     {
+      "key": "labels",
+      "type": "tags",
+      "value": [
+       "sync",
+       "offline"
+      ]
+     },
+     {
+      "key": "est",
+      "type": "number",
+      "value": 3
+     },
+     {
+      "key": "parent",
+      "type": "note",
+      "value": "issues/LUMI-270.md"
+     }
+    ],
+    "tasks": {
+     "total": 3,
+     "done": 1,
+     "late": 1
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "revisao",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "priority",
+      "key": "priority",
+      "value": "p1",
+      "tone": "warning",
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "kind": "assignee",
+      "key": "assignee",
+      "value": [
+       "ana"
+      ],
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "kind": "date",
+      "key": "due",
+      "value": "2026-12-13",
+      "overdue": false,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "kind": "progress",
+      "done": 1,
+      "total": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "kind": "late",
+      "n": 1,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "more": 5
+   }
+  },
+  {
+   "name": "issue: an overdue due date never leaves the line",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "revisao"
+     },
+     {
+      "key": "type",
+      "type": "select",
+      "value": "bug"
+     },
+     {
+      "key": "priority",
+      "type": "select",
+      "value": "p1"
+     },
+     {
+      "key": "assignee",
+      "type": "person",
+      "value": "ana"
+     },
+     {
+      "key": "due",
+      "type": "date",
+      "value": "2026-12-10"
+     },
+     {
+      "key": "start",
+      "type": "date",
+      "value": ""
+     },
+     {
+      "key": "target",
+      "type": "date",
+      "value": null
+     },
+     {
+      "key": "projects",
+      "type": "note",
+      "value": [
+       "projetos/lumi-0.5.md"
+      ]
+     },
+     {
+      "key": "cycle",
+      "type": "note",
+      "value": "ciclos/ciclo-42.md"
+     },
+     {
+      "key": "release",
+      "type": "note",
+      "value": null
+     },
+     {
+      "key": "labels",
+      "type": "tags",
+      "value": [
+       "sync",
+       "offline"
+      ]
+     },
+     {
+      "key": "est",
+      "type": "number",
+      "value": 3
+     },
+     {
+      "key": "parent",
+      "type": "note",
+      "value": "issues/LUMI-270.md"
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "revisao",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "priority",
+      "key": "priority",
+      "value": "p1",
+      "tone": "warning",
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "kind": "assignee",
+      "key": "assignee",
+      "value": [
+       "ana"
+      ],
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "kind": "date",
+      "key": "due",
+      "value": "2026-12-10",
+      "overdue": true,
+      "drop": null,
+      "prop": true
+     }
+    ],
+    "more": 5
+   }
+  },
+  {
+   "name": "issue: due today is not overdue (datetime reads its date)",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "revisao"
+     },
+     {
+      "key": "type",
+      "type": "select",
+      "value": "bug"
+     },
+     {
+      "key": "priority",
+      "type": "select",
+      "value": "p1"
+     },
+     {
+      "key": "assignee",
+      "type": "person",
+      "value": "ana"
+     },
+     {
+      "key": "due",
+      "type": "date",
+      "value": "2026-12-11T14:30"
+     },
+     {
+      "key": "start",
+      "type": "date",
+      "value": ""
+     },
+     {
+      "key": "target",
+      "type": "date",
+      "value": null
+     },
+     {
+      "key": "projects",
+      "type": "note",
+      "value": [
+       "projetos/lumi-0.5.md"
+      ]
+     },
+     {
+      "key": "cycle",
+      "type": "note",
+      "value": "ciclos/ciclo-42.md"
+     },
+     {
+      "key": "release",
+      "type": "note",
+      "value": null
+     },
+     {
+      "key": "labels",
+      "type": "tags",
+      "value": [
+       "sync",
+       "offline"
+      ]
+     },
+     {
+      "key": "est",
+      "type": "number",
+      "value": 3
+     },
+     {
+      "key": "parent",
+      "type": "note",
+      "value": "issues/LUMI-270.md"
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "revisao",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "priority",
+      "key": "priority",
+      "value": "p1",
+      "tone": "warning",
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "kind": "assignee",
+      "key": "assignee",
+      "value": [
+       "ana"
+      ],
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "kind": "date",
+      "key": "due",
+      "value": "2026-12-11",
+      "overdue": false,
+      "drop": 3,
+      "prop": true
+     }
+    ],
+    "more": 5
+   }
+  },
+  {
+   "name": "issue: closed, nothing is overdue or late",
+   "input": {
+    "today": "2026-12-11",
+    "closed": true,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "feito"
+     },
+     {
+      "key": "type",
+      "type": "select",
+      "value": "bug"
+     },
+     {
+      "key": "priority",
+      "type": "select",
+      "value": "p1"
+     },
+     {
+      "key": "assignee",
+      "type": "person",
+      "value": "ana"
+     },
+     {
+      "key": "due",
+      "type": "date",
+      "value": "2026-12-01"
+     },
+     {
+      "key": "start",
+      "type": "date",
+      "value": ""
+     },
+     {
+      "key": "target",
+      "type": "date",
+      "value": null
+     },
+     {
+      "key": "projects",
+      "type": "note",
+      "value": [
+       "projetos/lumi-0.5.md"
+      ]
+     },
+     {
+      "key": "cycle",
+      "type": "note",
+      "value": "ciclos/ciclo-42.md"
+     },
+     {
+      "key": "release",
+      "type": "note",
+      "value": null
+     },
+     {
+      "key": "labels",
+      "type": "tags",
+      "value": [
+       "sync",
+       "offline"
+      ]
+     },
+     {
+      "key": "est",
+      "type": "number",
+      "value": 3
+     },
+     {
+      "key": "parent",
+      "type": "note",
+      "value": "issues/LUMI-270.md"
+     }
+    ],
+    "tasks": {
+     "total": 3,
+     "done": 2,
+     "late": 1
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "feito",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "priority",
+      "key": "priority",
+      "value": "p1",
+      "tone": "warning",
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "kind": "assignee",
+      "key": "assignee",
+      "value": [
+       "ana"
+      ],
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "kind": "date",
+      "key": "due",
+      "value": "2026-12-01",
+      "overdue": false,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "kind": "progress",
+      "done": 2,
+      "total": 3,
+      "drop": 1,
+      "prop": false
+     }
+    ],
+    "more": 5
+   }
+  },
+  {
+   "name": "issue: p2 and p3 are not urgent, they count in +N",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "revisao"
+     },
+     {
+      "key": "type",
+      "type": "select",
+      "value": "bug"
+     },
+     {
+      "key": "priority",
+      "type": "select",
+      "value": "p2"
+     },
+     {
+      "key": "assignee",
+      "type": "person",
+      "value": "ana"
+     },
+     {
+      "key": "due",
+      "type": "date",
+      "value": "2026-12-13"
+     },
+     {
+      "key": "start",
+      "type": "date",
+      "value": ""
+     },
+     {
+      "key": "target",
+      "type": "date",
+      "value": null
+     },
+     {
+      "key": "projects",
+      "type": "note",
+      "value": [
+       "projetos/lumi-0.5.md"
+      ]
+     },
+     {
+      "key": "cycle",
+      "type": "note",
+      "value": "ciclos/ciclo-42.md"
+     },
+     {
+      "key": "release",
+      "type": "note",
+      "value": null
+     },
+     {
+      "key": "labels",
+      "type": "tags",
+      "value": [
+       "sync",
+       "offline"
+      ]
+     },
+     {
+      "key": "est",
+      "type": "number",
+      "value": 3
+     },
+     {
+      "key": "parent",
+      "type": "note",
+      "value": "issues/LUMI-270.md"
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "revisao",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "assignee",
+      "key": "assignee",
+      "value": [
+       "ana"
+      ],
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "kind": "date",
+      "key": "due",
+      "value": "2026-12-13",
+      "overdue": false,
+      "drop": 3,
+      "prop": true
+     }
+    ],
+    "more": 6
+   }
+  },
+  {
+   "name": "issue: no due, the target shows; start counts in +N",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "fazendo"
+     },
+     {
+      "key": "due",
+      "type": "date",
+      "value": ""
+     },
+     {
+      "key": "start",
+      "type": "date",
+      "value": "2026-12-01"
+     },
+     {
+      "key": "target",
+      "type": "date",
+      "value": "2027-01-15"
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "fazendo",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "date",
+      "key": "target",
+      "value": "2027-01-15",
+      "overdue": false,
+      "drop": 3,
+      "prop": true
+     }
+    ],
+    "more": 1
+   }
+  },
+  {
+   "name": "issue: a past target is not overdue (only due is)",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "fazendo"
+     },
+     {
+      "key": "target",
+      "type": "date",
+      "value": "2026-11-30"
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "fazendo",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "date",
+      "key": "target",
+      "value": "2026-11-30",
+      "overdue": false,
+      "drop": 3,
+      "prop": true
+     }
+    ],
+    "more": 0
+   }
+  },
+  {
+   "name": "issue: only a status",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "afazer"
+     },
+     {
+      "key": "type",
+      "type": "select",
+      "value": "task"
+     },
+     {
+      "key": "assignee",
+      "type": "person",
+      "value": null
+     },
+     {
+      "key": "labels",
+      "type": "tags",
+      "value": []
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "afazer",
+      "drop": null,
+      "prop": true
+     }
+    ],
+    "more": 0
+   }
+  },
+  {
+   "name": "issue: several assignees, @ dropped",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "revisao"
+     },
+     {
+      "key": "assignee",
+      "type": "person",
+      "value": [
+       "@ana",
+       "bia"
+      ]
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "revisao",
+      "drop": null,
+      "prop": true
+     },
+     {
+      "kind": "assignee",
+      "key": "assignee",
+      "value": [
+       "ana",
+       "bia"
+      ],
+      "drop": 2,
+      "prop": true
+     }
+    ],
+    "more": 0
+   }
+  },
+  {
+   "name": "issue: false and 0 are values, empty strings and lists are not",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "status",
+      "type": "status",
+      "value": "revisao"
+     },
+     {
+      "key": "bloqueada",
+      "type": "checkbox",
+      "value": false
+     },
+     {
+      "key": "est",
+      "type": "number",
+      "value": 0
+     },
+     {
+      "key": "nota",
+      "type": "text",
+      "value": "  "
+     },
+     {
+      "key": "aliases",
+      "type": "list",
+      "value": []
+     }
+    ],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "status",
+      "key": "status",
+      "value": "revisao",
+      "drop": null,
+      "prop": true
+     }
+    ],
+    "more": 2
+   }
+  },
+  {
+   "name": "note: tags lead, the rest is +N",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [
+     {
+      "key": "tags",
+      "type": "tags",
+      "value": [
+       "#leitura",
+       "ensaio"
+      ]
+     },
+     {
+      "key": "aliases",
+      "type": "list",
+      "value": [
+       "Montaigne"
+      ]
+     },
+     {
+      "key": "fonte",
+      "type": "text",
+      "value": "Os ensaios"
+     },
+     {
+      "key": "due",
+      "type": "date",
+      "value": "2026-12-01"
+     }
+    ],
+    "tasks": {
+     "total": 2,
+     "done": 2,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [
+     {
+      "kind": "tags",
+      "key": "tags",
+      "value": [
+       "leitura",
+       "ensaio"
+      ],
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "kind": "progress",
+      "done": 2,
+      "total": 2,
+      "drop": 1,
+      "prop": false
+     }
+    ],
+    "more": 3
+   }
+  },
+  {
+   "name": "note: no properties, no line",
+   "input": {
+    "today": "2026-12-11",
+    "closed": false,
+    "props": [],
+    "tasks": {
+     "total": 0,
+     "done": 0,
+     "late": 0
+    }
+   },
+   "expect": {
+    "items": [],
+    "more": 0
+   }
+  }
+ ],
+ "fit": [
+  {
+   "name": "everything fits",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 2,
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 9,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "w": 10,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "sep": 3,
+    "more": 5,
+    "budget": 100
+   },
+   "expect": {
+    "kept": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "more": 5,
+    "clipped": false
+   }
+  },
+  {
+   "name": "exactly the budget fits",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 2,
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 9,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "w": 10,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "sep": 3,
+    "more": 5,
+    "budget": 55
+   },
+   "expect": {
+    "kept": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "more": 5,
+    "clipped": false
+   }
+  },
+  {
+   "name": "progress leaves first and does not join +N",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 2,
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 9,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "w": 10,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "sep": 3,
+    "more": 5,
+    "budget": 50
+   },
+   "expect": {
+    "kept": [
+     0,
+     1,
+     2,
+     3,
+     5
+    ],
+    "more": 5,
+    "clipped": false
+   }
+  },
+  {
+   "name": "then the assignee, then a plain date (+N grows)",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 2,
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 9,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "w": 10,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "sep": 3,
+    "more": 5,
+    "budget": 40
+   },
+   "expect": {
+    "kept": [
+     0,
+     1,
+     5
+    ],
+    "more": 7,
+    "clipped": false
+   }
+  },
+  {
+   "name": "only status and late tasks remain, still too wide: clipped",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 2,
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 9,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "w": 10,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "sep": 3,
+    "more": 5,
+    "budget": 20
+   },
+   "expect": {
+    "kept": [
+     0,
+     5
+    ],
+    "more": 8,
+    "clipped": true
+   }
+  },
+  {
+   "name": "+N appears when the first property leaves",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     }
+    ],
+    "sep": 3,
+    "more": 0,
+    "budget": 12
+   },
+   "expect": {
+    "kept": [
+     0
+    ],
+    "more": 1,
+    "clipped": false
+   }
+  },
+  {
+   "name": "a tie leaves from the right",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 5,
+      "drop": 2,
+      "prop": true
+     }
+    ],
+    "sep": 3,
+    "more": 0,
+    "budget": 19
+   },
+   "expect": {
+    "kept": [
+     0,
+     1
+    ],
+    "more": 1,
+    "clipped": false
+   }
+  },
+  {
+   "name": "+N grows a digit",
+   "input": {
+    "items": [
+     {
+      "w": 7,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 2,
+      "prop": true
+     }
+    ],
+    "sep": 3,
+    "more": 9,
+    "budget": 14
+   },
+   "expect": {
+    "kept": [
+     0
+    ],
+    "more": 10,
+    "clipped": false
+   }
+  },
+  {
+   "name": "no items, +N alone too wide",
+   "input": {
+    "items": [],
+    "sep": 3,
+    "more": 3,
+    "budget": 1
+   },
+   "expect": {
+    "kept": [],
+    "more": 3,
+    "clipped": true
+   }
+  },
+  {
+   "name": "no items, nothing to show",
+   "input": {
+    "items": [],
+    "sep": 3,
+    "more": 0,
+    "budget": 0
+   },
+   "expect": {
+    "kept": [],
+    "more": 0,
+    "clipped": false
+   }
+  },
+  {
+   "name": "TUI panel at 120 columns (44 cells): the prototype issue",
+   "input": {
+    "items": [
+     {
+      "w": 9,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 2,
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 9,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "w": 10,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "sep": 3,
+    "more": 5,
+    "budget": 44
+   },
+   "expect": {
+    "kept": [
+     0,
+     1,
+     3,
+     5
+    ],
+    "more": 6,
+    "clipped": false
+   }
+  },
+  {
+   "name": "TUI panel at 80 columns (28 cells): status and late only",
+   "input": {
+    "items": [
+     {
+      "w": 9,
+      "drop": null,
+      "prop": true
+     },
+     {
+      "w": 2,
+      "drop": 4,
+      "prop": true
+     },
+     {
+      "w": 4,
+      "drop": 2,
+      "prop": true
+     },
+     {
+      "w": 9,
+      "drop": 3,
+      "prop": true
+     },
+     {
+      "w": 3,
+      "drop": 1,
+      "prop": false
+     },
+     {
+      "w": 10,
+      "drop": null,
+      "prop": false
+     }
+    ],
+    "sep": 3,
+    "more": 5,
+    "budget": 28
+   },
+   "expect": {
+    "kept": [
+     0,
+     5
+    ],
+    "more": 8,
+    "clipped": false
+   }
+  }
+ ]
+}

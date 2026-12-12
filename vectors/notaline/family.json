@@ -1,0 +1,14 @@
+{
+  "family": "notaline",
+  "description": "The two quiet lines of a note (docs/SPEC-QUADRO-VIVO.md §10.5, §11.1; docs/SPEC-PROPRIEDADES.md §7): which values the properties line shows, in what order, and what overflows into +N for a width budget; what the conversation line summarises (open and resolved threads, the latest activity, the new-activity dot from this device's read marker, the empty state). Shared by the web, Apple and TUI clients.",
+  "rules": [
+    {
+      "glob": "convline.json",
+      "schema": "convline.schema.json"
+    },
+    {
+      "glob": "propline.json",
+      "schema": "propline.schema.json"
+    }
+  ]
+}

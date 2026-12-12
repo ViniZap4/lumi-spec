@@ -1,0 +1,522 @@
+{
+ "source": "docs/SPEC-QUADRO-VIVO.md §10.5 (conversation line) (umbrella)",
+ "cases": [
+  {
+   "name": "the prototype issue: an agent reply after the marker is news",
+   "input": {
+    "me": "vinizap",
+    "last_seen": "2026-12-11 14:00",
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": [
+     {
+      "root": "c1",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c1",
+        "author": "bia",
+        "at": "2026-12-11 13:00"
+       },
+       {
+        "id": "c2",
+        "author": "vinizap",
+        "at": "2026-12-11 14:00"
+       },
+       {
+        "id": "c3",
+        "author": "vinizap",
+        "at": "2026-12-11 14:20",
+        "agent": true
+       }
+      ]
+     },
+     {
+      "root": "c4",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c4",
+        "author": "vinizap",
+        "at": "2026-12-10 18:30"
+       },
+       {
+        "id": "c5",
+        "author": "ana",
+        "at": "2026-12-10 19:05"
+       }
+      ]
+     },
+     {
+      "root": "c6",
+      "resolved": true,
+      "comments": [
+       {
+        "id": "c6",
+        "author": "ana",
+        "at": "2026-12-08 10:00"
+       },
+       {
+        "id": "c7",
+        "author": "vinizap",
+        "at": "2026-12-08 10:40"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "show": true,
+    "open": 2,
+    "resolved": 1,
+    "last": {
+     "id": "c3",
+     "author": "vinizap",
+     "agent": true,
+     "at": "2026-12-11 14:20"
+    },
+    "unread": true,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "a comment at the marker's minute is seen",
+   "input": {
+    "me": "vinizap",
+    "last_seen": "2026-12-11 14:20",
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": [
+     {
+      "root": "c1",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c1",
+        "author": "bia",
+        "at": "2026-12-11 13:00"
+       },
+       {
+        "id": "c2",
+        "author": "vinizap",
+        "at": "2026-12-11 14:00"
+       },
+       {
+        "id": "c3",
+        "author": "vinizap",
+        "at": "2026-12-11 14:20",
+        "agent": true
+       }
+      ]
+     },
+     {
+      "root": "c4",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c4",
+        "author": "vinizap",
+        "at": "2026-12-10 18:30"
+       },
+       {
+        "id": "c5",
+        "author": "ana",
+        "at": "2026-12-10 19:05"
+       }
+      ]
+     },
+     {
+      "root": "c6",
+      "resolved": true,
+      "comments": [
+       {
+        "id": "c6",
+        "author": "ana",
+        "at": "2026-12-08 10:00"
+       },
+       {
+        "id": "c7",
+        "author": "vinizap",
+        "at": "2026-12-08 10:40"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "show": true,
+    "open": 2,
+    "resolved": 1,
+    "last": {
+     "id": "c3",
+     "author": "vinizap",
+     "agent": true,
+     "at": "2026-12-11 14:20"
+    },
+    "unread": false,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "never opened on this device: no dot",
+   "input": {
+    "me": "vinizap",
+    "last_seen": null,
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": [
+     {
+      "root": "c1",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c1",
+        "author": "bia",
+        "at": "2026-12-11 13:00"
+       },
+       {
+        "id": "c2",
+        "author": "vinizap",
+        "at": "2026-12-11 14:00"
+       },
+       {
+        "id": "c3",
+        "author": "vinizap",
+        "at": "2026-12-11 14:20",
+        "agent": true
+       }
+      ]
+     },
+     {
+      "root": "c4",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c4",
+        "author": "vinizap",
+        "at": "2026-12-10 18:30"
+       },
+       {
+        "id": "c5",
+        "author": "ana",
+        "at": "2026-12-10 19:05"
+       }
+      ]
+     },
+     {
+      "root": "c6",
+      "resolved": true,
+      "comments": [
+       {
+        "id": "c6",
+        "author": "ana",
+        "at": "2026-12-08 10:00"
+       },
+       {
+        "id": "c7",
+        "author": "vinizap",
+        "at": "2026-12-08 10:40"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "show": true,
+    "open": 2,
+    "resolved": 1,
+    "last": {
+     "id": "c3",
+     "author": "vinizap",
+     "agent": true,
+     "at": "2026-12-11 14:20"
+    },
+    "unread": false,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "your own comment is never news",
+   "input": {
+    "me": "vinizap",
+    "last_seen": "2026-12-11 10:30",
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": [
+     {
+      "root": "c1",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c1",
+        "author": "bia",
+        "at": "2026-12-11 10:00"
+       },
+       {
+        "id": "c2",
+        "author": "vinizap",
+        "at": "2026-12-11 11:00"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "show": true,
+    "open": 1,
+    "resolved": 0,
+    "last": {
+     "id": "c2",
+     "author": "vinizap",
+     "agent": false,
+     "at": "2026-12-11 11:00"
+    },
+    "unread": false,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "all resolved: no latest activity, no dot",
+   "input": {
+    "me": "vinizap",
+    "last_seen": "2026-12-10 00:00",
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": [
+     {
+      "root": "c1",
+      "resolved": true,
+      "comments": [
+       {
+        "id": "c1",
+        "author": "bia",
+        "at": "2026-12-11 10:00"
+       },
+       {
+        "id": "c2",
+        "author": "ana",
+        "at": "2026-12-11 12:00"
+       }
+      ]
+     },
+     {
+      "root": "c3",
+      "resolved": true,
+      "comments": [
+       {
+        "id": "c3",
+        "author": "ana",
+        "at": "2026-12-09 09:00"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "show": true,
+    "open": 0,
+    "resolved": 2,
+    "last": null,
+    "unread": false,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "no comments, can comment: no line, a hint on hover / focus",
+   "input": {
+    "me": "vinizap",
+    "last_seen": null,
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": []
+   },
+   "expect": {
+    "show": false,
+    "open": 0,
+    "resolved": 0,
+    "last": null,
+    "unread": false,
+    "draft": false,
+    "pending": 0,
+    "hint": true
+   }
+  },
+  {
+   "name": "no comments, read only: nothing at all",
+   "input": {
+    "me": "vinizap",
+    "last_seen": null,
+    "draft": false,
+    "pending": 0,
+    "can_comment": false,
+    "threads": []
+   },
+   "expect": {
+    "show": false,
+    "open": 0,
+    "resolved": 0,
+    "last": null,
+    "unread": false,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "no comments but a draft: the line shows",
+   "input": {
+    "me": "vinizap",
+    "last_seen": null,
+    "draft": true,
+    "pending": 0,
+    "can_comment": true,
+    "threads": []
+   },
+   "expect": {
+    "show": true,
+    "open": 0,
+    "resolved": 0,
+    "last": null,
+    "unread": false,
+    "draft": true,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "no comments but one pending offline",
+   "input": {
+    "me": "vinizap",
+    "last_seen": null,
+    "draft": false,
+    "pending": 1,
+    "can_comment": true,
+    "threads": []
+   },
+   "expect": {
+    "show": true,
+    "open": 0,
+    "resolved": 0,
+    "last": null,
+    "unread": false,
+    "draft": false,
+    "pending": 1,
+    "hint": false
+   }
+  },
+  {
+   "name": "the same minute: the later in the file is the latest",
+   "input": {
+    "me": "vinizap",
+    "last_seen": "2026-12-11 08:00",
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": [
+     {
+      "root": "c1",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c1",
+        "author": "ana",
+        "at": "2026-12-11 09:00"
+       }
+      ]
+     },
+     {
+      "root": "c2",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c2",
+        "author": "bia",
+        "at": "2026-12-11 09:00"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "show": true,
+    "open": 2,
+    "resolved": 0,
+    "last": {
+     "id": "c2",
+     "author": "bia",
+     "agent": false,
+     "at": "2026-12-11 09:00"
+    },
+    "unread": true,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  },
+  {
+   "name": "news on a resolved thread is not news",
+   "input": {
+    "me": "vinizap",
+    "last_seen": "2026-12-05 00:00",
+    "draft": false,
+    "pending": 0,
+    "can_comment": true,
+    "threads": [
+     {
+      "root": "c1",
+      "resolved": false,
+      "comments": [
+       {
+        "id": "c1",
+        "author": "ana",
+        "at": "2026-12-01 09:00"
+       }
+      ]
+     },
+     {
+      "root": "c2",
+      "resolved": true,
+      "comments": [
+       {
+        "id": "c2",
+        "author": "bia",
+        "at": "2026-12-11 09:00"
+       }
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "show": true,
+    "open": 1,
+    "resolved": 1,
+    "last": {
+     "id": "c1",
+     "author": "ana",
+     "agent": false,
+     "at": "2026-12-01 09:00"
+    },
+    "unread": false,
+    "draft": false,
+    "pending": 0,
+    "hint": false
+   }
+  }
+ ]
+}

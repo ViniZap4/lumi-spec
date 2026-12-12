@@ -24140,6 +24140,641 @@
         "tui"
       ],
       "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11): Backspace edits the text while the box has some"
+    },
+    {
+      "id": "km.panel.Space.vc",
+      "context": "panel",
+      "keys": [
+        "<Space>",
+        "v",
+        "c"
+      ],
+      "expect": {
+        "command": "comment.sheet.toggle"
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
+    },
+    {
+      "id": "km.reader.Space.vc",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "v",
+        "c"
+      ],
+      "expect": {
+        "command": "comment.sheet.toggle"
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
+    },
+    {
+      "id": "km.preview.Space.vc",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "v",
+        "c"
+      ],
+      "expect": {
+        "command": "comment.sheet.toggle"
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
+    },
+    {
+      "id": "km.editor.normal.Space.vc",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "v",
+        "c"
+      ],
+      "expect": {
+        "command": "comment.sheet.toggle"
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
+    },
+    {
+      "id": "km.reader.Space.vp",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "v",
+        "p"
+      ],
+      "expect": {
+        "command": "issue.props.toggle"
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "one meaning everywhere: open / close the properties grid (SPEC-PROPRIEDADES §7)"
+    },
+    {
+      "id": "km.editor.normal.Space.vp",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "v",
+        "p"
+      ],
+      "expect": {
+        "command": "issue.props.toggle"
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.Space.vp.tui",
+      "context": "panel",
+      "keys": [
+        "<Space>",
+        "v",
+        "p"
+      ],
+      "expect": {
+        "command": "issue.props.toggle"
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader.C",
+      "context": "reader",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
+    },
+    {
+      "id": "km.editor.normal.C.nota",
+      "context": "editor.normal",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "vim's C (change to the end of the line) stays; Space v c then C comments"
+    },
+    {
+      "id": "km.comments.j",
+      "context": "comments",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.k",
+      "context": "comments",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.gg",
+      "context": "comments",
+      "keys": [
+        "g",
+        "g"
+      ],
+      "expect": {
+        "command": "cursor.top"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.G",
+      "context": "comments",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments._3c_CR_3e_",
+      "context": "comments",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "comment.expand"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.l",
+      "context": "comments",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "comment.expand"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.h",
+      "context": "comments",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "comment.back"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments._3c_BS_3e_",
+      "context": "comments",
+      "keys": [
+        "<BS>"
+      ],
+      "expect": {
+        "command": "comment.back"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.x",
+      "context": "comments",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "comment.resolve.toggle"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.r",
+      "context": "comments",
+      "keys": [
+        "r"
+      ],
+      "expect": {
+        "command": "comment.reply"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.C",
+      "context": "comments",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "comment.new"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments._3c_Esc_3e_",
+      "context": "comments",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "comment.sheet.close"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.u",
+      "context": "comments",
+      "keys": [
+        "u"
+      ],
+      "expect": {
+        "command": "history.undo"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.f",
+      "context": "comments",
+      "keys": [
+        "f"
+      ],
+      "expect": {
+        "command": "hints.start"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments._3f_",
+      "context": "comments",
+      "keys": [
+        "?"
+      ],
+      "expect": {
+        "command": "help.open"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments.Space.vc",
+      "context": "comments",
+      "keys": [
+        "<Space>",
+        "v",
+        "c"
+      ],
+      "expect": {
+        "command": "comment.sheet.toggle"
+      },
+      "state": {
+        "composer": false
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments._3c_D_CR_3e_.composer",
+      "context": "comments",
+      "keys": [
+        "<D-CR>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web",
+        "apple"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "id": "km.comments._3c_C_CR_3e_.composer",
+      "context": "comments",
+      "keys": [
+        "<C-CR>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "web"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "web"
+      ]
+    },
+    {
+      "id": "km.comments._3c_C_s_3e_.composer",
+      "context": "comments",
+      "keys": [
+        "<C-s>"
+      ],
+      "expect": {
+        "command": "comment.send"
+      },
+      "state": {
+        "composer": true
+      },
+      "clients": [
+        "tui"
+      ],
+      "change": "NOTA",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.comments._3c_Esc_3e_.composer",
+      "context": "comments",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "comment.compose.leave"
+      },
+      "state": {
+        "composer": true
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "the draft stays (per note, per device); a second Esc closes the sheet"
+    },
+    {
+      "id": "km.comments.x.composer",
+      "context": "comments",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "composer": true
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
+    },
+    {
+      "id": "km.comments._3c_Space_3e_.composer",
+      "context": "comments",
+      "keys": [
+        "<Space>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "composer": true
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
+    },
+    {
+      "id": "km.comments._40_.composer",
+      "context": "comments",
+      "keys": [
+        "@"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "composer": true
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
+    },
+    {
+      "id": "km.comments._3c_CR_3e_.composer",
+      "context": "comments",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "composer": true
+      },
+      "change": "NOTA",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
     }
   ]
 }
