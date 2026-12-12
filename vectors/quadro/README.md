@@ -29,6 +29,7 @@ linear flow) and `fork` (`flow` with `todo → [doing, review]`).
 | | `serialize` | a comment | `SerializeComment`: exact text (no trailing newline) |
 | | `roundtrip` | a note text | parse → serialize of every well-formed comment reproduces its lines byte for byte |
 | | `next_id` | a note text | the next comment id |
+| | `section` | a note `text`, the book's `heading` (`""` = default) | `CommentSectionLines`: the comments section as 0-based lines `{start, end}` (heading line, first line after), or `null`. The first heading folding to `comentarios`, `comments` or the book's heading, outside fences and frontmatter, up to the next heading of its level or higher; the section `comment.add` writes into, and the one readers hide from the prose (SPEC-QUADRO-VIVO §10.5) |
 | | `plan` | `op`, `text`, `args`, `ctx` (`author`, `agent?`, `now`) | the text after applying the planner's edits, and its result. Runners also check the planner contract (SPEC-OPS §4.1): minimal, disjoint edits; `resolve`/`reopen` change one character per comment header |
 | (keymap) | | | the §12 rows were merged into `vectors/keymap/keymap.cases.json` and `bindings.json` at QV0 (`change: "QV"`, every client in `changes_for`); this package's own file is gone. New state keys there: `card`, `row` (`field` \| `task` \| `comment`), `composer` |
 

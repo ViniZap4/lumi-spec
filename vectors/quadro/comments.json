@@ -406,5 +406,127 @@
       },
       "note": "local books: the configured name"
     }
+  ],
+  "section": [
+    {
+      "name": "the default heading, up to the next heading of its level",
+      "text": "# Nota\n\ntexto\n\n## Comentários\n\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n\n## Depois\n\nfim\n",
+      "heading": "",
+      "expect": {
+        "start": 4,
+        "end": 9
+      }
+    },
+    {
+      "name": "to the end of the note, the final newline ends the last line",
+      "text": "# Nota\n\n## Comentários\n\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "",
+      "expect": {
+        "start": 2,
+        "end": 6
+      }
+    },
+    {
+      "name": "folded: case and accents never matter",
+      "text": "## COMENTARIOS\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "",
+      "expect": {
+        "start": 0,
+        "end": 3
+      }
+    },
+    {
+      "name": "comments (English) always matches",
+      "text": "# Note\n\n## Comments\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n# Next\n",
+      "heading": "",
+      "expect": {
+        "start": 2,
+        "end": 5
+      }
+    },
+    {
+      "name": "the book's comments.heading, folded",
+      "text": "## Discussão\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n## Outra\n",
+      "heading": "discussao",
+      "expect": {
+        "start": 0,
+        "end": 3
+      }
+    },
+    {
+      "name": "the default words match beside the book's heading",
+      "text": "## Comentários\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "Discussão",
+      "expect": {
+        "start": 0,
+        "end": 3
+      }
+    },
+    {
+      "name": "deeper headings stay inside; a higher one ends it",
+      "text": "### Comentários\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n#### Sub\nx\n### Fim\n",
+      "heading": "",
+      "expect": {
+        "start": 0,
+        "end": 5
+      }
+    },
+    {
+      "name": "a heading in a backtick fence is code",
+      "text": "```\n## Comentários\n```\n\n## Comentários\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "",
+      "expect": {
+        "start": 4,
+        "end": 7
+      }
+    },
+    {
+      "name": "a heading in a tilde fence is code; a fence inside the section does not end it",
+      "text": "~~~\n## Comments\n~~~\n## Comments\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n```\n## Fim\n```\n",
+      "heading": "",
+      "expect": {
+        "start": 3,
+        "end": 9
+      }
+    },
+    {
+      "name": "a frontmatter line is never a heading",
+      "text": "---\ntitle: x\n# Comentários\n---\n## Comentários\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "",
+      "expect": {
+        "start": 4,
+        "end": 7
+      }
+    },
+    {
+      "name": "only the first section counts",
+      "text": "## Comentários\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n## Comments\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "",
+      "expect": {
+        "start": 0,
+        "end": 3
+      }
+    },
+    {
+      "name": "CRLF lines",
+      "text": "# N\r\n\r\n## Comentários\r\n> [!comment] @ana · 2026-12-05 10:00 ^c1\r\n> Olá\r\n",
+      "heading": "",
+      "expect": {
+        "start": 2,
+        "end": 5
+      }
+    },
+    {
+      "name": "a heading needs a space after its marks and no indent",
+      "text": "##Comentários\n  ## Comentários\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "",
+      "expect": null
+    },
+    {
+      "name": "absent: no section",
+      "text": "# Nota\n\n> [!comment] @ana · 2026-12-05 10:00 ^c1\n> Olá\n",
+      "heading": "",
+      "expect": null
+    }
   ]
 }

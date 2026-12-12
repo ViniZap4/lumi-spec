@@ -24152,12 +24152,6 @@
       "expect": {
         "command": "comment.sheet.toggle"
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
     },
     {
@@ -24171,12 +24165,6 @@
       "expect": {
         "command": "comment.sheet.toggle"
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
     },
     {
@@ -24190,12 +24178,6 @@
       "expect": {
         "command": "comment.sheet.toggle"
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
     },
     {
@@ -24209,12 +24191,6 @@
       "expect": {
         "command": "comment.sheet.toggle"
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
     },
     {
@@ -24228,13 +24204,11 @@
       "expect": {
         "command": "issue.props.toggle"
       },
-      "change": "NOTA",
-      "changes_for": [
+      "clients": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ],
-      "note": "one meaning everywhere: open / close the properties grid (SPEC-PROPRIEDADES §7)"
+      "note": "one meaning everywhere: open / close the properties grid (SPEC-PROPRIEDADES §7); the TUI binds it in the panel only (SPEC-KEYMAP §4.12, km.panel.Space.vp.tui)"
     },
     {
       "id": "km.editor.normal.Space.vp",
@@ -24247,11 +24221,9 @@
       "expect": {
         "command": "issue.props.toggle"
       },
-      "change": "NOTA",
-      "changes_for": [
+      "clients": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ]
     },
     {
@@ -24267,10 +24239,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "NOTA",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -24282,12 +24250,6 @@
       "expect": {
         "command": "comment.new"
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "SPEC-QUADRO-VIVO §10.5 (the quiet note, 2026-12-11)"
     },
     {
@@ -24299,12 +24261,6 @@
       "expect": {
         "command": null
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "vim's C (change to the end of the line) stays; Space v c then C comments"
     },
     {
@@ -24318,13 +24274,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.k",
@@ -24337,13 +24287,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.gg",
@@ -24357,13 +24301,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.G",
@@ -24376,13 +24314,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments._3c_CR_3e_",
@@ -24395,13 +24327,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.l",
@@ -24414,13 +24340,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.h",
@@ -24433,13 +24353,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments._3c_BS_3e_",
@@ -24452,13 +24366,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.x",
@@ -24471,13 +24379,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.r",
@@ -24490,13 +24392,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.C",
@@ -24509,13 +24405,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments._3c_Esc_3e_",
@@ -24528,13 +24418,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.u",
@@ -24547,13 +24431,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.f",
@@ -24566,13 +24444,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments._3f_",
@@ -24585,13 +24457,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments.Space.vc",
@@ -24606,13 +24472,7 @@
       },
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.comments._3c_D_CR_3e_.composer",
@@ -24627,11 +24487,6 @@
         "composer": true
       },
       "clients": [
-        "web",
-        "apple"
-      ],
-      "change": "NOTA",
-      "changes_for": [
         "web",
         "apple"
       ]
@@ -24650,10 +24505,6 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "NOTA",
-      "changes_for": [
-        "web"
       ]
     },
     {
@@ -24670,10 +24521,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "NOTA",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -24688,12 +24535,6 @@
       "state": {
         "composer": true
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "the draft stays (per note, per device); a second Esc closes the sheet"
     },
     {
@@ -24708,12 +24549,6 @@
       "state": {
         "composer": true
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
     },
     {
@@ -24728,12 +24563,6 @@
       "state": {
         "composer": true
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
     },
     {
@@ -24748,12 +24577,6 @@
       "state": {
         "composer": true
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
     },
     {
@@ -24768,12 +24591,6 @@
       "state": {
         "composer": true
       },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
     }
   ]

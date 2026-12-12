@@ -314,6 +314,15 @@ func TestQuadroComments(t *testing.T) {
 			Text   string `json:"text"`
 			Expect string `json:"expect"`
 		} `json:"next_id"`
+		Section []struct {
+			Name    string `json:"name"`
+			Text    string `json:"text"`
+			Heading string `json:"heading"`
+			Expect  *struct {
+				Start int `json:"start"`
+				End   int `json:"end"`
+			} `json:"expect"`
+		} `json:"section"`
 		Plan []struct {
 			Name   string          `json:"name"`
 			Op     string          `json:"op"`
@@ -327,6 +336,18 @@ func TestQuadroComments(t *testing.T) {
 		} `json:"plan"`
 	}
 	qvLoad(t, "comments.json", &d)
+	if len(d.Section) == 0 {
+		t.Fatal("no section cases")
+	}
+	for _, c := range d.Section {
+		start, end, ok := CommentSectionLines(c.Text, c.Heading)
+		switch {
+		case c.Expect == nil && ok:
+			t.Errorf("section/%s: found [%d, %d), want none", c.Name, start, end)
+		case c.Expect != nil && (!ok || start != c.Expect.Start || end != c.Expect.End):
+			t.Errorf("section/%s: [%d, %d) ok=%v, want [%d, %d)", c.Name, start, end, ok, c.Expect.Start, c.Expect.End)
+		}
+	}
 	for _, c := range d.Parse {
 		cs, ths := ParseComments(c.Text)
 		got := []map[string]any{}

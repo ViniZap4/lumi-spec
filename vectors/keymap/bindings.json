@@ -17682,13 +17682,7 @@
       ],
       "command": "comment.sheet.toggle",
       "label": "conversas",
-      "group": "panes",
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      "group": "panes"
     },
     {
       "contexts": [
@@ -17703,11 +17697,9 @@
       "command": "issue.props.toggle",
       "label": "propriedades",
       "group": "panes",
-      "change": "NOTA",
-      "changes_for": [
+      "clients": [
         "web",
-        "apple",
-        "tui"
+        "apple"
       ]
     },
     {
@@ -17724,10 +17716,6 @@
       "group": "panes",
       "clients": [
         "tui"
-      ],
-      "change": "NOTA",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -17739,13 +17727,7 @@
       ],
       "command": "comment.new",
       "label": "comentar",
-      "group": "reading",
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      "group": "reading"
     },
     {
       "contexts": [
@@ -17759,13 +17741,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17779,13 +17755,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17800,13 +17770,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17820,13 +17784,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17840,13 +17798,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17860,13 +17812,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17880,13 +17826,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17900,13 +17840,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17920,13 +17854,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17940,13 +17868,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17960,13 +17882,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -17980,13 +17896,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -18000,13 +17910,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -18020,13 +17924,7 @@
       "group": "hints",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -18040,13 +17938,7 @@
       "group": "panes",
       "state": {
         "composer": false
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -18062,11 +17954,6 @@
         "composer": true
       },
       "clients": [
-        "web",
-        "apple"
-      ],
-      "change": "NOTA",
-      "changes_for": [
         "web",
         "apple"
       ]
@@ -18086,10 +17973,6 @@
       },
       "clients": [
         "web"
-      ],
-      "change": "NOTA",
-      "changes_for": [
-        "web"
       ]
     },
     {
@@ -18107,10 +17990,6 @@
       },
       "clients": [
         "tui"
-      ],
-      "change": "NOTA",
-      "changes_for": [
-        "tui"
       ]
     },
     {
@@ -18125,13 +18004,7 @@
       "group": "panes",
       "state": {
         "composer": true
-      },
-      "change": "NOTA",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     }
   ]
 }
