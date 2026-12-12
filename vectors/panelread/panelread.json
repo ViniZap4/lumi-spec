@@ -1,0 +1,329 @@
+{
+  "$schema": "./panelread.schema.json",
+  "source": "docs/SPEC-QUADRO-VIVO.md §11 \"Reading first\" (the hidden title H1 and the entry caret); Go reference go/panelread",
+  "cases": [
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 56
+      },
+      "input": {
+        "body": "# Corrigir o sync\n\nO sync perde a fila.\nQuando reconecta.\n\n- [ ] a",
+        "title": "Corrigir o sync"
+      },
+      "name": "ATX H1 equal to the title is hidden; landing on the first paragraph"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 2,
+          "end": 3
+        },
+        "landing": 39
+      },
+      "input": {
+        "body": "\n\n#   **Corrigir**  o  `sync` ##\n\nTexto.",
+        "title": "corrigir o sync"
+      },
+      "name": "leading blank lines, closing # run and markup are ignored"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 2
+        },
+        "landing": 26
+      },
+      "input": {
+        "body": "Corrigir o sync\n===\n\nTexto.",
+        "title": "Corrigir o sync"
+      },
+      "name": "setext H1 equal to the title is hidden (two lines)"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 20
+      },
+      "input": {
+        "body": "# Outra coisa\n\nTexto.",
+        "title": "Corrigir o sync"
+      },
+      "name": "a different first H1 renders"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 25
+      },
+      "input": {
+        "body": "## Corrigir o sync\n\nTexto.",
+        "title": "Corrigir o sync"
+      },
+      "name": "an H2 equal to the title is not an H1"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 5
+      },
+      "input": {
+        "body": "Antes.\n\n# Corrigir o sync\n",
+        "title": "Corrigir o sync"
+      },
+      "name": "an H1 that is not the first block renders"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 24
+      },
+      "input": {
+        "body": "# Corrigir o sync\n\nTexto.",
+        "title": ""
+      },
+      "name": "an empty title hides nothing"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 27
+      },
+      "input": {
+        "body": "# T\n\nSeção\n---\n\nO parágrafo.",
+        "title": "T"
+      },
+      "name": "a setext H2 before the first paragraph is skipped"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 20
+      },
+      "input": {
+        "body": "# Aprender C#\n\nTexto.",
+        "title": "Aprender C#"
+      },
+      "name": "C# keeps its # (no space before the run)"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 20
+      },
+      "input": {
+        "body": "# Aprender C#\n\nTexto.",
+        "title": "Aprender C"
+      },
+      "name": "C# against a title without # does not match"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 22
+      },
+      "input": {
+        "body": "# Aprender C# #\n\nTexto.",
+        "title": "aprender c#"
+      },
+      "name": "a closing run after a space is stripped"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 28
+      },
+      "input": {
+        "body": "# ÁRVORE   de\tDecisão\n\nTexto.",
+        "title": "árvore de decisão"
+      },
+      "name": "Unicode case and whitespace folding"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 46
+      },
+      "input": {
+        "body": "# Ver [[Notas/Plano|o plano]] e [docs](d.md)\n\nx",
+        "title": "Ver o plano e docs"
+      },
+      "name": "wikilink and link text count, not their syntax"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 37
+      },
+      "input": {
+        "body": "# T\n\n![[Outra nota]]\n\nDepois do embed.",
+        "title": "T"
+      },
+      "name": "an embed line is not a paragraph"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 33
+      },
+      "input": {
+        "body": "# T\n\n$$\na = b\n$$\n\nDepois da conta.",
+        "title": "T"
+      },
+      "name": "a $$ math block is not a paragraph"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 44
+      },
+      "input": {
+        "body": "# T\n\n<div>\nbloco html\n</div>\n\nDepois do html.",
+        "title": "T"
+      },
+      "name": "an HTML block is not a paragraph"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 41
+      },
+      "input": {
+        "body": "# T\n\n```\nnão é parágrafo\n```\n\nTexto final.",
+        "title": "T"
+      },
+      "name": "a fenced code block is not a paragraph"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 44
+      },
+      "input": {
+        "body": "# T\n\n- [ ] tarefa\n> citação\n| a | b |\n\nTexto.",
+        "title": "T"
+      },
+      "name": "lists, quotes and tables are skipped"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 19
+      },
+      "input": {
+        "body": "Linha um\nlinha dois.\n\nOutro.",
+        "title": "x"
+      },
+      "name": "a multi-line paragraph lands on its last line"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 19
+      },
+      "input": {
+        "body": "# T\n\n- [ ] tarefa um\n- [ ] dois",
+        "title": "T"
+      },
+      "name": "no paragraph: the end of the first non-blank line after the title"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 7
+      },
+      "input": {
+        "body": "## Seção\n\n- [ ] a",
+        "title": "T"
+      },
+      "name": "no paragraph and a heading first: its last character, never #"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 7
+      },
+      "input": {
+        "body": "# Título\n",
+        "title": "Título"
+      },
+      "name": "only the title: its last character"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 0
+      },
+      "input": {
+        "body": "",
+        "title": "Título"
+      },
+      "name": "an empty body lands at 0"
+    },
+    {
+      "expect": {
+        "hidden": null,
+        "landing": 18
+      },
+      "input": {
+        "body": "😀 começo do texto.",
+        "title": "x"
+      },
+      "name": "UTF-16 offsets: an emoji before the landing counts two"
+    },
+    {
+      "expect": {
+        "hidden": {
+          "start": 0,
+          "end": 1
+        },
+        "landing": 12
+      },
+      "input": {
+        "body": "# T\r\n\r\nTexto.\r\n",
+        "title": "T"
+      },
+      "name": "CRLF lines: the \\r is not the landing"
+    }
+  ]
+}

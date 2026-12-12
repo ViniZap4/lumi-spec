@@ -1,0 +1,10 @@
+{
+  "family": "panelread",
+  "description": "The panel body's Reading first rules (docs/SPEC-QUADRO-VIVO.md §11): which first H1 repeats the title and is not rendered, and where a keyboard entry puts the caret. Shared by the web and Apple clients (the TUI panel renders no prose).",
+  "rules": [
+    {
+      "glob": "panelread.json",
+      "schema": "panelread.schema.json"
+    }
+  ]
+}

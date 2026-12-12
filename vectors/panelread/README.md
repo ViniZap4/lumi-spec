@@ -1,0 +1,9 @@
+# panelread
+
+The panel body reads first (docs/SPEC-QUADRO-VIVO.md §11 "Reading first"). Go reference: `go/panelread` (`Title`, `Landing`, `SameTitle`, `Fold`, `HeadingText`). Clients: web (`src/lib/panel-body.ts`, `panelread.vectors.test.ts`) and Apple. The TUI panel renders no prose.
+
+Each case is `{body, title}` → `{hidden, landing}`:
+
+- `body` is the note's text after the frontmatter (the panel's editable window). Lines split on `\n`; a trailing `\r` is ignored.
+- `hidden` (`Title`): the 0-based, half-open line range of the first block when it is an H1 whose text equals the title, else `null`. ATX `# …` is one line; a one-line setext heading with its `===` underline is two. Leading blank lines are skipped. The heading's text drops a closing `#` run only when a space or tab precedes it (CommonMark: `C#` keeps its `#`), keeps the visible text of links and wikilinks, and drops `*`, backticks, `~~` and `==` (`_` stays). Both sides are compared with whitespace runs collapsed to one space, trimmed and Unicode lower-cased (simple case mapping, not locale-aware: JS `toLowerCase`, Go `strings.ToLower`, Swift `lowercased()`). An empty title hides nothing.
+- `landing` (`Landing`): the UTF-16 offset of the default keyboard-entry caret, the character vim's Normal cursor sits on (`i` / `a` at this landing write just after it). It is the last character (trailing spaces and tabs ignored) of the first paragraph after the hidden title. Not paragraphs, so skipped: ATX and setext headings (a paragraph line followed by `===` or `---` is a heading), list items, quotes, tables, thematic breaks, fenced code, `$$` math blocks, HTML blocks (a line starting with `<`, to the next blank line) and `![[embed]]` lines. With no paragraph: the last character of the first non-blank line after the title; with nothing after the title, the body's last non-space character; an empty body, `0`.

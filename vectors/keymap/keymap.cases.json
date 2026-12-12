@@ -24592,6 +24592,166 @@
         "composer": true
       },
       "note": "every key is text while the composer has focus (Enter is a new line, @ opens the mention list)"
+    },
+    {
+      "id": "km.panel.e.body",
+      "context": "panel",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "project.item.edit"
+      },
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "SPEC-QUADRO-VIVO §11 Reading first: the panel body opens in Reading; the editor mounts on entry."
+    },
+    {
+      "id": "km.panel._3c_CR_3e_.body",
+      "context": "panel",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "project.item.edit"
+      },
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.i.body",
+      "context": "panel",
+      "keys": [
+        "i"
+      ],
+      "expect": {
+        "command": "project.item.edit",
+        "args": {
+          "mode": "insert"
+        }
+      },
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.a.body",
+      "context": "panel",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "project.item.edit",
+        "args": {
+          "mode": "append"
+        }
+      },
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.j.body",
+      "context": "panel",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down"
+      },
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.k.body",
+      "context": "panel",
+      "keys": [
+        "k"
+      ],
+      "expect": {
+        "command": "cursor.up"
+      },
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.x.body",
+      "context": "panel",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "x has no meaning on the body row."
+    },
+    {
+      "id": "km.editor.normal._3c_Esc_3e_.inPanel",
+      "context": "editor.normal",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "panel.body.read"
+      },
+      "state": {
+        "in_panel": true
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "Idle Normal in the panel's editor: back to Reading, the cursor on the body row."
+    },
+    {
+      "id": "km.editor.normal._3c_Esc_3e_.pane",
+      "context": "editor.normal",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ],
+      "note": "A pane's editor: Esc stays vim's."
     }
   ]
 }

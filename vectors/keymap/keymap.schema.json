@@ -167,6 +167,7 @@
                   "field",
                   "task",
                   "comment",
+                  "body",
                   "group"
                 ],
                 "description": "The kind of the focused panel row (SPEC-QUADRO-VIVO §11, E18)."
@@ -514,7 +515,8 @@
                   "comment.sheet.toggle",
                   "comment.sheet.close",
                   "comment.back",
-                  "comment.compose.leave"
+                  "comment.compose.leave",
+                  "panel.body.read"
                 ]
               },
               "args": {
@@ -554,7 +556,8 @@
               "LUMI-144",
               "PROPS",
               "PNAV",
-              "NOTA"
+              "NOTA",
+              "PANELREAD"
             ]
           },
           "changes_for": {

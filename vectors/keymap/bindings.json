@@ -1124,6 +1124,10 @@
     {
       "id": "comment.compose.leave",
       "label": "sair e guardar o rascunho"
+    },
+    {
+      "id": "panel.body.read",
+      "label": "voltar à leitura"
     }
   ],
   "bindings": [
@@ -18005,6 +18009,102 @@
       "state": {
         "composer": true
       }
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "project.item.edit",
+      "label": "editar",
+      "group": "panes",
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "project.item.edit",
+      "label": "editar",
+      "group": "panes",
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "project.item.edit",
+      "args": {
+        "mode": "insert"
+      },
+      "label": "inserir",
+      "group": "panes",
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "project.item.edit",
+      "args": {
+        "mode": "append"
+      },
+      "label": "acrescentar",
+      "group": "panes",
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "panel.body.read",
+      "label": "voltar à leitura",
+      "group": "panes",
+      "state": {
+        "in_panel": true
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
     }
   ]
 }

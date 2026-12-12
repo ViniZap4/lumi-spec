@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/panelread/panelread.schema.json",
+  "title": "the panel body reads first (SPEC-QUADRO-VIVO §11)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "input",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "input": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "body",
+              "title"
+            ],
+            "properties": {
+              "body": {
+                "type": "string",
+                "description": "The note's body after the frontmatter (the panel's editable window)."
+              },
+              "title": {
+                "type": "string",
+                "description": "The title the panel header shows."
+              }
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "hidden",
+              "landing"
+            ],
+            "properties": {
+              "hidden": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "start",
+                      "end"
+                    ],
+                    "properties": {
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "end": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
+                ],
+                "description": "Title(body, title): the 0-based half-open line range of the first-block H1 that repeats the title (setext: the text line and its underline), or null."
+              },
+              "landing": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Landing(body, title): the UTF-16 offset in body of the default keyboard-entry caret (the character the vim Normal cursor sits on)."
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
