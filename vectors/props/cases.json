@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Typed properties (docs/SPEC-PROPRIEDADES.md): PropResolve (built-in issue fields, the book schema, known keys, inference), NoteRef and ParseDateInput. Go reference: go/ops/props.go.",
+  "description": "Typed properties (docs/SPEC-PROPRIEDADES.md): PropResolve (built-in issue fields, the book schema, known keys, inference), NoteRef, ParseDateInput, PropRoute and PropCoerce. Go reference: go/ops/props.go.",
   "today": "2026-12-11",
   "notes": [
     "Notas/LUMI-137 Explorador do Mac.md",
@@ -906,6 +906,218 @@
       "input": "tomorrow at 7:15",
       "expect": "2026-12-12T07:15",
       "time": true
+    }
+  ],
+  "route": [
+    {
+      "name": "issue status goes through issue.set",
+      "key": "status",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue type goes through issue.set",
+      "key": "type",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue priority goes through issue.set",
+      "key": "priority",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue assignee goes through issue.set",
+      "key": "assignee",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue start goes through issue.set",
+      "key": "start",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue due goes through issue.set",
+      "key": "due",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue labels goes through issue.set",
+      "key": "labels",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue parent goes through issue.set",
+      "key": "parent",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue cycle goes through issue.set",
+      "key": "cycle",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue release goes through issue.set",
+      "key": "release",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue projects goes through issue.set",
+      "key": "projects",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue est goes through issue.set",
+      "key": "est",
+      "issue": true,
+      "expect": "issue.set"
+    },
+    {
+      "name": "issue target belongs to projects.model 1: a frontmatter key",
+      "key": "target",
+      "issue": true,
+      "expect": "note.meta.set"
+    },
+    {
+      "name": "issue epic belongs to projects.model 1: a frontmatter key",
+      "key": "epic",
+      "issue": true,
+      "expect": "note.meta.set"
+    },
+    {
+      "name": "issue tags are a frontmatter key (labels are the issue's)",
+      "key": "tags",
+      "issue": true,
+      "expect": "note.meta.set"
+    },
+    {
+      "name": "a user key on an issue",
+      "key": "cliente",
+      "issue": true,
+      "expect": "note.meta.set"
+    },
+    {
+      "name": "status on a plain note",
+      "key": "status",
+      "issue": false,
+      "expect": "note.meta.set"
+    },
+    {
+      "name": "due on a plain note",
+      "key": "due",
+      "issue": false,
+      "expect": "note.meta.set"
+    }
+  ],
+  "coerce": [
+    {
+      "name": "an integer",
+      "input": "3",
+      "expect": 3
+    },
+    {
+      "name": "a negative integer",
+      "input": "-2",
+      "expect": -2
+    },
+    {
+      "name": "zero",
+      "input": "0",
+      "expect": 0
+    },
+    {
+      "name": "a decimal",
+      "input": "12.5",
+      "expect": 12.5
+    },
+    {
+      "name": "a decimal comma",
+      "input": "1,5",
+      "expect": 1.5
+    },
+    {
+      "name": "a leading zero decimal",
+      "input": "0.25",
+      "expect": 0.25
+    },
+    {
+      "name": "surrounding spaces are trimmed",
+      "input": " 7 ",
+      "expect": 7
+    },
+    {
+      "name": "true",
+      "input": "true",
+      "expect": true
+    },
+    {
+      "name": "false",
+      "input": "false",
+      "expect": false
+    },
+    {
+      "name": "a capitalised True stays text",
+      "input": "True",
+      "expect": "True"
+    },
+    {
+      "name": "a quoted-number shape stays text",
+      "input": "0042",
+      "expect": "0042"
+    },
+    {
+      "name": "an exponent stays text",
+      "input": "1e3",
+      "expect": "1e3"
+    },
+    {
+      "name": "a plus sign stays text",
+      "input": "+3",
+      "expect": "+3"
+    },
+    {
+      "name": "a trailing mark stays text",
+      "input": "3.",
+      "expect": "3."
+    },
+    {
+      "name": "a version stays text",
+      "input": "1.2.3",
+      "expect": "1.2.3"
+    },
+    {
+      "name": "too many digits stay text",
+      "input": "12345678901234567890",
+      "expect": "12345678901234567890"
+    },
+    {
+      "name": "thousands with a comma and a dot stay text",
+      "input": "1,234.5",
+      "expect": "1,234.5"
+    },
+    {
+      "name": "a date stays text (its type is inferred on read)",
+      "input": "2026-12-24",
+      "expect": "2026-12-24"
+    },
+    {
+      "name": "a person stays text",
+      "input": "@ana",
+      "expect": "@ana"
+    },
+    {
+      "name": "words are trimmed",
+      "input": "  Acme  ",
+      "expect": "Acme"
     }
   ]
 }

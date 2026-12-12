@@ -192,6 +192,11 @@ func init() {
 			Args: `{"set":{"extra":{"a":1}}}`, Err: ops.ErrInvalidArgs},
 		{Name: "note.meta.set/user-property-yaml-keyword", Op: "note.meta.set", Ctx: md, In: "x\n",
 			Args: `{"set":{"yes":"x"}}`, Err: ops.ErrInvalidArgs},
+		// lumi derives updated_at: neither a person nor an agent forges it (SPEC-PROPRIEDADES §5)
+		{Name: "note.meta.set/user-property-derived-updated-at", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Frontmatter: "inline"}, Tags: []string{"inline"},
+			In: "---\ntitle: Nota\nupdated_at: 2026-12-01T10:00:00Z\n---\ncorpo\n", Args: `{"set":{"updated_at":"2020-01-01T00:00:00Z"}}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.meta.set/user-property-derived-unset", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Frontmatter: "inline"}, Tags: []string{"inline"},
+			In: "---\ntitle: Nota\nupdated_at: 2026-12-01T10:00:00Z\n---\ncorpo\n", Args: `{"unset":["updated_at"]}`, Err: ops.ErrInvalidArgs},
 		// LUMI-289: `type` is allowed; on an issue it names a type of the book's registry and is written as its id
 		{Name: "note.meta.set/issue-type-by-name", Op: "note.meta.set", Ctx: ops.Ctx{Kind: "markdown", Frontmatter: "inline"}, Tags: []string{"inline"},
 			In: "---\nlumi: issue\ntitle: Erro\n---\n", Args: `{"set":{"type":"Bug"}}`,

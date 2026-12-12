@@ -4,7 +4,7 @@
   "title": "lumi typed-property vectors (SPEC-PROPRIEDADES)",
   "type": "object",
   "additionalProperties": false,
-  "required": ["version", "description", "today", "notes", "schema", "resolve", "note_ref", "date_input"],
+  "required": ["version", "description", "today", "notes", "schema", "resolve", "note_ref", "date_input", "route", "coerce"],
   "$defs": {
     "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
     "type": { "enum": ["text", "number", "date", "datetime", "checkbox", "list", "tags", "select", "multiselect", "person", "note", "status", "raw", "hidden"] }
@@ -69,6 +69,35 @@
           "input": { "type": "string" },
           "time": { "type": "boolean" },
           "expect": { "oneOf": [{ "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2})?$" }, { "type": "null" }] }
+        }
+      }
+    },
+    "route": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "key", "issue", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "key": { "type": "string" },
+          "issue": { "type": "boolean" },
+          "expect": { "enum": ["issue.set", "note.meta.set"] }
+        }
+      }
+    },
+    "coerce": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "input", "expect"],
+        "properties": {
+          "name": { "type": "string" },
+          "input": { "type": "string" },
+          "expect": { "type": ["string", "number", "boolean"] }
         }
       }
     }
