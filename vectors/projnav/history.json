@@ -1,0 +1,231 @@
+{
+  "source": "docs/SPEC-NAVEGACAO-PROJETOS.md §5 (decision D2: a view change updates the entry) over SPEC-NAVEGACAO §1.3 (dedupe, truncate, limit 100)",
+  "cases": [
+    {
+      "name": "open-default-board",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md"}],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "board"}], "at": 0, "panel": false}
+    },
+    {
+      "name": "open-remembered",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md", "remembered": "list"}],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "list"}], "at": 0, "panel": false}
+    },
+    {
+      "name": "open-explicit-wins",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md", "view": "tree", "remembered": "list"}],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "tree"}], "at": 0, "panel": false}
+    },
+    {
+      "name": "view-changes-update",
+      "ops": [
+        {"op": "open_note", "target": "Notas/A.md"},
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "view", "view": "list"},
+        {"op": "view", "view": "tree"},
+        {"op": "view", "view": "cycle"}
+      ],
+      "expect": {
+        "entries": [{"kind": "note", "target": "Notas/A.md"}, {"kind": "project", "target": "Projetos/Web.md", "view": "cycle"}],
+        "at": 1,
+        "panel": false
+      }
+    },
+    {
+      "name": "back-leaves-the-project",
+      "ops": [
+        {"op": "open_note", "target": "Notas/A.md"},
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "view", "view": "list"},
+        {"op": "view", "view": "reports"},
+        {"op": "back"}
+      ],
+      "expect": {
+        "entries": [{"kind": "note", "target": "Notas/A.md"}, {"kind": "project", "target": "Projetos/Web.md", "view": "reports"}],
+        "at": 0,
+        "panel": false
+      }
+    },
+    {
+      "name": "fullscreen-issue-pushes-and-back-restores",
+      "ops": [
+        {"op": "open_note", "target": "Notas/A.md"},
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "view", "view": "list"},
+        {"op": "lens", "value": "backlog"},
+        {"op": "filter", "value": "#sync"},
+        {"op": "cursor", "value": "LUMI-41"},
+        {"op": "panel_open"},
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"},
+        {"op": "back"}
+      ],
+      "expect": {
+        "entries": [
+          {"kind": "note", "target": "Notas/A.md"},
+          {"kind": "project", "target": "Projetos/Web.md", "view": "list", "lens": "backlog", "filter": "#sync", "cursor": "LUMI-41"},
+          {"kind": "issue", "target": "Issues/2026/12/LUMI-41.md"}
+        ],
+        "at": 1,
+        "panel": false
+      }
+    },
+    {
+      "name": "second-back-leaves",
+      "ops": [
+        {"op": "open_note", "target": "Notas/A.md"},
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"},
+        {"op": "back"},
+        {"op": "back"}
+      ],
+      "expect": {
+        "entries": [
+          {"kind": "note", "target": "Notas/A.md"},
+          {"kind": "project", "target": "Projetos/Web.md", "view": "board"},
+          {"kind": "issue", "target": "Issues/2026/12/LUMI-41.md"}
+        ],
+        "at": 0,
+        "panel": false
+      }
+    },
+    {
+      "name": "forward-to-the-issue",
+      "ops": [
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"},
+        {"op": "back"},
+        {"op": "forward"}
+      ],
+      "expect": {
+        "entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "board"}, {"kind": "issue", "target": "Issues/2026/12/LUMI-41.md"}],
+        "at": 1,
+        "panel": false
+      }
+    },
+    {
+      "name": "overview-pushes",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md"}, {"op": "overview", "target": "Projetos/Visão geral.md"}],
+      "expect": {
+        "entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "board"}, {"kind": "overview", "target": "Projetos/Visão geral.md", "view": "list"}],
+        "at": 1,
+        "panel": false
+      }
+    },
+    {
+      "name": "other-project-pushes",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md"}, {"op": "open_project", "target": "Projetos/Server.md", "remembered": "tree"}],
+      "expect": {
+        "entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "board"}, {"kind": "project", "target": "Projetos/Server.md", "view": "tree"}],
+        "at": 1,
+        "panel": false
+      }
+    },
+    {
+      "name": "space-P-on-the-same-project-is-a-view-change",
+      "ops": [
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "filter", "value": "type:bug"},
+        {"op": "cursor", "value": "LUMI-7"},
+        {"op": "panel_open"},
+        {"op": "open_project", "target": "Projetos/Web.md", "view": "tree"}
+      ],
+      "expect": {
+        "entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "tree", "filter": "type:bug", "cursor": "LUMI-7"}],
+        "at": 0,
+        "panel": true
+      }
+    },
+    {
+      "name": "reopen-without-view-keeps-the-shown-view",
+      "ops": [
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "view", "view": "tree"},
+        {"op": "open_project", "target": "Projetos/Web.md", "remembered": "list"}
+      ],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "tree"}], "at": 0, "panel": false}
+    },
+    {
+      "name": "ruler-moves-update",
+      "ops": [
+        {"op": "open_project", "target": "Projetos/Web.md", "view": "cycle"},
+        {"op": "cycle", "value": "Ciclos/S50.md"},
+        {"op": "cycle", "value": "Ciclos/S51.md"},
+        {"op": "cycle", "value": "Ciclos/S44.md"}
+      ],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "cycle", "cycle": "Ciclos/S44.md"}], "at": 0, "panel": false}
+    },
+    {
+      "name": "panel-survives-a-view-change",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md"}, {"op": "panel_open"}, {"op": "view", "view": "list"}, {"op": "view", "view": "cycle"}],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "cycle"}], "at": 0, "panel": true}
+    },
+    {
+      "name": "panel-not-restored",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md"}, {"op": "panel_open"}, {"op": "open_note", "target": "Notas/A.md"}, {"op": "back"}],
+      "expect": {
+        "entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "board"}, {"kind": "note", "target": "Notas/A.md"}],
+        "at": 0,
+        "panel": false
+      }
+    },
+    {
+      "name": "truncate-ahead",
+      "ops": [
+        {"op": "open_note", "target": "Notas/A.md"},
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"},
+        {"op": "back"},
+        {"op": "back"},
+        {"op": "open_note", "target": "Notas/B.md"}
+      ],
+      "expect": {"entries": [{"kind": "note", "target": "Notas/A.md"}, {"kind": "note", "target": "Notas/B.md"}], "at": 1, "panel": false}
+    },
+    {
+      "name": "view-ops-ignored-outside-a-project",
+      "ops": [
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"},
+        {"op": "view", "view": "list"},
+        {"op": "filter", "value": "x"},
+        {"op": "panel_open"}
+      ],
+      "expect": {"entries": [{"kind": "issue", "target": "Issues/2026/12/LUMI-41.md"}], "at": 0, "panel": false}
+    },
+    {
+      "name": "edge-start",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md"}, {"op": "back"}],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "board"}], "at": 0, "panel": false, "edge": "start"}
+    },
+    {
+      "name": "edge-end",
+      "ops": [{"op": "open_project", "target": "Projetos/Web.md"}, {"op": "view", "view": "roadmap"}, {"op": "forward"}],
+      "expect": {"entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "roadmap"}], "at": 0, "panel": false, "edge": "end"}
+    },
+    {
+      "name": "same-issue-twice-is-one-entry",
+      "ops": [
+        {"op": "open_project", "target": "Projetos/Web.md"},
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"},
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"}
+      ],
+      "expect": {
+        "entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "board"}, {"kind": "issue", "target": "Issues/2026/12/LUMI-41.md"}],
+        "at": 1,
+        "panel": false
+      }
+    },
+    {
+      "name": "grouping-is-restored",
+      "ops": [
+        {"op": "open_project", "target": "Projetos/Web.md", "view": "list"},
+        {"op": "group", "value": "type"},
+        {"op": "open_issue", "target": "Issues/2026/12/LUMI-41.md"},
+        {"op": "back"}
+      ],
+      "expect": {
+        "entries": [{"kind": "project", "target": "Projetos/Web.md", "view": "list", "group": "type"}, {"kind": "issue", "target": "Issues/2026/12/LUMI-41.md"}],
+        "at": 0,
+        "panel": false
+      }
+    }
+  ]
+}

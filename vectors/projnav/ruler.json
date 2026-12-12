@@ -1,0 +1,296 @@
+{
+  "buckets": [
+    {
+      "expect": [
+        {"from": 0, "height": 0.476, "style": "solid", "to": 1, "tone": "warning"},
+        {"from": 2, "height": 0.381, "style": "solid", "to": 3, "tone": "warning"},
+        {"from": 9, "height": 0.18, "style": "dotted", "to": 9, "tone": "muted"}
+      ],
+      "labels": 5,
+      "m": 2,
+      "name": "pairs-left-single-right",
+      "viewed": "S7"
+    },
+    {
+      "expect": [
+        {"from": 5, "height": 0.952, "style": "solid", "to": 7, "tone": "primary"},
+        {"from": 8, "height": 0.18, "style": "solid", "to": 9, "tone": "muted"}
+      ],
+      "labels": 5,
+      "m": 3,
+      "name": "active-wins-and-mixed-style",
+      "viewed": "S2"
+    },
+    {
+      "expect": [
+        {"from": 0, "height": 0.476, "style": "solid", "to": 0, "tone": "muted"},
+        {"from": 1, "height": 0.286, "style": "solid", "to": 1, "tone": "warning"},
+        {"from": 2, "height": 0.381, "style": "solid", "to": 2, "tone": "muted"},
+        {"from": 3, "height": 0.18, "style": "solid", "to": 3, "tone": "warning"},
+        {"from": 4, "height": 0.571, "style": "solid", "to": 4, "tone": "muted"}
+      ],
+      "labels": 5,
+      "m": 1,
+      "name": "no-merge",
+      "viewed": "S9"
+    },
+    {
+      "expect": [
+        {"from": 0, "height": 0.476, "style": "solid", "to": 0, "tone": "muted"},
+        {"from": 1, "height": 0.571, "style": "solid", "to": 4, "tone": "warning"},
+        {"from": 8, "height": 0.18, "style": "solid", "to": 9, "tone": "muted"}
+      ],
+      "labels": 3,
+      "m": 4,
+      "name": "outermost-group-smaller",
+      "viewed": "S7"
+    }
+  ],
+  "cycles": [
+    {
+      "done": 7,
+      "end": "2026-12-18",
+      "goal": "Navegação de projetos",
+      "path": "Ciclos/S7.md",
+      "planned": 21,
+      "start": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "done": 6,
+      "end": "2026-01-30",
+      "goal": "Sincronização offline",
+      "path": "Ciclos/S2.md",
+      "planned": 10,
+      "start": "2026-01-19",
+      "status": "closed"
+    },
+    {"path": "Ciclos/ideias.md", "status": "planned", "title": "Ideias"},
+    {"end": "2027-01-15", "path": "Ciclos/S9.md", "start": "2027-01-04", "status": "planned"},
+    {"done": 10, "end": "2026-01-16", "goal": "Primeiros passos", "path": "Ciclos/S1.md", "planned": 10, "start": "2026-01-05", "status": "closed"},
+    {"done": 0, "end": "2026-04-24", "goal": "Ícones", "path": "Ciclos/S4.md", "planned": 5, "start": "2026-04-13", "status": "closed"},
+    {"done": 8, "end": "2026-02-13", "goal": "Quadro vivo", "path": "Ciclos/S3.md", "planned": 10, "start": "2026-02-02", "status": "closed"},
+    {"end": "2027-01-01", "goal": "Relatórios", "path": "Ciclos/S8.md", "planned": 14, "start": "2026-12-21", "status": "planned"},
+    {"done": 20, "end": "2026-10-16", "goal": "sync estável", "path": "Ciclos/S6.md", "planned": 18, "start": "2026-10-05", "status": "closed"},
+    {"done": 12, "end": "2026-07-17", "goal": "Leitura", "path": "Ciclos/S5.md", "planned": 12, "start": "2026-07-06", "status": "closed"}
+  ],
+  "glyph": [
+    {"expect": "▁", "height": 0},
+    {"expect": "▁", "height": 0.125},
+    {"expect": "▂", "height": 0.18},
+    {"expect": "▄", "height": 0.476},
+    {"expect": "▄", "height": 0.5},
+    {"expect": "█", "height": 0.952},
+    {"expect": "█", "height": 1}
+  ],
+  "group": [
+    {"expect": 1, "labels": 5, "min_pitch": 2, "n": 100, "name": "100-wide", "track": 1000},
+    {"expect": 2, "labels": 5, "min_pitch": 2, "n": 200, "name": "200-in-600px", "track": 600},
+    {"expect": 1, "labels": 5, "min_pitch": 2, "n": 200, "name": "200-in-1200px", "track": 1200},
+    {"expect": 3, "labels": 5, "min_pitch": 2, "n": 300, "name": "300-in-400px", "track": 400},
+    {"expect": 1, "labels": 5, "min_pitch": 2, "n": 5, "name": "five", "track": 100},
+    {"expect": 2, "labels": 5, "min_pitch": 1, "n": 100, "name": "tui-100-in-80", "track": 80},
+    {"expect": 1, "labels": 5, "min_pitch": 1, "n": 40, "name": "tui-40-in-80", "track": 80},
+    {"expect": 6, "labels": 5, "min_pitch": 1, "n": 200, "name": "tui-200-in-60", "track": 60},
+    {"expect": 1, "labels": 5, "min_pitch": 2, "n": 200, "name": "no-width", "track": 0}
+  ],
+  "labels": [
+    {"expect": 5, "px": 1200},
+    {"expect": 5, "px": 520},
+    {"expect": 3, "px": 519.5},
+    {"expect": 3, "px": 360},
+    {"expect": 1, "px": 359},
+    {"expect": 1, "px": 0},
+    {"cols": 80, "expect": 5},
+    {"cols": 60, "expect": 5},
+    {"cols": 59, "expect": 3},
+    {"cols": 40, "expect": 3},
+    {"cols": 39, "expect": 1}
+  ],
+  "positions": [
+    {"at": [0, 1, 2, 3, 4, 5, 99], "centre": 2, "expect": [4, 12, 20, 28, 36, 40.32, 99.68], "labels": 5, "n": 100, "name": "100-start"},
+    {
+      "at": [0, 47, 48, 50, 52, 53, 99],
+      "centre": 50,
+      "expect": [0.32, 30, 34.32, 50.32, 66.32, 70.63, 99.68],
+      "labels": 5,
+      "n": 100,
+      "name": "100-middle"
+    },
+    {
+      "at": [47, 48, 50, 51, 53, 54],
+      "centre": 50.5,
+      "expect": [30, 32.47, 46.63, 54.63, 68.79, 71.26],
+      "labels": 5,
+      "n": 100,
+      "name": "100-gliding-half"
+    },
+    {"at": [0, 4, 5], "centre": 0, "expect": [4, 36, 40.32], "labels": 5, "n": 100, "name": "100-centre-clamped"},
+    {
+      "at": [0, 147, 148, 150, 152, 153, 199],
+      "centre": 150,
+      "expect": [0.15, 45.38, 49.54, 65.54, 81.54, 85.69, 99.85],
+      "labels": 5,
+      "n": 200,
+      "name": "200-active"
+    },
+    {"at": [0, 1, 2, 3, 4], "centre": 0, "expect": [10, 30, 50, 70, 90], "labels": 5, "n": 5, "name": "five-equal"},
+    {"at": [0, 1, 2], "centre": 1, "expect": [16.67, 50, 83.33], "labels": 5, "n": 3, "name": "three-equal"},
+    {"at": [0], "centre": 0, "expect": [50], "labels": 5, "n": 1, "name": "one"},
+    {"at": [0, 1, 2, 3, 99], "centre": 1, "expect": [6.67, 20, 33.33, 40.31, 99.69], "labels": 3, "n": 100, "name": "three-labels"}
+  ],
+  "source": "docs/SPEC-NAVEGACAO-PROJETOS.md §6.1 (the sprint ruler: window, positions, ticks, merging, steps, TUI glyphs)",
+  "step": [
+    {"by": 1, "expect": {"edge": "", "to": 51}, "n": 100, "name": "next", "viewed": 50},
+    {"by": -1, "expect": {"edge": "", "to": 49}, "n": 100, "name": "prev", "viewed": 50},
+    {"by": 6, "expect": {"edge": "", "to": 56}, "n": 100, "name": "forward6", "viewed": 50},
+    {"by": -6, "expect": {"edge": "", "to": 44}, "n": 100, "name": "back6", "viewed": 50},
+    {"by": 7, "expect": {"edge": "", "to": 57}, "n": 100, "name": "count7", "viewed": 50},
+    {"by": -1, "expect": {"edge": "first", "to": 0}, "n": 100, "name": "first-refuses", "viewed": 0},
+    {"by": 1, "expect": {"edge": "last", "to": 99}, "n": 100, "name": "last-refuses", "viewed": 99},
+    {"by": -6, "expect": {"edge": "", "to": 0}, "n": 100, "name": "back6-clamps-and-moves", "viewed": 2},
+    {"by": 6, "expect": {"edge": "", "to": 99}, "n": 100, "name": "forward6-clamps-and-moves", "viewed": 97},
+    {"by": 6, "expect": {"edge": "last", "to": 99}, "n": 100, "name": "forward6-at-last-refuses", "viewed": 99},
+    {"by": 1, "expect": {"edge": "last", "to": 0}, "n": 1, "name": "one-cycle", "viewed": 0},
+    {"by": 1, "expect": {"edge": "none", "to": -1}, "n": 0, "name": "no-cycles", "viewed": 0},
+    {"by": -42, "expect": {"edge": "", "to": 157}, "n": 200, "name": "200-back-42", "viewed": 199}
+  ],
+  "ticks": [
+    {
+      "expect": {
+        "active": "S7",
+        "default": "S7",
+        "order": ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "S8", "S9", "Ideias"],
+        "ticks": [
+          {"height": 0.476, "tone": "muted", "style": "solid"},
+          {"height": 0.286, "tone": "warning", "style": "solid", "under": true},
+          {"height": 0.381, "tone": "muted", "style": "solid"},
+          {"height": 0.18, "tone": "warning", "style": "solid", "under": true},
+          {"height": 0.571, "tone": "muted", "style": "solid"},
+          {"height": 0.952, "tone": "muted", "style": "solid"},
+          {"height": 0.333, "tone": "primary", "style": "solid"},
+          {"height": 0.667, "tone": "muted", "style": "outline"},
+          {"height": 0.18, "tone": "muted", "style": "outline"},
+          {"height": 0.18, "tone": "muted", "style": "dotted"}
+        ]
+      },
+      "name": "fixture"
+    },
+    {
+      "cycles": [
+        {"path": "Ciclos/A10.md", "start": "2026-01-05"},
+        {"path": "Ciclos/B.md"},
+        {"path": "Ciclos/A2.md", "start": "2026-01-05"},
+        {"path": "Ciclos/A9b.md"},
+        {"path": "Ciclos/A.md"},
+        {"path": "Ciclos/Z0.md", "start": "2025-12-01", "status": "closed"}
+      ],
+      "expect": {
+        "active": null,
+        "default": "A2",
+        "order": ["Z0", "A2", "A10", "A", "A9b", "B"],
+        "ticks": [
+          {"height": 0.18, "tone": "muted", "style": "solid"},
+          {"height": 0.18, "tone": "muted", "style": "outline"},
+          {"height": 0.18, "tone": "muted", "style": "outline"},
+          {"height": 0.18, "tone": "muted", "style": "dotted"},
+          {"height": 0.18, "tone": "muted", "style": "dotted"},
+          {"height": 0.18, "tone": "muted", "style": "dotted"}
+        ]
+      },
+      "name": "natural-order-and-undated-last"
+    },
+    {
+      "cycles": [
+        {"done": 3, "path": "Ciclos/S1.md", "planned": 5, "start": "2026-01-05", "status": "active"},
+        {"done": 1, "path": "Ciclos/S2.md", "planned": 5, "start": "2026-01-19", "status": "Active"},
+        {"path": "Ciclos/S3.md", "planned": 5, "start": "2026-02-02", "status": "planned"}
+      ],
+      "expect": {
+        "active": "S2",
+        "default": "S2",
+        "order": ["S1", "S2", "S3"],
+        "ticks": [
+          {"height": 0.6, "tone": "muted", "style": "solid"},
+          {"height": 0.2, "tone": "primary", "style": "solid"},
+          {"height": 1, "tone": "muted", "style": "outline"}
+        ]
+      },
+      "name": "several-active-the-last"
+    },
+    {
+      "cycles": [
+        {"done": 5, "path": "Ciclos/S1.md", "planned": 5, "start": "2026-01-05", "status": "closed"},
+        {"done": 3, "path": "Ciclos/S2.md", "planned": 5, "start": "2026-01-19", "status": "closed"}
+      ],
+      "expect": {
+        "active": null,
+        "default": "S2",
+        "order": ["S1", "S2"],
+        "ticks": [{"height": 1, "tone": "muted", "style": "solid"}, {"height": 0.6, "tone": "warning", "style": "solid", "under": true}]
+      },
+      "name": "all-closed-default-last"
+    },
+    {
+      "cycles": [
+        {"done": 4, "path": "Ciclos/S1.md", "planned": 4, "start": "2026-01-05", "status": "closed"},
+        {"path": "Ciclos/S2.md", "planned": 2, "start": "2026-01-19", "status": "em andamento"}
+      ],
+      "expect": {
+        "active": null,
+        "default": "S2",
+        "order": ["S1", "S2"],
+        "ticks": [{"height": 1, "tone": "muted", "style": "solid"}, {"height": 0.5, "tone": "muted", "style": "outline"}]
+      },
+      "name": "unknown-status-reads-planned"
+    },
+    {
+      "cycles": [{"path": "Ciclos/S1.md", "start": "2026-01-05", "status": "closed"}, {"path": "Ciclos/S2.md", "start": "2026-01-19", "status": "active"}],
+      "expect": {
+        "active": "S2",
+        "default": "S2",
+        "order": ["S1", "S2"],
+        "ticks": [{"height": 0.18, "tone": "muted", "style": "solid"}, {"height": 0.18, "tone": "primary", "style": "solid"}]
+      },
+      "name": "all-zero-points"
+    },
+    {"cycles": [], "expect": {"active": null, "default": null, "order": [], "ticks": []}, "name": "no-cycles"}
+  ],
+  "truncate": [
+    {"expect": "S120", "label": "S120", "width": 6},
+    {"expect": "S120", "label": "S120", "width": 4},
+    {"expect": "Sprin…", "label": "Sprint 2026-12-07", "width": 6},
+    {"expect": "Nave…", "label": "Navegação", "width": 5},
+    {"expect": "…", "label": "S1", "width": 1},
+    {"expect": "", "label": "S1", "width": 0},
+    {"expect": "aç…", "label": "ação", "width": 3}
+  ],
+  "window": [
+    {"expect": null, "labels": 5, "n": 0, "name": "no-cycles", "viewed": 0},
+    {"expect": {"centre": 0, "first": 0, "last": 0}, "labels": 5, "n": 1, "name": "one", "viewed": 0},
+    {"expect": {"centre": 2, "first": 0, "last": 2}, "labels": 5, "n": 3, "name": "three", "viewed": 2},
+    {"expect": {"centre": 0, "first": 0, "last": 4}, "labels": 5, "n": 5, "name": "five-all-labelled", "viewed": 0},
+    {"expect": {"centre": 2, "first": 0, "last": 4}, "labels": 5, "n": 6, "name": "six-start", "viewed": 0},
+    {"expect": {"centre": 3, "first": 1, "last": 5}, "labels": 5, "n": 6, "name": "six-end", "viewed": 5},
+    {"expect": {"centre": 2, "first": 0, "last": 4}, "labels": 5, "n": 100, "name": "100-first", "viewed": 0},
+    {"expect": {"centre": 2, "first": 0, "last": 4}, "labels": 5, "n": 100, "name": "100-second", "viewed": 1},
+    {"expect": {"centre": 2, "first": 0, "last": 4}, "labels": 5, "n": 100, "name": "100-third", "viewed": 2},
+    {"expect": {"centre": 3, "first": 1, "last": 5}, "labels": 5, "n": 100, "name": "100-fourth-moves", "viewed": 3},
+    {"expect": {"centre": 50, "first": 48, "last": 52}, "labels": 5, "n": 100, "name": "100-middle", "viewed": 50},
+    {"expect": {"centre": 97, "first": 95, "last": 99}, "labels": 5, "n": 100, "name": "100-near-end", "viewed": 97},
+    {"expect": {"centre": 97, "first": 95, "last": 99}, "labels": 5, "n": 100, "name": "100-penultimate", "viewed": 98},
+    {"expect": {"centre": 97, "first": 95, "last": 99}, "labels": 5, "n": 100, "name": "100-last", "viewed": 99},
+    {"expect": {"centre": 2, "first": 0, "last": 4}, "labels": 5, "n": 200, "name": "200-first", "viewed": 0},
+    {"expect": {"centre": 150, "first": 148, "last": 152}, "labels": 5, "n": 200, "name": "200-active", "viewed": 150},
+    {"expect": {"centre": 197, "first": 195, "last": 199}, "labels": 5, "n": 200, "name": "200-last", "viewed": 199},
+    {"expect": {"centre": 7, "first": 5, "last": 9}, "labels": 5, "n": 10, "name": "viewed-past-end-clamps", "viewed": 12},
+    {"expect": {"centre": 2, "first": 0, "last": 4}, "labels": 5, "n": 10, "name": "viewed-negative-clamps", "viewed": -1},
+    {"expect": {"centre": 1, "first": 0, "last": 2}, "labels": 3, "n": 100, "name": "three-labels-first", "viewed": 0},
+    {"expect": {"centre": 98, "first": 97, "last": 99}, "labels": 3, "n": 100, "name": "three-labels-last", "viewed": 99},
+    {"expect": {"centre": 40, "first": 39, "last": 41}, "labels": 3, "n": 100, "name": "three-labels-middle", "viewed": 40},
+    {"expect": {"centre": 1, "first": 0, "last": 2}, "labels": 3, "n": 4, "name": "three-labels-four", "viewed": 0},
+    {"expect": {"centre": 1, "first": 0, "last": 2}, "labels": 3, "n": 3, "name": "three-labels-three", "viewed": 1},
+    {"expect": {"centre": 40, "first": 40, "last": 40}, "labels": 1, "n": 100, "name": "stepper", "viewed": 40},
+    {"expect": {"centre": 0, "first": 0, "last": 0}, "labels": 1, "n": 1, "name": "stepper-one", "viewed": 0}
+  ]
+}

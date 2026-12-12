@@ -1,0 +1,58 @@
+{
+  "source": "docs/SPEC-NAVEGACAO-PROJETOS.md §2 (views, digits, default, parse, shared cursor)",
+  "registry": [
+    {"digit": 1, "id": "board", "label": "Quadro"},
+    {"digit": 2, "id": "list", "label": "Lista"},
+    {"digit": 3, "id": "tree", "label": "Árvore"},
+    {"digit": 4, "id": "cycle", "label": "Ciclo"},
+    {"digit": 5, "id": "roadmap", "label": "Roadmap"},
+    {"digit": 6, "id": "reports", "label": "Relatórios"}
+  ],
+  "default": [{"overview": false, "expect": "board"}, {"overview": true, "expect": "list"}],
+  "step": [
+    {"from": "board", "by": 1, "expect": "list"},
+    {"from": "board", "by": -1, "expect": "reports"},
+    {"from": "reports", "by": 1, "expect": "board"},
+    {"from": "cycle", "by": -1, "expect": "tree"},
+    {"from": "roadmap", "by": 1, "expect": "reports"},
+    {"from": "list", "by": 7, "expect": "tree"},
+    {"from": "issues", "by": 1, "expect": "list"}
+  ],
+  "parse": [
+    {"view": "board", "expect": "board"},
+    {"view": "cycle", "expect": "cycle"},
+    {"view": "reports", "expect": "reports"},
+    {"view": "list", "display": "board", "expect": "list"},
+    {"view": "issues", "display": "board", "expect": "board"},
+    {"view": "issues", "display": "tree", "expect": "tree"},
+    {"view": "issues", "expect": "list"},
+    {"view": "issues", "display": "roadmap", "expect": "list"},
+    {"view": "backlog", "expect": null},
+    {"view": "Board", "expect": null},
+    {"view": "", "expect": null}
+  ],
+  "cursor": [
+    {"name": "kept", "view": "list", "shared": "LUMI-41", "visible": ["LUMI-40", "LUMI-41", "LUMI-42"], "expect": "LUMI-41"},
+    {"name": "missing-falls-to-first", "view": "cycle", "shared": "LUMI-41", "visible": ["LUMI-50", "LUMI-51"], "expect": "LUMI-50"},
+    {"name": "empty-view", "view": "tree", "shared": "LUMI-41", "visible": [], "expect": ""},
+    {
+      "name": "roadmap-epic",
+      "view": "roadmap",
+      "shared": "LUMI-41",
+      "visible": ["v0.5", "LUMI-3", "LUMI-9"],
+      "ancestors": ["LUMI-30", "LUMI-9", "LUMI-3"],
+      "expect": "LUMI-9"
+    },
+    {"name": "roadmap-first-bar", "view": "roadmap", "shared": "LUMI-41", "visible": ["v0.5", "LUMI-3"], "ancestors": ["LUMI-30"], "expect": "v0.5"},
+    {
+      "name": "roadmap-dated-issue",
+      "view": "roadmap",
+      "shared": "LUMI-41",
+      "visible": ["v0.5", "LUMI-41"],
+      "ancestors": ["LUMI-3"],
+      "expect": "LUMI-41"
+    },
+    {"name": "reports-no-cursor", "view": "reports", "shared": "LUMI-41", "visible": ["LUMI-41"], "expect": ""},
+    {"name": "no-shared", "view": "board", "shared": "", "visible": ["LUMI-7", "LUMI-8"], "expect": "LUMI-7"}
+  ]
+}

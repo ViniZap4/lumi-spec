@@ -21,7 +21,7 @@ func TestVectorsConform(t *testing.T) {
 	for _, p := range r.Problems {
 		t.Error(p)
 	}
-	for _, want := range []string{"bookstatus", "canvas", "crdt", "home", "kanban", "keymap", "lfm", "motion", "rest", "syncglyph", "vim"} {
+	for _, want := range []string{"bookstatus", "canvas", "crdt", "home", "kanban", "keymap", "lfm", "motion", "projnav", "rest", "syncglyph", "vim"} {
 		if !contains(r.Families, want) {
 			t.Errorf("family %s has no family.json", want)
 		}

@@ -7123,7 +7123,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.preview._3c_Space_3e_Pp",
@@ -7136,7 +7139,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.explorer._3c_Space_3e_Pp",
@@ -7149,7 +7155,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Pp",
@@ -7162,7 +7171,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e_Pp",
@@ -7175,7 +7187,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e_Pp",
@@ -7188,7 +7203,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_Pp",
@@ -7201,7 +7219,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.editor.normal._3c_Space_3e_Pp",
@@ -7214,7 +7235,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.home._3c_Space_3e_Pp",
@@ -7227,7 +7251,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_Pb",
@@ -7240,7 +7267,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.preview._3c_Space_3e_Pb",
@@ -7253,7 +7283,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.explorer._3c_Space_3e_Pb",
@@ -7266,7 +7299,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Pb",
@@ -7279,7 +7315,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e_Pb",
@@ -7292,7 +7331,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e_Pb",
@@ -7305,7 +7347,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_Pb",
@@ -7318,7 +7363,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.editor.normal._3c_Space_3e_Pb",
@@ -7331,7 +7379,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.home._3c_Space_3e_Pb",
@@ -7344,7 +7395,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_Pl",
@@ -7357,7 +7411,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.preview._3c_Space_3e_Pl",
@@ -7370,7 +7427,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.explorer._3c_Space_3e_Pl",
@@ -7383,7 +7443,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Pl",
@@ -7396,7 +7459,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e_Pl",
@@ -7409,7 +7475,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e_Pl",
@@ -7422,7 +7491,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_Pl",
@@ -7435,7 +7507,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.editor.normal._3c_Space_3e_Pl",
@@ -7448,7 +7523,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.home._3c_Space_3e_Pl",
@@ -7461,7 +7539,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_Ps",
@@ -7474,7 +7555,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.preview._3c_Space_3e_Ps",
@@ -7487,7 +7571,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.explorer._3c_Space_3e_Ps",
@@ -7500,7 +7587,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Ps",
@@ -7513,7 +7603,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e_Ps",
@@ -7526,7 +7619,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e_Ps",
@@ -7539,7 +7635,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_Ps",
@@ -7552,7 +7651,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.editor.normal._3c_Space_3e_Ps",
@@ -7565,7 +7667,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.home._3c_Space_3e_Ps",
@@ -7578,7 +7683,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_Pr",
@@ -7591,7 +7699,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.preview._3c_Space_3e_Pr",
@@ -7604,7 +7715,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.explorer._3c_Space_3e_Pr",
@@ -7617,7 +7731,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Pr",
@@ -7630,7 +7747,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e_Pr",
@@ -7643,7 +7763,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e_Pr",
@@ -7656,7 +7779,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_Pr",
@@ -7669,7 +7795,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.editor.normal._3c_Space_3e_Pr",
@@ -7682,7 +7811,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.home._3c_Space_3e_Pr",
@@ -7695,7 +7827,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_Pi",
@@ -7708,7 +7843,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.preview._3c_Space_3e_Pi",
@@ -7721,7 +7859,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.explorer._3c_Space_3e_Pi",
@@ -7734,7 +7875,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Pi",
@@ -7747,7 +7891,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e_Pi",
@@ -7760,7 +7907,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e_Pi",
@@ -7773,7 +7923,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_Pi",
@@ -7786,7 +7939,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.editor.normal._3c_Space_3e_Pi",
@@ -7799,7 +7955,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.home._3c_Space_3e_Pi",
@@ -7812,7 +7971,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_Pg",
@@ -7825,7 +7987,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.preview._3c_Space_3e_Pg",
@@ -7838,7 +8003,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.explorer._3c_Space_3e_Pg",
@@ -7851,7 +8019,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Pg",
@@ -7864,7 +8035,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.edit._3c_Space_3e_Pg",
@@ -7877,7 +8051,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.read._3c_Space_3e_Pg",
@@ -7890,7 +8067,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.canvas.edit._3c_Space_3e_Pg",
@@ -7903,7 +8083,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.editor.normal._3c_Space_3e_Pg",
@@ -7916,7 +8099,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.home._3c_Space_3e_Pg",
@@ -7929,7 +8115,10 @@
       "expect": {
         "command": "project.open"
       },
-      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview."
+      "note": "SPEC-PROJECTS §4 (owner 2026-12-03): Space P = the project sheet (also the palette and :projeto/:backlog/:sprint/:roadmap/:issues/:relatorios); Space p stays the split preview.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_np",
@@ -8757,7 +8946,10 @@
         "web",
         "apple"
       ],
-      "note": "Projects v2: Space P navigates in the current pane; Space P o <view> opens the project note in a vsplit."
+      "note": "Projects v2: Space P navigates in the current pane; Space P o <view> opens the project note in a vsplit.",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read._3c_Space_3e_Pos",
@@ -8779,7 +8971,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.reader._3c_Space_3e_Po",
@@ -8823,7 +9018,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "id": "km.board.read.gp",
@@ -14965,14 +15163,21 @@
       "expect": {
         "command": "project.tab",
         "args": {
-          "view": "list"
+          "view": "board"
         }
       },
       "clients": [
         "web",
         "apple",
         "tui"
-      ]
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "PNAV (SPEC-NAVEGACAO-PROJETOS §2): 1 Quadro · 2 Lista · 3 Árvore · 4 Ciclo · 5 Roadmap · 6 Relatórios, immediate in every view (E12)."
     },
     {
       "id": "km.projects2.2",
@@ -14983,10 +15188,16 @@
       "expect": {
         "command": "project.tab",
         "args": {
-          "view": "board"
+          "view": "list"
         }
       },
       "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15008,6 +15219,12 @@
         "web",
         "apple",
         "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
       ]
     },
     {
@@ -15019,10 +15236,64 @@
       "expect": {
         "command": "project.tab",
         "args": {
+          "view": "cycle"
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.5",
+      "context": "projects2",
+      "keys": [
+        "5"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
           "view": "roadmap"
         }
       },
       "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.6",
+      "context": "projects2",
+      "keys": [
+        "6"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "reports"
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15133,11 +15404,69 @@
       "expect": {
         "command": "project.open",
         "args": {
-          "view": "list",
-          "lens": "backlog"
+          "view": "cycle"
         }
       },
       "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "D1: Backlog is not a view; Space P b opens Ciclo, whose left column is the backlog."
+    },
+    {
+      "id": "km.projects2._Space_Pc",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "P",
+        "c"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle"
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._Space_Pg",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "reports"
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15155,12 +15484,73 @@
       "expect": {
         "command": "project.open",
         "args": {
-          "view": "list",
-          "lens": "backlog",
+          "view": "cycle",
           "split": "vertical"
         }
       },
       "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._Space_Poc",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "c"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle",
+          "split": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._Space_Pog",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "reports",
+          "split": "vertical"
+        }
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15460,10 +15850,39 @@
       "expect": {
         "command": "project.group",
         "args": {
-          "by": "next"
+          "pick": true
         }
       },
       "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "s g opens the grouping picker instead of cycling."
+    },
+    {
+      "id": "km.projects2.ss",
+      "context": "projects2",
+      "keys": [
+        "s",
+        "s"
+      ],
+      "expect": {
+        "command": "project.filter.save"
+      },
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15965,13 +16384,25 @@
         "R"
       ],
       "expect": {
-        "command": "project.reports"
+        "command": "project.tab",
+        "args": {
+          "view": "reports"
+        },
+        "notice": "R agora é 6 · Relatórios"
       },
       "clients": [
         "web",
         "apple",
         "tui"
-      ]
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "transitional": true,
+      "note": "Relatórios is view 6; R is its alias for one release."
     },
     {
       "id": "km.projects2.tree.zo",
@@ -17845,14 +18276,18 @@
         "v"
       ],
       "expect": {
-        "command": "project.display",
-        "args": {
-          "mode": "next"
-        }
+        "command": "project.views"
       },
       "state": {
         "tab": "list"
-      }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "v opens the view picker in every view; it no longer cycles."
     },
     {
       "id": "km.projects2.v.tabboard",
@@ -17861,14 +18296,17 @@
         "v"
       ],
       "expect": {
-        "command": "project.display",
-        "args": {
-          "mode": "next"
-        }
+        "command": "project.views"
       },
       "state": {
         "tab": "board"
-      }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.projects2.v.tabtree",
@@ -17877,14 +18315,74 @@
         "v"
       ],
       "expect": {
-        "command": "project.display",
-        "args": {
-          "mode": "next"
-        }
+        "command": "project.views"
       },
       "state": {
         "tab": "tree"
-      }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.v.tabcycle",
+      "context": "projects2",
+      "keys": [
+        "v"
+      ],
+      "expect": {
+        "command": "project.views"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.v.tabroadmap",
+      "context": "projects2",
+      "keys": [
+        "v"
+      ],
+      "expect": {
+        "command": "project.views"
+      },
+      "state": {
+        "tab": "roadmap"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.v.tabreports",
+      "context": "projects2",
+      "keys": [
+        "v"
+      ],
+      "expect": {
+        "command": "project.views"
+      },
+      "state": {
+        "tab": "reports"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.books.overview.f",
@@ -19531,26 +20029,28 @@
       "note": "flow-aware picker, 1-9 pick"
     },
     {
-      "id": "km.projects2.board.3l",
+      "id": "km.projects2.board.7l",
       "context": "projects2",
       "keys": [
-        "3",
+        "7",
         "l"
       ],
       "expect": {
         "command": "cursor.right",
         "args": {
-          "n": 3
+          "n": 7
         }
       },
       "state": {
         "tab": "board"
       },
-      "change": "QV",
+      "change": "PNAV",
       "changes_for": [
+        "web",
         "apple",
         "tui"
-      ]
+      ],
+      "note": "E12 in projects2: a count starts with 7–9 (amended by PNAV; was 3l)."
     },
     {
       "id": "km.projects2.board.Space.tr",
@@ -20278,6 +20778,2637 @@
         "tui"
       ],
       "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
+    },
+    {
+      "id": "km.projects2.3.board",
+      "context": "projects2",
+      "keys": [
+        "3"
+      ],
+      "expect": {
+        "command": "project.tab",
+        "args": {
+          "view": "tree"
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Immediate: no wait for a motion on the Quadro."
+    },
+    {
+      "id": "km.projects2.2j",
+      "context": "projects2",
+      "keys": [
+        "2",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "2 picks Lista at once, so j moves one row: 2 is never a count."
+    },
+    {
+      "id": "km.projects2.4j",
+      "context": "projects2",
+      "keys": [
+        "4",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.7j",
+      "context": "projects2",
+      "keys": [
+        "7",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 7
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.71j",
+      "context": "projects2",
+      "keys": [
+        "7",
+        "1",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 71
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Later digits continue a count, 1–6 included."
+    },
+    {
+      "id": "km.projects2.99999j",
+      "context": "projects2",
+      "keys": [
+        "9",
+        "9",
+        "9",
+        "9",
+        "9",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 9999
+        }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Counts cap at 9999."
+    },
+    {
+      "id": "km.projects2.c.cycle",
+      "context": "projects2",
+      "keys": [
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.pick"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "E19: in Ciclo c is the cycle picker (issue.cycle elsewhere)."
+    },
+    {
+      "id": "km.projects2.91c.cycle",
+      "context": "projects2",
+      "keys": [
+        "9",
+        "1",
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.pick",
+        "args": {
+          "n": 91
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "A count makes the picker jump straight to cycle n (cycle.pick {n} = cycle.goto {n})."
+    },
+    {
+      "id": "km.projects2.7c.cycle",
+      "context": "projects2",
+      "keys": [
+        "7",
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.pick",
+        "args": {
+          "n": 7
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.4c.cycle",
+      "context": "projects2",
+      "keys": [
+        "4",
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.pick"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "D4 (a): 4 picks Ciclo at once (already there), then c opens the picker; 42c cannot be typed, use g42⏎."
+    },
+    {
+      "id": "km.projects2.7c.list",
+      "context": "projects2",
+      "keys": [
+        "7",
+        "c"
+      ],
+      "expect": {
+        "command": "issue.cycle"
+      },
+      "state": {
+        "tab": "list"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Outside Ciclo c stays issue.cycle; a count does nothing to it."
+    },
+    {
+      "id": "km.projects2.C.cycle",
+      "context": "projects2",
+      "keys": [
+        "C"
+      ],
+      "expect": {
+        "command": "cycle.new"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "E19."
+    },
+    {
+      "id": "km.projects2.S.cycle",
+      "context": "projects2",
+      "keys": [
+        "S"
+      ],
+      "expect": {
+        "command": "cycle.start"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.X.cycle",
+      "context": "projects2",
+      "keys": [
+        "X"
+      ],
+      "expect": {
+        "command": "cycle.close"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.L.cycle",
+      "context": "projects2",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "cycle.plan",
+        "args": {
+          "dir": "in"
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3e_.cycle",
+      "context": "projects2",
+      "keys": [
+        ">"
+      ],
+      "expect": {
+        "command": "cycle.plan",
+        "args": {
+          "dir": "in"
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.H.cycle",
+      "context": "projects2",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "cycle.plan",
+        "args": {
+          "dir": "out"
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3c_.cycle",
+      "context": "projects2",
+      "keys": [
+        "<"
+      ],
+      "expect": {
+        "command": "cycle.plan",
+        "args": {
+          "dir": "out"
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.J.cycle",
+      "context": "projects2",
+      "keys": [
+        "J"
+      ],
+      "expect": {
+        "command": "board.card.move",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.x.cycle",
+      "context": "projects2",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "card.advance"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.t.cycle",
+      "context": "projects2",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": "issue.type"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3e_.tree",
+      "context": "projects2",
+      "keys": [
+        ">"
+      ],
+      "expect": {
+        "command": "issue.parent",
+        "args": {
+          "action": "set"
+        }
+      },
+      "state": {
+        "tab": "tree"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Outside Ciclo > stays issue.parent."
+    },
+    {
+      "id": "km.projects2._5b_c.cycle",
+      "context": "projects2",
+      "keys": [
+        "[",
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.prev",
+        "args": {
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._5d_c.cycle",
+      "context": "projects2",
+      "keys": [
+        "]",
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.next",
+        "args": {
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._5b_C.cycle",
+      "context": "projects2",
+      "keys": [
+        "[",
+        "C"
+      ],
+      "expect": {
+        "command": "cycle.prev",
+        "args": {
+          "n": 6
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._5d_C.cycle",
+      "context": "projects2",
+      "keys": [
+        "]",
+        "C"
+      ],
+      "expect": {
+        "command": "cycle.next",
+        "args": {
+          "n": 6
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.7_5d_c.cycle",
+      "context": "projects2",
+      "keys": [
+        "7",
+        "]",
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.next",
+        "args": {
+          "n": 7
+        }
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "A count multiplies (counts start with 7–9)."
+    },
+    {
+      "id": "km.projects2._5d_c.board",
+      "context": "projects2",
+      "keys": [
+        "]",
+        "c"
+      ],
+      "expect": {
+        "command": "cycle.next",
+        "args": {
+          "n": 1
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Outside Ciclo the ruler keys open Ciclo on that cycle."
+    },
+    {
+      "id": "km.projects2._5d_v.cycle",
+      "context": "projects2",
+      "keys": [
+        "]",
+        "v"
+      ],
+      "expect": {
+        "command": "project.tab.next"
+      },
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "]v still steps the views (six, with wrap)."
+    },
+    {
+      "id": "km.projects2._5d_",
+      "context": "projects2",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "]"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.ga",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expect": {
+        "command": "cycle.active"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.ga.board",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expect": {
+        "command": "cycle.active"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "From another view g a opens Ciclo on the active cycle."
+    },
+    {
+      "id": "km.projects2.g42_3cCR3e_",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "4",
+        "2",
+        "<CR>"
+      ],
+      "expect": {
+        "command": "cycle.goto",
+        "args": {
+          "n": 42
+        }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "D4 (a): after g, digits never pick a view."
+    },
+    {
+      "id": "km.projects2.g42_3cCR3e_.board",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "4",
+        "2",
+        "<CR>"
+      ],
+      "expect": {
+        "command": "cycle.goto",
+        "args": {
+          "n": 42
+        }
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.g1_3cCR3e_",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "1",
+        "<CR>"
+      ],
+      "expect": {
+        "command": "cycle.goto",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.g42",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "4",
+        "2"
+      ],
+      "expect": {
+        "command": "pending",
+        "pending": "g42"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.g4_3cEsc3e_j",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "4",
+        "<Esc>",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Esc drops g4; nothing switches and j moves one row."
+    },
+    {
+      "id": "km.projects2.g4j",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "4",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Another key drops the prefix and runs alone."
+    },
+    {
+      "id": "km.projects2.g_3cCR3e_",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "<CR>"
+      ],
+      "expect": {
+        "command": "project.item.open",
+        "args": {
+          "split": "none"
+        }
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "g with no digit then Enter: the prefix is dropped."
+    },
+    {
+      "id": "km.projects2.g0",
+      "context": "projects2",
+      "keys": [
+        "g",
+        "0"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "0 is not a number start after g (as for counts)."
+    },
+    {
+      "id": "km.projects2.h.list",
+      "context": "projects2",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "project.fold",
+        "args": {
+          "op": "close"
+        }
+      },
+      "state": {
+        "tab": "list"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.l.list",
+      "context": "projects2",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "project.fold",
+        "args": {
+          "op": "open"
+        }
+      },
+      "state": {
+        "tab": "list"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.h.board",
+      "context": "projects2",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "cursor.left"
+      },
+      "state": {
+        "tab": "board"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "On the Quadro h / l move between columns (edge: refuse + notice)."
+    },
+    {
+      "id": "km.projects2.t.reports",
+      "context": "projects2",
+      "keys": [
+        "t"
+      ],
+      "expect": {
+        "command": "project.chart.table"
+      },
+      "state": {
+        "tab": "reports"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2.l.reports",
+      "context": "projects2",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "project.chart.next"
+      },
+      "state": {
+        "tab": "reports"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cEsc3e_.selection",
+      "context": "projects2",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "mode.escape"
+      },
+      "state": {
+        "selection": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cEsc3e_.selectionPanel",
+      "context": "projects2",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "mode.escape"
+      },
+      "state": {
+        "selection": true,
+        "panel": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "The selection clears before the panel closes."
+    },
+    {
+      "id": "km.projects2._3cEsc3e_.panel",
+      "context": "projects2",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "panel.close"
+      },
+      "state": {
+        "panel": true,
+        "selection": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cS2dTab3e_.panelFalse",
+      "context": "projects2",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "panel.toggle"
+      },
+      "state": {
+        "panel": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cS2dTab3e_.panelTrue",
+      "context": "projects2",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "panel": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel._3cS2dTab3e_",
+      "context": "panel",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cC2dw3e_l.dockRight",
+      "context": "projects2",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "D3: the docked panel is the window on its side."
+    },
+    {
+      "id": "km.projects2._3cC2dl3e_.dockRight",
+      "context": "projects2",
+      "keys": [
+        "<C-l>"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cC2dw3e_h.dockRight",
+      "context": "projects2",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "left"
+        }
+      },
+      "state": {
+        "panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "The other side is the neighbour pane."
+    },
+    {
+      "id": "km.projects2._3cC2dw3e_h.dockLeft",
+      "context": "projects2",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "panel": true,
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cC2dw3e_l.dockLeft",
+      "context": "projects2",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "panel": true,
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cC2dw3e_j.dockBottom",
+      "context": "projects2",
+      "keys": [
+        "<C-w>",
+        "j"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "panel": true,
+        "dock": "bottom"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Narrow screens: the sheet is below the body."
+    },
+    {
+      "id": "km.projects2._3cC2dw3e_l.panelFalse",
+      "context": "projects2",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "panel": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "No panel: the neighbour pane, as before."
+    },
+    {
+      "id": "km.panel._3cC2dw3e_h.dockRight",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Back to the body it is docked beside."
+    },
+    {
+      "id": "km.panel._3cC2dh3e_.dockRight",
+      "context": "panel",
+      "keys": [
+        "<C-h>"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel._3cC2dw3e_l.dockRight",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Beyond the panel: the neighbour pane."
+    },
+    {
+      "id": "km.panel._3cC2dw3e_l.dockLeft",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel._3cC2dw3e_k.dockBottom",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "k"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "dock": "bottom"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel._3cC2dw3e_j.dockRight",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "j"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "state": {
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pp.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "pick": true
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pk.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "k"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "board"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pl.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "list"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pt.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "t"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "tree"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pc.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "c"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pr.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "roadmap"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pg.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "reports"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pb.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pv.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "v"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "list",
+          "scope": "all"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pok.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "k"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "board",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pol.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "list",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pot.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "t"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "tree",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Poc.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "c"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Por.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "r"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "roadmap",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pog.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "reports",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pob.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pov.v2",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "v"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "list",
+          "scope": "all",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.normal._3cSpace3e_Pc.v2",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "c"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "B1: from a note in a v2 book Space P follows the v2 tree."
+    },
+    {
+      "id": "km.editor.normal._3cSpace3e_Pb.v2",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.home._3cSpace3e_Pk.v2",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "P",
+        "k"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "board"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.explorer._3cSpace3e_Pg.v2",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "reports"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.calendar._3cSpace3e_Pl.v2",
+      "context": "calendar",
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "list"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read._3cSpace3e_Poc.v2",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "c"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "cycle",
+          "split": "vertical"
+        }
+      },
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_Pb.v1",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "expect": {
+        "command": "project.open",
+        "args": {
+          "view": "backlog"
+        }
+      },
+      "state": {
+        "projects_model": 1
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "v1 books keep the v1 tree."
+    },
+    {
+      "id": "km.projects2._3cSpace3e_vs",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "v",
+        "s"
+      ],
+      "expect": {
+        "command": "project.note"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.h",
+      "context": "panel",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "The focused panel owns its keys: an unbound key is refused, not passed to the board."
+    },
+    {
+      "id": "km.panel.l",
+      "context": "panel",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.H",
+      "context": "panel",
+      "keys": [
+        "H"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.L",
+      "context": "panel",
+      "keys": [
+        "L"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.v",
+      "context": "panel",
+      "keys": [
+        "v"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.1",
+      "context": "panel",
+      "keys": [
+        "1"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.6",
+      "context": "panel",
+      "keys": [
+        "6"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel._5d_c",
+      "context": "panel",
+      "keys": [
+        "]",
+        "c"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel.ga.comment",
+      "context": "panel",
+      "keys": [
+        "g",
+        "a"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "state": {
+        "row": "comment"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel._3cC2dw3e_h.zoom",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "state": {
+        "dock": "right",
+        "zoom": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Full screen: no window beside it."
+    },
+    {
+      "id": "km.panel._3cC2dw3e_l.zoom",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "state": {
+        "dock": "right",
+        "zoom": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.panel._3cC2dw3e_l.dockRight.twoPanes",
+      "context": "panel",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Two panes side by side: the panel belongs to the left pane, so beyond it is the right pane."
+    },
+    {
+      "id": "km.projects2._3cEsc3e_.nothing",
+      "context": "projects2",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "noop"
+      },
+      "state": {
+        "selection": false,
+        "panel": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Esc with nothing to clear is consumed silently: never leaves the project, no shake."
+    },
+    {
+      "id": "km.projects2._3cTab3e_.reports",
+      "context": "projects2",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": "refuse"
+      },
+      "state": {
+        "tab": "reports",
+        "panel": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Relatórios has no issue: 'sem issue aqui'."
+    },
+    {
+      "id": "km.editor.normal._3cC2dw3e_h.inPanel.dockRight",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "in_panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "QV §11 amended: the panel editor's Ctrl-w leaves spatially."
+    },
+    {
+      "id": "km.editor.normal._3cC2dw3e_l.inPanel.dockRight",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "right"
+        }
+      },
+      "state": {
+        "in_panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.normal._3cC2dw3e_j.inPanel.dockRight",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "j"
+      ],
+      "expect": {
+        "command": "pane.focus",
+        "args": {
+          "dir": "down"
+        }
+      },
+      "state": {
+        "in_panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.normal._3cC2dw3e_l.inPanel.dockLeft",
+      "context": "editor.normal",
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "expect": {
+        "command": "panel.focus"
+      },
+      "state": {
+        "in_panel": true,
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker.j.empty",
+      "context": "picker",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": "palette.next"
+      },
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker.j.query",
+      "context": "picker",
+      "keys": [
+        "j"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "With query text, j is text."
+    },
+    {
+      "id": "km.picker.q.query",
+      "context": "picker",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker._3cC2dj3e_.query",
+      "context": "picker",
+      "keys": [
+        "<C-j>"
+      ],
+      "expect": {
+        "command": "palette.next"
+      },
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker._3cC2dn3e_.query",
+      "context": "picker",
+      "keys": [
+        "<C-n>"
+      ],
+      "expect": {
+        "command": "palette.next"
+      },
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker._3cUp3e_.query",
+      "context": "picker",
+      "keys": [
+        "<Up>"
+      ],
+      "expect": {
+        "command": "palette.prev"
+      },
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker.G.empty",
+      "context": "picker",
+      "keys": [
+        "G"
+      ],
+      "expect": {
+        "command": "cursor.bottom"
+      },
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker.l.empty",
+      "context": "picker",
+      "keys": [
+        "l"
+      ],
+      "expect": {
+        "command": "project.fold",
+        "args": {
+          "op": "open"
+        }
+      },
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker.h.empty",
+      "context": "picker",
+      "keys": [
+        "h"
+      ],
+      "expect": {
+        "command": "project.fold",
+        "args": {
+          "op": "close"
+        }
+      },
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker._3cCR3e_.group",
+      "context": "picker",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "project.fold",
+        "args": {
+          "op": "toggle"
+        }
+      },
+      "state": {
+        "row": "group"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "Enter on a quarter header folds or unfolds it."
+    },
+    {
+      "id": "km.picker._3cCR3e_",
+      "context": "picker",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "palette.run"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker._3cEsc3e_.query",
+      "context": "picker",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "picker.clear"
+      },
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker._3cEsc3e_.empty",
+      "context": "picker",
+      "keys": [
+        "<Esc>"
+      ],
+      "expect": {
+        "command": "palette.close"
+      },
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker._3cBS3e_.query",
+      "context": "picker",
+      "keys": [
+        "<BS>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.picker.q.empty",
+      "context": "picker",
+      "keys": [
+        "q"
+      ],
+      "expect": {
+        "command": "palette.close"
+      },
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
     },
     {
       "id": "km.prop.editor._3c_Esc_3e_.text",

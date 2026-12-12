@@ -1,0 +1,184 @@
+{
+  "cycles": [
+    {
+      "done": 7,
+      "end": "2026-12-18",
+      "goal": "Navegação de projetos (antes do S8)",
+      "path": "Ciclos/S7.md",
+      "planned": 21,
+      "start": "2026-12-07",
+      "status": "active"
+    },
+    {
+      "done": 6,
+      "end": "2026-01-30",
+      "goal": "Sincronização offline",
+      "path": "Ciclos/S2.md",
+      "planned": 10,
+      "start": "2026-01-19",
+      "status": "closed"
+    },
+    {"path": "Ciclos/ideias.md", "status": "planned", "title": "Ideias"},
+    {"end": "2027-01-15", "path": "Ciclos/S9.md", "start": "2027-01-04", "status": "planned"},
+    {"done": 10, "end": "2026-01-16", "goal": "Primeiros passos", "path": "Ciclos/S1.md", "planned": 10, "start": "2026-01-05", "status": "closed"},
+    {"done": 0, "end": "2026-04-24", "goal": "Ícones", "path": "Ciclos/S4.md", "planned": 5, "start": "2026-04-13", "status": "closed"},
+    {"done": 8, "end": "2026-02-13", "goal": "Quadro vivo", "path": "Ciclos/S3.md", "planned": 10, "start": "2026-02-02", "status": "closed"},
+    {"end": "2027-01-01", "goal": "Relatórios", "path": "Ciclos/S8.md", "planned": 14, "start": "2026-12-21", "status": "planned"},
+    {"done": 20, "end": "2026-10-16", "goal": "sync estável", "path": "Ciclos/S6.md", "planned": 18, "start": "2026-10-05", "status": "closed"},
+    {"done": 12, "end": "2026-07-17", "goal": "Leitura", "path": "Ciclos/S5.md", "planned": 12, "start": "2026-07-06", "status": "closed"}
+  ],
+  "match": [
+    {"cycle": "S2", "expect": true, "query": "sincronizacao"},
+    {"cycle": "S2", "expect": true, "query": "SINCRONIZAÇÃO"},
+    {"cycle": "S4", "expect": true, "query": "abr"},
+    {"cycle": "S4", "expect": true, "query": "april"},
+    {"cycle": "S4", "expect": true, "query": "apr 2026"},
+    {"cycle": "S4", "expect": false, "query": "abr 2025"},
+    {"cycle": "S7", "expect": true, "query": "dez 2026"},
+    {"cycle": "S7", "expect": true, "query": "december"},
+    {"cycle": "S8", "expect": true, "query": "jan 2027"},
+    {"cycle": "S9", "expect": true, "query": "janeiro 2027"},
+    {"cycle": "S6", "expect": true, "query": "sync"},
+    {"cycle": "S6", "expect": true, "query": "sync estavel"},
+    {"cycle": "S6", "expect": true, "query": "estável sync"},
+    {"cycle": "S1", "expect": true, "query": "s1"},
+    {"cycle": "S7", "expect": false, "query": "s1"},
+    {"cycle": "S7", "expect": true, "query": "ativo"},
+    {"cycle": "S7", "expect": true, "query": "active"},
+    {"cycle": "S1", "expect": true, "query": "encerrado"},
+    {"cycle": "S8", "expect": true, "query": "planejado"},
+    {"cycle": "Ideias", "expect": true, "query": ""},
+    {"cycle": "Ideias", "expect": false, "query": "2026"},
+    {"cycle": "Ideias", "expect": true, "query": "planned"},
+    {"cycle": "S5", "expect": true, "query": "julho"},
+    {"cycle": "S5", "expect": true, "query": "july"},
+    {"cycle": "S5", "expect": true, "query": "jul 2026 leitura"},
+    {"cycle": "S5", "expect": false, "query": "agosto"}
+  ],
+  "rows": [
+    {
+      "cursor": "Ciclos/S7.md",
+      "expect": [
+        {"kind": "cycle", "path": "Ciclos/S7.md", "name": "S7"},
+        {"kind": "label", "key": "planned", "count": 3},
+        {"kind": "cycle", "path": "Ciclos/S8.md", "name": "S8"},
+        {"kind": "cycle", "path": "Ciclos/S9.md", "name": "S9"},
+        {"kind": "cycle", "path": "Ciclos/ideias.md", "name": "Ideias"},
+        {"kind": "label", "key": "closed", "count": 6},
+        {"kind": "group", "key": "2026-Q4", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S6.md", "name": "S6"},
+        {"kind": "group", "key": "2026-Q3", "count": 1},
+        {"kind": "group", "key": "2026-Q2", "count": 1},
+        {"kind": "group", "key": "2026-Q1", "count": 3}
+      ],
+      "name": "default",
+      "query": "",
+      "viewed": "Ciclos/S7.md"
+    },
+    {
+      "cursor": "Ciclos/S2.md",
+      "expect": [
+        {"kind": "cycle", "path": "Ciclos/S7.md", "name": "S7"},
+        {"kind": "label", "key": "planned", "count": 3},
+        {"kind": "cycle", "path": "Ciclos/S8.md", "name": "S8"},
+        {"kind": "cycle", "path": "Ciclos/S9.md", "name": "S9"},
+        {"kind": "cycle", "path": "Ciclos/ideias.md", "name": "Ideias"},
+        {"kind": "label", "key": "closed", "count": 6},
+        {"kind": "group", "key": "2026-Q4", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S6.md", "name": "S6"},
+        {"kind": "group", "key": "2026-Q3", "count": 1},
+        {"kind": "group", "key": "2026-Q2", "count": 1},
+        {"kind": "group", "key": "2026-Q1", "count": 3, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S3.md", "name": "S3"},
+        {"kind": "cycle", "path": "Ciclos/S2.md", "name": "S2"},
+        {"kind": "cycle", "path": "Ciclos/S1.md", "name": "S1"}
+      ],
+      "name": "viewed-quarter-opens",
+      "query": "",
+      "viewed": "Ciclos/S2.md"
+    },
+    {
+      "cursor": "Ciclos/S6.md",
+      "expect": [
+        {"kind": "label", "key": "closed", "count": 6},
+        {"kind": "group", "key": "2026-Q4", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S6.md", "name": "S6"},
+        {"kind": "group", "key": "2026-Q3", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S5.md", "name": "S5"},
+        {"kind": "group", "key": "2026-Q2", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S4.md", "name": "S4"},
+        {"kind": "group", "key": "2026-Q1", "count": 3, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S3.md", "name": "S3"},
+        {"kind": "cycle", "path": "Ciclos/S2.md", "name": "S2"},
+        {"kind": "cycle", "path": "Ciclos/S1.md", "name": "S1"}
+      ],
+      "name": "query-opens-matching-groups",
+      "query": "encerrado",
+      "viewed": "Ciclos/S7.md"
+    },
+    {
+      "cursor": "Ciclos/S6.md",
+      "expect": [
+        {"kind": "label", "key": "closed", "count": 1},
+        {"kind": "group", "key": "2026-Q4", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S6.md", "name": "S6"}
+      ],
+      "name": "query-one-closed",
+      "query": "sync",
+      "viewed": "Ciclos/S7.md"
+    },
+    {
+      "cursor": "Ciclos/S8.md",
+      "expect": [
+        {"kind": "label", "key": "planned", "count": 2},
+        {"kind": "cycle", "path": "Ciclos/S8.md", "name": "S8"},
+        {"kind": "cycle", "path": "Ciclos/S9.md", "name": "S9"}
+      ],
+      "name": "query-planned-only",
+      "query": "jan 2027",
+      "viewed": "Ciclos/S7.md"
+    },
+    {
+      "cursor": "Ciclos/S7.md",
+      "expect": [{"kind": "cycle", "path": "Ciclos/S7.md", "name": "S7"}],
+      "name": "query-active-only",
+      "query": "ativo",
+      "viewed": "Ciclos/S7.md"
+    },
+    {"cursor": "", "expect": [], "name": "query-no-match", "query": "zzz", "viewed": "Ciclos/S7.md"},
+    {
+      "cursor": "Ciclos/S8.md",
+      "expect": [
+        {"kind": "cycle", "path": "Ciclos/S7.md", "name": "S7"},
+        {"kind": "label", "key": "planned", "count": 1},
+        {"kind": "cycle", "path": "Ciclos/S8.md", "name": "S8"}
+      ],
+      "name": "exact-name-gets-the-cursor",
+      "query": "s8",
+      "viewed": "Ciclos/S7.md"
+    },
+    {
+      "cursor": "Ciclos/S7.md",
+      "expect": [
+        {"kind": "cycle", "path": "Ciclos/S7.md", "name": "S7"},
+        {"kind": "label", "key": "planned", "count": 1},
+        {"kind": "cycle", "path": "Ciclos/S8.md", "name": "S8"},
+        {"kind": "label", "key": "closed", "count": 6},
+        {"kind": "group", "key": "2026-Q4", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S6.md", "name": "S6"},
+        {"kind": "group", "key": "2026-Q3", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S5.md", "name": "S5"},
+        {"kind": "group", "key": "2026-Q2", "count": 1, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S4.md", "name": "S4"},
+        {"kind": "group", "key": "2026-Q1", "count": 3, "open": true},
+        {"kind": "cycle", "path": "Ciclos/S3.md", "name": "S3"},
+        {"kind": "cycle", "path": "Ciclos/S2.md", "name": "S2"},
+        {"kind": "cycle", "path": "Ciclos/S1.md", "name": "S1"}
+      ],
+      "name": "cursor-first-match",
+      "query": "2026",
+      "viewed": "Ciclos/S7.md"
+    }
+  ],
+  "source": "docs/SPEC-NAVEGACAO-PROJETOS.md §6.4 (the cycle picker: sections, quarters, search)"
+}

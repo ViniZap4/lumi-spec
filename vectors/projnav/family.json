@@ -1,0 +1,11 @@
+{
+  "family": "projnav",
+  "description": "Moving around a v2 project (docs/SPEC-NAVEGACAO-PROJETOS.md): the six views and their digits, the pane history a project writes (a view change updates the entry), the cursor each view shows, the sprint ruler (window, positions, ticks, merging, steps, TUI glyphs), cycle jumps by number and name, and the cycle picker. Shared by the web, Apple and TUI clients.",
+  "rules": [
+    {"glob": "history.json", "schema": "history.schema.json"},
+    {"glob": "jump.json", "schema": "jump.schema.json"},
+    {"glob": "picker.json", "schema": "picker.schema.json"},
+    {"glob": "ruler.json", "schema": "ruler.schema.json"},
+    {"glob": "views.json", "schema": "views.schema.json"}
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/projnav/history.schema.json",
+  "title": "project pane history (SPEC-NAVEGACAO-PROJETOS §5)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "ops",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "ops": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/op"
+            }
+          },
+          "expect": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entries",
+              "at",
+              "panel"
+            ],
+            "properties": {
+              "entries": {
+                "type": "array",
+                "minItems": 0,
+                "items": {
+                  "$ref": "#/$defs/entry"
+                }
+              },
+              "at": {
+                "type": "integer",
+                "minimum": -1
+              },
+              "panel": {
+                "type": "boolean"
+              },
+              "edge": {
+                "enum": [
+                  "start",
+                  "end"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "op": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op"
+      ],
+      "properties": {
+        "op": {
+          "enum": [
+            "open_project",
+            "overview",
+            "open_issue",
+            "open_note",
+            "view",
+            "lens",
+            "filter",
+            "cursor",
+            "cycle",
+            "panel_open",
+            "panel_close",
+            "back",
+            "forward",
+            "group"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "view": {
+          "enum": [
+            "board",
+            "list",
+            "tree",
+            "cycle",
+            "roadmap",
+            "reports"
+          ]
+        },
+        "remembered": {
+          "enum": [
+            "board",
+            "list",
+            "tree",
+            "cycle",
+            "roadmap",
+            "reports"
+          ]
+        },
+        "value": {
+          "type": "string"
+        }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "project",
+            "overview",
+            "issue",
+            "note"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "view": {
+          "enum": [
+            "board",
+            "list",
+            "tree",
+            "cycle",
+            "roadmap",
+            "reports"
+          ]
+        },
+        "lens": {
+          "type": "string"
+        },
+        "filter": {
+          "type": "string"
+        },
+        "cursor": {
+          "type": "string"
+        },
+        "cycle": {
+          "type": "string"
+        },
+        "group": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

@@ -83,7 +83,8 @@
                 "settings",
                 "reading",
                 "panel",
-                "prop.editor"
+                "prop.editor",
+                "picker"
               ]
             }
           },
@@ -92,7 +93,8 @@
             "minItems": 1,
             "items": {
               "type": "string",
-              "pattern": "^(.|<(wait:[0-9]+|([CSAD]-)*(Space|CR|Esc|Tab|BS|Del|Up|Down|Left|Right|PageUp|PageDown|Home|End|F[0-9]{1,2}|.))>)$"
+              "pattern": "^(\\{n\\}|.|<(wait:[0-9]+|([CSAD]-)*(Space|CR|Esc|Tab|BS|Del|Up|Down|Left|Right|PageUp|PageDown|Home|End|F[0-9]{1,2}|.))>)$",
+              "description": "A key in Vim notation; `{n}` is a number pattern (a digit 1-9, then digits; SPEC-KEYMAP §4.11)."
             }
           },
           "command": {
@@ -359,7 +361,24 @@
               "prop.date.move",
               "prop.date.today",
               "prop.date.pick",
-              "prop.date.clear"
+              "prop.date.clear",
+              "project.views",
+              "project.filter.save",
+              "cycle.new",
+              "cycle.start",
+              "cycle.close",
+              "cycle.plan",
+              "cycle.prev",
+              "cycle.next",
+              "cycle.active",
+              "cycle.pick",
+              "cycle.goto",
+              "project.note",
+              "project.rules",
+              "project.adopt",
+              "picker.clear",
+              "refuse",
+              "noop"
             ]
           },
           "args": {
@@ -432,7 +451,8 @@
                   "reports",
                   "list",
                   "board",
-                  "tree"
+                  "tree",
+                  "cycle"
                 ],
                 "description": "The project note view's tab (context project, SPEC-PROJECTS §4)."
               },
@@ -468,7 +488,8 @@
                 "enum": [
                   "field",
                   "task",
-                  "comment"
+                  "comment",
+                  "group"
                 ],
                 "description": "The kind of the focused panel row (SPEC-QUADRO-VIVO §11, E18)."
               },
@@ -496,6 +517,33 @@
               "empty": {
                 "type": "boolean",
                 "description": "The property editor box is empty (Backspace removes the last chip, Tab enters the date grid; SPEC-PROPRIEDADES §9)."
+              },
+              "dock": {
+                "enum": [
+                  "left",
+                  "right",
+                  "bottom"
+                ],
+                "description": "Where the open issue panel is docked (bottom = the narrow-screen sheet): Ctrl-w and Ctrl-h/j/k/l reach the panel on that side (SPEC-NAVEGACAO-PROJETOS §3.2, D3)."
+              },
+              "projects_model": {
+                "enum": [
+                  1,
+                  2
+                ],
+                "description": "The book's projects.model (SPEC-PROJECTS-V2 §9): Space P follows it outside the project view. Absent = 1 while v1 books exist (SPEC-NAVEGACAO-PROJETOS §2)."
+              },
+              "zoom": {
+                "type": "boolean",
+                "description": "The issue panel is full screen (Ctrl-w z): Ctrl-w h/l are refused (SPEC-NAVEGACAO-PROJETOS §3.2)."
+              },
+              "in_panel": {
+                "type": "boolean",
+                "description": "The editor is the issue panel's live editor (SPEC-QUADRO-VIVO §11): Ctrl-w leaves spatially (SPEC-NAVEGACAO-PROJETOS §3.2)."
+              },
+              "query": {
+                "type": "boolean",
+                "description": "A list picker has query text: printable keys are text (context picker, SPEC-NAVEGACAO-PROJETOS §6.4)."
               }
             }
           },
@@ -506,7 +554,8 @@
               "parity",
               "QV",
               "LUMI-144",
-              "PROPS"
+              "PROPS",
+              "PNAV"
             ]
           },
           "changes_for": {

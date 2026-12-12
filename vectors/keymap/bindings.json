@@ -1048,6 +1048,66 @@
     {
       "id": "prop.date.clear",
       "label": "limpar data"
+    },
+    {
+      "id": "project.views",
+      "label": "visões"
+    },
+    {
+      "id": "project.filter.save",
+      "label": "salvar filtro"
+    },
+    {
+      "id": "cycle.new",
+      "label": "novo ciclo"
+    },
+    {
+      "id": "cycle.start",
+      "label": "iniciar ciclo"
+    },
+    {
+      "id": "cycle.close",
+      "label": "fechar ciclo"
+    },
+    {
+      "id": "cycle.plan",
+      "label": "planejar no ciclo / devolver"
+    },
+    {
+      "id": "cycle.prev",
+      "label": "ciclo anterior"
+    },
+    {
+      "id": "cycle.next",
+      "label": "próximo ciclo"
+    },
+    {
+      "id": "cycle.active",
+      "label": "ciclo ativo"
+    },
+    {
+      "id": "cycle.pick",
+      "label": "todos os ciclos"
+    },
+    {
+      "id": "cycle.goto",
+      "label": "ir ao ciclo"
+    },
+    {
+      "id": "project.note",
+      "label": "nota do projeto (fonte)"
+    },
+    {
+      "id": "project.rules",
+      "label": "regras do projeto"
+    },
+    {
+      "id": "project.adopt",
+      "label": "adotar nota como issue"
+    },
+    {
+      "id": "picker.clear",
+      "label": "limpar busca"
     }
   ],
   "bindings": [
@@ -5880,7 +5940,10 @@
         "view": "home"
       },
       "label": "projeto",
-      "group": "global"
+      "group": "global",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -5904,7 +5967,10 @@
         "view": "backlog"
       },
       "label": "backlog",
-      "group": "global"
+      "group": "global",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -5929,7 +5995,10 @@
         "plan": true
       },
       "label": "planejar sprint",
-      "group": "global"
+      "group": "global",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -5953,7 +6022,10 @@
         "view": "sprint"
       },
       "label": "sprint",
-      "group": "global"
+      "group": "global",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -5977,7 +6049,10 @@
         "view": "roadmap"
       },
       "label": "roadmap",
-      "group": "global"
+      "group": "global",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -6001,7 +6076,10 @@
         "view": "issues"
       },
       "label": "issues",
-      "group": "global"
+      "group": "global",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -6025,7 +6103,10 @@
         "view": "reports"
       },
       "label": "relatórios",
-      "group": "global"
+      "group": "global",
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7011,7 +7092,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7038,7 +7122,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7066,7 +7153,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7093,7 +7183,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7120,7 +7213,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7147,7 +7243,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7174,7 +7273,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7330,7 +7432,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7361,7 +7466,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7392,7 +7500,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7423,7 +7534,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7454,7 +7568,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -7485,7 +7602,10 @@
       "changes_for": [
         "web",
         "apple"
-      ]
+      ],
+      "state": {
+        "projects_model": 1
+      }
     },
     {
       "contexts": [
@@ -11242,16 +11362,16 @@
       ],
       "command": "project.tab",
       "args": {
-        "view": "list"
+        "view": "board"
       },
-      "label": "lista",
+      "label": "quadro",
       "group": "project",
       "clients": [
         "web",
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -11267,16 +11387,16 @@
       ],
       "command": "project.tab",
       "args": {
-        "view": "board"
+        "view": "list"
       },
-      "label": "quadro",
+      "label": "lista",
       "group": "project",
       "clients": [
         "web",
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -11301,7 +11421,7 @@
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -11317,6 +11437,31 @@
       ],
       "command": "project.tab",
       "args": {
+        "view": "cycle"
+      },
+      "label": "ciclo",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "5"
+      ],
+      "command": "project.tab",
+      "args": {
         "view": "roadmap"
       },
       "label": "roadmap",
@@ -11326,7 +11471,32 @@
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "6"
+      ],
+      "command": "project.tab",
+      "args": {
+        "view": "reports"
+      },
+      "label": "relatórios",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -11473,17 +11643,70 @@
       ],
       "command": "project.open",
       "args": {
-        "view": "list",
-        "lens": "backlog"
+        "view": "cycle"
       },
-      "label": "backlog",
+      "label": "ciclo (planejar)",
       "group": "project",
       "clients": [
         "web",
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "c"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "cycle"
+      },
+      "label": "ciclo",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "reports"
+      },
+      "label": "relatórios",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -11502,18 +11725,75 @@
       ],
       "command": "project.open",
       "args": {
-        "view": "list",
-        "lens": "backlog",
+        "view": "cycle",
         "split": "vertical"
       },
-      "label": "backlog (ao lado)",
+      "label": "ciclo (planejar) (ao lado)",
       "group": "project",
       "clients": [
         "web",
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "c"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "cycle",
+        "split": "vertical"
+      },
+      "label": "ciclo (ao lado)",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "g"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "reports",
+        "split": "vertical"
+      },
+      "label": "relatórios (ao lado)",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -11912,16 +12192,39 @@
       ],
       "command": "project.group",
       "args": {
-        "by": "next"
+        "pick": true
       },
-      "label": "agrupar",
+      "label": "agrupar…",
       "group": "project",
       "clients": [
         "web",
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "s",
+        "s"
+      ],
+      "command": "project.filter.save",
+      "label": "salvar filtro como padrão",
+      "group": "project",
+      "clients": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -12607,7 +12910,10 @@
       "keys": [
         "R"
       ],
-      "command": "project.reports",
+      "command": "project.tab",
+      "args": {
+        "view": "reports"
+      },
       "label": "relatórios",
       "group": "project",
       "clients": [
@@ -12615,7 +12921,9 @@
         "apple",
         "tui"
       ],
-      "change": "parity",
+      "transitional": true,
+      "notice": "R agora é 6 · Relatórios",
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -13356,62 +13664,11 @@
       "keys": [
         "v"
       ],
-      "command": "project.display",
-      "args": {
-        "mode": "next"
-      },
-      "label": "próximo modo",
+      "command": "project.views",
+      "label": "visões",
       "group": "project",
-      "state": {
-        "tab": "list"
-      },
-      "change": "parity",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
-    },
-    {
-      "contexts": [
-        "projects2"
-      ],
-      "keys": [
-        "v"
-      ],
-      "command": "project.display",
-      "args": {
-        "mode": "next"
-      },
-      "label": "próximo modo",
-      "group": "project",
-      "state": {
-        "tab": "board"
-      },
-      "change": "parity",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
-    },
-    {
-      "contexts": [
-        "projects2"
-      ],
-      "keys": [
-        "v"
-      ],
-      "command": "project.display",
-      "args": {
-        "mode": "next"
-      },
-      "label": "próximo modo",
-      "group": "project",
-      "state": {
-        "tab": "tree"
-      },
-      "change": "parity",
+      "notice": "v agora abre as visões; 1–6 vão direto",
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
@@ -14748,6 +15005,2077 @@
         "row": "field"
       },
       "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "cycle.plan",
+      "args": {
+        "dir": "in"
+      },
+      "label": "planejar no ciclo",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        ">"
+      ],
+      "command": "cycle.plan",
+      "args": {
+        "dir": "in"
+      },
+      "label": "planejar no ciclo",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "cycle.plan",
+      "args": {
+        "dir": "out"
+      },
+      "label": "devolver ao backlog",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<"
+      ],
+      "command": "cycle.plan",
+      "args": {
+        "dir": "out"
+      },
+      "label": "devolver ao backlog",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "down"
+      },
+      "label": "descer na ordem",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "board.card.move",
+      "args": {
+        "dir": "up"
+      },
+      "label": "subir na ordem",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "C"
+      ],
+      "command": "cycle.new",
+      "label": "novo ciclo",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "S"
+      ],
+      "command": "cycle.start",
+      "label": "iniciar ciclo",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "X"
+      ],
+      "command": "cycle.close",
+      "label": "fechar ciclo",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "c"
+      ],
+      "command": "cycle.pick",
+      "label": "todos os ciclos (contagem: ir ao ciclo N)",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "card.advance",
+      "label": "avançar tarefa",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "t"
+      ],
+      "command": "issue.type",
+      "label": "tipo",
+      "group": "project",
+      "state": {
+        "tab": "cycle"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "[",
+        "c"
+      ],
+      "command": "cycle.prev",
+      "args": {
+        "n": 1
+      },
+      "label": "ciclo anterior",
+      "group": "project",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "]",
+        "c"
+      ],
+      "command": "cycle.next",
+      "args": {
+        "n": 1
+      },
+      "label": "próximo ciclo",
+      "group": "project",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "[",
+        "C"
+      ],
+      "command": "cycle.prev",
+      "args": {
+        "n": 6
+      },
+      "label": "6 ciclos para trás",
+      "group": "project",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "]",
+        "C"
+      ],
+      "command": "cycle.next",
+      "args": {
+        "n": 6
+      },
+      "label": "6 ciclos para frente",
+      "group": "project",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "g",
+        "a"
+      ],
+      "command": "cycle.active",
+      "label": "ciclo ativo",
+      "group": "project",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "g",
+        "{n}",
+        "<CR>"
+      ],
+      "command": "cycle.goto",
+      "label": "ir ao ciclo N (g + número + Enter)",
+      "group": "project",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "project.fold",
+      "args": {
+        "op": "close"
+      },
+      "label": "dobrar grupo",
+      "group": "project",
+      "state": {
+        "tab": "list"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "project.fold",
+      "args": {
+        "op": "open"
+      },
+      "label": "abrir grupo",
+      "group": "project",
+      "state": {
+        "tab": "list"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "project.chart.prev",
+      "label": "gráfico anterior",
+      "group": "project",
+      "state": {
+        "tab": "reports"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "project.chart.next",
+      "label": "próximo gráfico",
+      "group": "project",
+      "state": {
+        "tab": "reports"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "t"
+      ],
+      "command": "project.chart.table",
+      "label": "gráfico ↔ tabela",
+      "group": "project",
+      "state": {
+        "tab": "reports"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "mode.escape",
+      "label": "limpar seleção",
+      "group": "project",
+      "state": {
+        "selection": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "panel.close",
+      "label": "fechar painel",
+      "group": "panes",
+      "state": {
+        "panel": true,
+        "selection": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": "panel.toggle",
+      "label": "painel lateral",
+      "group": "panes",
+      "state": {
+        "panel": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": "panel.focus",
+      "label": "foco painel/quadro",
+      "group": "panes",
+      "state": {
+        "panel": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": "panel.focus",
+      "label": "foco painel/quadro",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "command": "panel.focus",
+      "label": "ir ao painel",
+      "group": "panes",
+      "state": {
+        "panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<C-l>"
+      ],
+      "command": "panel.focus",
+      "label": "ir ao painel",
+      "group": "panes",
+      "state": {
+        "panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-h>"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "command": "panel.focus",
+      "label": "ir ao painel",
+      "group": "panes",
+      "state": {
+        "panel": true,
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<C-h>"
+      ],
+      "command": "panel.focus",
+      "label": "ir ao painel",
+      "group": "panes",
+      "state": {
+        "panel": true,
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-l>"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<C-w>",
+        "j"
+      ],
+      "command": "panel.focus",
+      "label": "ir ao painel",
+      "group": "panes",
+      "state": {
+        "panel": true,
+        "dock": "bottom"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<C-j>"
+      ],
+      "command": "panel.focus",
+      "label": "ir ao painel",
+      "group": "panes",
+      "state": {
+        "panel": true,
+        "dock": "bottom"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "k"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "dock": "bottom"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-k>"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "dock": "bottom"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "left"
+      },
+      "label": "janela à esquerda",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-h>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "left"
+      },
+      "label": "janela à esquerda",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "right"
+      },
+      "label": "janela à direita",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-l>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "right"
+      },
+      "label": "janela à direita",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "j"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "down"
+      },
+      "label": "janela abaixo",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-j>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "down"
+      },
+      "label": "janela abaixo",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "k"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "up"
+      },
+      "label": "janela acima",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-k>"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "up"
+      },
+      "label": "janela acima",
+      "group": "panes",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "p"
+      ],
+      "command": "project.open",
+      "args": {
+        "pick": true
+      },
+      "label": "escolher projeto",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "k"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "board"
+      },
+      "label": "quadro",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "l"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "list"
+      },
+      "label": "lista",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "t"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "tree"
+      },
+      "label": "árvore",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "c"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "cycle"
+      },
+      "label": "ciclo",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "r"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "roadmap"
+      },
+      "label": "roadmap",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "g"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "reports"
+      },
+      "label": "relatórios",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "b"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "cycle"
+      },
+      "label": "ciclo (planejar)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "v"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "list",
+        "scope": "all"
+      },
+      "label": "visão geral",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "k"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "board",
+        "split": "vertical"
+      },
+      "label": "quadro (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "l"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "list",
+        "split": "vertical"
+      },
+      "label": "lista (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "t"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "tree",
+        "split": "vertical"
+      },
+      "label": "árvore (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "c"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "cycle",
+        "split": "vertical"
+      },
+      "label": "ciclo (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "r"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "roadmap",
+        "split": "vertical"
+      },
+      "label": "roadmap (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "g"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "reports",
+        "split": "vertical"
+      },
+      "label": "relatórios (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "b"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "cycle",
+        "split": "vertical"
+      },
+      "label": "ciclo (planejar) (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "editor.normal",
+        "home",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "P",
+        "o",
+        "v"
+      ],
+      "command": "project.open",
+      "args": {
+        "view": "list",
+        "scope": "all",
+        "split": "vertical"
+      },
+      "label": "visão geral (ao lado)",
+      "group": "project",
+      "state": {
+        "projects_model": 2
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "v",
+        "s"
+      ],
+      "command": "project.note",
+      "label": "nota do projeto (fonte)",
+      "group": "project",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "in_panel": true,
+        "dock": "right"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "in_panel": true,
+        "dock": "left"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "<C-w>",
+        "k"
+      ],
+      "command": "panel.focus",
+      "label": "voltar ao quadro",
+      "group": "panes",
+      "state": {
+        "in_panel": true,
+        "dock": "bottom"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "palette.next",
+      "label": "próximo",
+      "group": "overlay",
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "palette.prev",
+      "label": "anterior",
+      "group": "overlay",
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "G"
+      ],
+      "command": "cursor.bottom",
+      "label": "fim",
+      "group": "overlay",
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "q"
+      ],
+      "command": "palette.close",
+      "label": "fechar",
+      "group": "overlay",
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "project.fold",
+      "args": {
+        "op": "close"
+      },
+      "label": "dobrar trimestre",
+      "group": "overlay",
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "project.fold",
+      "args": {
+        "op": "open"
+      },
+      "label": "abrir trimestre",
+      "group": "overlay",
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<Down>"
+      ],
+      "command": "palette.next",
+      "label": "próximo",
+      "group": "overlay",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<Up>"
+      ],
+      "command": "palette.prev",
+      "label": "anterior",
+      "group": "overlay",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<C-n>"
+      ],
+      "command": "palette.next",
+      "label": "próximo",
+      "group": "overlay",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<C-p>"
+      ],
+      "command": "palette.prev",
+      "label": "anterior",
+      "group": "overlay",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<C-j>"
+      ],
+      "command": "palette.next",
+      "label": "próximo",
+      "group": "overlay",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<C-k>"
+      ],
+      "command": "palette.prev",
+      "label": "anterior",
+      "group": "overlay",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "palette.run",
+      "label": "abrir",
+      "group": "overlay",
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "project.fold",
+      "args": {
+        "op": "toggle"
+      },
+      "label": "dobrar / abrir trimestre",
+      "group": "overlay",
+      "state": {
+        "row": "group"
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "picker.clear",
+      "label": "limpar busca",
+      "group": "overlay",
+      "state": {
+        "query": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "palette.close",
+      "label": "fechar",
+      "group": "overlay",
+      "state": {
+        "query": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "h"
+      ],
+      "command": "refuse",
+      "label": "sem janela ao lado",
+      "group": "panes",
+      "state": {
+        "zoom": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<C-w>",
+        "l"
+      ],
+      "command": "refuse",
+      "label": "sem janela ao lado",
+      "group": "panes",
+      "state": {
+        "zoom": true
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "noop",
+      "label": "nada a limpar",
+      "group": "project",
+      "state": {
+        "selection": false,
+        "panel": false
+      },
+      "change": "PNAV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "projects2"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": "refuse",
+      "label": "sem issue aqui",
+      "group": "project",
+      "state": {
+        "tab": "reports"
+      },
+      "change": "PNAV",
       "changes_for": [
         "web",
         "apple",
