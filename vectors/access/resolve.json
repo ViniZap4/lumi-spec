@@ -1,0 +1,1496 @@
+{
+  "$schema": "./resolve.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §6 (effective capabilities, ceilings, level, via) and §8.3 (path levels under restricted folders); Go reference go/access Resolve",
+  "worlds": {
+    "empresa": {
+      "org": {
+        "ana": "owner",
+        "bia": "admin",
+        "caio": "member",
+        "duda": "member",
+        "edu": "guest",
+        "fabi": "member",
+        "gil": "member"
+      },
+      "groups": [
+        {
+          "id": "eng",
+          "parent": null,
+          "members": {
+            "caio": "owner",
+            "gil": "maintainer"
+          }
+        },
+        {
+          "id": "backend",
+          "parent": "eng",
+          "members": {
+            "duda": "member"
+          }
+        },
+        {
+          "id": "infra",
+          "parent": "backend",
+          "members": {
+            "fabi": "member"
+          }
+        },
+        {
+          "id": "rh",
+          "parent": null,
+          "members": {
+            "bia": "member",
+            "edu": "member"
+          }
+        }
+      ],
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "Viewer": [
+          "note.read"
+        ],
+        "Commenter": [
+          "note.read",
+          "note.comment"
+        ]
+      },
+      "book": {
+        "kind": "group",
+        "owner": "caio",
+        "owner_group": "eng"
+      },
+      "members": {
+        "caio": "Admin"
+      },
+      "grants": [
+        {
+          "subject": "group:eng",
+          "role": "Editor"
+        },
+        {
+          "subject": "group:rh",
+          "role": "Viewer"
+        },
+        {
+          "subject": "org",
+          "role": "Viewer"
+        }
+      ],
+      "folders": [
+        {
+          "prefix": "RH/",
+          "allow": [
+            {
+              "subject": "group:rh",
+              "level": "write"
+            }
+          ]
+        },
+        {
+          "prefix": "RH/Salarios/",
+          "allow": [
+            {
+              "subject": "user:bia",
+              "level": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "noinherit": {
+      "org": {
+        "a": "member",
+        "b": "member"
+      },
+      "groups": [
+        {
+          "id": "eng",
+          "parent": null,
+          "members": {
+            "a": "member"
+          }
+        },
+        {
+          "id": "backend",
+          "parent": "eng",
+          "members": {
+            "b": "member"
+          }
+        }
+      ],
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "Viewer": [
+          "note.read"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o"
+      },
+      "members": {
+        "o": "Admin"
+      },
+      "grants": [
+        {
+          "subject": "group:eng",
+          "role": "Editor",
+          "no_inherit": true
+        }
+      ]
+    },
+    "readonly": {
+      "org": null,
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "Commenter": [
+          "note.read",
+          "note.comment"
+        ],
+        "Gestor": [
+          "note.read",
+          "note.edit",
+          "vault.manage"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o",
+        "read_only": true
+      },
+      "members": {
+        "o": "Admin",
+        "e": "Editor",
+        "c": "Commenter",
+        "m": "Gestor"
+      }
+    },
+    "archived": {
+      "org": null,
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o",
+        "archived": true
+      },
+      "members": {
+        "o": "Admin",
+        "e": "Editor"
+      }
+    },
+    "archived_readonly": {
+      "org": null,
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o",
+        "archived": true,
+        "read_only": true
+      },
+      "members": {
+        "o": "Admin",
+        "e": "Editor"
+      }
+    },
+    "mirror": {
+      "org": null,
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o",
+        "mirror": true
+      },
+      "members": {
+        "r": "Editor",
+        "a": "Admin"
+      }
+    },
+    "agent": {
+      "org": {
+        "u": "member",
+        "lead": "member"
+      },
+      "groups": [
+        {
+          "id": "team",
+          "parent": null,
+          "members": {
+            "u": "member"
+          }
+        }
+      ],
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ]
+      },
+      "book": {
+        "kind": "group",
+        "owner": "lead",
+        "owner_group": "team"
+      },
+      "members": {
+        "lead": "Admin"
+      },
+      "grants": [
+        {
+          "subject": "group:team",
+          "role": "Editor"
+        }
+      ],
+      "folders": [
+        {
+          "prefix": "Privado/",
+          "allow": [
+            {
+              "subject": "user:lead",
+              "level": "write"
+            }
+          ]
+        }
+      ]
+    },
+    "personal": {
+      "org": {
+        "p": "member",
+        "adm": "admin",
+        "x": "member"
+      },
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "Viewer": [
+          "note.read"
+        ]
+      },
+      "book": {
+        "kind": "personal",
+        "owner": "p"
+      },
+      "members": {
+        "p": "Admin",
+        "x": "Editor"
+      },
+      "grants": [
+        {
+          "subject": "org",
+          "role": "Viewer"
+        }
+      ]
+    },
+    "noorg": {
+      "org": null,
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Viewer": [
+          "note.read"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o"
+      },
+      "members": {
+        "o": "Admin",
+        "v": "Viewer"
+      },
+      "grants": [
+        {
+          "subject": "org",
+          "role": "Viewer"
+        }
+      ]
+    },
+    "union": {
+      "org": {
+        "u": "member"
+      },
+      "groups": [
+        {
+          "id": "g1",
+          "parent": null,
+          "members": {
+            "u": "member"
+          }
+        },
+        {
+          "id": "g2",
+          "parent": null,
+          "members": {
+            "u": "member"
+          }
+        }
+      ],
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Viewer": [
+          "note.read"
+        ],
+        "Convidador": [
+          "note.read",
+          "members.invite"
+        ],
+        "Escritor": [
+          "note.edit",
+          "note.create"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o"
+      },
+      "members": {
+        "o": "Admin",
+        "u": "Convidador"
+      },
+      "grants": [
+        {
+          "subject": "group:g2",
+          "role": "Escritor"
+        },
+        {
+          "subject": "group:g1",
+          "role": "Viewer"
+        }
+      ]
+    },
+    "folders": {
+      "org": {
+        "o": "member",
+        "a": "member",
+        "b": "member",
+        "g": "guest"
+      },
+      "groups": [
+        {
+          "id": "fin",
+          "parent": null,
+          "members": {
+            "a": "member"
+          }
+        },
+        {
+          "id": "fin-ap",
+          "parent": "fin",
+          "members": {
+            "b": "member"
+          }
+        }
+      ],
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o"
+      },
+      "members": {
+        "o": "Admin",
+        "a": "Editor",
+        "b": "Editor",
+        "g": "Editor"
+      },
+      "folders": [
+        {
+          "prefix": "Financeiro/",
+          "allow": [
+            {
+              "subject": "group:fin",
+              "level": "write"
+            }
+          ]
+        },
+        {
+          "prefix": "Geral/Restrito/",
+          "allow": [
+            {
+              "subject": "org",
+              "level": "read"
+            }
+          ]
+        }
+      ]
+    },
+    "wildcards": {
+      "org": null,
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Notas": [
+          "note.*"
+        ],
+        "Pessoas": [
+          "members.*",
+          "note.read"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o"
+      },
+      "members": {
+        "o": "Admin",
+        "n": "Notas",
+        "p": "Pessoas"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "group book owner: owner, direct Admin, owner of the owning group, inherited Editor and the org grant all count; on a group book the owner is not implicitly on allow-lists",
+      "world": "empresa",
+      "input": {
+        "user": "caio",
+        "paths": [
+          "a.md",
+          "RH/x.md",
+          "RH/Salarios/y.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment",
+          "members.invite",
+          "members.manage",
+          "roles.manage",
+          "vault.manage",
+          "vault.export",
+          "vault.federate",
+          "audit.read",
+          "folder.manage",
+          "book.kind"
+        ],
+        "level": "admin",
+        "read_only": false,
+        "via": [
+          "direct",
+          "group-owner:eng",
+          "group:eng",
+          "org",
+          "owner"
+        ],
+        "ceilings": [],
+        "paths": {
+          "a.md": "write",
+          "RH/x.md": "none",
+          "RH/Salarios/y.md": "none"
+        }
+      }
+    },
+    {
+      "name": "a member of a sub-group inherits the parent's grant; a restricted folder without them is hidden",
+      "world": "empresa",
+      "input": {
+        "user": "duda",
+        "paths": [
+          "a.md",
+          "RH/x.md",
+          "RH/Salarios/y.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "group:eng",
+          "org"
+        ],
+        "ceilings": [],
+        "paths": {
+          "a.md": "write",
+          "RH/x.md": "none",
+          "RH/Salarios/y.md": "none"
+        }
+      }
+    },
+    {
+      "name": "inheritance crosses two levels (infra under backend under eng)",
+      "world": "empresa",
+      "input": {
+        "user": "fabi",
+        "paths": [
+          "a.md",
+          "RH/x.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "group:eng",
+          "org"
+        ],
+        "ceilings": [],
+        "paths": {
+          "a.md": "write",
+          "RH/x.md": "none"
+        }
+      }
+    },
+    {
+      "name": "org admin gets no book capability from the org role; nested restricted folders narrow to the smaller level",
+      "world": "empresa",
+      "input": {
+        "user": "bia",
+        "paths": [
+          "a.md",
+          "RH/x.md",
+          "RH/Salarios/y.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "group:rh",
+          "org"
+        ],
+        "ceilings": [],
+        "paths": {
+          "a.md": "read",
+          "RH/x.md": "read",
+          "RH/Salarios/y.md": "read"
+        }
+      }
+    },
+    {
+      "name": "a guest gets the grant of a group they were added to, never the org grant; a nested rule that omits them hides the sub-folder",
+      "world": "empresa",
+      "input": {
+        "user": "edu",
+        "paths": [
+          "a.md",
+          "RH/x.md",
+          "RH/Salarios/y.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "group:rh"
+        ],
+        "ceilings": [],
+        "paths": {
+          "a.md": "read",
+          "RH/x.md": "read",
+          "RH/Salarios/y.md": "none"
+        }
+      }
+    },
+    {
+      "name": "the org owner reaches the book only through the org grant and is not on any allow-list",
+      "world": "empresa",
+      "input": {
+        "user": "ana",
+        "paths": [
+          "a.md",
+          "RH/x.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "org"
+        ],
+        "ceilings": [],
+        "paths": {
+          "a.md": "read",
+          "RH/x.md": "none"
+        }
+      }
+    },
+    {
+      "name": "a group maintainer is not a group owner: no implicit Admin",
+      "world": "empresa",
+      "input": {
+        "user": "gil"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "group:eng",
+          "org"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "someone outside the organization has no access and every path is none",
+      "world": "empresa",
+      "input": {
+        "user": "zed",
+        "paths": [
+          "a.md",
+          "RH/x.md"
+        ]
+      },
+      "expect": {
+        "caps": [],
+        "level": "none",
+        "read_only": false,
+        "via": [],
+        "ceilings": [],
+        "paths": {
+          "a.md": "none",
+          "RH/x.md": "none"
+        }
+      }
+    },
+    {
+      "name": "no_inherit: a direct member of the group gets the grant",
+      "world": "noinherit",
+      "input": {
+        "user": "a"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "group:eng"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "no_inherit: a member of a sub-group does not",
+      "world": "noinherit",
+      "input": {
+        "user": "b"
+      },
+      "expect": {
+        "caps": [],
+        "level": "none",
+        "read_only": false,
+        "via": [],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "read-only book: an Editor keeps reading and commenting",
+      "world": "readonly",
+      "input": {
+        "user": "e",
+        "paths": [
+          "x.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.comment"
+        ],
+        "level": "comment",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [
+          "read_only_book"
+        ],
+        "paths": {
+          "x.md": "read"
+        }
+      }
+    },
+    {
+      "name": "read-only book: a holder of vault.manage is not clamped",
+      "world": "readonly",
+      "input": {
+        "user": "m",
+        "paths": [
+          "x.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.edit",
+          "vault.manage"
+        ],
+        "level": "admin",
+        "read_only": false,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [],
+        "paths": {
+          "x.md": "write"
+        }
+      }
+    },
+    {
+      "name": "read-only book: a Commenter loses nothing, so no ceiling is reported",
+      "world": "readonly",
+      "input": {
+        "user": "c"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.comment"
+        ],
+        "level": "comment",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "read-only book: the owner keeps everything",
+      "world": "readonly",
+      "input": {
+        "user": "o"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment",
+          "members.invite",
+          "members.manage",
+          "roles.manage",
+          "vault.manage",
+          "vault.export",
+          "vault.federate",
+          "audit.read",
+          "folder.manage",
+          "book.kind"
+        ],
+        "level": "admin",
+        "read_only": false,
+        "via": [
+          "direct",
+          "owner"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "archived book: even the owner only reads, exports and reads the audit",
+      "world": "archived",
+      "input": {
+        "user": "o",
+        "paths": [
+          "x.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "vault.export",
+          "audit.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "direct",
+          "owner"
+        ],
+        "ceilings": [
+          "archived"
+        ],
+        "paths": {
+          "x.md": "read"
+        }
+      }
+    },
+    {
+      "name": "archived book: an Editor reads",
+      "world": "archived",
+      "input": {
+        "user": "e"
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [
+          "archived"
+        ]
+      }
+    },
+    {
+      "name": "archived and read-only: only the ceiling that removed something is reported",
+      "world": "archived_readonly",
+      "input": {
+        "user": "e"
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [
+          "archived"
+        ]
+      }
+    },
+    {
+      "name": "mirror: an Editor is clamped to read",
+      "world": "mirror",
+      "input": {
+        "user": "r"
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [
+          "mirror"
+        ]
+      }
+    },
+    {
+      "name": "mirror: an Admin keeps read and export only",
+      "world": "mirror",
+      "input": {
+        "user": "a"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "vault.export"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [
+          "mirror"
+        ]
+      }
+    },
+    {
+      "name": "no agent: the group grant gives Editor",
+      "world": "agent",
+      "input": {
+        "user": "u",
+        "paths": [
+          "x.md",
+          "Privado/p.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "group:team"
+        ],
+        "ceilings": [],
+        "paths": {
+          "x.md": "write",
+          "Privado/p.md": "none"
+        }
+      }
+    },
+    {
+      "name": "agent with write scope on an allowed book: the group grant minus delete and move; the owner's folder view",
+      "world": "agent",
+      "input": {
+        "user": "u",
+        "agent": {
+          "scope": "write",
+          "policy": "allowed"
+        },
+        "paths": [
+          "x.md",
+          "Privado/p.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "group:team"
+        ],
+        "ceilings": [
+          "agent"
+        ],
+        "paths": {
+          "x.md": "write",
+          "Privado/p.md": "none"
+        }
+      }
+    },
+    {
+      "name": "agent with destructive scope on a read policy book reads only",
+      "world": "agent",
+      "input": {
+        "user": "u",
+        "agent": {
+          "scope": "destructive",
+          "policy": "read"
+        },
+        "paths": [
+          "x.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "group:team"
+        ],
+        "ceilings": [
+          "agent"
+        ],
+        "paths": {
+          "x.md": "read"
+        }
+      }
+    },
+    {
+      "name": "agent on a book whose policy is off gets nothing",
+      "world": "agent",
+      "input": {
+        "user": "u",
+        "agent": {
+          "scope": "read",
+          "policy": "off"
+        },
+        "paths": [
+          "x.md"
+        ]
+      },
+      "expect": {
+        "caps": [],
+        "level": "none",
+        "read_only": false,
+        "via": [
+          "group:team"
+        ],
+        "ceilings": [
+          "agent"
+        ],
+        "paths": {
+          "x.md": "none"
+        }
+      }
+    },
+    {
+      "name": "the owner's agent never gets management capabilities (hard floor) but sees the owner's restricted folder",
+      "world": "agent",
+      "input": {
+        "user": "lead",
+        "agent": {
+          "scope": "destructive",
+          "policy": "allowed"
+        },
+        "paths": [
+          "Privado/p.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "direct",
+          "owner"
+        ],
+        "ceilings": [
+          "agent"
+        ],
+        "paths": {
+          "Privado/p.md": "write"
+        }
+      }
+    },
+    {
+      "name": "personal book: the owner has it all",
+      "world": "personal",
+      "input": {
+        "user": "p"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment",
+          "members.invite",
+          "members.manage",
+          "roles.manage",
+          "vault.manage",
+          "vault.export",
+          "vault.federate",
+          "audit.read",
+          "folder.manage",
+          "book.kind"
+        ],
+        "level": "admin",
+        "read_only": false,
+        "via": [
+          "direct",
+          "owner"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "personal book: a stray member row is ignored",
+      "world": "personal",
+      "input": {
+        "user": "x"
+      },
+      "expect": {
+        "caps": [],
+        "level": "none",
+        "read_only": false,
+        "via": [],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "personal book: an org admin gets nothing, the org grant is ignored",
+      "world": "personal",
+      "input": {
+        "user": "adm"
+      },
+      "expect": {
+        "caps": [],
+        "level": "none",
+        "read_only": false,
+        "via": [],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "no organization: a direct Viewer reads; an org grant applies to nobody",
+      "world": "noorg",
+      "input": {
+        "user": "v"
+      },
+      "expect": {
+        "caps": [
+          "note.read"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "no organization: a stranger has no access",
+      "world": "noorg",
+      "input": {
+        "user": "s"
+      },
+      "expect": {
+        "caps": [],
+        "level": "none",
+        "read_only": false,
+        "via": [],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "custom roles are unioned, not ranked",
+      "world": "union",
+      "input": {
+        "user": "u"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "members.invite"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "direct",
+          "group:g1",
+          "group:g2"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "folders: a group member writes in the restricted folder; the fold matches any case; Financeiro2 is not under Financeiro/; an org read rule",
+      "world": "folders",
+      "input": {
+        "user": "a",
+        "paths": [
+          "Financeiro/a.md",
+          "financeiro/b.md",
+          "Financeiro2/c.md",
+          "Geral/Restrito/d.md",
+          "Geral/e.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [],
+        "paths": {
+          "Financeiro/a.md": "write",
+          "financeiro/b.md": "write",
+          "Financeiro2/c.md": "write",
+          "Geral/Restrito/d.md": "read",
+          "Geral/e.md": "write"
+        }
+      }
+    },
+    {
+      "name": "folders: allow-list group rows reach sub-groups",
+      "world": "folders",
+      "input": {
+        "user": "b",
+        "paths": [
+          "Financeiro/a.md",
+          "Geral/Restrito/d.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [],
+        "paths": {
+          "Financeiro/a.md": "write",
+          "Geral/Restrito/d.md": "read"
+        }
+      }
+    },
+    {
+      "name": "folders: a guest Editor sees neither restricted folder (org rows skip guests)",
+      "world": "folders",
+      "input": {
+        "user": "g",
+        "paths": [
+          "Financeiro/a.md",
+          "financeiro/b.md",
+          "Financeiro2/c.md",
+          "Geral/Restrito/d.md",
+          "Geral/e.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "direct"
+        ],
+        "ceilings": [],
+        "paths": {
+          "Financeiro/a.md": "none",
+          "financeiro/b.md": "none",
+          "Financeiro2/c.md": "write",
+          "Geral/Restrito/d.md": "none",
+          "Geral/e.md": "write"
+        }
+      }
+    },
+    {
+      "name": "folders: the owner of a standard book is on every allow-list",
+      "world": "folders",
+      "input": {
+        "user": "o",
+        "paths": [
+          "Financeiro/a.md",
+          "Geral/Restrito/d.md"
+        ]
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment",
+          "members.invite",
+          "members.manage",
+          "roles.manage",
+          "vault.manage",
+          "vault.export",
+          "vault.federate",
+          "audit.read",
+          "folder.manage",
+          "book.kind"
+        ],
+        "level": "admin",
+        "read_only": false,
+        "via": [
+          "direct",
+          "owner"
+        ],
+        "ceilings": [],
+        "paths": {
+          "Financeiro/a.md": "write",
+          "Geral/Restrito/d.md": "write"
+        }
+      }
+    },
+    {
+      "name": "wildcard role note.* expands to every note capability",
+      "world": "wildcards",
+      "input": {
+        "user": "n"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "level": "edit",
+        "read_only": false,
+        "via": [
+          "direct"
+        ],
+        "ceilings": []
+      }
+    },
+    {
+      "name": "wildcard role members.* with read",
+      "world": "wildcards",
+      "input": {
+        "user": "p"
+      },
+      "expect": {
+        "caps": [
+          "note.read",
+          "members.invite",
+          "members.manage"
+        ],
+        "level": "read",
+        "read_only": true,
+        "via": [
+          "direct"
+        ],
+        "ceilings": []
+      }
+    }
+  ]
+}

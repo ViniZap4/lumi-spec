@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/sso/mapping.schema.json",
+  "title": "group-claim mapping on login (SPEC-ENTERPRISE \u00a710.4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "mappings",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "mappings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "group"
+        ],
+        "properties": {
+          "value": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "provider",
+          "claim",
+          "rows",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "claim": {},
+          "overage": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "graph": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "graph_error": {
+                "type": "boolean"
+              }
+            }
+          },
+          "rows": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "role",
+                "manual",
+                "idp"
+              ],
+              "properties": {
+                "role": {
+                  "enum": [
+                    "owner",
+                    "maintainer",
+                    "member"
+                  ]
+                },
+                "manual": {
+                  "type": "boolean"
+                },
+                "idp": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "expect": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "rows"
+                ],
+                "properties": {
+                  "rows": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "role",
+                        "manual",
+                        "idp"
+                      ],
+                      "properties": {
+                        "role": {
+                          "enum": [
+                            "owner",
+                            "maintainer",
+                            "member"
+                          ]
+                        },
+                        "manual": {
+                          "type": "boolean"
+                        },
+                        "idp": {
+                          "oneOf": [
+                            {
+                              "type": "null"
+                            },
+                            {
+                              "type": "string"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "error"
+                ],
+                "properties": {
+                  "error": {
+                    "const": "sso_groups_unavailable"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

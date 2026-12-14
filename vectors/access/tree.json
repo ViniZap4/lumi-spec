@@ -1,0 +1,30 @@
+{
+  "$schema": "./tree.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §4.2 (depth 5, root = 1; cycle check; a re-parent moves the whole subtree); Go reference go/access ApplyTree",
+  "nodes": [
+    {"id": "a", "parent": null},
+    {"id": "b", "parent": "a"},
+    {"id": "c", "parent": "b"},
+    {"id": "d", "parent": "c"},
+    {"id": "e", "parent": "d"},
+    {"id": "x", "parent": null},
+    {"id": "y", "parent": "x"}
+  ],
+  "cases": [
+    {"name": "a sixth level is refused", "op": {"kind": "create", "id": "f", "parent": "e"}, "expect": {"error": "group_depth"}},
+    {"name": "a fifth-level sibling is fine", "op": {"kind": "create", "id": "f", "parent": "d"}, "expect": {"depths": {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "f": 5, "x": 1, "y": 2}}},
+    {"name": "a root group", "op": {"kind": "create", "id": "f", "parent": null}, "expect": {"depths": {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "f": 1, "x": 1, "y": 2}}},
+    {"name": "moving a group under its own descendant is a cycle", "op": {"kind": "reparent", "id": "a", "parent": "e"}, "expect": {"error": "group_cycle"}},
+    {"name": "a group cannot be its own parent", "op": {"kind": "reparent", "id": "a", "parent": "a"}, "expect": {"error": "group_cycle"}},
+    {"name": "moving a leaf to depth 6 is refused", "op": {"kind": "reparent", "id": "y", "parent": "e"}, "expect": {"error": "group_depth"}},
+    {"name": "moving a subtree checks its height", "op": {"kind": "reparent", "id": "x", "parent": "d"}, "expect": {"error": "group_depth"}},
+    {"name": "a subtree that still fits", "op": {"kind": "reparent", "id": "x", "parent": "c"}, "expect": {"depths": {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "x": 4, "y": 5}}},
+    {"name": "a subtree under the root", "op": {"kind": "reparent", "id": "x", "parent": "a"}, "expect": {"depths": {"a": 1, "b": 2, "c": 3, "d": 4, "e": 5, "x": 2, "y": 3}}},
+    {"name": "moving to the top shortens the subtree", "op": {"kind": "reparent", "id": "c", "parent": null}, "expect": {"depths": {"a": 1, "b": 2, "c": 1, "d": 2, "e": 3, "x": 1, "y": 2}}},
+    {"name": "moving across trees", "op": {"kind": "reparent", "id": "d", "parent": "x"}, "expect": {"depths": {"a": 1, "b": 2, "c": 3, "d": 2, "e": 3, "x": 1, "y": 2}}},
+    {"name": "a cycle across trees is still a cycle", "op": {"kind": "reparent", "id": "x", "parent": "y"}, "expect": {"error": "group_cycle"}},
+    {"name": "creating an existing id", "op": {"kind": "create", "id": "b", "parent": null}, "expect": {"error": "group_exists"}},
+    {"name": "re-parenting an unknown group", "op": {"kind": "reparent", "id": "q", "parent": null}, "expect": {"error": "unknown_group"}},
+    {"name": "an unknown parent", "op": {"kind": "create", "id": "z", "parent": "q"}, "expect": {"error": "unknown_group"}}
+  ]
+}

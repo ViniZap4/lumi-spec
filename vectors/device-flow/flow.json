@@ -1,0 +1,105 @@
+{
+  "$schema": "./flow.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §11.3 (device code state machine: expires_in 600 s, interval 5 s, slow_down adds 5 s); Go reference go/deviceflow Code.Step. t is seconds since the code was created; every case starts from a fresh pending code",
+  "cases": [
+    {
+      "name": "happy path: pending, approved in the browser, one token, then the code is spent",
+      "events": [
+        {"t": 0, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}},
+        {"t": 5, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}},
+        {"t": 7, "op": "approve", "user": "ana", "expect": {"result": "ok", "state": "approved", "interval": 5}},
+        {"t": 10, "op": "poll", "expect": {"result": "token", "user": "ana", "state": "consumed", "interval": 5}},
+        {"t": 15, "op": "poll", "expect": {"result": "invalid_grant", "state": "consumed", "interval": 5}}
+      ]
+    },
+    {
+      "name": "polling too fast slows down, and every slow_down adds 5 s",
+      "events": [
+        {"t": 0, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}},
+        {"t": 3, "op": "poll", "expect": {"result": "slow_down", "state": "pending", "interval": 10}},
+        {"t": 12, "op": "poll", "expect": {"result": "slow_down", "state": "pending", "interval": 15}},
+        {"t": 27, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 15}}
+      ]
+    },
+    {
+      "name": "denied: one access_denied, then invalid_grant",
+      "events": [
+        {"t": 0, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}},
+        {"t": 2, "op": "deny", "expect": {"result": "ok", "state": "denied", "interval": 5}},
+        {"t": 5, "op": "poll", "expect": {"result": "access_denied", "state": "consumed", "interval": 5}},
+        {"t": 10, "op": "poll", "expect": {"result": "invalid_grant", "state": "consumed", "interval": 5}}
+      ]
+    },
+    {
+      "name": "a pending code expires at 600 s and cannot be approved afterwards",
+      "events": [
+        {"t": 0, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}},
+        {"t": 599, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}},
+        {"t": 600, "op": "poll", "expect": {"result": "expired_token", "state": "expired", "interval": 5}},
+        {"t": 601, "op": "approve", "user": "ana", "expect": {"result": "invalid_user_code", "state": "expired", "interval": 5}},
+        {"t": 606, "op": "poll", "expect": {"result": "expired_token", "state": "expired", "interval": 5}}
+      ]
+    },
+    {
+      "name": "an approved code not picked up before expiry expires",
+      "events": [
+        {"t": 10, "op": "approve", "user": "ana", "expect": {"result": "ok", "state": "approved", "interval": 5}},
+        {"t": 600, "op": "poll", "expect": {"result": "expired_token", "state": "expired", "interval": 5}}
+      ]
+    },
+    {
+      "name": "an approved code picked up just before expiry yields the token",
+      "events": [
+        {"t": 10, "op": "approve", "user": "bia", "expect": {"result": "ok", "state": "approved", "interval": 5}},
+        {"t": 599, "op": "poll", "expect": {"result": "token", "user": "bia", "state": "consumed", "interval": 5}}
+      ]
+    },
+    {
+      "name": "a code is approved or denied once",
+      "events": [
+        {"t": 1, "op": "approve", "user": "ana", "expect": {"result": "ok", "state": "approved", "interval": 5}},
+        {"t": 2, "op": "approve", "user": "bia", "expect": {"result": "invalid_user_code", "state": "approved", "interval": 5}},
+        {"t": 3, "op": "deny", "expect": {"result": "invalid_user_code", "state": "approved", "interval": 5}},
+        {"t": 4, "op": "poll", "expect": {"result": "token", "user": "ana", "state": "consumed", "interval": 5}}
+      ]
+    },
+    {
+      "name": "a denied code cannot be approved",
+      "events": [
+        {"t": 1, "op": "deny", "expect": {"result": "ok", "state": "denied", "interval": 5}},
+        {"t": 2, "op": "approve", "user": "ana", "expect": {"result": "invalid_user_code", "state": "denied", "interval": 5}}
+      ]
+    },
+    {
+      "name": "an unknown device code is invalid_grant and leaves this code alone",
+      "events": [
+        {"t": 0, "op": "poll_unknown", "expect": {"result": "invalid_grant", "state": "pending", "interval": 5}},
+        {"t": 1, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}}
+      ]
+    },
+    {
+      "name": "an early poll after approval slows down instead of handing out the token",
+      "events": [
+        {"t": 0, "op": "poll", "expect": {"result": "authorization_pending", "state": "pending", "interval": 5}},
+        {"t": 1, "op": "approve", "user": "ana", "expect": {"result": "ok", "state": "approved", "interval": 5}},
+        {"t": 2, "op": "poll", "expect": {"result": "slow_down", "state": "approved", "interval": 10}},
+        {"t": 12, "op": "poll", "expect": {"result": "token", "user": "ana", "state": "consumed", "interval": 10}}
+      ]
+    },
+    {
+      "name": "a denied code that is polled only after expiry is expired",
+      "events": [
+        {"t": 1, "op": "deny", "expect": {"result": "ok", "state": "denied", "interval": 5}},
+        {"t": 600, "op": "poll", "expect": {"result": "expired_token", "state": "expired", "interval": 5}}
+      ]
+    },
+    {
+      "name": "a spent code stays spent after the expiry time",
+      "events": [
+        {"t": 1, "op": "approve", "user": "ana", "expect": {"result": "ok", "state": "approved", "interval": 5}},
+        {"t": 6, "op": "poll", "expect": {"result": "token", "user": "ana", "state": "consumed", "interval": 5}},
+        {"t": 700, "op": "poll", "expect": {"result": "invalid_grant", "state": "consumed", "interval": 5}}
+      ]
+    }
+  ]
+}

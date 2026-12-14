@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/access/grants.schema.json",
+  "title": "grant authorisation: members.manage, no escalation, book kind (SPEC-ENTERPRISE §6.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "worlds", "cases"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "source": {"type": "string"},
+    "worlds": {"type": "object", "additionalProperties": {"$ref": "world.schema.json"}},
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "world", "actor", "grant", "expect"],
+        "properties": {
+          "name": {"type": "string"},
+          "world": {"type": "string"},
+          "actor": {"type": "string"},
+          "grant": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["subject", "role"],
+            "properties": {"subject": {"type": "string"}, "role": {"type": "string"}}
+          },
+          "expect": {"enum": ["ok", "forbidden", "book_kind", "org_required", "unknown_group", "unknown_role"]}
+        }
+      }
+    }
+  }
+}

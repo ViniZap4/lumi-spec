@@ -1,0 +1,9 @@
+{
+  "family": "access",
+  "description": "Enterprise access model (docs/SPEC-ENTERPRISE.md §4, §6, §8): the effective capabilities of a user in a book from direct membership, group grants (inherited down the tree unless no_inherit), the organization grant and the owning group's owners, the ceilings (archived, read-only book, mirror, agent), the level of each path under restricted folders, group tree edits and grant authorisation. Shared by the server resolver and the clients' access chips.",
+  "rules": [
+    {"glob": "resolve.json", "schema": "resolve.schema.json"},
+    {"glob": "tree.json", "schema": "tree.schema.json"},
+    {"glob": "grants.json", "schema": "grants.schema.json"}
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/sso/idtoken.schema.json",
+  "title": "ID token validation (SPEC-ENTERPRISE \u00a79.5, \u00a79.6)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "now",
+    "nonce",
+    "providers",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "now": {
+      "type": "integer"
+    },
+    "nonce": {
+      "type": "string"
+    },
+    "providers": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "provider.schema.json"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "provider",
+          "token",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "token": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "alg",
+              "key",
+              "signature_valid",
+              "claims"
+            ],
+            "properties": {
+              "alg": {
+                "type": "string"
+              },
+              "kid": {
+                "type": "string"
+              },
+              "key": {
+                "enum": [
+                  "known",
+                  "after_refresh",
+                  "unknown"
+                ]
+              },
+              "signature_valid": {
+                "type": "boolean"
+              },
+              "claims": {
+                "type": "object"
+              }
+            }
+          },
+          "expect": {
+            "enum": [
+              "ok",
+              "alg_not_allowed",
+              "unknown_kid",
+              "bad_signature",
+              "bad_issuer",
+              "bad_audience",
+              "bad_azp",
+              "expired",
+              "bad_iat",
+              "not_yet_valid",
+              "bad_nonce",
+              "bad_subject",
+              "tenant_not_allowed",
+              "hd_mismatch"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

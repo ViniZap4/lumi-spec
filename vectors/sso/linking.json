@@ -1,0 +1,482 @@
+{
+  "$schema": "./linking.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §10.1, §10.5 (resolve a validated identity: (issuer, sub) first, then a link flow, then the email offer that needs the local password, then JIT); Go reference go/sso Resolve",
+  "providers": {
+    "acme": {
+      "slug": "acme",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi",
+      "email_linking": true,
+      "allowed_email_domains": [
+        "empresa.com.br"
+      ]
+    },
+    "acme-jit": {
+      "slug": "acme-jit",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi",
+      "email_linking": true,
+      "allowed_email_domains": [
+        "empresa.com.br"
+      ],
+      "jit": true
+    },
+    "acme-nolink": {
+      "slug": "acme-nolink",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi"
+    },
+    "acme-nolink-jit": {
+      "slug": "acme-nolink-jit",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi",
+      "jit": true,
+      "allowed_email_domains": [
+        "empresa.com.br"
+      ]
+    },
+    "entra": {
+      "slug": "entra",
+      "kind": "oidc",
+      "vendor": "entra",
+      "issuer": "https://login.microsoftonline.com/t1/v2.0",
+      "client_id": "lumi",
+      "email_linking": true,
+      "allowed_email_domains": [
+        "empresa.com.br"
+      ]
+    },
+    "acme-open": {
+      "slug": "acme-open",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi",
+      "jit": true,
+      "jit_unrestricted": true
+    },
+    "acme-badjit": {
+      "slug": "acme-badjit",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi",
+      "jit": true
+    }
+  },
+  "accounts": [
+    {
+      "username": "ana",
+      "email": "ana@empresa.com.br",
+      "state": "active"
+    },
+    {
+      "username": "bia",
+      "email": "bia@empresa.com.br",
+      "state": "active"
+    },
+    {
+      "username": "caio",
+      "email": "caio@empresa.com.br",
+      "state": "disabled"
+    },
+    {
+      "username": "duda",
+      "state": "active"
+    },
+    {
+      "username": "edu",
+      "email": "edu@gmail.com",
+      "state": "active"
+    },
+    {
+      "username": "fabi",
+      "email": "fabi@empresa.com.br",
+      "state": "locked"
+    }
+  ],
+  "linked": [
+    {
+      "provider": "acme",
+      "issuer": "https://idp.example.com/realms/acme",
+      "sub": "s-ana",
+      "user": "ana"
+    },
+    {
+      "provider": "acme",
+      "issuer": "https://idp.example.com/realms/acme",
+      "sub": "s-caio",
+      "user": "caio"
+    },
+    {
+      "provider": "acme-jit",
+      "issuer": "https://idp.example.com/realms/acme",
+      "sub": "s-bia-old",
+      "user": "bia"
+    },
+    {
+      "provider": "acme",
+      "issuer": "https://idp.example.com/realms/acme",
+      "sub": "s-fabi",
+      "user": "fabi"
+    }
+  ],
+  "cases": [
+    {
+      "name": "a linked (issuer, sub) signs in",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-ana"
+      },
+      "expect": {
+        "outcome": "login",
+        "user": "ana"
+      }
+    },
+    {
+      "name": "a linked identity of a disabled account does not sign in",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-caio"
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "a linked identity signs in whatever its email claim says now",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-ana",
+        "email": "bia@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "login",
+        "user": "ana"
+      }
+    },
+    {
+      "name": "verified email, allow-listed domain: offer a link that needs the account's password",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "bia@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "link_confirm_required",
+        "user": "bia"
+      }
+    },
+    {
+      "name": "email matching is case-insensitive",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "Bia@Empresa.COM.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "link_confirm_required",
+        "user": "bia"
+      }
+    },
+    {
+      "name": "email_verified as the string \"true\" is not verified",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "bia@empresa.com.br",
+        "email_verified": "true"
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "no email_verified claim is not verified",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "bia@empresa.com.br"
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "a domain outside the allow-list gets no offer",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "edu@gmail.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "a subdomain is not the allow-listed domain",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "bia@rh.empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "email linking off: no offer and no JIT",
+      "provider": "acme-nolink",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "bia@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "email linking off with JIT: a new account, never the existing one",
+      "provider": "acme-nolink-jit",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "bia@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "provision"
+      }
+    },
+    {
+      "name": "a disabled account with that email gets no offer",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "caio@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "the same email with a different sub, when the account already has an identity of this provider: no offer, JIT makes a new account",
+      "provider": "acme-jit",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-bia-new",
+        "email": "bia@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "provision"
+      }
+    },
+    {
+      "name": "Entra: xms_edov true makes the email verified",
+      "provider": "entra",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "ana@empresa.com.br",
+        "xms_edov": true
+      },
+      "expect": {
+        "outcome": "link_confirm_required",
+        "user": "ana"
+      }
+    },
+    {
+      "name": "Entra: without xms_edov the email is not verified",
+      "provider": "entra",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "ana@empresa.com.br"
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "xms_edov counts only for Entra",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "ana@empresa.com.br",
+        "xms_edov": true
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "JIT with a domain allow-list: an allowed verified email provisions",
+      "provider": "acme-jit",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "novo@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "provision"
+      }
+    },
+    {
+      "name": "JIT with a domain allow-list: another domain does not",
+      "provider": "acme-jit",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "novo@gmail.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "JIT with a domain allow-list: an unverified email does not",
+      "provider": "acme-jit",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new",
+        "email": "novo@empresa.com.br",
+        "email_verified": false
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "JIT with a domain allow-list: no email does not",
+      "provider": "acme-jit",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new"
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "an explicitly unrestricted JIT provider (a single-tenant IdP, jit_unrestricted) provisions anyone it signs",
+      "provider": "acme-open",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new"
+      },
+      "expect": {
+        "outcome": "provision"
+      }
+    },
+    {
+      "name": "link flow: a signed-in user links a new identity",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new"
+      },
+      "expect": {
+        "outcome": "link",
+        "user": "duda"
+      },
+      "link_user": "duda"
+    },
+    {
+      "name": "link flow: an identity linked to someone else is in use",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-ana"
+      },
+      "expect": {
+        "outcome": "identity_in_use"
+      },
+      "link_user": "duda"
+    },
+    {
+      "name": "link flow: one identity per provider per account",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new"
+      },
+      "expect": {
+        "outcome": "identity_in_use"
+      },
+      "link_user": "ana"
+    },
+    {
+      "name": "link flow: re-linking your own identity just signs in",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-ana"
+      },
+      "expect": {
+        "outcome": "login",
+        "user": "ana"
+      },
+      "link_user": "ana"
+    },
+    {
+      "name": "JIT with no restriction and no jit_unrestricted is a config that cannot be saved; resolution fails closed",
+      "provider": "acme-badjit",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new"
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    },
+    {
+      "name": "the password lockout never blocks SSO",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-fabi"
+      },
+      "expect": {
+        "outcome": "login",
+        "user": "fabi"
+      }
+    },
+    {
+      "name": "a locked account gets no email offer (the confirmation needs its password)",
+      "provider": "acme",
+      "identity": {
+        "issuer": "https://idp.example.com/realms/acme",
+        "sub": "s-new2",
+        "email": "fabi@empresa.com.br",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "not_provisioned"
+      }
+    }
+  ]
+}

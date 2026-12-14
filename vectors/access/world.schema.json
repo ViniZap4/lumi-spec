@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/access/world.schema.json",
+  "title": "an access world: organization, group tree, roles, book, members, grants and restricted folders (SPEC-ENTERPRISE §3-§8)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["org", "roles", "book"],
+  "properties": {
+    "org": {
+      "description": "username -> org role; null when the server has no organization",
+      "oneOf": [
+        {"type": "null"},
+        {"type": "object", "additionalProperties": {"enum": ["owner", "admin", "member", "guest"]}}
+      ]
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "parent"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"},
+          "parent": {"oneOf": [{"type": "null"}, {"type": "string"}]},
+          "members": {"type": "object", "additionalProperties": {"enum": ["owner", "maintainer", "member"]}}
+        }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": {"type": "array", "items": {"type": "string", "pattern": "^(\\*|[a-z]+\\.(\\*|[a-z.]+))$"}}
+    },
+    "book": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "owner"],
+      "properties": {
+        "kind": {"enum": ["standard", "personal", "group", "org"]},
+        "owner": {"type": "string"},
+        "owner_group": {"type": "string"},
+        "read_only": {"type": "boolean"},
+        "archived": {"type": "boolean"},
+        "mirror": {"type": "boolean"}
+      }
+    },
+    "members": {"type": "object", "additionalProperties": {"type": "string"}},
+    "grants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject", "role"],
+        "properties": {
+          "subject": {"type": "string", "pattern": "^(org|group:[a-z0-9][a-z0-9-]*)$"},
+          "role": {"type": "string"},
+          "no_inherit": {"type": "boolean"}
+        }
+      }
+    },
+    "folders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["prefix", "allow"],
+        "properties": {
+          "prefix": {"type": "string", "pattern": "^[^/].*/$"},
+          "allow": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["subject", "level"],
+              "properties": {
+                "subject": {"type": "string", "pattern": "^(org|group:[a-z0-9][a-z0-9-]*|user:.+)$"},
+                "level": {"enum": ["read", "write"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

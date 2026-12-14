@@ -1,0 +1,22 @@
+{
+  "family": "sso",
+  "description": "SSO claim rules (docs/SPEC-ENTERPRISE.md \u00a79.5, \u00a710): ID token claim validation in order (signature and key lookup are inputs), resolving a validated identity to an account (link by (issuer, sub) only; the email offer needs a verified, allow-listed email and the local password), username derivation for JIT accounts, and group-claim mapping. Shared by the server and its fake IdP tests.",
+  "rules": [
+    {
+      "glob": "idtoken.json",
+      "schema": "idtoken.schema.json"
+    },
+    {
+      "glob": "linking.json",
+      "schema": "linking.schema.json"
+    },
+    {
+      "glob": "username.json",
+      "schema": "username.schema.json"
+    },
+    {
+      "glob": "mapping.json",
+      "schema": "mapping.schema.json"
+    }
+  ]
+}

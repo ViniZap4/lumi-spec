@@ -1,0 +1,18 @@
+{
+  "$schema": "./usercode.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §11.2 (8 characters from BCDFGHJKLMNPQRSTVWXZ, shown XXXX-XXXX; input upper-cased, '-' and spaces dropped); Go reference go/deviceflow NormalizeUserCode, FormatUserCode",
+  "cases": [
+    {"input": "BCDF-GHJK", "expect": "BCDFGHJK"},
+    {"input": "bcdf-ghjk", "expect": "BCDFGHJK"},
+    {"input": "BCDFGHJK", "expect": "BCDFGHJK"},
+    {"input": "  bcdf ghjk ", "expect": "BCDFGHJK"},
+    {"input": "zxwv-tsrq", "expect": "ZXWVTSRQ"},
+    {"input": "BCDF-GHJ", "expect": null},
+    {"input": "BCDF-GHJKL", "expect": null},
+    {"input": "ABCD-FGHJ", "expect": null},
+    {"input": "BCD1-FGHJ", "expect": null},
+    {"input": "BCDF—GHJK", "expect": null},
+    {"input": "BCDF_GHJK", "expect": null},
+    {"input": "", "expect": null}
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/sso/provider.schema.json",
+  "title": "an identity provider row as the SSO rules read it (SPEC-ENTERPRISE §9.1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "slug",
+    "kind",
+    "issuer",
+    "client_id"
+  ],
+  "properties": {
+    "slug": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "oidc",
+        "github"
+      ]
+    },
+    "vendor": {
+      "enum": [
+        "entra",
+        "google"
+      ]
+    },
+    "issuer": {
+      "type": "string"
+    },
+    "client_id": {
+      "type": "string"
+    },
+    "allowed_tenants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hosted_domain": {
+      "type": "string"
+    },
+    "email_linking": {
+      "type": "boolean"
+    },
+    "allowed_email_domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "jit": {
+      "type": "boolean"
+    },
+    "allowed_orgs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "jit_unrestricted": {
+      "type": "boolean"
+    }
+  }
+}

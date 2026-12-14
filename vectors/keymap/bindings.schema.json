@@ -564,7 +564,8 @@
               "PROPS",
               "PNAV",
               "NOTA",
-              "PANELREAD"
+              "PANELREAD",
+              "ENT"
             ]
           },
           "changes_for": {

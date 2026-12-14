@@ -1,0 +1,234 @@
+{
+  "$schema": "./username.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §10.3 (username derivation for JIT: candidates username claim, email local part, name, 'user'; lower-case, diacritics dropped, runs outside [a-z0-9._-] become '-', trimmed, 32 bytes; reserved names; suffixes -2 to -50); Go reference go/sso DeriveUsername",
+  "reserved": [
+    "admin",
+    "root",
+    "system",
+    "lumi",
+    "api",
+    "support",
+    "owner",
+    "null",
+    "anonymous"
+  ],
+  "cases": [
+    {
+      "name": "the username claim, '@' becomes '-'",
+      "claims": {
+        "username_claim": "Maria.Souza@empresa.com.br",
+        "email": "maria@empresa.com.br"
+      },
+      "expect": {
+        "username": "maria.souza-empresa.com.br"
+      }
+    },
+    {
+      "name": "no username claim: the email local part",
+      "claims": {
+        "email": "Joao.Silva@empresa.com.br"
+      },
+      "expect": {
+        "username": "joao.silva"
+      }
+    },
+    {
+      "name": "only a name: diacritics dropped, spaces become '-'",
+      "claims": {
+        "name": "João da Silva"
+      },
+      "expect": {
+        "username": "joao-da-silva"
+      }
+    },
+    {
+      "name": "a taken name gets -2",
+      "claims": {
+        "email": "Joao.Silva@empresa.com.br"
+      },
+      "expect": {
+        "username": "joao.silva-2"
+      },
+      "taken": [
+        "joao.silva"
+      ]
+    },
+    {
+      "name": "then -3",
+      "claims": {
+        "email": "Joao.Silva@empresa.com.br"
+      },
+      "expect": {
+        "username": "joao.silva-3"
+      },
+      "taken": [
+        "joao.silva",
+        "joao.silva-2"
+      ]
+    },
+    {
+      "name": "a reserved name is never assigned",
+      "claims": {
+        "username_claim": "Admin"
+      },
+      "expect": {
+        "username": "admin-2"
+      }
+    },
+    {
+      "name": "too long: cut to 32 bytes",
+      "claims": {
+        "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com"
+      },
+      "expect": {
+        "username": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "name": "too long and taken: the stem is cut so the suffix fits",
+      "claims": {
+        "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@x.com"
+      },
+      "expect": {
+        "username": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2"
+      },
+      "taken": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    {
+      "name": "punctuation only: skipped, next candidate",
+      "claims": {
+        "username_claim": "__..--",
+        "email": "ok.user@x.com"
+      },
+      "expect": {
+        "username": "ok.user"
+      }
+    },
+    {
+      "name": "one character is too short: skipped",
+      "claims": {
+        "username_claim": "x",
+        "email": "bom@x.com"
+      },
+      "expect": {
+        "username": "bom"
+      }
+    },
+    {
+      "name": "nothing usable: 'user'",
+      "claims": {},
+      "expect": {
+        "username": "user"
+      }
+    },
+    {
+      "name": "'user' taken",
+      "claims": {},
+      "expect": {
+        "username": "user-2"
+      },
+      "taken": [
+        "user"
+      ]
+    },
+    {
+      "name": "several accents and a run of symbols",
+      "claims": {
+        "name": "Ünïcödé  &&  Ñame"
+      },
+      "expect": {
+        "username": "unicode-name"
+      }
+    },
+    {
+      "name": "trailing dot after the cut is trimmed",
+      "claims": {
+        "username_claim": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.c"
+      },
+      "expect": {
+        "username": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    },
+    {
+      "name": "leading and trailing separators are trimmed",
+      "claims": {
+        "username_claim": "--ana.--"
+      },
+      "expect": {
+        "username": "ana"
+      }
+    },
+    {
+      "name": "digits and underscores stay",
+      "claims": {
+        "username_claim": "Dev_42"
+      },
+      "expect": {
+        "username": "dev_42"
+      }
+    },
+    {
+      "name": "every suffix taken",
+      "claims": {
+        "username_claim": "ana"
+      },
+      "expect": {
+        "error": "username_exhausted"
+      },
+      "taken": [
+        "ana",
+        "ana-2",
+        "ana-3",
+        "ana-4",
+        "ana-5",
+        "ana-6",
+        "ana-7",
+        "ana-8",
+        "ana-9",
+        "ana-10",
+        "ana-11",
+        "ana-12",
+        "ana-13",
+        "ana-14",
+        "ana-15",
+        "ana-16",
+        "ana-17",
+        "ana-18",
+        "ana-19",
+        "ana-20",
+        "ana-21",
+        "ana-22",
+        "ana-23",
+        "ana-24",
+        "ana-25",
+        "ana-26",
+        "ana-27",
+        "ana-28",
+        "ana-29",
+        "ana-30",
+        "ana-31",
+        "ana-32",
+        "ana-33",
+        "ana-34",
+        "ana-35",
+        "ana-36",
+        "ana-37",
+        "ana-38",
+        "ana-39",
+        "ana-40",
+        "ana-41",
+        "ana-42",
+        "ana-43",
+        "ana-44",
+        "ana-45",
+        "ana-46",
+        "ana-47",
+        "ana-48",
+        "ana-49",
+        "ana-50"
+      ]
+    }
+  ]
+}

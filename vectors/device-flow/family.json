@@ -1,0 +1,9 @@
+{
+  "family": "device-flow",
+  "description": "lumi's device authorization flow for the TUI and the CLI (docs/SPEC-ENTERPRISE.md §11): the device code state machine (pending, approved, denied, consumed, expired; slow_down), the per-session limiter of wrong user codes, and user-code normalisation. Shared by the server and the TUI.",
+  "rules": [
+    {"glob": "flow.json", "schema": "flow.schema.json"},
+    {"glob": "ratelimit.json", "schema": "ratelimit.schema.json"},
+    {"glob": "usercode.json", "schema": "usercode.schema.json"}
+  ]
+}

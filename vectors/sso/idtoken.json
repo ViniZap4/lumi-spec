@@ -1,0 +1,846 @@
+{
+  "$schema": "./idtoken.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §9.5, §9.6 (ID token validation, in order; the first failure decides); Go reference go/sso ValidateIDToken. The signature and key lookup are inputs: key known | after_refresh | unknown, signature_valid",
+  "now": 1765000000,
+  "nonce": "n-abc",
+  "providers": {
+    "acme": {
+      "slug": "acme",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi"
+    },
+    "entra": {
+      "slug": "entra",
+      "kind": "oidc",
+      "vendor": "entra",
+      "issuer": "https://login.microsoftonline.com/{tenantid}/v2.0",
+      "client_id": "lumi",
+      "allowed_tenants": [
+        "9188040d-6c67-4c5b-b112-36a304b66dad"
+      ]
+    },
+    "google": {
+      "slug": "google",
+      "kind": "oidc",
+      "vendor": "google",
+      "issuer": "https://accounts.google.com",
+      "client_id": "lumi",
+      "hosted_domain": "empresa.com.br"
+    }
+  },
+  "cases": [
+    {
+      "name": "a valid RS256 token",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "ES256 is allowed",
+      "provider": "acme",
+      "token": {
+        "alg": "ES256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "alg none is refused",
+      "provider": "acme",
+      "token": {
+        "alg": "none",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "alg_not_allowed"
+    },
+    {
+      "name": "HS256 is refused (public key as HMAC secret)",
+      "provider": "acme",
+      "token": {
+        "alg": "HS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "alg_not_allowed"
+    },
+    {
+      "name": "PS256 is not on the allow-list",
+      "provider": "acme",
+      "token": {
+        "alg": "PS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "alg_not_allowed"
+    },
+    {
+      "name": "the alg check comes first",
+      "provider": "acme",
+      "token": {
+        "alg": "none",
+        "key": "known",
+        "signature_valid": false,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1764999000,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "alg_not_allowed"
+    },
+    {
+      "name": "no kid",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        }
+      },
+      "expect": "unknown_kid"
+    },
+    {
+      "name": "a kid found after one JWKS refresh (key rotation)",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "after_refresh",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k2"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "a kid unknown after the refresh",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "unknown",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k9"
+      },
+      "expect": "unknown_kid"
+    },
+    {
+      "name": "a bad signature beats every claim problem",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": false,
+        "claims": {
+          "iss": "https://evil.example.com",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_signature"
+    },
+    {
+      "name": "issuer with a trailing slash",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme/",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_issuer"
+    },
+    {
+      "name": "another issuer",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/other",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_issuer"
+    },
+    {
+      "name": "missing issuer",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_issuer"
+    },
+    {
+      "name": "another audience",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "other",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_audience"
+    },
+    {
+      "name": "audience array without the client",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": [
+            "other"
+          ],
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_audience"
+    },
+    {
+      "name": "audience array with only the client",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": [
+            "lumi"
+          ],
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "several audiences need azp",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": [
+            "lumi",
+            "other"
+          ],
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_azp"
+    },
+    {
+      "name": "several audiences with azp = client",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": [
+            "lumi",
+            "other"
+          ],
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "azp": "lumi"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "azp present must equal the client",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "azp": "other"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_azp"
+    },
+    {
+      "name": "expired beyond the skew",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1764999939,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "expired"
+    },
+    {
+      "name": "exp exactly 60 s ago is expired",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1764999940,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "expired"
+    },
+    {
+      "name": "exp 59 s ago is inside the skew",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1764999941,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "missing exp",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "expired"
+    },
+    {
+      "name": "iat in the future beyond the skew",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1765000061,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_iat"
+    },
+    {
+      "name": "iat 60 s in the future is inside the skew",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1765000060,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "iat older than 10 minutes",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999399,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_iat"
+    },
+    {
+      "name": "iat exactly 10 minutes old",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999400,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "missing iat",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_iat"
+    },
+    {
+      "name": "nbf beyond the skew",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "nbf": 1765000061
+        },
+        "kid": "k1"
+      },
+      "expect": "not_yet_valid"
+    },
+    {
+      "name": "nbf inside the skew",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "nbf": 1765000060
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "another nonce (replay of another login)",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-other"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_nonce"
+    },
+    {
+      "name": "missing nonce",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_nonce"
+    },
+    {
+      "name": "empty subject",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_subject"
+    },
+    {
+      "name": "subject of 256 bytes",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_subject"
+    },
+    {
+      "name": "subject of 255 bytes",
+      "provider": "acme",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "Entra multi-tenant: an allowed tenant",
+      "provider": "entra",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "tid": "9188040d-6c67-4c5b-b112-36a304b66dad"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "Entra multi-tenant: a tenant outside the allow-list",
+      "provider": "entra",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "tid": "72f988bf-86f1-41af-91ab-2d7cd011db47"
+        },
+        "kid": "k1"
+      },
+      "expect": "tenant_not_allowed"
+    },
+    {
+      "name": "Entra multi-tenant: iss and tid disagree",
+      "provider": "entra",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "tid": "72f988bf-86f1-41af-91ab-2d7cd011db47"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_issuer"
+    },
+    {
+      "name": "Entra multi-tenant: no tid",
+      "provider": "entra",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "bad_issuer"
+    },
+    {
+      "name": "Google with the hosted domain",
+      "provider": "google",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://accounts.google.com",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "hd": "empresa.com.br"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "Google with another hosted domain",
+      "provider": "google",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://accounts.google.com",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "hd": "gmail.com"
+        },
+        "kid": "k1"
+      },
+      "expect": "hd_mismatch"
+    },
+    {
+      "name": "Google without hd",
+      "provider": "google",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://accounts.google.com",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "hd_mismatch"
+    }
+  ]
+}

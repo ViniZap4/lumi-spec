@@ -1,0 +1,322 @@
+{
+  "$schema": "./grants.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §6.1 (who may grant: members.manage on effective capabilities, no escalation on expanded sets, the owner exempt; personal books take no grants); Go reference go/access AuthorizeGrant",
+  "worlds": {
+    "time": {
+      "org": {
+        "own": "member",
+        "adm": "admin",
+        "mgr": "member",
+        "mnt": "member",
+        "plain": "member",
+        "eg": "member"
+      },
+      "groups": [
+        {
+          "id": "eng",
+          "parent": null,
+          "members": {
+            "mnt": "maintainer",
+            "plain": "member"
+          }
+        }
+      ],
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Editor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment"
+        ],
+        "Viewer": [
+          "note.read"
+        ],
+        "Gestor": [
+          "note.read",
+          "note.edit",
+          "members.manage",
+          "members.invite"
+        ],
+        "Notas": [
+          "note.*"
+        ],
+        "EditorGestor": [
+          "note.read",
+          "note.create",
+          "note.edit",
+          "note.delete",
+          "note.move",
+          "note.comment",
+          "members.manage"
+        ]
+      },
+      "book": {
+        "kind": "group",
+        "owner": "own",
+        "owner_group": "eng"
+      },
+      "members": {
+        "own": "Admin",
+        "mgr": "Gestor",
+        "mnt": "Editor",
+        "eg": "EditorGestor"
+      },
+      "grants": [
+        {
+          "subject": "group:eng",
+          "role": "Editor"
+        }
+      ]
+    },
+    "pessoal": {
+      "org": {
+        "p": "member"
+      },
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Viewer": [
+          "note.read"
+        ]
+      },
+      "book": {
+        "kind": "personal",
+        "owner": "p"
+      },
+      "members": {
+        "p": "Admin"
+      }
+    },
+    "semorg": {
+      "org": null,
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Viewer": [
+          "note.read"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o"
+      },
+      "members": {
+        "o": "Admin"
+      }
+    },
+    "somenteleitura": {
+      "org": {
+        "o": "member",
+        "mgr": "member"
+      },
+      "groups": [
+        {
+          "id": "t",
+          "parent": null
+        }
+      ],
+      "roles": {
+        "Admin": [
+          "*"
+        ],
+        "Viewer": [
+          "note.read"
+        ],
+        "Gestor": [
+          "note.read",
+          "note.edit",
+          "members.manage",
+          "members.invite"
+        ]
+      },
+      "book": {
+        "kind": "standard",
+        "owner": "o",
+        "read_only": true
+      },
+      "members": {
+        "o": "Admin",
+        "mgr": "Gestor"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "the owner may grant any role",
+      "world": "time",
+      "actor": "own",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Admin"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "a manager may not grant a role beyond their own",
+      "world": "time",
+      "actor": "mgr",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Editor"
+      },
+      "expect": "forbidden"
+    },
+    {
+      "name": "a manager may grant a role they cover",
+      "world": "time",
+      "actor": "mgr",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Viewer"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "a manager may grant their own role to the organization",
+      "world": "time",
+      "actor": "mgr",
+      "grant": {
+        "subject": "org",
+        "role": "Gestor"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "a manager may not grant Admin",
+      "world": "time",
+      "actor": "mgr",
+      "grant": {
+        "subject": "org",
+        "role": "Admin"
+      },
+      "expect": "forbidden"
+    },
+    {
+      "name": "a group maintainer without members.manage cannot grant",
+      "world": "time",
+      "actor": "mnt",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Viewer"
+      },
+      "expect": "forbidden"
+    },
+    {
+      "name": "a group member cannot grant",
+      "world": "time",
+      "actor": "plain",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Viewer"
+      },
+      "expect": "forbidden"
+    },
+    {
+      "name": "an org admin with no book role cannot grant",
+      "world": "time",
+      "actor": "adm",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Viewer"
+      },
+      "expect": "forbidden"
+    },
+    {
+      "name": "an unknown group",
+      "world": "time",
+      "actor": "own",
+      "grant": {
+        "subject": "group:nope",
+        "role": "Viewer"
+      },
+      "expect": "unknown_group"
+    },
+    {
+      "name": "an unknown role",
+      "world": "time",
+      "actor": "own",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Inexistente"
+      },
+      "expect": "unknown_role"
+    },
+    {
+      "name": "personal books take no grants, not even from the owner",
+      "world": "pessoal",
+      "actor": "p",
+      "grant": {
+        "subject": "org",
+        "role": "Viewer"
+      },
+      "expect": "book_kind"
+    },
+    {
+      "name": "an org grant needs an organization",
+      "world": "semorg",
+      "actor": "o",
+      "grant": {
+        "subject": "org",
+        "role": "Viewer"
+      },
+      "expect": "org_required"
+    },
+    {
+      "name": "a read-only book clamps members.manage away from non-managers",
+      "world": "somenteleitura",
+      "actor": "mgr",
+      "grant": {
+        "subject": "group:t",
+        "role": "Viewer"
+      },
+      "expect": "forbidden"
+    },
+    {
+      "name": "the owner of a read-only book still grants",
+      "world": "somenteleitura",
+      "actor": "o",
+      "grant": {
+        "subject": "group:t",
+        "role": "Viewer"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "an actor holding every note capability still cannot grant a wildcard role (structural)",
+      "world": "time",
+      "actor": "eg",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Notas"
+      },
+      "expect": "forbidden"
+    },
+    {
+      "name": "the same actor grants the exact Editor role",
+      "world": "time",
+      "actor": "eg",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Editor"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "the owner may grant a wildcard role",
+      "world": "time",
+      "actor": "own",
+      "grant": {
+        "subject": "group:eng",
+        "role": "Notas"
+      },
+      "expect": "ok"
+    }
+  ]
+}

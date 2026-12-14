@@ -15171,12 +15171,6 @@
         "apple",
         "tui"
       ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "PNAV (SPEC-NAVEGACAO-PROJETOS §2): 1 Quadro · 2 Lista · 3 Árvore · 4 Ciclo · 5 Roadmap · 6 Relatórios, immediate in every view (E12)."
     },
     {
@@ -15192,12 +15186,6 @@
         }
       },
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15219,12 +15207,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
       ]
     },
     {
@@ -15240,12 +15222,6 @@
         }
       },
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15267,12 +15243,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
       ]
     },
     {
@@ -15288,12 +15258,6 @@
         }
       },
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15412,12 +15376,6 @@
         "apple",
         "tui"
       ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "D1: Backlog is not a view; Space P b opens Ciclo, whose left column is the backlog."
     },
     {
@@ -15438,12 +15396,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
       ]
     },
     {
@@ -15461,12 +15413,6 @@
         }
       },
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15492,12 +15438,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
       ]
     },
     {
@@ -15520,12 +15460,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
       ]
     },
     {
@@ -15545,12 +15479,6 @@
         }
       },
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -16391,12 +16319,6 @@
         "notice": "R agora é 6 · Relatórios"
       },
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -18281,12 +18203,6 @@
       "state": {
         "tab": "list"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "v opens the view picker in every view; it no longer cycles."
     },
     {
@@ -18300,13 +18216,7 @@
       },
       "state": {
         "tab": "board"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.v.tabtree",
@@ -18319,13 +18229,7 @@
       },
       "state": {
         "tab": "tree"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.v.tabcycle",
@@ -18338,13 +18242,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.v.tabroadmap",
@@ -18357,13 +18255,7 @@
       },
       "state": {
         "tab": "roadmap"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.v.tabreports",
@@ -18376,13 +18268,7 @@
       },
       "state": {
         "tab": "reports"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.books.overview.f",
@@ -20044,12 +19930,6 @@
       "state": {
         "tab": "board"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "E12 in projects2: a count starts with 7–9 (amended by PNAV; was 3l)."
     },
     {
@@ -20794,12 +20674,6 @@
       "state": {
         "tab": "board"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Immediate: no wait for a motion on the Quadro."
     },
     {
@@ -20818,12 +20692,6 @@
       "state": {
         "tab": "board"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "2 picks Lista at once, so j moves one row: 2 is never a count."
     },
     {
@@ -20844,8 +20712,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -20864,13 +20730,7 @@
       },
       "state": {
         "tab": "board"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.71j",
@@ -20889,12 +20749,6 @@
       "state": {
         "tab": "board"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Later digits continue a count, 1–6 included."
     },
     {
@@ -20914,12 +20768,6 @@
           "n": 9999
         }
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Counts cap at 9999."
     },
     {
@@ -21279,7 +21127,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
         "apple",
         "tui"
       ]
@@ -21302,7 +21149,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
         "apple",
         "tui"
       ]
@@ -21325,7 +21171,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
         "apple",
         "tui"
       ]
@@ -21348,7 +21193,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
         "apple",
         "tui"
       ]
@@ -21372,7 +21216,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
         "apple",
         "tui"
       ],
@@ -21396,8 +21239,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ],
       "note": "Outside Ciclo the ruler keys open Ciclo on that cycle."
@@ -21418,7 +21259,6 @@
       "change": "PNAV",
       "changes_for": [
         "web",
-        "apple",
         "tui"
       ],
       "note": "]v still steps the views (six, with wrap)."
@@ -21432,13 +21272,7 @@
       "expect": {
         "command": "pending",
         "pending": "]"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.ga",
@@ -21452,8 +21286,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -21472,8 +21304,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ],
       "note": "From another view g a opens Ciclo on the active cycle."
@@ -21495,8 +21325,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ],
       "note": "D4 (a): after g, digits never pick a view."
@@ -21521,8 +21349,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -21542,8 +21368,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -21558,13 +21382,7 @@
       "expect": {
         "command": "pending",
         "pending": "g42"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.g4_3cEsc3e_j",
@@ -21581,12 +21399,6 @@
           "n": 1
         }
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Esc drops g4; nothing switches and j moves one row."
     },
     {
@@ -21603,12 +21415,6 @@
           "n": 1
         }
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Another key drops the prefix and runs alone."
     },
     {
@@ -21624,12 +21430,6 @@
           "split": "none"
         }
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "g with no digit then Enter: the prefix is dropped."
     },
     {
@@ -21642,12 +21442,6 @@
       "expect": {
         "command": null
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "0 is not a number start after g (as for counts)."
     },
     {
@@ -21763,13 +21557,7 @@
       },
       "state": {
         "selection": true
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3cEsc3e_.selectionPanel",
@@ -21784,12 +21572,6 @@
         "selection": true,
         "panel": true
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "The selection clears before the panel closes."
     },
     {
@@ -21804,13 +21586,7 @@
       "state": {
         "panel": true,
         "selection": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3cS2dTab3e_.panelFalse",
@@ -22167,13 +21943,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pk.v2",
@@ -22191,13 +21961,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pl.v2",
@@ -22215,13 +21979,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pt.v2",
@@ -22239,13 +21997,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pc.v2",
@@ -22263,13 +22015,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pr.v2",
@@ -22287,13 +22033,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pg.v2",
@@ -22311,13 +22051,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pb.v2",
@@ -22335,13 +22069,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pv.v2",
@@ -22360,13 +22088,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pok.v2",
@@ -22386,13 +22108,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pol.v2",
@@ -22412,13 +22128,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pot.v2",
@@ -22438,13 +22148,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Poc.v2",
@@ -22464,13 +22168,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Por.v2",
@@ -22490,13 +22188,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pog.v2",
@@ -22516,13 +22208,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pob.v2",
@@ -22542,13 +22228,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pov.v2",
@@ -22569,13 +22249,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.editor.normal._3cSpace3e_Pc.v2",
@@ -22594,12 +22268,6 @@
       "state": {
         "projects_model": 2
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "B1: from a note in a v2 book Space P follows the v2 tree."
     },
     {
@@ -22618,13 +22286,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.home._3cSpace3e_Pk.v2",
@@ -22642,13 +22304,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.explorer._3cSpace3e_Pg.v2",
@@ -22666,13 +22322,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.calendar._3cSpace3e_Pl.v2",
@@ -22690,13 +22340,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.board.read._3cSpace3e_Poc.v2",
@@ -22716,13 +22360,7 @@
       },
       "state": {
         "projects_model": 2
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.reader._3cSpace3e_Pb.v1",
@@ -22741,12 +22379,6 @@
       "state": {
         "projects_model": 1
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "v1 books keep the v1 tree."
     },
     {
@@ -22759,13 +22391,7 @@
       ],
       "expect": {
         "command": "project.note"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel.h",
@@ -22776,12 +22402,6 @@
       "expect": {
         "command": "refuse"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "The focused panel owns its keys: an unbound key is refused, not passed to the board."
     },
     {
@@ -22792,13 +22412,7 @@
       ],
       "expect": {
         "command": "refuse"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel.H",
@@ -22808,13 +22422,7 @@
       ],
       "expect": {
         "command": "refuse"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel.L",
@@ -22824,13 +22432,7 @@
       ],
       "expect": {
         "command": "refuse"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel.v",
@@ -22840,13 +22442,7 @@
       ],
       "expect": {
         "command": "refuse"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel.1",
@@ -22856,13 +22452,7 @@
       ],
       "expect": {
         "command": "refuse"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel.6",
@@ -22872,13 +22462,7 @@
       ],
       "expect": {
         "command": "refuse"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel._5d_c",
@@ -22889,13 +22473,7 @@
       ],
       "expect": {
         "command": "refuse"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel.ga.comment",
@@ -22909,13 +22487,7 @@
       },
       "state": {
         "row": "comment"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.panel._3cC2dw3e_h.zoom",
@@ -22997,12 +22569,6 @@
         "selection": false,
         "panel": false
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Esc with nothing to clear is consumed silently: never leaves the project, no shake."
     },
     {
@@ -23018,12 +22584,6 @@
         "tab": "reports",
         "panel": false
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Relatórios has no issue: 'sem issue aqui'."
     },
     {
@@ -23128,13 +22688,7 @@
       },
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker.j.query",
@@ -23148,12 +22702,6 @@
       "state": {
         "query": true
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "With query text, j is text."
     },
     {
@@ -23167,13 +22715,7 @@
       },
       "state": {
         "query": true
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker._3cC2dj3e_.query",
@@ -23186,13 +22728,7 @@
       },
       "state": {
         "query": true
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker._3cC2dn3e_.query",
@@ -23205,13 +22741,7 @@
       },
       "state": {
         "query": true
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker._3cUp3e_.query",
@@ -23224,13 +22754,7 @@
       },
       "state": {
         "query": true
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker.G.empty",
@@ -23243,13 +22767,7 @@
       },
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker.l.empty",
@@ -23268,8 +22786,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -23290,8 +22806,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ]
     },
@@ -23312,8 +22826,6 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
         "tui"
       ],
       "note": "Enter on a quarter header folds or unfolds it."
@@ -23326,13 +22838,7 @@
       ],
       "expect": {
         "command": "palette.run"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker._3cEsc3e_.query",
@@ -23345,13 +22851,7 @@
       },
       "state": {
         "query": true
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker._3cEsc3e_.empty",
@@ -23364,13 +22864,7 @@
       },
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker._3cBS3e_.query",
@@ -23383,13 +22877,7 @@
       },
       "state": {
         "query": true
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker.q.empty",
@@ -23402,13 +22890,7 @@
       },
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.prop.editor._3c_Esc_3e_.text",

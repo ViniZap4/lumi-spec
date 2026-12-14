@@ -1,0 +1,42 @@
+{
+  "$schema": "./ratelimit.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §11.3 (wrong user codes per approving session: after 5 failures inside 600 s every verify answers rate_limited and is not counted, until the oldest failure leaves the window); Go reference go/deviceflow Limiter.Verify",
+  "cases": [
+    {
+      "name": "five wrong codes lock verification; the window reopens when the first failure is 600 s old",
+      "events": [
+        {"t": 0, "valid": false, "expect": "invalid_user_code"},
+        {"t": 1, "valid": false, "expect": "invalid_user_code"},
+        {"t": 2, "valid": false, "expect": "invalid_user_code"},
+        {"t": 3, "valid": false, "expect": "invalid_user_code"},
+        {"t": 4, "valid": false, "expect": "invalid_user_code"},
+        {"t": 5, "valid": true, "expect": "rate_limited"},
+        {"t": 599, "valid": false, "expect": "rate_limited"},
+        {"t": 600, "valid": true, "expect": "ok"}
+      ]
+    },
+    {
+      "name": "four wrong codes then the right one",
+      "events": [
+        {"t": 0, "valid": false, "expect": "invalid_user_code"},
+        {"t": 1, "valid": false, "expect": "invalid_user_code"},
+        {"t": 2, "valid": false, "expect": "invalid_user_code"},
+        {"t": 3, "valid": false, "expect": "invalid_user_code"},
+        {"t": 4, "valid": true, "expect": "ok"}
+      ]
+    },
+    {
+      "name": "failures older than the window do not count",
+      "events": [
+        {"t": 0, "valid": false, "expect": "invalid_user_code"},
+        {"t": 100, "valid": false, "expect": "invalid_user_code"},
+        {"t": 200, "valid": false, "expect": "invalid_user_code"},
+        {"t": 300, "valid": false, "expect": "invalid_user_code"},
+        {"t": 400, "valid": false, "expect": "invalid_user_code"},
+        {"t": 601, "valid": false, "expect": "invalid_user_code"},
+        {"t": 602, "valid": true, "expect": "rate_limited"},
+        {"t": 701, "valid": true, "expect": "ok"}
+      ]
+    }
+  ]
+}

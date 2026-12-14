@@ -1,0 +1,288 @@
+{
+  "$schema": "./mapping.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md §10.4 (group-claim mapping on every login: exact values, member role only, manual rows and other providers untouched, Entra overage through Graph, fail closed); Go reference go/sso SyncGroups",
+  "mappings": [
+    {
+      "value": "g-eng",
+      "group": "eng"
+    },
+    {
+      "value": "g-rh",
+      "group": "rh"
+    },
+    {
+      "value": "g-all",
+      "group": "eng"
+    },
+    {
+      "value": "g-all",
+      "group": "todos"
+    }
+  ],
+  "cases": [
+    {
+      "name": "a matching claim adds a member row marked by the provider",
+      "provider": "p1",
+      "claim": [
+        "g-eng",
+        "g-x"
+      ],
+      "rows": {},
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          }
+        }
+      }
+    },
+    {
+      "name": "a claim that disappeared removes the provider's row",
+      "provider": "p1",
+      "claim": [
+        "g-eng"
+      ],
+      "rows": {
+        "rh": {
+          "role": "member",
+          "manual": false,
+          "idp": "p1"
+        }
+      },
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          }
+        }
+      }
+    },
+    {
+      "name": "a manual row loses only the provider mark",
+      "provider": "p1",
+      "claim": [],
+      "rows": {
+        "rh": {
+          "role": "maintainer",
+          "manual": true,
+          "idp": "p1"
+        }
+      },
+      "expect": {
+        "rows": {
+          "rh": {
+            "role": "maintainer",
+            "manual": true,
+            "idp": null
+          }
+        }
+      }
+    },
+    {
+      "name": "another provider's row is left alone",
+      "provider": "p1",
+      "claim": [],
+      "rows": {
+        "rh": {
+          "role": "member",
+          "manual": false,
+          "idp": "p2"
+        }
+      },
+      "expect": {
+        "rows": {
+          "rh": {
+            "role": "member",
+            "manual": false,
+            "idp": "p2"
+          }
+        }
+      }
+    },
+    {
+      "name": "a manual owner row keeps its role when the claim also maps it",
+      "provider": "p1",
+      "claim": [
+        "g-eng"
+      ],
+      "rows": {
+        "eng": {
+          "role": "owner",
+          "manual": true,
+          "idp": null
+        }
+      },
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "owner",
+            "manual": true,
+            "idp": "p1"
+          }
+        }
+      }
+    },
+    {
+      "name": "values are case-sensitive",
+      "provider": "p1",
+      "claim": [
+        "G-ENG"
+      ],
+      "rows": {},
+      "expect": {
+        "rows": {}
+      }
+    },
+    {
+      "name": "a single string claim",
+      "provider": "p1",
+      "claim": "g-eng",
+      "rows": {},
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          }
+        }
+      }
+    },
+    {
+      "name": "non-string values are ignored",
+      "provider": "p1",
+      "claim": [
+        1,
+        true,
+        null,
+        {
+          "id": "g-rh"
+        },
+        "g-eng"
+      ],
+      "rows": {},
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          }
+        }
+      }
+    },
+    {
+      "name": "a missing claim means no groups",
+      "provider": "p1",
+      "claim": null,
+      "rows": {
+        "eng": {
+          "role": "member",
+          "manual": false,
+          "idp": "p1"
+        }
+      },
+      "expect": {
+        "rows": {}
+      }
+    },
+    {
+      "name": "one value mapped to two groups",
+      "provider": "p1",
+      "claim": [
+        "g-all"
+      ],
+      "rows": {},
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          },
+          "todos": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          }
+        }
+      }
+    },
+    {
+      "name": "Entra overage: the groups come from Graph",
+      "provider": "p1",
+      "claim": null,
+      "rows": {
+        "rh": {
+          "role": "member",
+          "manual": false,
+          "idp": "p1"
+        }
+      },
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          }
+        }
+      },
+      "overage": {
+        "graph": [
+          "g-eng"
+        ]
+      }
+    },
+    {
+      "name": "Entra overage with Graph down: the login fails and nothing changes",
+      "provider": "p1",
+      "claim": null,
+      "rows": {
+        "rh": {
+          "role": "member",
+          "manual": false,
+          "idp": "p1"
+        }
+      },
+      "expect": {
+        "error": "sso_groups_unavailable"
+      },
+      "overage": {
+        "graph_error": true
+      }
+    },
+    {
+      "name": "two mappings target eng (g-eng, g-all): losing g-eng but keeping g-all keeps the eng row and its mark (the same rule decides whether deleting one mapping clears marks, §10.4)",
+      "provider": "p1",
+      "claim": [
+        "g-all"
+      ],
+      "rows": {
+        "eng": {
+          "role": "member",
+          "manual": false,
+          "idp": "p1"
+        }
+      },
+      "expect": {
+        "rows": {
+          "eng": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          },
+          "todos": {
+            "role": "member",
+            "manual": false,
+            "idp": "p1"
+          }
+        }
+      }
+    }
+  ]
+}
