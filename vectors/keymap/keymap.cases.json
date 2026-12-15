@@ -12447,6 +12447,261 @@
       ]
     },
     {
+      "id": "km.admin.list.go",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "o"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "org"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.go",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "o"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "org"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.go",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "o"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "org"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gm",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "m"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "groups"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gm",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "m"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "groups"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gm",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "m"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "groups"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gx",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "x"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "access"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gx",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "x"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "access"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gx",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "x"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "access"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gv",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "v"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "providers"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gv",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "v"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "providers"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gv",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "v"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "providers"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.gp",
+      "context": "admin.list",
+      "keys": [
+        "g",
+        "p"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "policies"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.gp",
+      "context": "admin.detail",
+      "keys": [
+        "g",
+        "p"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "policies"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.gp",
+      "context": "admin.audit",
+      "keys": [
+        "g",
+        "p"
+      ],
+      "expect": {
+        "command": "admin.goto",
+        "args": {
+          "section": "policies"
+        }
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
       "id": "km.admin.list.d",
       "context": "admin.list",
       "keys": [

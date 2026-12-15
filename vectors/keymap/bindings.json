@@ -10121,6 +10121,106 @@
         "admin.audit"
       ],
       "keys": [
+        "g",
+        "o"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "org"
+      },
+      "label": "ir para org",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "m"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "groups"
+      },
+      "label": "ir para groups",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "x"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "access"
+      },
+      "label": "ir para access",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "v"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "providers"
+      },
+      "label": "ir para providers",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "g",
+        "p"
+      ],
+      "command": "admin.goto",
+      "args": {
+        "section": "policies"
+      },
+      "label": "ir para policies",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
         "d"
       ],
       "command": "admin.row.delete",
