@@ -118,6 +118,30 @@
       "issue": true
     },
     {
+      "name": "issue links are the links type",
+      "key": "links",
+      "value": [
+        "https://forge.example/acme/app/pull/12"
+      ],
+      "expect": {
+        "type": "links",
+        "source": "builtin"
+      },
+      "issue": true
+    },
+    {
+      "name": "links on a plain note is an inferred list",
+      "key": "links",
+      "value": [
+        "https://forge.example/acme/app/pull/12"
+      ],
+      "expect": {
+        "type": "list",
+        "source": "inferred"
+      },
+      "issue": false
+    },
+    {
       "name": "issue projects are a note list",
       "key": "projects",
       "value": [
@@ -950,6 +974,18 @@
       "key": "labels",
       "issue": true,
       "expect": "issue.set"
+    },
+    {
+      "name": "issue links go through issue.link.add / issue.link.remove",
+      "key": "links",
+      "issue": true,
+      "expect": "issue.link"
+    },
+    {
+      "name": "links on a plain note is a frontmatter key",
+      "key": "links",
+      "issue": false,
+      "expect": "note.meta.set"
     },
     {
       "name": "issue parent goes through issue.set",

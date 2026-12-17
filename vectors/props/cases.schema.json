@@ -7,7 +7,7 @@
   "required": ["version", "description", "today", "notes", "schema", "resolve", "note_ref", "date_input", "route", "coerce"],
   "$defs": {
     "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
-    "type": { "enum": ["text", "number", "date", "datetime", "checkbox", "list", "tags", "select", "multiselect", "person", "note", "status", "raw", "hidden"] }
+    "type": { "enum": ["text", "number", "date", "datetime", "checkbox", "list", "tags", "select", "multiselect", "person", "note", "status", "links", "raw", "hidden"] }
   },
   "properties": {
     "version": { "type": "integer", "minimum": 1 },
@@ -83,7 +83,7 @@
           "name": { "type": "string" },
           "key": { "type": "string" },
           "issue": { "type": "boolean" },
-          "expect": { "enum": ["issue.set", "note.meta.set"] }
+          "expect": { "enum": ["issue.set", "issue.link", "note.meta.set"] }
         }
       }
     },
