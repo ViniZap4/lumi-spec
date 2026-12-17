@@ -186,6 +186,24 @@
       "sf": "link",
       "nerd": "f0c1",
       "ascii": "["
+    },
+    {
+      "id": "link.commit",
+      "sf": "smallcircle.filled.circle",
+      "nerd": "f10c",
+      "ascii": "*"
+    },
+    {
+      "id": "link.pr",
+      "sf": "arrow.triangle.merge",
+      "nerd": "f126",
+      "ascii": ">"
+    },
+    {
+      "id": "link.repo",
+      "sf": "books.vertical",
+      "nerd": "f1c0",
+      "ascii": "R"
     }
   ],
   "attachment_extensions": {

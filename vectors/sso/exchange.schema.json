@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "lumi token exchange vectors (docs/SPEC-ENTERPRISE.md §9.12)",
+  "type": "object",
+  "required": ["now", "base_url", "providers", "clients", "identities", "accounts", "policy", "default_request", "cases"],
+  "properties": {
+    "now": {"type": "integer"},
+    "base_url": {"type": "string"},
+    "providers": {"type": "object", "additionalProperties": {"type": "object", "required": ["issuer", "client_id"]}},
+    "clients": {"type": "object", "additionalProperties": {"type": "object", "required": ["provider", "allowed_azp", "required_scope", "enabled"]}},
+    "identities": {"type": "array", "items": {"type": "object", "required": ["provider", "subject", "user", "confirmed"]}},
+    "accounts": {"type": "array", "items": {"type": "object", "required": ["user", "state"]}},
+    "policy": {"type": "object", "properties": {"mfa": {"enum": ["optional", "required", "required_for_admins"]}, "sso_session_ttl": {"type": "integer"}}},
+    "seen": {"type": "array", "items": {"type": "string"}},
+    "default_request": {"type": "object", "required": ["form", "assertion", "token"]},
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "expect"],
+        "properties": {
+          "name": {"type": "string"},
+          "world": {"type": "object"},
+          "request": {"type": "object"},
+          "expect": {
+            "type": "object",
+            "required": ["result"],
+            "properties": {
+              "result": {"type": "string", "pattern": "^(ok|invalid_client|invalid_request(/browser_origin)?|unsupported_token_type|invalid_target|invalid_grant/[a-z_]+)$"},
+              "mfa": {"enum": ["idp", "none"]},
+              "session": {"type": "object", "required": ["user", "auth_method", "client", "expires_at", "fresh"]}
+            }
+          }
+        }
+      }
+    }
+  }
+}

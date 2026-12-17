@@ -16041,12 +16041,6 @@
         "apple",
         "tui"
       ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "s g opens the grouping picker instead of cycling."
     },
     {
@@ -16060,12 +16054,6 @@
         "command": "project.filter.save"
       },
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -21713,13 +21701,7 @@
       },
       "state": {
         "tab": "list"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.l.list",
@@ -21735,13 +21717,7 @@
       },
       "state": {
         "tab": "list"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.h.board",
@@ -21757,9 +21733,7 @@
       },
       "change": "PNAV",
       "changes_for": [
-        "web",
-        "apple",
-        "tui"
+        "apple"
       ],
       "note": "On the Quadro h / l move between columns (edge: refuse + notice)."
     },

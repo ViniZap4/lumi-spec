@@ -1,0 +1,1072 @@
+{
+ "now": 1765000000,
+ "base_url": "https://lumi.example",
+ "providers": {
+  "entra": {
+   "vendor": "entra",
+   "kind": "oidc",
+   "issuer": "https://login.microsoftonline.com/{tenantid}/v2.0",
+   "client_id": "lumi-app",
+   "allowed_tenants": [
+    "11111111-1111-4111-8111-111111111111"
+   ],
+   "exchange_audiences": [
+    "lumi-api"
+   ],
+   "stable_subject": "entra_oid",
+   "trust_idp_mfa": true
+  },
+  "kc": {
+   "kind": "oidc",
+   "issuer": "https://idp.example.com/realms/acme",
+   "client_id": "lumi",
+   "exchange_audiences": [
+    "lumi"
+   ],
+   "stable_subject": "sub"
+  }
+ },
+ "clients": {
+  "portal": {
+   "provider": "entra",
+   "allowed_azp": [
+    "portal-app"
+   ],
+   "required_scope": "lumi.exchange",
+   "max_token_age_seconds": 900,
+   "session_ttl_seconds": 3600,
+   "mfa_acr_values": [
+    "c1"
+   ],
+   "enabled": true
+  },
+  "kcportal": {
+   "provider": "kc",
+   "allowed_azp": [
+    "kc-portal"
+   ],
+   "required_scope": "lumi.exchange",
+   "enabled": true
+  }
+ },
+ "identities": [
+  {
+   "provider": "entra",
+   "subject": "pairwise-lumi-1",
+   "stable_subject": "entra:11111111-1111-4111-8111-111111111111:aaaaaaaa-0000-4000-8000-000000000001",
+   "user": "ana",
+   "confirmed": true
+  },
+  {
+   "provider": "kc",
+   "subject": "kc-sub-bia",
+   "user": "bia",
+   "confirmed": true
+  }
+ ],
+ "accounts": [
+  {
+   "user": "ana",
+   "state": "active",
+   "email": "ana@acme.example",
+   "factor": false,
+   "server_admin": false
+  },
+  {
+   "user": "bia",
+   "state": "active",
+   "factor": false,
+   "server_admin": false
+  },
+  {
+   "user": "eva",
+   "state": "active",
+   "email": "eva@acme.example",
+   "factor": false,
+   "server_admin": false
+  }
+ ],
+ "policy": {
+  "mfa": "optional",
+  "sso_session_ttl": 604800
+ },
+ "seen": [],
+ "default_request": {
+  "form": {
+   "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+   "subject_token": "<subject token>",
+   "subject_token_type": "urn:ietf:params:oauth:token-type:access_token",
+   "client_id": "portal",
+   "client_assertion_type": "urn:ietf:params:oauth:client-assertion-type:jwt-bearer",
+   "client_assertion": "<assertion>"
+  },
+  "assertion": {
+   "alg": "RS256",
+   "key_found": true,
+   "signature_valid": true,
+   "claims": {
+    "iss": "portal",
+    "sub": "portal",
+    "aud": "https://lumi.example/api/auth/exchange",
+    "iat": 1764999990,
+    "exp": 1765000100,
+    "jti": "assertion-jti-0001"
+   }
+  },
+  "token": {
+   "alg": "RS256",
+   "typ": "JWT",
+   "kid": "k1",
+   "key": "known",
+   "signature_valid": true,
+   "raw": "eyJhbGciOiJSUzI1NiJ9.e30.c2ln",
+   "claims": {
+    "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+    "aud": "lumi-api",
+    "azp": "portal-app",
+    "scp": "lumi.exchange",
+    "tid": "11111111-1111-4111-8111-111111111111",
+    "oid": "aaaaaaaa-0000-4000-8000-000000000001",
+    "sub": "pairwise-portal-9",
+    "iat": 1764999940,
+    "exp": 1765003000,
+    "uti": "u1"
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "ok-entra-pairwise-sub",
+   "expect": {
+    "result": "ok",
+    "session": {
+     "user": "ana",
+     "auth_method": "exchange:portal",
+     "client": "exchange",
+     "expires_at": 1765003000,
+     "fresh": false
+    },
+    "mfa": "none"
+   }
+  },
+  {
+   "name": "ok-generic-sub-mode",
+   "request": {
+    "form": {
+     "client_id": "kcportal"
+    },
+    "assertion": {
+     "claims": {
+      "iss": "kcportal",
+      "sub": "kcportal"
+     }
+    },
+    "token": {
+     "claims": {
+      "iss": "https://idp.example.com/realms/acme",
+      "aud": "lumi",
+      "azp": "kc-portal",
+      "sub": "kc-sub-bia",
+      "tid": null,
+      "oid": null
+     }
+    }
+   },
+   "expect": {
+    "result": "ok",
+    "session": {
+     "user": "bia",
+     "auth_method": "exchange:kcportal",
+     "client": "exchange",
+     "expires_at": 1765003000,
+     "fresh": false
+    }
+   }
+  },
+  {
+   "name": "ttl-capped-by-sso-session-ttl",
+   "world": {
+    "policy": {
+     "sso_session_ttl": 1800
+    }
+   },
+   "expect": {
+    "result": "ok",
+    "session": {
+     "user": "ana",
+     "auth_method": "exchange:portal",
+     "client": "exchange",
+     "expires_at": 1765001800,
+     "fresh": false
+    }
+   }
+  },
+  {
+   "name": "ttl-capped-by-client-ttl",
+   "world": {
+    "clients": {
+     "portal": {
+      "session_ttl_seconds": 600
+     }
+    }
+   },
+   "expect": {
+    "result": "ok",
+    "session": {
+     "user": "ana",
+     "auth_method": "exchange:portal",
+     "client": "exchange",
+     "expires_at": 1765000600,
+     "fresh": false
+    }
+   }
+  },
+  {
+   "name": "session-under-a-minute-not-issued",
+   "request": {
+    "token": {
+     "claims": {
+      "exp": 1765000030
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/expired"
+   }
+  },
+  {
+   "name": "id-token-type-refused",
+   "request": {
+    "form": {
+     "subject_token_type": "urn:ietf:params:oauth:token-type:id_token"
+    }
+   },
+   "expect": {
+    "result": "unsupported_token_type"
+   }
+  },
+  {
+   "name": "jwt-token-type-accepted",
+   "request": {
+    "form": {
+     "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"
+    }
+   },
+   "expect": {
+    "result": "ok"
+   }
+  },
+  {
+   "name": "client-assertion-bad-signature",
+   "request": {
+    "assertion": {
+     "signature_valid": false
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-assertion-unknown-kid",
+   "request": {
+    "assertion": {
+     "key_found": false
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-assertion-replayed",
+   "world": {
+    "seen": [
+     "assertion:assertion-jti-0001"
+    ]
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-assertion-wrong-aud",
+   "request": {
+    "assertion": {
+     "claims": {
+      "aud": "https://lumi.example"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-assertion-lifetime-too-long",
+   "request": {
+    "assertion": {
+     "claims": {
+      "iat": 1764999990,
+      "exp": 1765000400
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-assertion-short-jti",
+   "request": {
+    "assertion": {
+     "claims": {
+      "jti": "a1"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-assertion-iss-not-client",
+   "request": {
+    "assertion": {
+     "claims": {
+      "iss": "kcportal"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-secret-not-accepted",
+   "request": {
+    "form": {
+     "client_assertion_type": "",
+     "client_assertion": ""
+    }
+   },
+   "expect": {
+    "result": "invalid_request"
+   }
+  },
+  {
+   "name": "alg-none",
+   "request": {
+    "token": {
+     "alg": "none"
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/alg_not_allowed"
+   }
+  },
+  {
+   "name": "alg-hs256",
+   "request": {
+    "token": {
+     "alg": "HS256"
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/alg_not_allowed"
+   }
+  },
+  {
+   "name": "bad-typ",
+   "request": {
+    "token": {
+     "typ": "id+jwt"
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_type"
+   }
+  },
+  {
+   "name": "unknown-kid-after-refresh",
+   "request": {
+    "token": {
+     "key": "unknown"
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/unknown_kid"
+   }
+  },
+  {
+   "name": "bad-signature",
+   "request": {
+    "token": {
+     "signature_valid": false
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_signature"
+   }
+  },
+  {
+   "name": "tenant-not-allowed",
+   "request": {
+    "token": {
+     "claims": {
+      "tid": "22222222-2222-4222-8222-222222222222",
+      "iss": "https://login.microsoftonline.com/22222222-2222-4222-8222-222222222222/v2.0"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/tenant_not_allowed"
+   }
+  },
+  {
+   "name": "v1-issuer-refused",
+   "request": {
+    "token": {
+     "claims": {
+      "iss": "https://sts.windows.net/11111111-1111-4111-8111-111111111111/"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_issuer"
+   }
+  },
+  {
+   "name": "foreign-audience",
+   "request": {
+    "token": {
+     "claims": {
+      "aud": "https://graph.example"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_audience"
+   }
+  },
+  {
+   "name": "multi-audience",
+   "request": {
+    "token": {
+     "claims": {
+      "aud": [
+       "lumi-api",
+       "other-api"
+      ]
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_audience"
+   }
+  },
+  {
+   "name": "azp-of-unregistered-app",
+   "request": {
+    "token": {
+     "claims": {
+      "azp": "other-app"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_azp"
+   }
+  },
+  {
+   "name": "lumi-own-id-token-as-access-token",
+   "request": {
+    "token": {
+     "claims": {
+      "azp": "lumi-app",
+      "scp": null,
+      "nonce": "n-1"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_azp"
+   }
+  },
+  {
+   "name": "missing-scope",
+   "request": {
+    "token": {
+     "claims": {
+      "scp": "User.Read"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_scope"
+   }
+  },
+  {
+   "name": "app-only-token",
+   "request": {
+    "token": {
+     "claims": {
+      "scp": null,
+      "roles": [
+       "lumi.exchange"
+      ],
+      "idtyp": "app"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/app_only_token"
+   }
+  },
+  {
+   "name": "expired",
+   "request": {
+    "token": {
+     "claims": {
+      "exp": 1765000000
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/expired"
+   }
+  },
+  {
+   "name": "nbf-in-future",
+   "request": {
+    "token": {
+     "claims": {
+      "nbf": 1765000120
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/not_yet_valid"
+   }
+  },
+  {
+   "name": "iat-in-future",
+   "request": {
+    "token": {
+     "claims": {
+      "iat": 1765000120
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/bad_iat"
+   }
+  },
+  {
+   "name": "token-too-old",
+   "request": {
+    "token": {
+     "claims": {
+      "iat": 1764999099
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/token_too_old"
+   }
+  },
+  {
+   "name": "lifetime-too-long",
+   "request": {
+    "token": {
+     "claims": {
+      "iat": 1764999940,
+      "exp": 1765090000
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/lifetime_too_long"
+   }
+  },
+  {
+   "name": "missing-oid-fails-closed",
+   "request": {
+    "token": {
+     "claims": {
+      "oid": null
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/missing_stable_subject"
+   }
+  },
+  {
+   "name": "non-guid-oid-fails-closed",
+   "request": {
+    "token": {
+     "claims": {
+      "oid": "o1"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/missing_stable_subject"
+   }
+  },
+  {
+   "name": "replay-by-uti",
+   "world": {
+    "seen": [
+     "subject:u1"
+    ]
+   },
+   "expect": {
+    "result": "invalid_grant/replayed"
+   }
+  },
+  {
+   "name": "replay-by-jti",
+   "world": {
+    "seen": [
+     "subject:j-77"
+    ]
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "jti": "j-77"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/replayed"
+   }
+  },
+  {
+   "name": "replay-by-hash-without-jti-or-uti",
+   "world": {
+    "seen": [
+     "subject:sha256:cc529d9b1b8a833632f2f100b8292e2f21928a4c5b068aa85198f79c76010469"
+    ]
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "uti": null
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/replayed"
+   }
+  },
+  {
+   "name": "same-oid-other-tenant",
+   "world": {
+    "providers": {
+     "entra": {
+      "allowed_tenants": [
+       "11111111-1111-4111-8111-111111111111",
+       "33333333-3333-4333-8333-333333333333"
+      ]
+     }
+    }
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "tid": "33333333-3333-4333-8333-333333333333",
+      "iss": "https://login.microsoftonline.com/33333333-3333-4333-8333-333333333333/v2.0"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/not_linked"
+   }
+  },
+  {
+   "name": "email-match-never-links",
+   "request": {
+    "token": {
+     "claims": {
+      "oid": "aaaaaaaa-0000-4000-8000-000000000009",
+      "email": "eva@acme.example",
+      "email_verified": true,
+      "upn": "eva@acme.example"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/not_linked"
+   }
+  },
+  {
+   "name": "jit-provider-never-provisions",
+   "world": {
+    "providers": {
+     "entra": {
+      "jit": true
+     }
+    }
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "oid": "aaaaaaaa-0000-4000-8000-000000000009"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/not_linked"
+   }
+  },
+  {
+   "name": "identity-of-other-provider-no-match",
+   "request": {
+    "form": {
+     "client_id": "kcportal"
+    },
+    "assertion": {
+     "claims": {
+      "iss": "kcportal",
+      "sub": "kcportal"
+     }
+    },
+    "token": {
+     "claims": {
+      "iss": "https://idp.example.com/realms/acme",
+      "aud": "lumi",
+      "azp": "kc-portal",
+      "sub": "pairwise-lumi-1"
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/not_linked"
+   }
+  },
+  {
+   "name": "disabled-account-no-oracle",
+   "world": {
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "disabled"
+     }
+    ]
+   },
+   "expect": {
+    "result": "invalid_grant/not_linked"
+   }
+  },
+  {
+   "name": "erased-account-no-oracle",
+   "world": {
+    "accounts": []
+   },
+   "expect": {
+    "result": "invalid_grant/not_linked"
+   }
+  },
+  {
+   "name": "pending-prelink",
+   "world": {
+    "identities": [
+     {
+      "provider": "entra",
+      "subject": "pairwise-lumi-1",
+      "user": "ana",
+      "confirmed": false
+     }
+    ]
+   },
+   "expect": {
+    "result": "invalid_grant/not_linked"
+   }
+  },
+  {
+   "name": "server-admin-refused",
+   "world": {
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "active",
+      "server_admin": true
+     }
+    ]
+   },
+   "expect": {
+    "result": "invalid_grant/subject_not_allowed"
+   }
+  },
+  {
+   "name": "factor-without-idp-mfa",
+   "world": {
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "active",
+      "factor": true
+     }
+    ]
+   },
+   "expect": {
+    "result": "invalid_grant/mfa_required"
+   }
+  },
+  {
+   "name": "factor-with-acrs",
+   "world": {
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "active",
+      "factor": true
+     }
+    ]
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "acrs": [
+       "c1"
+      ]
+     }
+    }
+   },
+   "expect": {
+    "result": "ok",
+    "mfa": "idp"
+   }
+  },
+  {
+   "name": "factor-with-acr",
+   "world": {
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "active",
+      "factor": true
+     }
+    ]
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "acr": "c1"
+     }
+    }
+   },
+   "expect": {
+    "result": "ok",
+    "mfa": "idp"
+   }
+  },
+  {
+   "name": "factor-with-amr",
+   "world": {
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "active",
+      "factor": true
+     }
+    ]
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "amr": [
+       "pwd",
+       "mfa"
+      ]
+     }
+    }
+   },
+   "expect": {
+    "result": "ok",
+    "mfa": "idp"
+   }
+  },
+  {
+   "name": "factor-unlisted-acr",
+   "world": {
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "active",
+      "factor": true
+     }
+    ]
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "acrs": [
+       "c9"
+      ]
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/mfa_required"
+   }
+  },
+  {
+   "name": "factor-trust-off",
+   "world": {
+    "providers": {
+     "entra": {
+      "trust_idp_mfa": false
+     }
+    },
+    "accounts": [
+     {
+      "user": "ana",
+      "state": "active",
+      "factor": true
+     }
+    ]
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "acrs": [
+       "c1"
+      ]
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/mfa_required"
+   }
+  },
+  {
+   "name": "policy-required-no-enrolment-session",
+   "world": {
+    "policy": {
+     "mfa": "required"
+    }
+   },
+   "expect": {
+    "result": "invalid_grant/mfa_required"
+   }
+  },
+  {
+   "name": "policy-required-with-idp-mfa",
+   "world": {
+    "policy": {
+     "mfa": "required"
+    }
+   },
+   "request": {
+    "token": {
+     "claims": {
+      "acrs": [
+       "c1"
+      ]
+     }
+    }
+   },
+   "expect": {
+    "result": "ok",
+    "mfa": "idp"
+   }
+  },
+  {
+   "name": "browser-origin",
+   "request": {
+    "form": {
+     "origin": "https://lumi.example"
+    }
+   },
+   "expect": {
+    "result": "invalid_request/browser_origin"
+   }
+  },
+  {
+   "name": "actor-token-present",
+   "request": {
+    "form": {
+     "actor_token": "x",
+     "actor_token_type": "urn:ietf:params:oauth:token-type:access_token"
+    }
+   },
+   "expect": {
+    "result": "invalid_request"
+   }
+  },
+  {
+   "name": "scope-present",
+   "request": {
+    "form": {
+     "scope": "notes"
+    }
+   },
+   "expect": {
+    "result": "invalid_request"
+   }
+  },
+  {
+   "name": "foreign-audience-parameter",
+   "request": {
+    "form": {
+     "audience": "https://other.example"
+    }
+   },
+   "expect": {
+    "result": "invalid_target"
+   }
+  },
+  {
+   "name": "own-resource-parameter",
+   "request": {
+    "form": {
+     "resource": "https://lumi.example"
+    }
+   },
+   "expect": {
+    "result": "ok"
+   }
+  },
+  {
+   "name": "client-disabled",
+   "world": {
+    "clients": {
+     "portal": {
+      "enabled": false
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "client-unknown",
+   "request": {
+    "form": {
+     "client_id": "nobody"
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  },
+  {
+   "name": "provider-disabled",
+   "world": {
+    "providers": {
+     "entra": {
+      "disabled": true
+     }
+    }
+   },
+   "expect": {
+    "result": "invalid_client"
+   }
+  }
+ ]
+}

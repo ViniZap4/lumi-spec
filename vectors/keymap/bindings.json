@@ -1128,6 +1128,10 @@
     {
       "id": "panel.body.read",
       "label": "voltar à leitura"
+    },
+    {
+      "id": "device.approve",
+      "label": "aprovar login de dispositivo"
     }
   ],
   "bindings": [
@@ -11380,9 +11384,7 @@
       ],
       "change": "parity",
       "changes_for": [
-        "web",
-        "apple",
-        "tui"
+        "apple"
       ]
     },
     {
@@ -12248,12 +12250,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
       ]
     },
     {
@@ -12268,12 +12264,6 @@
       "label": "salvar filtro como padrão",
       "group": "project",
       "clients": [
-        "web",
-        "apple",
-        "tui"
-      ],
-      "change": "PNAV",
-      "changes_for": [
         "web",
         "apple",
         "tui"
@@ -15435,13 +15425,7 @@
       "group": "project",
       "state": {
         "tab": "list"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15458,13 +15442,7 @@
       "group": "project",
       "state": {
         "tab": "list"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
