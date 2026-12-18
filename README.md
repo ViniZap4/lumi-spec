@@ -1,7 +1,7 @@
 # lumi-spec
 
 Shared, machine-readable contracts for every lumi client and the server: conformance vectors
-(CRDT protocol, book status, kanban, canvas, keymap, vim, LFM render tree, editor suggestions, transclusion), the `lumi-ops/1`
+(CRDT protocol, book status, kanban, canvas, keymap, vim, LFM render tree, editor suggestions, transclusion, attachments in federation), the `lumi-ops/1`
 registry, and the cgo-free Go planners shared by server and TUI.
 
 Consumed as a git submodule at `spec/` by `lumi-server`, `lumi-tui`, `lumi-web` and `lumi-apple`.
@@ -59,6 +59,7 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/sso`](vectors/sso) | SSO claim rules: ID token validation order, identity-to-account resolution and the password-confirmed email link, JIT usernames, group-claim mapping (SPEC-ENTERPRISE §9, §10) | server (`go/sso`) |
 | [`vectors/device-flow`](vectors/device-flow) | the device code state machine, the wrong-user-code limiter and user-code normalisation (SPEC-ENTERPRISE §11) | server, TUI (`go/deviceflow`) |
 | [`vectors/events`](vectors/events) | outbound webhook signatures: Standard Webhooks HMAC-SHA256 over `id.timestamp.body`, `whsec_` secrets, rotation with two signatures, the ±300 s replay window and `webhook-id` dedupe (SPEC-EVENTS §4) | server, TUI (`go/events`) |
+| [`vectors/fedfiles`](vectors/fedfiles) | attachments in federation: a note's attachment references, the eligible set of a link with one reason per excluded file (proto, switch, mode, seal, folder levels, references, held folders), the relay protocol 4 file frames 13–19 with their caps, chunking, resume and the receiver's integrity checks (SPEC-ENTERPRISE §14.8) | server (`go/fedfiles`) |
 | [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps (incl. `move_to` for `note.move`), concurrency pairs, incl. multi-note pairs (`note` + `notes`: a multi op contributes its step on `note`) (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
 
 A family under `vectors/` is validated by `go/vectors` through its `family.json`. `ops/` has its own
