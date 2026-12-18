@@ -11401,10 +11401,6 @@
         "web",
         "apple",
         "tui"
-      ],
-      "change": "parity",
-      "changes_for": [
-        "apple"
       ]
     },
     {
@@ -15143,13 +15139,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15166,13 +15156,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15189,13 +15173,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15212,13 +15190,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15235,13 +15207,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15258,13 +15224,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15278,13 +15238,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15298,13 +15252,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15318,13 +15266,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15338,13 +15280,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15358,13 +15294,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15378,13 +15308,7 @@
       "group": "project",
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15399,12 +15323,7 @@
         "n": 1
       },
       "label": "ciclo anterior",
-      "group": "project",
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      "group": "project"
     },
     {
       "contexts": [
@@ -15419,12 +15338,7 @@
         "n": 1
       },
       "label": "próximo ciclo",
-      "group": "project",
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      "group": "project"
     },
     {
       "contexts": [
@@ -15439,12 +15353,7 @@
         "n": 6
       },
       "label": "6 ciclos para trás",
-      "group": "project",
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      "group": "project"
     },
     {
       "contexts": [
@@ -15459,12 +15368,7 @@
         "n": 6
       },
       "label": "6 ciclos para frente",
-      "group": "project",
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      "group": "project"
     },
     {
       "contexts": [
@@ -15476,11 +15380,7 @@
       ],
       "command": "cycle.active",
       "label": "ciclo ativo",
-      "group": "project",
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      "group": "project"
     },
     {
       "contexts": [
@@ -15493,13 +15393,7 @@
       ],
       "command": "cycle.goto",
       "label": "ir ao ciclo N (g + número + Enter)",
-      "group": "project",
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      "group": "project"
     },
     {
       "contexts": [
@@ -15547,13 +15441,7 @@
       "group": "project",
       "state": {
         "tab": "reports"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15567,13 +15455,7 @@
       "group": "project",
       "state": {
         "tab": "reports"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15587,13 +15469,7 @@
       "group": "project",
       "state": {
         "tab": "reports"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -16741,11 +16617,7 @@
       "group": "overlay",
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -16762,11 +16634,7 @@
       "group": "overlay",
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -16843,11 +16711,7 @@
       ],
       "command": "palette.run",
       "label": "abrir",
-      "group": "overlay",
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      "group": "overlay"
     },
     {
       "contexts": [
@@ -16864,11 +16728,7 @@
       "group": "overlay",
       "state": {
         "row": "group"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [

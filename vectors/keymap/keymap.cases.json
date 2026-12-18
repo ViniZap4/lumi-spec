@@ -21096,12 +21096,6 @@
       "state": {
         "tab": "cycle"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "E19: in Ciclo c is the cycle picker (issue.cycle elsewhere)."
     },
     {
@@ -21121,12 +21115,6 @@
       "state": {
         "tab": "cycle"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "A count makes the picker jump straight to cycle n (cycle.pick {n} = cycle.goto {n})."
     },
     {
@@ -21144,13 +21132,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.4c.cycle",
@@ -21165,12 +21147,6 @@
       "state": {
         "tab": "cycle"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "D4 (a): 4 picks Ciclo at once (already there), then c opens the picker; 42c cannot be typed, use g42⏎."
     },
     {
@@ -21186,12 +21162,6 @@
       "state": {
         "tab": "list"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Outside Ciclo c stays issue.cycle; a count does nothing to it."
     },
     {
@@ -21206,12 +21176,6 @@
       "state": {
         "tab": "cycle"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "E19."
     },
     {
@@ -21225,13 +21189,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.X.cycle",
@@ -21244,13 +21202,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.L.cycle",
@@ -21266,13 +21218,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3e_.cycle",
@@ -21288,13 +21234,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.H.cycle",
@@ -21310,13 +21250,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3c_.cycle",
@@ -21332,13 +21266,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.J.cycle",
@@ -21354,13 +21282,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.x.cycle",
@@ -21373,13 +21295,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.t.cycle",
@@ -21392,13 +21308,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3e_.tree",
@@ -21415,12 +21325,6 @@
       "state": {
         "tab": "tree"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ],
       "note": "Outside Ciclo > stays issue.parent."
     },
     {
@@ -21438,12 +21342,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._5d_c.cycle",
@@ -21460,12 +21359,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._5b_C.cycle",
@@ -21482,12 +21376,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._5d_C.cycle",
@@ -21504,12 +21393,7 @@
       },
       "state": {
         "tab": "cycle"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.7_5d_c.cycle",
@@ -21528,11 +21412,6 @@
       "state": {
         "tab": "cycle"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "apple",
-        "tui"
-      ],
       "note": "A count multiplies (counts start with 7–9)."
     },
     {
@@ -21551,10 +21430,6 @@
       "state": {
         "tab": "board"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Outside Ciclo the ruler keys open Ciclo on that cycle."
     },
     {
@@ -21570,11 +21445,6 @@
       "state": {
         "tab": "cycle"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "tui"
-      ],
       "note": "]v still steps the views (six, with wrap)."
     },
     {
@@ -21597,11 +21467,7 @@
       ],
       "expect": {
         "command": "cycle.active"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.ga.board",
@@ -21616,10 +21482,6 @@
       "state": {
         "tab": "board"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ],
       "note": "From another view g a opens Ciclo on the active cycle."
     },
     {
@@ -21637,10 +21499,6 @@
           "n": 42
         }
       },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ],
       "note": "D4 (a): after g, digits never pick a view."
     },
     {
@@ -21660,11 +21518,7 @@
       },
       "state": {
         "tab": "board"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.g1_3cCR3e_",
@@ -21679,11 +21533,7 @@
         "args": {
           "n": 1
         }
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.g42",
@@ -21802,10 +21652,6 @@
       "state": {
         "tab": "board"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "apple"
-      ],
       "note": "On the Quadro h / l move between columns (edge: refuse + notice)."
     },
     {
@@ -21819,13 +21665,7 @@
       },
       "state": {
         "tab": "reports"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2.l.reports",
@@ -21838,13 +21678,7 @@
       },
       "state": {
         "tab": "reports"
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "web",
-        "apple",
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.projects2._3cEsc3e_.selection",
@@ -23083,11 +22917,7 @@
       },
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker.h.empty",
@@ -23103,11 +22933,7 @@
       },
       "state": {
         "query": false
-      },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "id": "km.picker._3cCR3e_.group",
@@ -23124,10 +22950,6 @@
       "state": {
         "row": "group"
       },
-      "change": "PNAV",
-      "changes_for": [
-        "tui"
-      ],
       "note": "Enter on a quarter header folds or unfolds it."
     },
     {
