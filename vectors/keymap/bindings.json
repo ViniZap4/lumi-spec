@@ -15069,11 +15069,7 @@
       "group": "panes",
       "state": {
         "row": "link"
-      },
-      "change": "LINKS",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15087,11 +15083,7 @@
       "group": "panes",
       "state": {
         "row": "link"
-      },
-      "change": "LINKS",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15105,11 +15097,7 @@
       "group": "panes",
       "state": {
         "row": "link"
-      },
-      "change": "LINKS",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15123,11 +15111,7 @@
       "group": "panes",
       "state": {
         "row": "link"
-      },
-      "change": "LINKS",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
@@ -15142,11 +15126,7 @@
       "group": "panes",
       "state": {
         "row": "link"
-      },
-      "change": "LINKS",
-      "changes_for": [
-        "tui"
-      ]
+      }
     },
     {
       "contexts": [
