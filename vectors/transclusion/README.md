@@ -48,4 +48,4 @@ Every client implements three pure functions and runs these files:
 `slug`: lowercase; drop every character that is not a letter, mark, number, `_`, `-` or U+0020; each space → `-`.
 No trimming, collapsing or `-1` suffixes.
 
-Consumers: web (`src/lib/transclusion/fragment.vectors.test.ts`), Apple (`swift test`), TUI (`go test`).
+Consumers: web (`packages/lfm` vector tests), Apple (`swift test`), TUI (`go test`).
