@@ -20903,6 +20903,107 @@
       "note": "SPEC-PROPRIEDADES §9 (typed properties, 2026-12-11)"
     },
     {
+      "id": "km.panel.a.link",
+      "context": "panel",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "link.item.add"
+      },
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §3.4 (issue links, LUMI-345, 2026-12-17)"
+    },
+    {
+      "id": "km.panel.cr.link",
+      "context": "panel",
+      "keys": [
+        "<CR>"
+      ],
+      "expect": {
+        "command": "link.item.open"
+      },
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §3.4 (issue links, LUMI-345, 2026-12-17)"
+    },
+    {
+      "id": "km.panel.y.link",
+      "context": "panel",
+      "keys": [
+        "y"
+      ],
+      "expect": {
+        "command": "link.item.copy"
+      },
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §3.4 (issue links, LUMI-345, 2026-12-17)"
+    },
+    {
+      "id": "km.panel.e.link",
+      "context": "panel",
+      "keys": [
+        "e"
+      ],
+      "expect": {
+        "command": "link.item.retitle"
+      },
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §3.4 (issue links, LUMI-345, 2026-12-17)"
+    },
+    {
+      "id": "km.panel.dd.link",
+      "context": "panel",
+      "keys": [
+        "d",
+        "d"
+      ],
+      "expect": {
+        "command": "link.item.remove"
+      },
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ],
+      "note": "SPEC-PROJECTS §3.4 (issue links, LUMI-345, 2026-12-17)"
+    },
+    {
       "id": "km.projects2.3.board",
       "context": "projects2",
       "keys": [

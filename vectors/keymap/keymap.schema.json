@@ -168,9 +168,10 @@
                   "task",
                   "comment",
                   "body",
-                  "group"
+                  "group",
+                  "link"
                 ],
-                "description": "The kind of the focused panel row (SPEC-QUADRO-VIVO §11, E18)."
+                "description": "The kind of the focused panel row (SPEC-QUADRO-VIVO §11, E18; `link`: an issue link row or the `+ link` row, SPEC-PROJECTS §3.4)."
               },
               "composer": {
                 "type": "boolean",
@@ -483,6 +484,11 @@
                   "prop.edit",
                   "prop.add",
                   "prop.remove",
+                  "link.item.add",
+                  "link.item.open",
+                  "link.item.copy",
+                  "link.item.retitle",
+                  "link.item.remove",
                   "prop.suggest.next",
                   "prop.suggest.prev",
                   "prop.accept",
@@ -558,7 +564,8 @@
               "PNAV",
               "NOTA",
               "PANELREAD",
-              "ENT"
+              "ENT",
+              "LINKS"
             ]
           },
           "changes_for": {

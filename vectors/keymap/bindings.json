@@ -1002,6 +1002,26 @@
       "label": "remover propriedade"
     },
     {
+      "id": "link.item.add",
+      "label": "vincular link"
+    },
+    {
+      "id": "link.item.open",
+      "label": "abrir link"
+    },
+    {
+      "id": "link.item.copy",
+      "label": "copiar link"
+    },
+    {
+      "id": "link.item.retitle",
+      "label": "editar título do link"
+    },
+    {
+      "id": "link.item.remove",
+      "label": "remover link"
+    },
+    {
       "id": "prop.suggest.next",
       "label": "próxima sugestão"
     },
@@ -15031,6 +15051,107 @@
         "row": "field"
       },
       "change": "PROPS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "link.item.add",
+      "label": "vincular link",
+      "group": "panes",
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "link.item.open",
+      "label": "abrir link",
+      "group": "panes",
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "y"
+      ],
+      "command": "link.item.copy",
+      "label": "copiar link",
+      "group": "panes",
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "e"
+      ],
+      "command": "link.item.retitle",
+      "label": "editar título do link",
+      "group": "panes",
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "d",
+        "d"
+      ],
+      "command": "link.item.remove",
+      "label": "remover link",
+      "group": "panes",
+      "state": {
+        "row": "link"
+      },
+      "change": "LINKS",
       "changes_for": [
         "web",
         "apple",
