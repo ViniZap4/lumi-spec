@@ -127,13 +127,13 @@ func opsCases2() []OC {
 			Meta: map[string]M{i41: {"cycle": nil}, i42: {"cycle": nil}}},
 		OC{Name: "cycle.plan/unknown-issue", Op: "cycle.plan", Ctx: c2, Notes: f, Err: ops.ErrNotFound, Args: `{"cycle":"2026-12 sem 3","issues":["LUMI-999"]}`},
 		OC{Name: "cycle.close/carries-open-issues-to-the-next-cycle", Op: "cycle.close", Ctx: c2, Notes: f, Steps: 2, Rerun: true, Args: `{"cycle":"2026-12 sem 2"}`,
-			Meta: map[string]M{"Ciclos/2026-12 sem 2.md": {"status": "closed"}, i41: {"cycle": "Ciclos/2026-12 sem 3.md", "status": "doing"}}, Result: M{"carried": 1.0, "to": "Ciclos/2026-12 sem 3.md"}},
+			Meta: map[string]M{"Ciclos/2026-12 sem 2.md": {"status": "closed"}, i41: {"cycle": "Ciclos/2026-12 sem 3.md", "status": "doing", "carried": L("Ciclos/2026-12 sem 2.md")}}, Result: M{"carried": 1.0, "to": "Ciclos/2026-12 sem 3.md"}},
 		OC{Name: "cycle.close/carry-to-the-backlog", Op: "cycle.close", Ctx: c2, Notes: f, Steps: 2, Rerun: true, Args: `{"cycle":"2026-12 sem 2","carry":"backlog"}`,
-			Meta: map[string]M{i41: {"cycle": nil, "status": "backlog"}}},
+			Meta: map[string]M{i41: {"cycle": nil, "status": "backlog", "carried": L("Ciclos/2026-12 sem 2.md")}}},
 		OC{Name: "cycle.close/already-closed-is-a-no-op", Op: "cycle.close", Ctx: c2, Notes: f, Steps: 0, Args: `{"cycle":"2026-11 sem 4","carry":"backlog"}`, Meta: map[string]M{}},
 		OC{Name: "cycle.close/closed-issues-stay", Op: "cycle.close", Ctx: c2, Steps: 2, Args: `{"cycle":"2026-12 sem 2"}`,
 			Notes: with(f, map[string]ops.NoteIn{"Issues/LUMI-47 Pronta.md": iss("LUMI-47", "Pronta", "task", "done", L(wb), M{"rank": "P", "cycle": "[[2026-12 sem 2]]", "closed_at": "2026-12-08"})}),
-			Meta:  map[string]M{"Issues/LUMI-47 Pronta.md": {"cycle": "[[2026-12 sem 2]]", "status": "done"}, i41: {"cycle": "Ciclos/2026-12 sem 3.md"}}},
+			Meta:  map[string]M{"Issues/LUMI-47 Pronta.md": {"cycle": "[[2026-12 sem 2]]", "status": "done", "carried": nil}, i41: {"cycle": "Ciclos/2026-12 sem 3.md"}}},
 		OC{Name: "cycle.close/no-next-cycle", Op: "cycle.close", Ctx: c2, Notes: without(f, "Ciclos/2026-12 sem 3.md"), Err: ops.ErrInvalidArgs, Args: `{"cycle":"2026-12 sem 2"}`},
 		OC{Name: "release.create/basic", Op: "release.create", Ctx: c2, Notes: f, Steps: 1, Args: `{"title":"v0.4.0","due":"2027-01-31","goal":"Sync v2"}`,
 			Meta: map[string]M{"Releases/v0.4.0.md": {"lumi": "release", "title": "v0.4.0", "due": "2027-01-31", "status": "open", "goal": "Sync v2", "released_at": nil}}},
@@ -192,5 +192,3 @@ func opsCases3() []OC {
 	)
 	return cs
 }
-
-func opsCases4() []OC { return nil }

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/events/signature.schema.json",
+  "title": "webhook signatures, rotation and the replay window (SPEC-EVENTS §4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source", "tolerance_seconds", "sign", "verify"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "source": {"type": "string"},
+    "tolerance_seconds": {"type": "integer", "minimum": 1},
+    "sign": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "secrets", "id", "timestamp", "body", "expect"],
+        "properties": {
+          "name": {"type": "string"},
+          "note": {"type": "string"},
+          "secrets": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^whsec_[A-Za-z0-9+/]+=*$"}},
+          "id": {"type": "string", "minLength": 1},
+          "timestamp": {"type": "integer", "minimum": 0},
+          "body": {"type": "string"},
+          "expect": {"type": "string", "pattern": "^v1,[A-Za-z0-9+/]+=*( v1,[A-Za-z0-9+/]+=*)*$"}
+        }
+      }
+    },
+    "verify": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "secrets", "id", "timestamp", "signature", "body", "now", "expect"],
+        "properties": {
+          "name": {"type": "string"},
+          "note": {"type": "string"},
+          "secrets": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^whsec_[A-Za-z0-9+/]+=*$"}},
+          "id": {"type": "string"},
+          "timestamp": {"type": "string"},
+          "signature": {"type": "string"},
+          "body": {"type": "string"},
+          "now": {"type": "integer", "minimum": 0},
+          "seen": {"type": "array", "items": {"type": "string"}},
+          "expect": {"enum": ["ok", "malformed", "out_of_window", "bad_signature", "duplicate"]}
+        }
+      }
+    }
+  }
+}

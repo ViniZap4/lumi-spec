@@ -13,7 +13,7 @@ import (
 )
 
 // Cycle is what the ruler and the picker read of a cycle note
-// (SPEC-PROJECTS-V2 §3.3) plus its points from cycle.report: Done is the
+// (SPEC-PROJECTS-V2 §3.3) plus its points from cycle.summary (registry 1.13.0; a row decodes as is): Done is the
 // velocity (Σ est of its issues closed by its end), Planned the Σ est
 // planned into it. Start and End are YYYY-MM-DD or empty. Path is the
 // canonical book-relative path (SPEC-PROJECTS-V2 §3.4), the cycle's
@@ -80,39 +80,9 @@ func Order(cs []Cycle) []Cycle {
 }
 
 // NaturalLess compares names with digit runs as numbers ("S9" < "S10"),
-// then byte order as the tie-break.
-func NaturalLess(a, b string) bool {
-	i, j := 0, 0
-	for i < len(a) && j < len(b) {
-		if isDigit(a[i]) && isDigit(b[j]) {
-			si, sj := i, j
-			for i < len(a) && isDigit(a[i]) {
-				i++
-			}
-			for j < len(b) && isDigit(b[j]) {
-				j++
-			}
-			x := strings.TrimLeft(a[si:i], "0")
-			y := strings.TrimLeft(b[sj:j], "0")
-			if len(x) != len(y) {
-				return len(x) < len(y)
-			}
-			if x != y {
-				return x < y
-			}
-			continue
-		}
-		if a[i] != b[j] {
-			return a[i] < b[j]
-		}
-		i++
-		j++
-	}
-	if len(a)-i != len(b)-j {
-		return len(a)-i < len(b)-j
-	}
-	return a < b
-}
+// then byte order as the tie-break. The reference lives in ops (the
+// cycle.summary planner sorts with it).
+func NaturalLess(a, b string) bool { return ops.NaturalLess(a, b) }
 
 func isDigit(c byte) bool { return c >= '0' && c <= '9' }
 

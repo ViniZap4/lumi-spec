@@ -1,0 +1,7 @@
+{
+  "family": "events",
+  "description": "Outbound webhooks (docs/SPEC-EVENTS.md §4): Standard Webhooks signatures (HMAC-SHA256 over id.timestamp.body, whsec_ secrets), rotation with two signatures in one header, and the receiver's ±300 s replay window with webhook-id dedupe. Held by go/events; the server signs with it and the TUI's lumi webhooks listen verifies with it.",
+  "rules": [
+    {"glob": "signature.json", "schema": "signature.schema.json"}
+  ]
+}
