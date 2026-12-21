@@ -115,3 +115,40 @@ func TestHasCovers(t *testing.T) {
 		t.Error("Covers")
 	}
 }
+
+// TestTenancyVectors runs vectors/access/tenancy.json (§22).
+func TestTenancyVectors(t *testing.T) {
+	var doc struct {
+		Worlds map[string]Server `json:"worlds"`
+		Cases  []struct {
+			Name  string `json:"name"`
+			World string `json:"world"`
+			Query struct {
+				Op, Book, Subject, Org, User, Home, Slug string
+			} `json:"query"`
+			Expect any `json:"expect"`
+		} `json:"cases"`
+	}
+	load(t, "tenancy.json", &doc)
+	for _, c := range doc.Cases {
+		s, q := doc.Worlds[c.World], c.Query
+		var got any
+		switch q.Op {
+		case "subject":
+			got = s.Subject(q.Book, q.Subject)
+		case "org_grant":
+			got = s.OrgGrantApplies(q.Org, q.User)
+		case "caller_org":
+			got = s.CallerOrg(q.User)
+		case "create_org":
+			got = s.CreateOrg()
+		case "admin_sees":
+			got = s.AdminSees(q.Org, q.User, q.Book)
+		case "remote_group":
+			got = s.RemoteGroup(q.Home, q.Slug, q.User)
+		}
+		if got != c.Expect {
+			t.Errorf("%s: got %v, want %v", c.Name, got, c.Expect)
+		}
+	}
+}

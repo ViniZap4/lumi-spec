@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/access/tenancy.schema.json",
+  "title": "isolation between organizations on one server (SPEC-ENTERPRISE §22)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source",
+    "worlds",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "worlds": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "orgs",
+          "groups",
+          "books",
+          "trusts"
+        ],
+        "properties": {
+          "orgs": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "enum": [
+                  "owner",
+                  "admin",
+                  "member",
+                  "guest"
+                ]
+              }
+            }
+          },
+          "groups": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "org",
+                "slug",
+                "members"
+              ],
+              "properties": {
+                "org": {
+                  "type": "string"
+                },
+                "slug": {
+                  "type": "string"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "books": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "kind",
+                "owner"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "standard",
+                    "personal",
+                    "group",
+                    "org"
+                  ]
+                },
+                "org": {
+                  "type": "string"
+                },
+                "owner": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "trusts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "world",
+          "query",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "world": {
+            "enum": [
+              "none",
+              "one",
+              "two"
+            ]
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "subject",
+                  "org_grant",
+                  "caller_org",
+                  "create_org",
+                  "admin_sees",
+                  "remote_group"
+                ]
+              },
+              "book": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "org": {
+                "type": "string"
+              },
+              "user": {
+                "type": "string"
+              },
+              "home": {
+                "type": "string"
+              },
+              "slug": {
+                "type": "string"
+              }
+            }
+          },
+          "expect": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}
