@@ -436,6 +436,10 @@
                   "admin.audit.export",
                   "admin.rail.focus",
                   "admin.content.focus",
+                  "admin.tab.prev",
+                  "admin.tab.next",
+                  "admin.page.add",
+                  "admin.page.more",
                   "books.people",
                   "settings.change",
                   "settings.step",
@@ -569,7 +573,8 @@
               "PANELREAD",
               "ENT",
               "LINKS",
-              "LUMI-363"
+              "LUMI-363",
+              "LUMI-361"
             ]
           },
           "changes_for": {

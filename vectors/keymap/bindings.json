@@ -759,7 +759,7 @@
     },
     {
       "id": "admin.row.reset",
-      "label": "redefinir senha (pede confirmação)"
+      "label": "redefinir senha / mudar papel / ressincronizar (pede confirmação)"
     },
     {
       "id": "admin.row.enable",
@@ -784,6 +784,22 @@
     {
       "id": "admin.content.focus",
       "label": "foco no conteúdo"
+    },
+    {
+      "id": "admin.tab.prev",
+      "label": "aba anterior"
+    },
+    {
+      "id": "admin.tab.next",
+      "label": "próxima aba"
+    },
+    {
+      "id": "admin.page.add",
+      "label": "adicionar"
+    },
+    {
+      "id": "admin.page.more",
+      "label": "mais ações da página"
     },
     {
       "id": "settings.change",
@@ -10300,7 +10316,7 @@
         "r"
       ],
       "command": "admin.row.reset",
-      "label": "redefinir senha",
+      "label": "redefinir senha / mudar papel / ressincronizar",
       "group": "admin",
       "clients": [
         "admin"
@@ -10365,6 +10381,86 @@
       "label": "exportar CSV",
       "group": "admin",
       "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "["
+      ],
+      "command": "admin.tab.prev",
+      "label": "aba anterior",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ],
+      "change": "LUMI-361",
+      "changes_for": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "]"
+      ],
+      "command": "admin.tab.next",
+      "label": "próxima aba",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ],
+      "change": "LUMI-361",
+      "changes_for": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "a"
+      ],
+      "command": "admin.page.add",
+      "label": "adicionar",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ],
+      "change": "LUMI-361",
+      "changes_for": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "m"
+      ],
+      "command": "admin.page.more",
+      "label": "mais ações da página",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ],
+      "change": "LUMI-361",
+      "changes_for": [
         "admin"
       ]
     },
