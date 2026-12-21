@@ -10398,10 +10398,6 @@
       "group": "admin",
       "clients": [
         "admin"
-      ],
-      "change": "LUMI-361",
-      "changes_for": [
-        "admin"
       ]
     },
     {
@@ -10417,10 +10413,6 @@
       "label": "próxima aba",
       "group": "admin",
       "clients": [
-        "admin"
-      ],
-      "change": "LUMI-361",
-      "changes_for": [
         "admin"
       ]
     },
@@ -10438,10 +10430,6 @@
       "group": "admin",
       "clients": [
         "admin"
-      ],
-      "change": "LUMI-361",
-      "changes_for": [
-        "admin"
       ]
     },
     {
@@ -10457,10 +10445,6 @@
       "label": "mais ações da página",
       "group": "admin",
       "clients": [
-        "admin"
-      ],
-      "change": "LUMI-361",
-      "changes_for": [
         "admin"
       ]
     },

@@ -13310,6 +13310,162 @@
       "note": "x exports the audit CSV only on admin.audit."
     },
     {
+      "id": "km.admin.list._5b_",
+      "context": "admin.list",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": "admin.tab.prev"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list._5d_",
+      "context": "admin.list",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "admin.tab.next"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.a",
+      "context": "admin.list",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "admin.page.add"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.m",
+      "context": "admin.list",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "admin.page.more"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._5b_",
+      "context": "admin.detail",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": "admin.tab.prev"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail._5d_",
+      "context": "admin.detail",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "admin.tab.next"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.a",
+      "context": "admin.detail",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "admin.page.add"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.m",
+      "context": "admin.detail",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "admin.page.more"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._5b_",
+      "context": "admin.audit",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": "admin.tab.prev"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit._5d_",
+      "context": "admin.audit",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "admin.tab.next"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.a",
+      "context": "admin.audit",
+      "keys": [
+        "a"
+      ],
+      "expect": {
+        "command": "admin.page.add"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.m",
+      "context": "admin.audit",
+      "keys": [
+        "m"
+      ],
+      "expect": {
+        "command": "admin.page.more"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
       "id": "km.books.overview.p",
       "context": "books.overview",
       "keys": [
