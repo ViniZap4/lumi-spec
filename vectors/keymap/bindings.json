@@ -482,6 +482,14 @@
       "label": "contas e servidores"
     },
     {
+      "id": "accounts.switch",
+      "label": "trocar de conta"
+    },
+    {
+      "id": "accounts.signout",
+      "label": "sair da conta"
+    },
+    {
       "id": "pending",
       "label": "(prefixo)"
     },
@@ -1458,6 +1466,34 @@
       "label": "modo zen",
       "group": "global",
       "change": "Q7"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "editor.visual",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "project",
+        "projects2"
+      ],
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "command": "accounts.switch",
+      "label": "trocar de conta",
+      "group": "global",
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [
@@ -16757,6 +16793,26 @@
       "state": {
         "query": false
       }
+    },
+    {
+      "contexts": [
+        "picker"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "accounts.signout",
+      "label": "sair da conta",
+      "group": "overlay",
+      "state": {
+        "query": false,
+        "row": "account"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [

@@ -23015,6 +23015,46 @@
       }
     },
     {
+      "id": "km.picker.x.account",
+      "context": "picker",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": "accounts.signout"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "query": false,
+        "row": "account"
+      },
+      "note": "The account switcher only. The command opens the confirmation (cursor on Cancelar); it never signs out by itself."
+    },
+    {
+      "id": "km.picker.x.account.query",
+      "context": "picker",
+      "keys": [
+        "x"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "query": true,
+        "row": "account"
+      },
+      "note": "With query text, x is text."
+    },
+    {
       "id": "km.prop.editor._3c_Esc_3e_.text",
       "context": "prop.editor",
       "keys": [
@@ -24356,6 +24396,198 @@
         "tui"
       ],
       "note": "A pane's editor: Esc stays vim's."
+    },
+    {
+      "id": "km.reader._3cSpace3e_u",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.preview._3cSpace3e_u",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.normal._3cSpace3e_u",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.visual._3cSpace3e_u",
+      "context": "editor.visual",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.explorer._3cSpace3e_u",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read._3cSpace3e_u",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit._3cSpace3e_u",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.canvas.read._3cSpace3e_u",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3cSpace3e_u",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.home._3cSpace3e_u",
+      "context": "home",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.project._3cSpace3e_u",
+      "context": "project",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cSpace3e_u",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "u"
+      ],
+      "expect": {
+        "command": "accounts.switch"
+      },
+      "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     }
   ]
 }

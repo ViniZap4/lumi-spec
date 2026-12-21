@@ -169,9 +169,10 @@
                   "comment",
                   "body",
                   "group",
-                  "link"
+                  "link",
+                  "account"
                 ],
-                "description": "The kind of the focused panel row (SPEC-QUADRO-VIVO §11, E18; `link`: an issue link row or the `+ link` row, SPEC-PROJECTS §3.4)."
+                "description": "The kind of the focused panel row (SPEC-QUADRO-VIVO §11, E18; `link`: an issue link row or the `+ link` row, SPEC-PROJECTS §3.4; `account`: an account row of the account switcher, context picker, SPEC-KEYMAP §4.15)."
               },
               "composer": {
                 "type": "boolean",
@@ -349,6 +350,8 @@
                   "palette.run",
                   "palette.close",
                   "accounts.open",
+                  "accounts.switch",
+                  "accounts.signout",
                   "table.row.add",
                   "table.row.delete",
                   "table.row.duplicate",
@@ -565,7 +568,8 @@
               "NOTA",
               "PANELREAD",
               "ENT",
-              "LINKS"
+              "LINKS",
+              "LUMI-363"
             ]
           },
           "changes_for": {
