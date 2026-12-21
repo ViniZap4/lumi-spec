@@ -3,7 +3,7 @@
 Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple and TUI.
 
 - `bindings.json`: the allocation table as data, with pt-BR labels. Clients generate `?` help, the legend, the which-key popup and the palette "teclas" column from it.
-- `keymap.cases.json`: 1586 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text), `null` (unbound: the key passes through), `"refuse"` (consumed: the focused zone shakes once and shows a margin notice; never passed on) or `"noop"` (consumed silently).
+- `keymap.cases.json`: 1614 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text), `null` (unbound: the key passes through), `"refuse"` (consumed: the focused zone shakes once and shows a margin notice; never passed on) or `"noop"` (consumed silently).
 - In `bindings.json` a key may be the pattern `{n}`: a number (a digit `1`–`9`, then digits, capped at 9999), as in `["g", "{n}", "<CR>"]` = `cycle.goto {n}`. Runners expand it; it never makes `g 4` a which-key prefix of its own (the legend shows `g4`).
 - In the `panel` context (and in `picker` with an empty query) a key with no row is `refuse`, not `null`: the focused zone owns its keys (SPEC-NAVEGACAO-PROJETOS §3.1).
 
