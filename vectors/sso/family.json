@@ -11,6 +11,10 @@
       "schema": "linking.schema.json"
     },
     {
+      "glob": "config.json",
+      "schema": "config.schema.json"
+    },
+    {
       "glob": "username.json",
       "schema": "username.schema.json"
     },

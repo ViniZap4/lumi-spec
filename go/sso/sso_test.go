@@ -131,11 +131,26 @@ func TestMappingVectors(t *testing.T) {
 	}
 }
 
-func TestValidateConfig(t *testing.T) {
-	if ValidateConfig(Provider{JIT: true}) != "jit_needs_restriction" {
-		t.Error("open JIT must be refused")
+// TestConfigVectors runs vectors/sso/config.json.
+func TestConfigVectors(t *testing.T) {
+	var doc struct {
+		Cases []struct {
+			Name     string   `json:"name"`
+			Provider Provider `json:"provider"`
+			Expect   string   `json:"expect"`
+		} `json:"cases"`
 	}
-	if ValidateConfig(Provider{JIT: true, JITUnrestricted: true}) != "" || ValidateConfig(Provider{JIT: true, HostedDomain: "x.com"}) != "" {
-		t.Error("restricted or explicit JIT must pass")
+	load(t, "config.json", &doc)
+	if len(doc.Cases) == 0 {
+		t.Fatal("no cases")
+	}
+	for _, c := range doc.Cases {
+		got := ValidateConfig(c.Provider)
+		if got == "" {
+			got = "ok"
+		}
+		if got != c.Expect {
+			t.Errorf("%s: got %s, want %s", c.Name, got, c.Expect)
+		}
 	}
 }

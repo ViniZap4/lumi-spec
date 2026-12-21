@@ -17,7 +17,7 @@
       "issuer": "https://login.microsoftonline.com/{tenantid}/v2.0",
       "client_id": "lumi",
       "allowed_tenants": [
-        "9188040d-6c67-4c5b-b112-36a304b66dad"
+        "11111111-1111-4111-8111-111111111111"
       ]
     },
     "google": {
@@ -27,6 +27,42 @@
       "issuer": "https://accounts.google.com",
       "client_id": "lumi",
       "hosted_domain": "empresa.com.br"
+    },
+    "entra-single": {
+      "slug": "entra-single",
+      "kind": "oidc",
+      "vendor": "entra",
+      "issuer": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+      "client_id": "lumi",
+      "allowed_tenants": [
+        "11111111-1111-4111-8111-111111111111"
+      ]
+    },
+    "entra-single-open": {
+      "slug": "entra-single-open",
+      "kind": "oidc",
+      "vendor": "entra",
+      "issuer": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+      "client_id": "lumi"
+    },
+    "entra-single-other": {
+      "slug": "entra-single-other",
+      "kind": "oidc",
+      "vendor": "entra",
+      "issuer": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+      "client_id": "lumi",
+      "allowed_tenants": [
+        "22222222-2222-4222-8222-222222222222"
+      ]
+    },
+    "generic-tenants": {
+      "slug": "generic-tenants",
+      "kind": "oidc",
+      "issuer": "https://idp.example.com/realms/acme",
+      "client_id": "lumi",
+      "allowed_tenants": [
+        "11111111-1111-4111-8111-111111111111"
+      ]
     }
   },
   "cases": [
@@ -712,13 +748,13 @@
         "key": "known",
         "signature_valid": true,
         "claims": {
-          "iss": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+          "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
           "aud": "lumi",
           "exp": 1765000300,
           "iat": 1764999990,
           "sub": "u-1",
           "nonce": "n-abc",
-          "tid": "9188040d-6c67-4c5b-b112-36a304b66dad"
+          "tid": "11111111-1111-4111-8111-111111111111"
         },
         "kid": "k1"
       },
@@ -752,7 +788,7 @@
         "key": "known",
         "signature_valid": true,
         "claims": {
-          "iss": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+          "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
           "aud": "lumi",
           "exp": 1765000300,
           "iat": 1764999990,
@@ -772,7 +808,7 @@
         "key": "known",
         "signature_valid": true,
         "claims": {
-          "iss": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+          "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
           "aud": "lumi",
           "exp": 1765000300,
           "iat": 1764999990,
@@ -841,6 +877,124 @@
         "kid": "k1"
       },
       "expect": "hd_mismatch"
+    },
+    {
+      "name": "Entra multi-tenant: a personal Microsoft account",
+      "provider": "entra",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "tid": "9188040d-6c67-4c5b-b112-36a304b66dad"
+        },
+        "kid": "k1"
+      },
+      "expect": "tenant_not_allowed"
+    },
+    {
+      "name": "Entra single-tenant with allowed_tenants: the tenant is in the list",
+      "provider": "entra-single",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "tid": "11111111-1111-4111-8111-111111111111"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "Entra single-tenant with allowed_tenants: no tid",
+      "provider": "entra-single",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "tenant_not_allowed"
+    },
+    {
+      "name": "Entra single-tenant with allowed_tenants: the issuer matches, the tid is not in the list",
+      "provider": "entra-single-other",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "tid": "11111111-1111-4111-8111-111111111111"
+        },
+        "kid": "k1"
+      },
+      "expect": "tenant_not_allowed"
+    },
+    {
+      "name": "Entra single-tenant without allowed_tenants: the issuer alone decides",
+      "provider": "entra-single-open",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc",
+          "tid": "11111111-1111-4111-8111-111111111111"
+        },
+        "kid": "k1"
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "allowed_tenants on a generic provider is enforced too: no tid",
+      "provider": "generic-tenants",
+      "token": {
+        "alg": "RS256",
+        "key": "known",
+        "signature_valid": true,
+        "claims": {
+          "iss": "https://idp.example.com/realms/acme",
+          "aud": "lumi",
+          "exp": 1765000300,
+          "iat": 1764999990,
+          "sub": "u-1",
+          "nonce": "n-abc"
+        },
+        "kid": "k1"
+      },
+      "expect": "tenant_not_allowed"
     }
   ]
 }
