@@ -202,6 +202,10 @@
       "label": "pessoas e acesso"
     },
     {
+      "id": "books.settings",
+      "label": "configurações do livro"
+    },
+    {
       "id": "hints.start",
       "label": "dicas"
     },
@@ -832,6 +836,18 @@
     {
       "id": "settings.back",
       "label": "voltar / fechar"
+    },
+    {
+      "id": "settings.tab",
+      "label": "ir à aba"
+    },
+    {
+      "id": "settings.tab.prev",
+      "label": "aba anterior"
+    },
+    {
+      "id": "settings.tab.next",
+      "label": "próxima aba"
     },
     {
       "id": "reading.enter",
@@ -1506,6 +1522,34 @@
       "label": "trocar de conta",
       "group": "global",
       "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "editor.visual",
+        "explorer",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "project",
+        "projects2",
+        "calendar"
+      ],
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "command": "books.settings",
+      "label": "configurações do livro",
+      "group": "global",
+      "change": "LUMI-362",
       "changes_for": [
         "apple",
         "tui"
@@ -10938,6 +10982,242 @@
       "command": "settings.back",
       "label": "voltar / fechar",
       "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "["
+      ],
+      "command": "settings.tab.prev",
+      "label": "aba anterior",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "]"
+      ],
+      "command": "settings.tab.next",
+      "label": "próxima aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "1"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 1
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "2"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 2
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "3"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 3
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "4"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 4
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "5"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 5
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "6"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 6
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "7"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 7
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "8"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 8
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "9"
+      ],
+      "command": "settings.tab",
+      "args": {
+        "n": 9
+      },
+      "label": "ir à aba",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [

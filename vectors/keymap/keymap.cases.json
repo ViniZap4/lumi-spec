@@ -14067,6 +14067,328 @@
       "note": "Values change with l/Enter; there is no insert mode."
     },
     {
+      "id": "km.settings._5b_.book",
+      "context": "settings",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": "settings.tab.prev"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings._5d_.book",
+      "context": "settings",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": "settings.tab.next"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.1.book",
+      "context": "settings",
+      "keys": [
+        "1"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.2.book",
+      "context": "settings",
+      "keys": [
+        "2"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 2
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.3.book",
+      "context": "settings",
+      "keys": [
+        "3"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 3
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.4.book",
+      "context": "settings",
+      "keys": [
+        "4"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 4
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.5.book",
+      "context": "settings",
+      "keys": [
+        "5"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 5
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.6.book",
+      "context": "settings",
+      "keys": [
+        "6"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 6
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.7.book",
+      "context": "settings",
+      "keys": [
+        "7"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 7
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.8.book",
+      "context": "settings",
+      "keys": [
+        "8"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 8
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.9.book",
+      "context": "settings",
+      "keys": [
+        "9"
+      ],
+      "expect": {
+        "command": "settings.tab",
+        "args": {
+          "n": 9
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings.3j.book",
+      "context": "settings",
+      "keys": [
+        "3",
+        "j"
+      ],
+      "expect": {
+        "command": "cursor.down",
+        "args": {
+          "n": 1
+        }
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      },
+      "note": "A digit is a tab in a book's settings, never a count: 3 opens the tab, j moves one."
+    },
+    {
+      "id": "km.settings.Tab.book",
+      "context": "settings",
+      "keys": [
+        "<Tab>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      },
+      "note": "A book's settings are forms: Tab moves the browser focus."
+    },
+    {
+      "id": "km.settings.STab.book",
+      "context": "settings",
+      "keys": [
+        "<S-Tab>"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": true
+      }
+    },
+    {
+      "id": "km.settings._5b_.list",
+      "context": "settings",
+      "keys": [
+        "["
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": false
+      },
+      "note": "No tabs outside a book's settings."
+    },
+    {
+      "id": "km.settings._5d_.list",
+      "context": "settings",
+      "keys": [
+        "]"
+      ],
+      "expect": {
+        "command": null
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ],
+      "state": {
+        "book": false
+      }
+    },
+    {
       "id": "km.reading.Space",
       "context": "reading",
       "keys": [
@@ -24740,6 +25062,198 @@
         "command": "accounts.switch"
       },
       "change": "LUMI-363",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.reader._3cSpace3e_b",
+      "context": "reader",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.preview._3cSpace3e_b",
+      "context": "preview",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.normal._3cSpace3e_b",
+      "context": "editor.normal",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.editor.visual._3cSpace3e_b",
+      "context": "editor.visual",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.explorer._3cSpace3e_b",
+      "context": "explorer",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.read._3cSpace3e_b",
+      "context": "board.read",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.board.edit._3cSpace3e_b",
+      "context": "board.edit",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.canvas.read._3cSpace3e_b",
+      "context": "canvas.read",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.canvas.edit._3cSpace3e_b",
+      "context": "canvas.edit",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.project._3cSpace3e_b",
+      "context": "project",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.projects2._3cSpace3e_b",
+      "context": "projects2",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "id": "km.calendar._3cSpace3e_b",
+      "context": "calendar",
+      "keys": [
+        "<Space>",
+        "b"
+      ],
+      "expect": {
+        "command": "books.settings"
+      },
+      "change": "LUMI-362",
       "changes_for": [
         "apple",
         "tui"

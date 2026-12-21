@@ -138,6 +138,10 @@
                 "type": "boolean",
                 "description": "The settings screen's inline number stepper is open (context settings, SPEC-SETTINGS §7.2)."
               },
+              "book": {
+                "type": "boolean",
+                "description": "The focus is in the page of a book inside the settings screen, tab strip included, not in the list on the left (context settings, SPEC-KEYMAP §4.7)."
+              },
               "display": {
                 "enum": [
                   "list",
@@ -441,6 +445,7 @@
                   "admin.page.add",
                   "admin.page.more",
                   "books.people",
+                  "books.settings",
                   "settings.change",
                   "settings.step",
                   "settings.undo",
@@ -449,6 +454,9 @@
                   "settings.scope",
                   "settings.sections.focus",
                   "settings.back",
+                  "settings.tab",
+                  "settings.tab.prev",
+                  "settings.tab.next",
                   "reading.enter",
                   "reading.toggle",
                   "reading.exit",
@@ -574,7 +582,8 @@
               "ENT",
               "LINKS",
               "LUMI-363",
-              "LUMI-361"
+              "LUMI-361",
+              "LUMI-362"
             ]
           },
           "changes_for": {
