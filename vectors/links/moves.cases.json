@@ -557,6 +557,105 @@
       }
     },
     {
+      "name": "folder.wikilinks-become-markdown-images-and-links",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "inline"
+      },
+      "folder": {
+        "from": "Old",
+        "to": "C#"
+      },
+      "notes": {
+        "Old/x.md": {
+          "text": "x\n"
+        },
+        "r.md": {
+          "text": "![[Old/i 1.png]] ![[Old/i 1.png|praia|400|center]] ![[Old/v.mp4|640x360]] ![[Old/i 1.png|a\\|b|300]] [[Old/x|x]] ![[Old/x]]\n| a |\n|---|\n| ![[Old/i 1.png\\|400]] |\n"
+        }
+      },
+      "paths": [
+        "Old/i 1.png",
+        "Old/v.mp4"
+      ],
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "r.md": {
+            "text": "![Old/i 1.png](<C%23/i 1.png>) ![praia|400|center](<C%23/i 1.png>) ![Old/v.mp4|640x360](C%23/v.mp4) ![a\\|b|300](<C%23/i 1.png>) [x](C%23/x.md) ![[x]]\n| a |\n|---|\n| ![Old/i 1.png\\|400](<C%23/i 1.png>) |\n",
+            "count": 7
+          }
+        }
+      }
+    },
+    {
+      "name": "moves.transclusion-left",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "x.md",
+          "to": "x|1.md"
+        }
+      ],
+      "notes": {
+        "x.md": {
+          "text": "x\n"
+        },
+        "r.md": {
+          "text": "![[x]] [[x]]\n"
+        }
+      },
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "r.md": {
+            "text": "![[x]] [x](x%7C1.md)\n",
+            "count": 1,
+            "left": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "moves.takes-the-name-a-markdown-link-reads",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "z/a.md",
+          "to": "Nota.md"
+        }
+      ],
+      "notes": {
+        "nota.md": {
+          "text": "n\n"
+        },
+        "z/a.md": {
+          "text": "a\n"
+        },
+        "r.md": {
+          "text": "[n](Nota.md)\n"
+        }
+      },
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "r.md": {
+            "text": "[n](nota.md)\n",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
       "name": "error.place-taken",
       "change": "LUMI-337",
       "changes_for": [

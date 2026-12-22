@@ -27,6 +27,7 @@ type NoteRewrite struct {
 	Meta        *MetaPatch
 	MetaInverse *MetaPatch
 	Count       int // links and references rewritten, as note.move counts them
+	Left        int // links that cannot be written to the new path and are left (note.move's left)
 }
 
 // Empty reports whether there is nothing to write in the note.
@@ -127,7 +128,7 @@ func (p *MovePlan) Note(notePath, text string, meta map[string]any) (NoteRewrite
 	case ".md":
 		// One end moved: recomputed, as note.move does. Both or neither: only
 		// when the link would no longer read as the same file.
-		es = moveRewrites(text, bodyStart(text, &p.ctx), notePath, to, p.views, p.newIx, func(before, want, dest string) bool {
+		es, r.Left = moveRewrites(text, bodyStart(text, &p.ctx), notePath, to, p.views, p.newIx, func(before, want, dest string) bool {
 			if (before != want) != (notePath != to) {
 				return true
 			}

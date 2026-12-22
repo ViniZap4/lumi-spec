@@ -127,6 +127,7 @@ func TestMovePlanVectors(t *testing.T) {
 				Notes map[string]struct {
 					Text  string     `json:"text"`
 					Count int        `json:"count"`
+					Left  int        `json:"left"`
 					Meta  *MetaPatch `json:"meta"`
 				} `json:"notes"`
 			} `json:"expect"`
@@ -159,9 +160,9 @@ func TestMovePlanVectors(t *testing.T) {
 			for from, r := range done {
 				w, listed := c.Expect.Notes[r.Path]
 				switch {
-				case !listed && (!r.Empty() || r.Count != 0):
+				case !listed && (!r.Empty() || r.Count+r.Left != 0):
 					t.Errorf("%s changed: %q", r.Path, got.Notes[r.Path].Text)
-				case listed && (got.Notes[r.Path].Text != w.Text || r.Count != w.Count):
+				case listed && (got.Notes[r.Path].Text != w.Text || r.Count != w.Count || r.Left != w.Left):
 					t.Errorf("%s:\n got  %d %q\n want %d %q", from, r.Count, got.Notes[r.Path].Text, w.Count, w.Text)
 				}
 				if listed {
@@ -463,13 +464,15 @@ func TestMovePlanKeepsEveryTarget(t *testing.T) {
 		}
 		before, after := NewLinkIndex(linkFiles(&b.in)), NewLinkIndex(linkFiles(&got))
 		for n := range b.in.Notes {
+			left := done[n].Left
 			was, is := targets(b.in, inline, n, before), targets(got, inline, done[n].Path, after)
 			for i, w := range was {
 				if m, ok := to[w]; ok {
 					w = m
 				}
-				if i < len(is) && is[i] != w && !wikiSafe(linkName(w)) && strings.Contains(b.in.Notes[n].Text, "[[") {
-					continue // no wikilink can name it (SPEC-OPS §7.8)
+				if i < len(is) && is[i] != w && left > 0 {
+					left-- // a transclusion nothing can name: counted
+					continue
 				}
 				if i >= len(is) || is[i] != w {
 					t.Fatalf("seed %d %v\n%s %q → %q\nlink %d: %v, want %s", seed, once, n, b.in.Notes[n].Text, got.Notes[done[n].Path].Text, i, is, w)

@@ -22,6 +22,7 @@ type LinkRef struct {
 	HasFrag                bool
 	Alias                  string
 	HasAlias               bool
+	Cell                   bool // the first separator is `\|`: a link in a table cell
 	TargetStart, TargetEnd int
 	// Markdown links: Label is the raw label, Dest the destination as
 	// written (`<…>` included); DestStart/DestEnd span it.
@@ -160,6 +161,9 @@ func parseWiki(t string, s, i, end int, embed bool) (LinkRef, bool) {
 	if b := strings.IndexByte(inner, '|'); b >= 0 {
 		tp = inner[:b]
 		l.Alias, l.HasAlias = inner[b+1:], true
+		if strings.HasSuffix(tp, `\`) { // `[[x\|alias]]`: the table's escape, not the target's
+			tp, l.Cell = tp[:b-1], true
+		}
 	}
 	tEnd := len(tp)
 	if h := strings.IndexByte(tp, '#'); h >= 0 {

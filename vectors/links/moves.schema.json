@@ -163,6 +163,11 @@
                       "type": "integer",
                       "minimum": 0,
                       "description": "Links and references rewritten; the alias of a renamed project is not one."
+                    },
+                    "left": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "description": "Links no form can write to the new path, left as written (0 when absent)."
                     }
                   }
                 },

@@ -302,6 +302,60 @@ func init() {
 				"x.md":            "[[mail/Dia]] [n](./mail:to/Nota.md)\n",
 			}},
 
+		// ---- a path no wikilink can hold (`|`, `#`, `[`, `]`): written as markdown ---
+		{Name: "note.move/wikilinks-become-markdown", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"Old/x.md": {Text: "[[Old/x#Fim]]\n"},
+				"r.md": {Text: L(
+					"[[Old/x]] [[Old/x|o *x*]] [[Old/x#Usar `go`|uso]] [[Old/x#^id]] [[x]]",
+					"![[Old/x#Fim|50%]]",
+					"| a |",
+					"|---|",
+					"| [[Old/x\\|o x]] |",
+					"")},
+			},
+			Args: `{"path":"Old/x.md","to":"C#/x.md"}`,
+			Outs: map[string]string{
+				"C#/x.md": "[Old/x](x.md#Fim)\n",
+				"r.md": L(
+					"[Old/x](C%23/x.md) [o *x*](C%23/x.md) [uso](<C%23/x.md#Usar %60go%60>) [Old/x](C%23/x.md#^id) [[x]]",
+					"![[x#Fim|50%]]",
+					"| a |",
+					"|---|",
+					"| [o x](C%23/x.md) |",
+					""),
+			}},
+		{Name: "note.move/transclusion-left-when-nothing-can-name-it", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"x.md": {Text: "![[x]]\n"},
+				"r.md": {Text: "![[x#Fim|50%]] [[x]] ![[x]]\n"},
+				"s.md": {Text: "![[x]]\n"},
+			},
+			Args: `{"path":"x.md","to":"x [1].md"}`,
+			Outs: map[string]string{
+				"x [1].md": "![[x]]\n",
+				"r.md":     "![[x#Fim|50%]] [x](<x [1].md>) ![[x]]\n",
+			}},
+		{Name: "note.move/wikilink-in-a-table-cell", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"Old/x.md": {Text: "x\n"},
+				"r.md":     {Text: "| a |\n|---|\n| [[Old/x\\|o x]] [[Old/x#Fim\\|f]] |\n"},
+			},
+			Args: `{"path":"Old/x.md","to":"New/x.md"}`,
+			Outs: map[string]string{
+				"New/x.md": "x\n",
+				"r.md":     "| a |\n|---|\n| [[x\\|o x]] [[x#Fim\\|f]] |\n",
+			}},
+		{Name: "note.move/takes-the-name-a-markdown-link-reads", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"nota.md":     {Text: "n\n"},
+				"mapa.canvas": {Text: "{\"nodes\":[],\"edges\":[]}\n"},
+				"z/a.md":      {Text: "a\n"},
+				"r.md":        {Text: "[n](Nota.md) [m](mapa) [n2](nota.md)\n"},
+			},
+			Args: `{"path":"z/a.md","to":"Nota.md"}`,
+			Outs: map[string]string{"Nota.md": "a\n", "r.md": "[n](nota.md) [m](mapa) [n2](nota.md)\n"}},
+
 		// ---- note.move relink: "own" (1.14.0) --------------------------------------
 		{Name: "note.move/relink-own", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
 			Notes: map[string]ops.NoteIn{

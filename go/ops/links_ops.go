@@ -9,6 +9,7 @@ package ops
 import (
 	"encoding/json"
 	"path"
+	"regexp"
 	"sort"
 	"strings"
 )
@@ -444,11 +445,17 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 		var es []Edit
 		var mp *MetaPatch
 		var cur map[string]any
-		refs := 0
+		refs, lost := 0, 0
 		if strings.HasSuffix(strings.ToLower(np), ".canvas") {
 			es = canvasFileRewrites(n.Text, nodes)
 		} else if isMarkdownNote(np) {
-			es = moveRewrites(n.Text, bodyStart(n.Text, ctx), np, mapPath(np), vs, newIx, func(before, _, _ string) bool { return np == from || before == from })
+			es, lost = moveRewrites(n.Text, bodyStart(n.Text, ctx), np, mapPath(np), vs, newIx, func(before, want, dest string) bool {
+				if np == from || before == from {
+					return true
+				}
+				after, ok := newIx.ResolveMarkdown(np, dest) // the moved note took the name it reads
+				return !ok || after != want
+			})
 			cur = noteMeta(n, ctx)
 			if chs := moveRefRewrites(cur, np, mapPath(np), vs, newKindIx, func(before string) bool { return np == from || before == from }); len(chs) > 0 {
 				fe, p := planRefChanges(n.Text, ctx.inline(), cur, chs)
@@ -464,10 +471,13 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 			c += refs // external: one meta value each
 		}
 		if own && np != from && !batch[np] {
-			if c > 0 {
-				left = append(left, rewriteCount{Note: np, Count: c})
+			if c+lost > 0 {
+				left = append(left, rewriteCount{Note: np, Count: c + lost})
 			}
 			continue
+		}
+		if lost > 0 {
+			left = append(left, rewriteCount{Note: mapPath(np), Count: lost})
 		}
 		if np == from {
 			steps = append(steps, rawStep{note: from, moveTo: to, kind: kindOfPath(from, n.Text), text: n.Text, edits: es, meta: mp, cur: cur})
@@ -479,7 +489,7 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 		}
 	}
 	res := map[string]any{"from": from, "to": to, "rewritten": rewritten}
-	if own {
+	if own || len(left) > 0 {
 		res["left"] = left
 	}
 	return steps, res, nil
@@ -500,8 +510,9 @@ type moveView struct {
 // and embeds that would now resolve elsewhere get the shortest
 // unambiguous path (embeds: the full path), fragment and alias kept.
 // follows(before, want, dest) says whether a markdown link is recomputed.
-func moveRewrites(text string, start int, oldPath, newPath string, views []moveView, newIx *LinkIndex, follows func(before, want, dest string) bool) []Edit {
-	var es []Edit
+// A wikilink to a path no wikilink can hold becomes a markdown link or
+// image; lost counts the ones that cannot (note transclusions).
+func moveRewrites(text string, start int, oldPath, newPath string, views []moveView, newIx *LinkIndex, follows func(before, want, dest string) bool) (es []Edit, lost int) {
 	for _, l := range ScanLinks(text, start) {
 		if l.Wiki {
 			if l.Target == "" {
@@ -529,10 +540,16 @@ func moveRewrites(text string, start int, oldPath, newPath string, views []moveV
 			} else {
 				t, ok = newIx.ShortestWikiTarget(newPath, want)
 			}
+			start, end := l.TargetStart, l.TargetEnd
 			if !ok {
-				continue
+				if t, ok = wikiAsMarkdown(l, newPath, want); ok {
+					start, end = l.Start, l.End
+				} else if t, ok = newIx.safeWikiSuffix(newPath, want); !ok {
+					lost++
+					continue
+				}
 			}
-			if e, ok := diffEdit(text, l.TargetStart, l.TargetEnd, t); ok {
+			if e, ok := diffEdit(text, start, end, t); ok {
 				es = append(es, e)
 			}
 			continue
@@ -583,7 +600,86 @@ func moveRewrites(text string, start int, oldPath, newPath string, views []moveV
 			es = append(es, e)
 		}
 	}
-	return es
+	return es, lost
+}
+
+// mediaExts are the files an `![](…)` embeds like `![[…]]` does (SPEC-LFM
+// §3.7: images, video, audio, pdf).
+var mediaExts = map[string]bool{
+	".png": true, ".jpg": true, ".jpeg": true, ".gif": true, ".webp": true, ".svg": true, ".avif": true, ".bmp": true, ".heic": true, ".heif": true, ".tiff": true,
+	".mp4": true, ".webm": true, ".mov": true, ".m4v": true, ".ogv": true,
+	".mp3": true, ".wav": true, ".ogg": true, ".m4a": true, ".flac": true, ".pdf": true,
+}
+
+var (
+	reEmbedSize  = regexp.MustCompile(`^[0-9]+%?(x[0-9]+%?)?$`)
+	reEmbedAlign = regexp.MustCompile(`(?i)^(left|center|right)$`)
+)
+
+// embedFields splits an embed's fields after the target (SPEC-LFM §3.14):
+// the alias, and its size and alignment as written.
+func embedFields(rest string) (alias string, params []string) {
+	var fs []string
+	start := 0
+	for i := 0; i < len(rest); i++ {
+		if rest[i] == '|' && (i == 0 || rest[i-1] != '\\') {
+			fs, start = append(fs, rest[start:i]), i+1
+		}
+	}
+	fs = append(fs, rest[start:])
+	k, size, align := len(fs), false, false
+	for k > 0 {
+		f := strings.Trim(fs[k-1], " \t")
+		if !size && reEmbedSize.MatchString(f) {
+			size = true
+		} else if !align && reEmbedAlign.MatchString(f) {
+			align = true
+		} else {
+			break
+		}
+		k--
+	}
+	return strings.TrimSpace(strings.Join(fs[:k], "|")), fs[k:]
+}
+
+// wikiAsMarkdown writes a wikilink or a media embed as a markdown link or
+// image to target, with the text it shows (the alias, else the target as
+// written) and an embed's size and alignment. ok is false for a note
+// transclusion, which markdown does not have.
+func wikiAsMarkdown(l LinkRef, from, target string) (string, bool) {
+	if l.Embed && !mediaExts[strings.ToLower(path.Ext(target))] {
+		return "", false
+	}
+	rest := l.Alias
+	if l.Cell { // a table cell: every `\|` is a plain `|` to the link
+		rest = strings.ReplaceAll(rest, `\|`, "|")
+	}
+	text, params := strings.TrimSpace(rest), []string(nil)
+	if l.Embed && l.HasAlias {
+		text, params = embedFields(rest)
+	}
+	if text == "" {
+		text = l.Target
+	}
+	// `\|` is a literal `|`: an image needs it escaped (a plain one would
+	// start a size), a link's label does not.
+	parts := strings.Split(text, `\|`)
+	for i := range parts {
+		parts[i] = MarkdownLabel(parts[i])
+	}
+	bar := "|"
+	if l.Embed {
+		bar = `\|`
+	}
+	label := strings.Join(append([]string{strings.Join(parts, bar)}, params...), "|")
+	if l.Cell {
+		label = strings.ReplaceAll(label, "|", `\|`)
+	}
+	s := "[" + label + "](" + MarkdownDest(from, target, l.Frag, l.HasFrag) + ")"
+	if l.Embed {
+		s = "!" + s
+	}
+	return s, true
 }
 
 // encodeDestPath percent-encodes a path like encodeURI plus what a bare
@@ -594,7 +690,7 @@ func encodeDestPath(p string) string {
 	var b strings.Builder
 	for i := 0; i < len(p); i++ {
 		c := p[i]
-		if c <= 0x20 || c >= 0x7f || strings.IndexByte("()%<>#?\\`", c) >= 0 {
+		if c <= 0x20 || c >= 0x7f || strings.IndexByte("()%<>#?\\`|", c) >= 0 {
 			b.WriteString("%")
 			b.WriteByte("0123456789ABCDEF"[c>>4])
 			b.WriteByte("0123456789ABCDEF"[c&15])

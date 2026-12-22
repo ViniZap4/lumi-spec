@@ -2202,6 +2202,357 @@
     },
     {
       "args": {
+        "path": "Old/x.md",
+        "to": "C#/x.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "C#/x.md": "[Old/x](x.md#Fim)\n",
+          "r.md": "[Old/x](C%23/x.md) [o *x*](C%23/x.md) [uso](<C%23/x.md#Usar %60go%60>) [Old/x](C%23/x.md#^id) [[x]]\n![[x#Fim|50%]]\n| a |\n|---|\n| [o x](C%23/x.md) |\n"
+        },
+        "result": {
+          "from": "Old/x.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "C#/x.md"
+            },
+            {
+              "count": 6,
+              "note": "r.md"
+            }
+          ],
+          "to": "C#/x.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Old/x](x.md#Fim)",
+                "to": 13
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[Old/x#Fim]]",
+                "to": 17
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "C#/x.md",
+            "note": "Old/x.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Old/x](C%23/x.md)",
+                "to": 9
+              },
+              {
+                "from": 11,
+                "insert": "o *x*](C%23/x.md)",
+                "to": 25
+              },
+              {
+                "from": 27,
+                "insert": "uso](<C%23/x.md#Usar %60go%60>)",
+                "to": 49
+              },
+              {
+                "from": 51,
+                "insert": "Old/x](C%23/x.md#^id)",
+                "to": 63
+              },
+              {
+                "from": 73,
+                "insert": "",
+                "to": 77
+              },
+              {
+                "from": 104,
+                "insert": "o x](C%23/x.md)",
+                "to": 117
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[Old/x]]",
+                "to": 18
+              },
+              {
+                "from": 20,
+                "insert": "[Old/x|o *x*]]",
+                "to": 37
+              },
+              {
+                "from": 39,
+                "insert": "[Old/x#Usar `go`|uso]]",
+                "to": 70
+              },
+              {
+                "from": 72,
+                "insert": "[Old/x#^id]]",
+                "to": 93
+              },
+              {
+                "from": 103,
+                "insert": "Old/",
+                "to": 103
+              },
+              {
+                "from": 130,
+                "insert": "[Old/x\\|o x]]",
+                "to": 145
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/wikilinks-become-markdown",
+      "notes": {
+        "Old/x.md": {
+          "text": "[[Old/x#Fim]]\n"
+        },
+        "r.md": {
+          "text": "[[Old/x]] [[Old/x|o *x*]] [[Old/x#Usar `go`|uso]] [[Old/x#^id]] [[x]]\n![[Old/x#Fim|50%]]\n| a |\n|---|\n| [[Old/x\\|o x]] |\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "x.md",
+        "to": "x [1].md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "r.md": "![[x#Fim|50%]] [x](<x [1].md>) ![[x]]\n",
+          "x [1].md": "![[x]]\n"
+        },
+        "result": {
+          "from": "x.md",
+          "left": [
+            {
+              "count": 1,
+              "note": "x [1].md"
+            },
+            {
+              "count": 2,
+              "note": "r.md"
+            },
+            {
+              "count": 1,
+              "note": "s.md"
+            }
+          ],
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "r.md"
+            }
+          ],
+          "to": "x [1].md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "x [1].md",
+            "note": "x.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 16,
+                "insert": "x](<x [1].md>)",
+                "to": 20
+              }
+            ],
+            "inverse": [
+              {
+                "from": 16,
+                "insert": "[x]]",
+                "to": 30
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/transclusion-left-when-nothing-can-name-it",
+      "notes": {
+        "r.md": {
+          "text": "![[x#Fim|50%]] [[x]] ![[x]]\n"
+        },
+        "s.md": {
+          "text": "![[x]]\n"
+        },
+        "x.md": {
+          "text": "![[x]]\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "Old/x.md",
+        "to": "New/x.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "New/x.md": "x\n",
+          "r.md": "| a |\n|---|\n| [[x\\|o x]] [[x#Fim\\|f]] |\n"
+        },
+        "result": {
+          "from": "Old/x.md",
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "r.md"
+            }
+          ],
+          "to": "New/x.md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "New/x.md",
+            "note": "Old/x.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 16,
+                "insert": "",
+                "to": 20
+              },
+              {
+                "from": 31,
+                "insert": "",
+                "to": 35
+              }
+            ],
+            "inverse": [
+              {
+                "from": 16,
+                "insert": "Old/",
+                "to": 16
+              },
+              {
+                "from": 27,
+                "insert": "Old/",
+                "to": 27
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/wikilink-in-a-table-cell",
+      "notes": {
+        "Old/x.md": {
+          "text": "x\n"
+        },
+        "r.md": {
+          "text": "| a |\n|---|\n| [[Old/x\\|o x]] [[Old/x#Fim\\|f]] |\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "z/a.md",
+        "to": "Nota.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "Nota.md": "a\n",
+          "r.md": "[n](nota.md) [m](mapa) [n2](nota.md)\n"
+        },
+        "result": {
+          "from": "z/a.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "r.md"
+            }
+          ],
+          "to": "Nota.md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "Nota.md",
+            "note": "z/a.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 4,
+                "insert": "n",
+                "to": 5
+              }
+            ],
+            "inverse": [
+              {
+                "from": 4,
+                "insert": "N",
+                "to": 5
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/takes-the-name-a-markdown-link-reads",
+      "notes": {
+        "mapa.canvas": {
+          "text": "{\"nodes\":[],\"edges\":[]}\n"
+        },
+        "nota.md": {
+          "text": "n\n"
+        },
+        "r.md": {
+          "text": "[n](Nota.md) [m](mapa) [n2](nota.md)\n"
+        },
+        "z/a.md": {
+          "text": "a\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
         "path": "a/n.md",
         "relink": "own",
         "to": "b/c/n.md"

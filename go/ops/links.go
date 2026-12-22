@@ -457,6 +457,20 @@ func (ix *LinkIndex) ShortestWikiTarget(from, target string) (string, bool) {
 	return "/" + name, true
 }
 
+// safeWikiSuffix is the shortest suffix of target that a wikilink can hold
+// and that resolves to it without ambiguity, for a path that has no full
+// form (`![[x]]` for `C#/x.md`).
+func (ix *LinkIndex) safeWikiSuffix(from, target string) (string, bool) {
+	segs := strings.Split(linkName(target), "/")
+	for k := len(segs) - 1; k >= 0 && wikiSafe(segs[k]); k-- {
+		cand := strings.Join(segs[k:], "/")
+		if p, amb, ok := ix.Resolve(from, cand, nil); ok && !amb && p == target {
+			return cand, true
+		}
+	}
+	return "", false
+}
+
 // FullWikiTarget is the book-root path of target without `.md`, the form
 // transclusions are written in (`![[Formatação/Texto e citações#H]]`);
 // rooted with `/` only when the plain path would resolve elsewhere.
@@ -530,15 +544,17 @@ func notScheme(p string) string {
 // escapeDestPath makes a path safe to write as a destination that is
 // otherwise not encoded (SPEC-OPS §7.8 "Escaping"): a `#` or `?` would cut
 // the path, a `%XX` would be decoded, and a backtick can pair with another one
-// of the paragraph into a code span (a backslash does not stop that). So when
+// of the paragraph into a code span (a backslash does not stop that), and a
+// `|` would end a table cell. So when
 // the path holds one of them, or the destination it replaces was encoded,
-// every `%`, `#`, `?` and backtick becomes `%25`, `%23`, `%3F`, `%60`.
+// every `%`, `#`, `?`, backtick and `|` becomes `%25`, `%23`, `%3F`, `%60`,
+// `%7C`.
 // Anything else is left as it is (`100%.png` too). See notScheme for `./`.
 func escapeDestPath(p string, wasEncoded bool) string {
-	if !wasEncoded && !strings.ContainsAny(p, "#?`") && !reEscape.MatchString(p) {
+	if !wasEncoded && !strings.ContainsAny(p, "#?`|") && !reEscape.MatchString(p) {
 		return notScheme(p)
 	}
-	return notScheme(strings.NewReplacer("%", "%25", "#", "%23", "?", "%3F", "`", "%60").Replace(p))
+	return notScheme(strings.NewReplacer("%", "%25", "#", "%23", "?", "%3F", "`", "%60", "|", "%7C").Replace(p))
 }
 
 func wrapDest(d string) string {
