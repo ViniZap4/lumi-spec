@@ -92,6 +92,42 @@ func TestLinkAmbiguityAndForms(t *testing.T) {
 	}
 }
 
+// Every destination lumi writes must resolve back to the file it names,
+// whatever the name holds (LUMI-337).
+func TestMarkdownDestRoundTrip(t *testing.T) {
+	names := []string{"x.png", "a b (1).png", "Pôr do sol.png", "a#b.png", "o que?.png", "a%20b.png", "a%23b.png", "100%.png", "100% de #1.png", "%zz %20.png", "C# notas/x.png", "a<b>.png"}
+	for _, n := range names {
+		// the decoded twin must not capture the link
+		ix := NewLinkIndex([]string{n, "a b.png", "%zz  .png"})
+		for _, from := range []string{"n.md", "p/q/n.md"} {
+			d := MarkdownDest(from, n, "Fim", true)
+			if got, ok := ix.ResolveMarkdown(from, d); !ok || got != n {
+				t.Errorf("%s from %s: %s resolves to %q", n, from, d, got)
+			}
+		}
+		// there and back through note.move, in both written forms
+		for _, dest := range []string{MarkdownDest("n.md", n, "", false), encodeDestPath(n), "<" + encodeDestPath(n) + ">"} {
+			text := "![x](" + dest + ")\n"
+			in := MultiIn{Notes: map[string]NoteIn{"n.md": {Text: text}}, Paths: []string{n, "a b.png"}}
+			out, err := RunMulti("note.move", in, []byte(`{"path":"n.md","to":"p/q/n.md"}`), Ctx{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			moved, aerr := ApplyWire(text, out.Steps[0].Edits)
+			if aerr != nil {
+				t.Fatal(aerr)
+			}
+			ls := ScanLinks(moved, 0)
+			if len(ls) != 1 {
+				t.Fatalf("%s: %q", n, moved)
+			}
+			if got, ok := ix.ResolveMarkdown("p/q/n.md", ls[0].Dest); !ok || got != n {
+				t.Errorf("%s moved: %q resolves to %q", n, moved, got)
+			}
+		}
+	}
+}
+
 func TestScanLinks(t *testing.T) {
 	text := "a [[x#H|al]] `[[no]]` ![[img.png|400]] [t](<a b.md#c>) [u](x.md \"t\")\n```\n[[fence]]\n```\n\\[[esc]] [e](https://x.y) [[#Self]]\n"
 	ls := ScanLinks(text, 0)

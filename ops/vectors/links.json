@@ -1536,6 +1536,703 @@
     },
     {
       "args": {
+        "path": "Diário.md",
+        "to": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+      },
+      "expect": {
+        "outputs": {
+          "Projetos/2026/Viagem à praia (verão)/Diário.md": "![x.png](<../../../attachments/x.png>)\n![Pôr do sol|400](<../../../attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](../../../attachments/x.png) ![parens](<../../../attachments/foto(2).png>)\n![encoded](../../../attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![rooted](</attachments/x.png>) ![percent](<../../../attachments/100%.png>)\n![[attachments/x.png|300]] ![[Pôr do sol (1).png]]\n![external](https://example.com/attachments/x.png) ![missing](<attachments/nada.png>)\n`![code](<attachments/x.png>)`\n"
+        },
+        "result": {
+          "from": "Diário.md",
+          "rewritten": [
+            {
+              "count": 6,
+              "note": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+            }
+          ],
+          "to": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 10,
+                "insert": "../../../",
+                "to": 10
+              },
+              {
+                "from": 49,
+                "insert": "../../../",
+                "to": 49
+              },
+              {
+                "from": 103,
+                "insert": "../../../",
+                "to": 103
+              },
+              {
+                "from": 132,
+                "insert": "<../../../attachments/foto(2).png>",
+                "to": 155
+              },
+              {
+                "from": 168,
+                "insert": "../../../",
+                "to": 168
+              },
+              {
+                "from": 259,
+                "insert": "../../../",
+                "to": 259
+              }
+            ],
+            "inverse": [
+              {
+                "from": 10,
+                "insert": "",
+                "to": 19
+              },
+              {
+                "from": 58,
+                "insert": "",
+                "to": 67
+              },
+              {
+                "from": 121,
+                "insert": "",
+                "to": 130
+              },
+              {
+                "from": 159,
+                "insert": "attachments/foto(2).png",
+                "to": 193
+              },
+              {
+                "from": 206,
+                "insert": "",
+                "to": 215
+              },
+              {
+                "from": 306,
+                "insert": "",
+                "to": 315
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "Projetos/2026/Viagem à praia (verão)/Diário.md",
+            "note": "Diário.md"
+          }
+        ]
+      },
+      "name": "note.move/images-root-to-deep-folder",
+      "notes": {
+        "Diário.md": {
+          "text": "![x.png](<attachments/x.png>)\n![Pôr do sol|400](<attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](attachments/x.png) ![parens](attachments/foto(2).png)\n![encoded](attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![rooted](</attachments/x.png>) ![percent](<attachments/100%.png>)\n![[attachments/x.png|300]] ![[Pôr do sol (1).png]]\n![external](https://example.com/attachments/x.png) ![missing](<attachments/nada.png>)\n`![code](<attachments/x.png>)`\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "attachments/Pôr do sol (1).png",
+        "attachments/foto(2).png",
+        "attachments/100%.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "Projetos/2026/Viagem à praia (verão)/Diário.md",
+        "to": "Diário.md"
+      },
+      "expect": {
+        "outputs": {
+          "Diário.md": "![x.png](<attachments/x.png>)\n![Pôr do sol|400](<attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](attachments/x.png)\n![encoded](attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![beside](<Projetos/2026/Viagem à praia (verão)/mapa.png>) ![[attachments/x.png|300]]\n"
+        },
+        "result": {
+          "from": "Projetos/2026/Viagem à praia (verão)/Diário.md",
+          "rewritten": [
+            {
+              "count": 5,
+              "note": "Diário.md"
+            }
+          ],
+          "to": "Diário.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 10,
+                "insert": "",
+                "to": 19
+              },
+              {
+                "from": 58,
+                "insert": "",
+                "to": 67
+              },
+              {
+                "from": 121,
+                "insert": "",
+                "to": 130
+              },
+              {
+                "from": 160,
+                "insert": "",
+                "to": 169
+              },
+              {
+                "from": 227,
+                "insert": "Projetos/2026/Viagem à praia (verão)/",
+                "to": 227
+              }
+            ],
+            "inverse": [
+              {
+                "from": 10,
+                "insert": "../../../",
+                "to": 10
+              },
+              {
+                "from": 49,
+                "insert": "../../../",
+                "to": 49
+              },
+              {
+                "from": 103,
+                "insert": "../../../",
+                "to": 103
+              },
+              {
+                "from": 133,
+                "insert": "../../../",
+                "to": 133
+              },
+              {
+                "from": 191,
+                "insert": "",
+                "to": 228
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "Diário.md",
+            "note": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+          }
+        ]
+      },
+      "name": "note.move/images-deep-folder-to-root",
+      "notes": {
+        "Projetos/2026/Viagem à praia (verão)/Diário.md": {
+          "text": "![x.png](<../../../attachments/x.png>)\n![Pôr do sol|400](<../../../attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](../../../attachments/x.png)\n![encoded](../../../attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![beside](<mapa.png>) ![[attachments/x.png|300]]\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "attachments/Pôr do sol (1).png",
+        "Projetos/2026/Viagem à praia (verão)/mapa.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "a/um.md",
+        "to": "a/b/um.md"
+      },
+      "expect": {
+        "outputs": {
+          "a/b/um.md": "![x.png](<../../attachments/x.png>)\n"
+        },
+        "result": {
+          "from": "a/um.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "a/b/um.md"
+            }
+          ],
+          "to": "a/b/um.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 13,
+                "insert": "../",
+                "to": 13
+              }
+            ],
+            "inverse": [
+              {
+                "from": 13,
+                "insert": "",
+                "to": 16
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "a/b/um.md",
+            "note": "a/um.md"
+          }
+        ]
+      },
+      "name": "note.move/image-shared-by-two-notes",
+      "notes": {
+        "a/dois.md": {
+          "text": "![x.png](<../attachments/x.png>) ![[attachments/x.png]]\n"
+        },
+        "a/um.md": {
+          "text": "![x.png](<../attachments/x.png>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "a/um.md",
+        "to": "a/uma nota.md"
+      },
+      "expect": {
+        "outputs": {
+          "a/uma nota.md": "![x.png](<../attachments/x.png>) ![y](y.png)\n"
+        },
+        "result": {
+          "from": "a/um.md",
+          "rewritten": [],
+          "to": "a/uma nota.md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "a/uma nota.md",
+            "note": "a/um.md"
+          }
+        ]
+      },
+      "name": "note.move/images-rename-in-place",
+      "notes": {
+        "a/um.md": {
+          "text": "![x.png](<../attachments/x.png>) ![y](y.png)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "a/y.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "Pasta/n.md",
+        "to": "Nova pasta/n.md"
+      },
+      "expect": {
+        "outputs": {
+          "Nova pasta/n.md": "![x](<../attachments/x.png>) ![y](<../Pasta/img/y 1.png>)\n"
+        },
+        "result": {
+          "from": "Pasta/n.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "Nova pasta/n.md"
+            }
+          ],
+          "to": "Nova pasta/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 35,
+                "insert": "../Pasta/",
+                "to": 35
+              }
+            ],
+            "inverse": [
+              {
+                "from": 35,
+                "insert": "",
+                "to": 44
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "Nova pasta/n.md",
+            "note": "Pasta/n.md"
+          }
+        ]
+      },
+      "name": "note.move/images-of-a-renamed-folder",
+      "notes": {
+        "Pasta/n.md": {
+          "text": "![x](<../attachments/x.png>) ![y](<img/y 1.png>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "Pasta/img/y 1.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "to": "p/n.md"
+      },
+      "expect": {
+        "outputs": {
+          "p/n.md": "![[/attachments/x.png|300]] ![x](<../attachments/x.png>)\n"
+        },
+        "result": {
+          "from": "n.md",
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "p/n.md"
+            }
+          ],
+          "to": "p/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 3,
+                "insert": "/",
+                "to": 3
+              },
+              {
+                "from": 33,
+                "insert": "../",
+                "to": 33
+              }
+            ],
+            "inverse": [
+              {
+                "from": 3,
+                "insert": "",
+                "to": 4
+              },
+              {
+                "from": 34,
+                "insert": "",
+                "to": 37
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "p/n.md",
+            "note": "n.md"
+          }
+        ]
+      },
+      "name": "note.move/image-embed-shadowed-in-new-folder",
+      "notes": {
+        "n.md": {
+          "text": "![[attachments/x.png|300]] ![x](<attachments/x.png>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "p/attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "to": "p/n.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "p/n.md": "![hash](<../attachments/a%23b.png>) ![query](<../attachments/o que%3F.png>)\n![literal %20](<../attachments/a%2520b.png>) ![percent](<../attachments/100%25.png>)\n![space](<../attachments/a b.png>)\n[note](<../attachments/C%23 notas.md#Fim%20do%20dia>)\n"
+        },
+        "result": {
+          "from": "n.md",
+          "rewritten": [
+            {
+              "count": 6,
+              "note": "p/n.md"
+            }
+          ],
+          "to": "p/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 9,
+                "insert": "../",
+                "to": 9
+              },
+              {
+                "from": 43,
+                "insert": "../",
+                "to": 43
+              },
+              {
+                "from": 86,
+                "insert": "../",
+                "to": 86
+              },
+              {
+                "from": 124,
+                "insert": "../",
+                "to": 124
+              },
+              {
+                "from": 159,
+                "insert": "../attachments/a ",
+                "to": 175
+              },
+              {
+                "from": 191,
+                "insert": "../",
+                "to": 191
+              }
+            ],
+            "inverse": [
+              {
+                "from": 9,
+                "insert": "",
+                "to": 12
+              },
+              {
+                "from": 46,
+                "insert": "",
+                "to": 49
+              },
+              {
+                "from": 92,
+                "insert": "",
+                "to": 95
+              },
+              {
+                "from": 133,
+                "insert": "",
+                "to": 136
+              },
+              {
+                "from": 171,
+                "insert": "attachments/a%20",
+                "to": 188
+              },
+              {
+                "from": 204,
+                "insert": "",
+                "to": 207
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "p/n.md",
+            "note": "n.md"
+          }
+        ]
+      },
+      "name": "note.move/escapes-in-angle-destinations",
+      "notes": {
+        "n.md": {
+          "text": "![hash](<attachments/a%23b.png>) ![query](<attachments/o que%3F.png>)\n![literal %20](<attachments/a%2520b.png>) ![percent](<attachments/100%25.png>)\n![space](<attachments/a%20b.png>)\n[note](<attachments/C%23 notas.md#Fim%20do%20dia>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/a#b.png",
+        "attachments/o que?.png",
+        "attachments/a%20b.png",
+        "attachments/a b.png",
+        "attachments/100%.png",
+        "attachments/C# notas.md"
+      ]
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "to": "C#/n.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "C#/n.md": "![x](<../attachments/x.png>)\n",
+          "r.md": "[plain](C%23/n.md) [angle](<C%23/n.md#Fim>) [encoded](C%23/n.md)\n"
+        },
+        "result": {
+          "from": "n.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "C#/n.md"
+            },
+            {
+              "count": 3,
+              "note": "r.md"
+            }
+          ],
+          "to": "C#/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 6,
+                "insert": "../",
+                "to": 6
+              }
+            ],
+            "inverse": [
+              {
+                "from": 6,
+                "insert": "",
+                "to": 9
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "C#/n.md",
+            "note": "n.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 8,
+                "insert": "C%23/",
+                "to": 8
+              },
+              {
+                "from": 23,
+                "insert": "C%23/",
+                "to": 23
+              },
+              {
+                "from": 44,
+                "insert": "C%23/n",
+                "to": 47
+              }
+            ],
+            "inverse": [
+              {
+                "from": 8,
+                "insert": "",
+                "to": 13
+              },
+              {
+                "from": 28,
+                "insert": "",
+                "to": 33
+              },
+              {
+                "from": 54,
+                "insert": "%6E",
+                "to": 60
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/escapes-into-folder-with-hash",
+      "notes": {
+        "n.md": {
+          "text": "![x](<attachments/x.png>)\n"
+        },
+        "r.md": {
+          "text": "[plain](n.md) [angle](<n.md#Fim>) [encoded](%6E.md)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "note": "n.md",
+        "scope": "note",
+        "to": "markdown"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "n.md": "[Reunião](C%23/Reunião.md) [Meta 100%](<Meta 100%.md>) [Fim](a%2520b/Plano.md#Fim)\n"
+        },
+        "result": {
+          "converted": 3,
+          "notes_changed": 1,
+          "skipped": []
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Reunião](C%23/Reunião.md)",
+                "to": 11
+              },
+              {
+                "from": 13,
+                "insert": "Meta 100%](<Meta 100%.md>)",
+                "to": 27
+              },
+              {
+                "from": 29,
+                "insert": "Fim](a%2520b/Plano.md#Fim)",
+                "to": 41
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[Reunião]]",
+                "to": 26
+              },
+              {
+                "from": 28,
+                "insert": "[Meta 100%25]]",
+                "to": 54
+              },
+              {
+                "from": 56,
+                "insert": "[Plano#Fim]]",
+                "to": 82
+              }
+            ],
+            "note": "n.md"
+          }
+        ]
+      },
+      "name": "links.convert/escapes-in-generated-path",
+      "notes": {
+        "C#/Reunião.md": {
+          "text": "r\n"
+        },
+        "Meta 100%.md": {
+          "text": "m\n"
+        },
+        "a%20b/Plano.md": {
+          "text": "p\n"
+        },
+        "n.md": {
+          "text": "[[Reunião]] [[Meta 100%25]] [[Plano#Fim]]\n"
+        }
+      },
+      "op": "links.convert"
+    },
+    {
+      "args": {
         "path": "mapas/ideias.canvas"
       },
       "expect": {

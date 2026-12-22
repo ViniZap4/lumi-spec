@@ -33,6 +33,11 @@ type C struct {
 	Paths []string
 	Outs  map[string]string // multi: expected text of every touched note after its step
 	Tags  []string          // e.g. "non-bmp", "inline"
+
+	// Change marks a vector whose behaviour shipped clients do not have
+	// yet; the clients in ChangesFor run it report-only (SPEC-OPS §8.1).
+	Change     string
+	ChangesFor []string
 }
 
 // CC is a concurrency pair: two ops planned on one base, merged as Yjs would.
@@ -177,6 +182,9 @@ func build(c C) (any, error) {
 	}
 	if len(c.Tags) > 0 {
 		v["tags"] = c.Tags
+	}
+	if c.Change != "" {
+		v["change"], v["changes_for"] = c.Change, c.ChangesFor
 	}
 	if ops.IsMulti(c.Op) {
 		in := ops.MultiIn{Notes: c.Notes, Paths: c.Paths}

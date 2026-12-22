@@ -454,7 +454,7 @@ func moveRewrites(text string, start int, oldPath, newPath, moved string, oldIx,
 		var d string
 		switch {
 		case l.Angle:
-			d = np
+			d = escapeDestPath(np, encoded)
 			if hasFrag {
 				d += "#" + rawFrag
 			}
@@ -465,7 +465,7 @@ func moveRewrites(text string, start int, oldPath, newPath, moved string, oldIx,
 				d += "#" + rawFrag
 			}
 		default:
-			d = np
+			d = escapeDestPath(np, false)
 			if hasFrag {
 				d += "#" + rawFrag
 			}

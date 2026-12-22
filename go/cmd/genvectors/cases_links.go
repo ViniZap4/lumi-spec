@@ -198,8 +198,134 @@ func init() {
 			Notes: map[string]ops.NoteIn{"a.md": {Text: "a\n"}},
 			Args:  `{"path":"a.md","to":"a.canvas"}`, Err: ops.ErrInvalidArgs},
 
+		// ---- note.move: relative images (LUMI-337). Clients write
+		// ![x.png](<../attachments/x.png>), relative to the note, so a move
+		// recomputes the path; attachments never move.
+		{Name: "note.move/images-root-to-deep-folder", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{
+				"Diário.md": {Text: L(
+					"![x.png](<attachments/x.png>)",
+					"![Pôr do sol|400](<attachments/Pôr do sol (1).png> \"Praia\") fim",
+					"![plain](attachments/x.png) ![parens](attachments/foto(2).png)",
+					"![encoded](attachments/P%C3%B4r%20do%20sol%20%281%29.png)",
+					"![rooted](</attachments/x.png>) ![percent](<attachments/100%.png>)",
+					"![[attachments/x.png|300]] ![[Pôr do sol (1).png]]",
+					"![external](https://example.com/attachments/x.png) ![missing](<attachments/nada.png>)",
+					"`![code](<attachments/x.png>)`",
+					"")},
+			},
+			Paths: []string{"attachments/x.png", "attachments/Pôr do sol (1).png", "attachments/foto(2).png", "attachments/100%.png"},
+			Args:  `{"path":"Diário.md","to":"Projetos/2026/Viagem à praia (verão)/Diário.md"}`,
+			Outs: map[string]string{
+				"Projetos/2026/Viagem à praia (verão)/Diário.md": L(
+					"![x.png](<../../../attachments/x.png>)",
+					"![Pôr do sol|400](<../../../attachments/Pôr do sol (1).png> \"Praia\") fim",
+					"![plain](../../../attachments/x.png) ![parens](<../../../attachments/foto(2).png>)",
+					"![encoded](../../../attachments/P%C3%B4r%20do%20sol%20%281%29.png)",
+					"![rooted](</attachments/x.png>) ![percent](<../../../attachments/100%.png>)",
+					"![[attachments/x.png|300]] ![[Pôr do sol (1).png]]",
+					"![external](https://example.com/attachments/x.png) ![missing](<attachments/nada.png>)",
+					"`![code](<attachments/x.png>)`",
+					""),
+			}},
+		{Name: "note.move/images-deep-folder-to-root", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{
+				"Projetos/2026/Viagem à praia (verão)/Diário.md": {Text: L(
+					"![x.png](<../../../attachments/x.png>)",
+					"![Pôr do sol|400](<../../../attachments/Pôr do sol (1).png> \"Praia\") fim",
+					"![plain](../../../attachments/x.png)",
+					"![encoded](../../../attachments/P%C3%B4r%20do%20sol%20%281%29.png)",
+					"![beside](<mapa.png>) ![[attachments/x.png|300]]",
+					"")},
+			},
+			Paths: []string{"attachments/x.png", "attachments/Pôr do sol (1).png", "Projetos/2026/Viagem à praia (verão)/mapa.png"},
+			Args:  `{"path":"Projetos/2026/Viagem à praia (verão)/Diário.md","to":"Diário.md"}`,
+			Outs: map[string]string{
+				"Diário.md": L(
+					"![x.png](<attachments/x.png>)",
+					"![Pôr do sol|400](<attachments/Pôr do sol (1).png> \"Praia\") fim",
+					"![plain](attachments/x.png)",
+					"![encoded](attachments/P%C3%B4r%20do%20sol%20%281%29.png)",
+					"![beside](<Projetos/2026/Viagem à praia (verão)/mapa.png>) ![[attachments/x.png|300]]",
+					""),
+			}},
+		{Name: "note.move/image-shared-by-two-notes", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{
+				"a/um.md":   {Text: "![x.png](<../attachments/x.png>)\n"},
+				"a/dois.md": {Text: "![x.png](<../attachments/x.png>) ![[attachments/x.png]]\n"},
+			},
+			Paths: []string{"attachments/x.png"},
+			Args:  `{"path":"a/um.md","to":"a/b/um.md"}`,
+			Outs:  map[string]string{"a/b/um.md": "![x.png](<../../attachments/x.png>)\n"}},
+		{Name: "note.move/images-rename-in-place", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{"a/um.md": {Text: "![x.png](<../attachments/x.png>) ![y](y.png)\n"}},
+			Paths: []string{"attachments/x.png", "a/y.png"},
+			Args:  `{"path":"a/um.md","to":"a/uma nota.md"}`,
+			Outs:  map[string]string{"a/uma nota.md": "![x.png](<../attachments/x.png>) ![y](y.png)\n"}},
+		// One call of a folder rename (a client sends one per note): the
+		// folder's own attachments stay where they are.
+		{Name: "note.move/images-of-a-renamed-folder", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{"Pasta/n.md": {Text: "![x](<../attachments/x.png>) ![y](<img/y 1.png>)\n"}},
+			Paths: []string{"attachments/x.png", "Pasta/img/y 1.png"},
+			Args:  `{"path":"Pasta/n.md","to":"Nova pasta/n.md"}`,
+			Outs:  map[string]string{"Nova pasta/n.md": "![x](<../attachments/x.png>) ![y](<../Pasta/img/y 1.png>)\n"}},
+		{Name: "note.move/image-embed-shadowed-in-new-folder", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{"n.md": {Text: "![[attachments/x.png|300]] ![x](<attachments/x.png>)\n"}},
+			Paths: []string{"attachments/x.png", "p/attachments/x.png"},
+			Args:  `{"path":"n.md","to":"p/n.md"}`,
+			Outs:  map[string]string{"p/n.md": "![[/attachments/x.png|300]] ![x](<../attachments/x.png>)\n"}},
+
+		// ---- `%`, `#` and `?` in a name (SPEC-OPS §7.8 "Escaping") ---------------
+		{Name: "note.move/escapes-in-angle-destinations", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"n.md": {Text: L(
+					"![hash](<attachments/a%23b.png>) ![query](<attachments/o que%3F.png>)",
+					"![literal %20](<attachments/a%2520b.png>) ![percent](<attachments/100%25.png>)",
+					"![space](<attachments/a%20b.png>)",
+					"[note](<attachments/C%23 notas.md#Fim%20do%20dia>)",
+					"")},
+			},
+			Paths: []string{"attachments/a#b.png", "attachments/o que?.png", "attachments/a%20b.png", "attachments/a b.png", "attachments/100%.png", "attachments/C# notas.md"},
+			Args:  `{"path":"n.md","to":"p/n.md"}`,
+			Outs: map[string]string{
+				"p/n.md": L(
+					"![hash](<../attachments/a%23b.png>) ![query](<../attachments/o que%3F.png>)",
+					"![literal %20](<../attachments/a%2520b.png>) ![percent](<../attachments/100%25.png>)",
+					"![space](<../attachments/a b.png>)",
+					"[note](<../attachments/C%23 notas.md#Fim%20do%20dia>)",
+					""),
+			}},
+		{Name: "note.move/escapes-into-folder-with-hash", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"n.md": {Text: "![x](<attachments/x.png>)\n"},
+				"r.md": {Text: "[plain](n.md) [angle](<n.md#Fim>) [encoded](%6E.md)\n"},
+			},
+			Paths: []string{"attachments/x.png"},
+			Args:  `{"path":"n.md","to":"C#/n.md"}`,
+			Outs: map[string]string{
+				"C#/n.md": "![x](<../attachments/x.png>)\n",
+				"r.md":    "[plain](C%23/n.md) [angle](<C%23/n.md#Fim>) [encoded](C%23/n.md)\n",
+			}},
+		{Name: "links.convert/escapes-in-generated-path", Op: "links.convert", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"n.md":           {Text: "[[Reunião]] [[Meta 100%25]] [[Plano#Fim]]\n"},
+				"C#/Reunião.md":  {Text: "r\n"},
+				"Meta 100%.md":   {Text: "m\n"},
+				"a%20b/Plano.md": {Text: "p\n"},
+			},
+			Args: `{"to":"markdown","scope":"note","note":"n.md"}`,
+			Outs: map[string]string{
+				"n.md": "[Reunião](C%23/Reunião.md) [Meta 100%](<Meta 100%.md>) [Fim](a%2520b/Plano.md#Fim)\n",
+			}},
+
 		// ---- note.create refuses .canvas ------------------------------------------
 		{Name: "note.create/canvas-path", Op: "note.create", Ctx: ext,
 			Args: `{"path":"mapas/ideias.canvas"}`, Err: ops.ErrInvalidArgs},
 	})
 }
+
+// escChange marks the vectors of the escaping rule: the TypeScript and
+// Swift ports still write the decoded name back.
+const escChange = "LUMI-337"
+
+var escClients = []string{"apple", "web"}

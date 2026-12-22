@@ -92,6 +92,9 @@ go test -run '^$' -fuzz FuzzBoardOps -fuzztime 60s ./ops
 go test -run '^$' -bench . ./ops                # planner budgets
 ```
 
+An ops vector with `change` and `changes_for` holds behaviour the listed clients have not shipped:
+their runners skip it or run it report-only until they follow (SPEC-OPS §8.1).
+
 ### `family.json`
 
 ```json

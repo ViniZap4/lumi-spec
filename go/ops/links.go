@@ -494,13 +494,26 @@ func RelLinkPath(from, target string) string {
 // MarkdownDest is the destination of a markdown link to target written in
 // from: the relative path plus `#frag` when frag is set, wrapped in `<…>`
 // when it holds a space or a parenthesis (escaping `<`, `>` and `\`),
-// otherwise bare. `.md` is kept; nothing is percent-encoded.
+// otherwise bare. `.md` is kept; only the characters of escapeDestPath are
+// percent-encoded.
 func MarkdownDest(from, target, frag string, hasFrag bool) string {
-	d := RelLinkPath(from, target)
+	d := escapeDestPath(RelLinkPath(from, target), false)
 	if hasFrag {
 		d += "#" + frag
 	}
 	return wrapDest(d)
+}
+
+// escapeDestPath makes a path safe to write as a destination that is
+// otherwise not encoded (SPEC-OPS §7.8 "Escaping"): a `#` or `?` would cut
+// the path and a `%XX` would be decoded, so when the path holds one of them,
+// or the destination it replaces was encoded, every `%`, `#` and `?` becomes
+// `%25`, `%23`, `%3F`. Anything else is left as it is (`100%.png` too).
+func escapeDestPath(p string, wasEncoded bool) string {
+	if !wasEncoded && !strings.ContainsAny(p, "#?") && !reEscape.MatchString(p) {
+		return p
+	}
+	return strings.NewReplacer("%", "%25", "#", "%23", "?", "%3F").Replace(p)
 }
 
 func wrapDest(d string) string {
