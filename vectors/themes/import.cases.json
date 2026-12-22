@@ -141,6 +141,42 @@
    }
   },
   {
+   "name": "DOCTYPE, > and [ inside quotes",
+   "file": "aspas.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"a > b [c]\" 'd > e [f]'>\n<plist version=\"1.0\">\n<dict>\n\t<key>Ansi 0 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.176471</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.172549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.172549</real>\n\t</dict>\n\t<key>Ansi 1 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.513725</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.521569</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.925490</real>\n\t</dict>\n\t<key>Ansi 2 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.603922</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.780392</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 3 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.478431</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.741176</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.878431</real>\n\t</dict>\n\t<key>Ansi 4 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.909804</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.698039</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 5 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.866667</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.654902</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.725490</real>\n\t</dict>\n\t<key>Ansi 6 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.811765</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.772549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.525490</real>\n\t</dict>\n\t<key>Ansi 7 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.788235</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.807843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.815686</real>\n\t</dict>\n\t<key>Ansi 8 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.541176</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.549020</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.552941</real>\n\t</dict>\n\t<key>Ansi 9 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.600000</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.607843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.956863</real>\n\t</dict>\n\t<key>Ansi 10 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.686275</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.647059</real>\n\t</dict>\n\t<key>Ansi 11 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.560784</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.815686</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.937255</real>\n\t</dict>\n\t<key>Ansi 12 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.952941</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.776471</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.662745</real>\n\t</dict>\n\t<key>Ansi 13 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.917647</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.737255</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.796078</real>\n\t</dict>\n\t<key>Ansi 14 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.882353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.623529</real>\n\t</dict>\n\t<key>Ansi 15 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Green Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Red Component</key>\n\t\t<real>1.000000</real>\n\t</dict>\n\t<key>Background Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.082353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.074510</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.074510</real>\n\t</dict>\n\t<key>Foreground Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n\t<key>Cursor Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n</dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: aspas\nname: \"aspas\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "DOCTYPE, an internal subset after a quoted >",
+   "file": "x.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"a > b\" \"c\" [<!ELEMENT plist ANY>]>\n<plist version=\"1.0\">\n<dict>\n\t<key>Ansi 0 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.176471</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.172549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.172549</real>\n\t</dict>\n\t<key>Ansi 1 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.513725</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.521569</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.925490</real>\n\t</dict>\n\t<key>Ansi 2 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.603922</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.780392</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 3 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.478431</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.741176</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.878431</real>\n\t</dict>\n\t<key>Ansi 4 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.909804</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.698039</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 5 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.866667</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.654902</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.725490</real>\n\t</dict>\n\t<key>Ansi 6 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.811765</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.772549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.525490</real>\n\t</dict>\n\t<key>Ansi 7 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.788235</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.807843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.815686</real>\n\t</dict>\n\t<key>Ansi 8 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.541176</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.549020</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.552941</real>\n\t</dict>\n\t<key>Ansi 9 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.600000</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.607843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.956863</real>\n\t</dict>\n\t<key>Ansi 10 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.686275</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.647059</real>\n\t</dict>\n\t<key>Ansi 11 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.560784</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.815686</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.937255</real>\n\t</dict>\n\t<key>Ansi 12 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.952941</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.776471</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.662745</real>\n\t</dict>\n\t<key>Ansi 13 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.917647</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.737255</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.796078</real>\n\t</dict>\n\t<key>Ansi 14 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.882353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.623529</real>\n\t</dict>\n\t<key>Ansi 15 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Green Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Red Component</key>\n\t\t<real>1.000000</real>\n\t</dict>\n\t<key>Background Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.082353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.074510</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.074510</real>\n\t</dict>\n\t<key>Foreground Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n\t<key>Cursor Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n</dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
    "name": "a web page",
    "file": "x.html",
    "text": "<html><body>404</body></html>",
@@ -452,6 +488,128 @@
       }
      }
     ]
+   }
+  },
+  {
+   "name": "TOML, a path of 256 bytes",
+   "file": "a.toml",
+   "text": "# Lumi Noite\n[colors.primary]\nbackground = '#131315'\nforeground = '#e6e4df'\n\n[colors.cursor]\ntext = \"CellBackground\"\n\n[colors.normal]\nblack   = '#2c2c2d' # black\nred     = '#ec8583' # red\ngreen   = '#8fc79a' # green\nyellow  = '#e0bd7a' # yellow\nblue    = '#8fb2e8' # blue\nmagenta = '#b9a7dd' # magenta\ncyan    = '#86c5cf' # cyan\nwhite   = '#d0cec9' # white\n\n[colors.bright]\nblack   = '#8d8c8a' # black\nred     = '#f49b99' # red\ngreen   = '#a5d8af' # green\nyellow  = '#efd08f' # yellow\nblue    = '#a9c6f3' # blue\nmagenta = '#cbbcea' # magenta\ncyan    = '#9fd8e1' # cyan\nwhite   = '#ffffff' # white\n\n[window]\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk = 'x'\n",
+   "expect": {
+    "format": "alacritty",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: a\nname: \"a\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "TOML, a path of 257 bytes",
+   "file": "a.toml",
+   "text": "# Lumi Noite\n[colors.primary]\nbackground = '#131315'\nforeground = '#e6e4df'\n\n[colors.cursor]\ntext = \"CellBackground\"\n\n[colors.normal]\nblack   = '#2c2c2d' # black\nred     = '#ec8583' # red\ngreen   = '#8fc79a' # green\nyellow  = '#e0bd7a' # yellow\nblue    = '#8fb2e8' # blue\nmagenta = '#b9a7dd' # magenta\ncyan    = '#86c5cf' # cyan\nwhite   = '#d0cec9' # white\n\n[colors.bright]\nblack   = '#8d8c8a' # black\nred     = '#f49b99' # red\ngreen   = '#a5d8af' # green\nyellow  = '#efd08f' # yellow\nblue    = '#a9c6f3' # blue\nmagenta = '#cbbcea' # magenta\ncyan    = '#9fd8e1' # cyan\nwhite   = '#ffffff' # white\n\n[window]\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk = 'x'\n",
+   "expect": {
+    "format": "alacritty",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "TOML, a path of 257 bytes in fewer characters",
+   "file": "a.toml",
+   "text": "# Lumi Noite\n[colors.primary]\nbackground = '#131315'\nforeground = '#e6e4df'\n\n[colors.cursor]\ntext = \"CellBackground\"\n\n[colors.normal]\nblack   = '#2c2c2d' # black\nred     = '#ec8583' # red\ngreen   = '#8fc79a' # green\nyellow  = '#e0bd7a' # yellow\nblue    = '#8fb2e8' # blue\nmagenta = '#b9a7dd' # magenta\ncyan    = '#86c5cf' # cyan\nwhite   = '#d0cec9' # white\n\n[colors.bright]\nblack   = '#8d8c8a' # black\nred     = '#f49b99' # red\ngreen   = '#a5d8af' # green\nyellow  = '#efd08f' # yellow\nblue    = '#a9c6f3' # blue\nmagenta = '#cbbcea' # magenta\ncyan    = '#9fd8e1' # cyan\nwhite   = '#ffffff' # white\n\n[window]\n\"ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé\" = 'x'\n",
+   "expect": {
+    "format": "alacritty",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "TOML, the same setting in two entries of a list",
+   "file": "a.toml",
+   "text": "# Lumi Noite\n[colors.primary]\nbackground = '#131315'\nforeground = '#e6e4df'\n\n[colors.cursor]\ntext = \"CellBackground\"\n\n[colors.normal]\nblack   = '#2c2c2d' # black\nred     = '#ec8583' # red\ngreen   = '#8fc79a' # green\nyellow  = '#e0bd7a' # yellow\nblue    = '#8fb2e8' # blue\nmagenta = '#b9a7dd' # magenta\ncyan    = '#86c5cf' # cyan\nwhite   = '#d0cec9' # white\n\n[colors.bright]\nblack   = '#8d8c8a' # black\nred     = '#f49b99' # red\ngreen   = '#a5d8af' # green\nyellow  = '#efd08f' # yellow\nblue    = '#a9c6f3' # blue\nmagenta = '#cbbcea' # magenta\ncyan    = '#9fd8e1' # cyan\nwhite   = '#ffffff' # white\n\n[[keyboard.bindings]]\nkey = 'N'\n\n[[keyboard.bindings]]\nkey = 'T'\n",
+   "expect": {
+    "format": "alacritty",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: a\nname: \"a\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "YAML, a path of 256 bytes",
+   "file": "b.yaml",
+   "text": "scheme: X\nextra:\n  kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk: \"x\"\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: x\nname: \"X\"\ncolors:\n  background: \"#131315\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base0C",
+       "muted": "base04",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "YAML, a path of 257 bytes",
+   "file": "b.yaml",
+   "text": "scheme: X\nextra:\n  kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk: \"x\"\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "YAML, a key of 257 bytes with nothing in it",
+   "file": "b.yaml",
+   "text": "scheme: X\nkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk:\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "error": {
+     "code": "import_invalid"
+    }
    }
   },
   {

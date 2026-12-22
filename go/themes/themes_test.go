@@ -214,6 +214,19 @@ func TestImportCases(t *testing.T) {
 	}
 }
 
+// Trailing commas are cleared in place: a copy of the text for each one made a file
+// of 1 MiB take quadratic time.
+func TestStripJSONCTrailingCommas(t *testing.T) {
+	const n = 2000
+	in, want := strings.Repeat("[1,],", n), strings.Repeat("[1 ],", n)
+	if got, err := stripJSONC(in); err != nil || got != want {
+		t.Fatalf("wrong text, %v", err)
+	}
+	if got := testing.AllocsPerRun(5, func() { _, _ = stripJSONC(in) }); got > 10 {
+		t.Errorf("%v allocations for %d trailing commas", got, n)
+	}
+}
+
 func TestBuiltinVectors(t *testing.T) {
 	var f struct {
 		Themes []struct {

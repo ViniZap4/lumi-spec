@@ -19,6 +19,11 @@ const MaxImportBytes = 1 << 20
 
 const maxDepth = 32
 
+// maxPath is the longest key, and the longest full path of a key, of a YAML or TOML
+// source, in bytes (§9.1). Every child repeats the path of its parent, so without a
+// limit one long key with many children takes gigabytes.
+const maxPath = 256
+
 // Imported is one theme found in a source file. The colours are the source's own:
 // contrast is corrected when the theme is drawn, never here.
 type Imported struct {
@@ -319,10 +324,30 @@ func sourceColour(s, over string, bare bool) string {
 
 // ---- .itermcolors ----
 
-var reDoctype = regexp.MustCompile(`(?is)<!DOCTYPE([^>]*)>`)
+// plainDoctype tells whether a <!…> is a DOCTYPE without an internal subset. A quoted
+// address may hold any character, so only a "[" outside quotes opens a subset.
+func plainDoctype(d []byte) bool {
+	if len(d) < 7 || !strings.EqualFold(string(d[:7]), "DOCTYPE") {
+		return false
+	}
+	quote := byte(0)
+	for _, c := range d {
+		switch {
+		case quote != 0:
+			if c == quote {
+				quote = 0
+			}
+		case c == '"' || c == '\'':
+			quote = c
+		case c == '[':
+			return false
+		}
+	}
+	return true
+}
 
 func importITerm(text string) ([]Imported, error) {
-	if m := reDoctype.FindStringSubmatch(text); m != nil && strings.Contains(m[1], "[") || strings.Contains(strings.ToUpper(text), "<!ENTITY") {
+	if strings.Contains(strings.ToUpper(text), "<!ENTITY") {
 		return nil, errShape
 	}
 	d := xml.NewDecoder(strings.NewReader(text))
@@ -340,6 +365,10 @@ func importITerm(text string) ([]Imported, error) {
 			return nil, err
 		}
 		switch x := tok.(type) {
+		case xml.Directive: // the decoder finds its end with quotes in mind, and opens nothing
+			if !plainDoctype(x) {
+				return nil, errShape
+			}
 		case xml.StartElement:
 			if len(stack) == 0 && x.Name.Local != "plist" {
 				return nil, errNoColours
@@ -511,7 +540,7 @@ func importVSCode(text string) ([]Imported, error) {
 
 // stripJSONC removes comments and trailing commas and refuses deep nesting.
 func stripJSONC(s string) (string, error) {
-	var b strings.Builder
+	b := make([]byte, 0, len(s))
 	comma, depth := -1, 0 // the offset in b of a comma with nothing after it yet
 	for i := 0; i < len(s); i++ {
 		switch c := s[i]; {
@@ -525,22 +554,22 @@ func stripJSONC(s string) (string, error) {
 			if j >= len(s) {
 				return "", errShape
 			}
-			b.WriteString(s[i : j+1])
+			b = append(b, s[i:j+1]...)
 			i, comma = j, -1
 		case c == '/' && i+1 < len(s) && s[i+1] == '/':
 			for i < len(s) && s[i] != '\n' {
 				i++
 			}
-			b.WriteByte('\n')
+			b = append(b, '\n')
 		case c == '/' && i+1 < len(s) && s[i+1] == '*':
 			e := strings.Index(s[i+2:], "*/")
 			if e < 0 {
 				return "", errShape
 			}
 			i += e + 3
-			b.WriteByte(' ')
+			b = append(b, ' ')
 		case c == ' ' || c == '\t' || c == '\n' || c == '\r':
-			b.WriteByte(c)
+			b = append(b, c)
 		default:
 			if c == '{' || c == '[' {
 				if depth++; depth > maxDepth {
@@ -550,24 +579,45 @@ func stripJSONC(s string) (string, error) {
 			if c == '}' || c == ']' {
 				depth--
 				if comma >= 0 {
-					t := b.String()
-					b.Reset()
-					b.WriteString(t[:comma] + " " + t[comma+1:])
+					b[comma] = ' ' // in place: a copy for each comma would take quadratic time
 				}
 			}
 			comma = -1
 			if c == ',' {
-				comma = b.Len()
+				comma = len(b)
 			}
-			b.WriteByte(c)
+			b = append(b, c)
 		}
 	}
-	return b.String(), nil
+	return string(b), nil
 }
 
 // ---- key/value readers ----
 
 var reNestedKey = regexp.MustCompile(`^["']?([A-Za-z0-9_.-]+)["']?\s*:(?:\s+(.*))?$`)
+
+// wanted tells whether an importer reads this path; the readers keep no other.
+func wanted(p string) bool {
+	switch p {
+	case "name", "scheme", "author", "variant":
+		return true
+	}
+	return strings.HasPrefix(p, "colors.") || strings.HasPrefix(p, "palette.base") || strings.HasPrefix(p, "base")
+}
+
+// inArray marks the path of a TOML [[table]], which is never one of ours.
+const inArray = "[]"
+
+// join adds a key to a path; false, and nothing built, when the result is over maxPath.
+func join(p, key string) (string, bool) {
+	if p == "" {
+		return key, len(key) <= maxPath
+	}
+	if len(strings.TrimPrefix(p, inArray))+1+len(key) > maxPath {
+		return "", false
+	}
+	return p + "." + key, true
+}
 
 // readNested reads the maps of scalars of a YAML file into dotted paths, with the
 // values of §3.1. Lists are skipped; anchors, aliases, tags and merges are refused.
@@ -595,9 +645,13 @@ func readNested(text string) (map[string]string, error) {
 		for len(stack) > 0 && stack[len(stack)-1].indent >= indent {
 			stack = stack[:len(stack)-1]
 		}
-		p := m[1]
+		parent := ""
 		if len(stack) > 0 {
-			p = stack[len(stack)-1].path + "." + p
+			parent = stack[len(stack)-1].path
+		}
+		p, ok := join(parent, m[1])
+		if !ok {
+			return nil, errShape
 		}
 		v, ok := scalar(m[2])
 		if !ok {
@@ -610,6 +664,9 @@ func readNested(text string) (map[string]string, error) {
 			if stack = append(stack, level{indent, p}); len(stack) > maxDepth {
 				return nil, errShape
 			}
+			continue
+		}
+		if !wanted(p) {
 			continue
 		}
 		if _, dup := out[p]; dup {
@@ -640,7 +697,7 @@ func readTOML(s string) (map[string]string, error) {
 				return nil, errShape
 			}
 			if table = k; array {
-				table = "[]" + k // never one of ours
+				table = inArray + k
 			}
 			continue
 		}
@@ -681,16 +738,17 @@ func (t *toml) take(c byte) bool {
 }
 
 func (t *toml) key() (string, bool) {
-	parts := []string{}
-	for {
+	whole := ""
+	for n := 1; ; n++ {
 		t.space(false)
 		start := t.i
+		part := ""
 		if t.i < len(t.s) && (t.s[t.i] == '"' || t.s[t.i] == '\'') {
 			v, ok := t.str()
 			if !ok {
 				return "", false
 			}
-			parts = append(parts, v)
+			part = v
 		} else {
 			for t.i < len(t.s) && (t.s[t.i] == '_' || t.s[t.i] == '-' || t.s[t.i] >= '0' && t.s[t.i] <= '9' ||
 				t.s[t.i] >= 'a' && t.s[t.i] <= 'z' || t.s[t.i] >= 'A' && t.s[t.i] <= 'Z') {
@@ -699,13 +757,14 @@ func (t *toml) key() (string, bool) {
 			if t.i == start {
 				return "", false
 			}
-			parts = append(parts, t.s[start:t.i])
+			part = t.s[start:t.i]
 		}
-		if len(parts) > maxDepth {
+		var ok bool
+		if whole, ok = join(whole, part); !ok || n > maxDepth {
 			return "", false
 		}
 		if !t.take('.') {
-			return strings.Join(parts, "."), true
+			return whole, true
 		}
 	}
 }
@@ -749,13 +808,16 @@ func (t *toml) pair(table string, depth int) bool {
 	if t.i >= len(t.s) {
 		return false
 	}
-	if table != "" {
-		k = table + "." + k
+	if k, ok = join(table, k); !ok {
+		return false
 	}
 	switch t.s[t.i] {
 	case '"', '\'':
 		v, ok := t.str()
-		if _, dup := t.out[k]; !ok || dup {
+		if !ok || !wanted(k) {
+			return ok
+		}
+		if _, dup := t.out[k]; dup {
 			return false
 		}
 		t.out[k] = v
