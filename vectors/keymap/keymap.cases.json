@@ -13466,6 +13466,162 @@
       ]
     },
     {
+      "id": "km.admin.list.b",
+      "context": "admin.list",
+      "keys": [
+        "b"
+      ],
+      "expect": {
+        "command": "admin.rail.toggle"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.b",
+      "context": "admin.detail",
+      "keys": [
+        "b"
+      ],
+      "expect": {
+        "command": "admin.rail.toggle"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.b",
+      "context": "admin.audit",
+      "keys": [
+        "b"
+      ],
+      "expect": {
+        "command": "admin.rail.toggle"
+      },
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.Space_o",
+      "context": "admin.list",
+      "keys": [
+        "<Space>",
+        "o"
+      ],
+      "state": {
+        "several_orgs": true
+      },
+      "expect": {
+        "command": "admin.org.switch"
+      },
+      "clients": [
+        "admin"
+      ],
+      "change": "ENT",
+      "changes_for": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.detail.Space_o",
+      "context": "admin.detail",
+      "keys": [
+        "<Space>",
+        "o"
+      ],
+      "state": {
+        "several_orgs": true
+      },
+      "expect": {
+        "command": "admin.org.switch"
+      },
+      "clients": [
+        "admin"
+      ],
+      "change": "ENT",
+      "changes_for": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.audit.Space_o",
+      "context": "admin.audit",
+      "keys": [
+        "<Space>",
+        "o"
+      ],
+      "state": {
+        "several_orgs": true
+      },
+      "expect": {
+        "command": "admin.org.switch"
+      },
+      "clients": [
+        "admin"
+      ],
+      "change": "ENT",
+      "changes_for": [
+        "admin"
+      ]
+    },
+    {
+      "id": "km.admin.list.Space_o.one_org",
+      "context": "admin.list",
+      "keys": [
+        "<Space>",
+        "o"
+      ],
+      "state": {
+        "several_orgs": false
+      },
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "With one organization there is nothing to switch to."
+    },
+    {
+      "id": "km.admin.detail.Space_o.one_org",
+      "context": "admin.detail",
+      "keys": [
+        "<Space>",
+        "o"
+      ],
+      "state": {
+        "several_orgs": false
+      },
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "With one organization there is nothing to switch to."
+    },
+    {
+      "id": "km.admin.audit.Space_o.one_org",
+      "context": "admin.audit",
+      "keys": [
+        "<Space>",
+        "o"
+      ],
+      "state": {
+        "several_orgs": false
+      },
+      "expect": {
+        "command": null
+      },
+      "clients": [
+        "admin"
+      ],
+      "note": "With one organization there is nothing to switch to."
+    },
+    {
       "id": "km.books.overview.p",
       "context": "books.overview",
       "keys": [

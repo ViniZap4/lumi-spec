@@ -306,6 +306,8 @@
               "admin.audit.export",
               "admin.rail.focus",
               "admin.content.focus",
+              "admin.rail.toggle",
+              "admin.org.switch",
               "admin.tab.prev",
               "admin.tab.next",
               "admin.page.add",
@@ -572,6 +574,10 @@
               "query": {
                 "type": "boolean",
                 "description": "A list picker has query text: printable keys are text (context picker, SPEC-NAVEGACAO-PROJETOS §6.4)."
+              },
+              "several_orgs": {
+                "type": "boolean",
+                "description": "The server has two or more organizations (admin contexts, SPEC-KEYMAP §4.6)."
               }
             }
           },

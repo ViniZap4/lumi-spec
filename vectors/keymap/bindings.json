@@ -790,6 +790,14 @@
       "label": "foco no conteúdo"
     },
     {
+      "id": "admin.rail.toggle",
+      "label": "abrir ou recolher o menu"
+    },
+    {
+      "id": "admin.org.switch",
+      "label": "trocar de organização"
+    },
+    {
       "id": "admin.tab.prev",
       "label": "aba anterior"
     },
@@ -9973,6 +9981,46 @@
       "label": "conteúdo",
       "group": "admin",
       "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "b"
+      ],
+      "command": "admin.rail.toggle",
+      "label": "abrir ou recolher o menu",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ]
+    },
+    {
+      "contexts": [
+        "admin.list",
+        "admin.detail",
+        "admin.audit"
+      ],
+      "keys": [
+        "<Space>",
+        "o"
+      ],
+      "command": "admin.org.switch",
+      "label": "trocar de organização",
+      "group": "admin",
+      "clients": [
+        "admin"
+      ],
+      "state": {
+        "several_orgs": true
+      },
+      "change": "ENT",
+      "changes_for": [
         "admin"
       ]
     },
