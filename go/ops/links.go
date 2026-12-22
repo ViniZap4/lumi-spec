@@ -499,21 +499,46 @@ func RelLinkPath(from, target string) string {
 func MarkdownDest(from, target, frag string, hasFrag bool) string {
 	d := escapeDestPath(RelLinkPath(from, target), false)
 	if hasFrag {
-		d += "#" + frag
+		d += "#" + escapeFragTicks(frag)
 	}
 	return wrapDest(d)
 }
 
+// escapeFragTicks writes a backtick of a fragment as `%60` (a heading may
+// hold code). `%` is escaped with it unless the fragment is encoded already,
+// so that decoding gives the heading back.
+func escapeFragTicks(f string) string {
+	if !strings.Contains(f, "`") {
+		return f
+	}
+	if _, encoded := decodePercent(f); !encoded {
+		f = strings.ReplaceAll(f, "%", "%25")
+	}
+	return strings.ReplaceAll(f, "`", "%60")
+}
+
+// notScheme puts `./` before a relative path whose first segment reads as a
+// URL scheme (`foto:1.png`, `https:/x.png`). `%3A` would not do: readers
+// look for a scheme after decoding too.
+func notScheme(p string) string {
+	if reScheme.MatchString(p) {
+		return "./" + p
+	}
+	return p
+}
+
 // escapeDestPath makes a path safe to write as a destination that is
 // otherwise not encoded (SPEC-OPS §7.8 "Escaping"): a `#` or `?` would cut
-// the path and a `%XX` would be decoded, so when the path holds one of them,
-// or the destination it replaces was encoded, every `%`, `#` and `?` becomes
-// `%25`, `%23`, `%3F`. Anything else is left as it is (`100%.png` too).
+// the path, a `%XX` would be decoded, and a backtick can pair with another one
+// of the paragraph into a code span (a backslash does not stop that). So when
+// the path holds one of them, or the destination it replaces was encoded,
+// every `%`, `#`, `?` and backtick becomes `%25`, `%23`, `%3F`, `%60`.
+// Anything else is left as it is (`100%.png` too). See notScheme for `./`.
 func escapeDestPath(p string, wasEncoded bool) string {
-	if !wasEncoded && !strings.ContainsAny(p, "#?") && !reEscape.MatchString(p) {
-		return p
+	if !wasEncoded && !strings.ContainsAny(p, "#?`") && !reEscape.MatchString(p) {
+		return notScheme(p)
 	}
-	return strings.NewReplacer("%", "%25", "#", "%23", "?", "%3F").Replace(p)
+	return notScheme(strings.NewReplacer("%", "%25", "#", "%23", "?", "%3F", "`", "%60").Replace(p))
 }
 
 func wrapDest(d string) string {
@@ -524,9 +549,10 @@ func wrapDest(d string) string {
 	return strings.ReplaceAll(d, `\`, `\\`)
 }
 
-// MarkdownLabel escapes a label for `[label](…)`.
+// MarkdownLabel escapes a label for `[label](…)`; a backtick too, or it
+// could open a code span that swallows the `](`.
 func MarkdownLabel(s string) string {
-	return strings.NewReplacer(`\`, `\\`, "[", `\[`, "]", `\]`, "\r", " ", "\n", " ").Replace(s)
+	return strings.NewReplacer(`\`, `\\`, "[", `\[`, "]", `\]`, "`", "\\`", "\r", " ", "\n", " ").Replace(s)
 }
 
 // MarkdownLink is `[label](dest)` for target written in from.

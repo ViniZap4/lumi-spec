@@ -46,8 +46,11 @@ destination is percent-decoded like step 2.
 - **markdown** (default `link_format`): `[Label](<relative/path.md#Fragment>)`: path relative to the
   linking note's folder (`../` allowed), `.md` kept, `<…>` only when the destination holds a space or a
   parenthesis (then `<`, `>` and `\` are backslash-escaped), nothing percent-encoded, with one
-  exception: a path holding `#`, `?` or `%XX` gets every `%`, `#` and `?` as `%25`, `%23`, `%3F`, inside
-  `<…>` too, or it would not resolve back (`a#b.png` → `a%23b.png`; SPEC-OPS §7.8). Label: the alias,
+  exception: a path holding `#`, `?`, a backtick or `%XX` gets every `%`, `#`, `?` and backtick as `%25`,
+  `%23`, `%3F`, `%60`, inside `<…>` too, or it would not resolve back (`a#b.png` → `a%23b.png`; SPEC-OPS
+  §7.8). A relative path whose first segment reads as a URL scheme starts with `./` (`./foto:1.png`);
+  the `written.*` cases hold the readers to both. In a label, `\`, `[`, `]` and the backtick are
+  backslash-escaped. Label: the alias,
   else the heading text for heading links, else the note title (frontmatter `title`, else the stem).
 - **wiki**: the shortest path suffix (without `.md`) that resolves back to the file without ambiguity
   from the linking note, `/full/path` when none does.

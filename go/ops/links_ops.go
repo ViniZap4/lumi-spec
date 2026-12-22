@@ -268,13 +268,28 @@ type rewriteCount struct {
 	Count int    `json:"count"`
 }
 
+// note.move's relink values.
+const (
+	RelinkAll = "all" // default: every link of the book follows the note
+	RelinkOwn = "own" // only the moved note's own links are rewritten
+)
+
 func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *OpError) {
 	var a struct {
-		Path string `json:"path"`
-		To   string `json:"to"`
+		Path   string          `json:"path"`
+		To     string          `json:"to"`
+		Relink json.RawMessage `json:"relink"`
 	}
 	if err := decodeArgs(raw, &a); err != nil {
 		return nil, nil, err
+	}
+	own := false
+	if a.Relink != nil { // null, "" and unknown values are refused, not defaulted
+		var v string
+		if err := json.Unmarshal(a.Relink, &v); err != nil || (v != RelinkAll && v != RelinkOwn) {
+			return nil, nil, errf(ErrInvalidArgs, "relink must be all or own")
+		}
+		own = v == RelinkOwn
 	}
 	from, err := cleanPath(a.Path, "")
 	if err != nil {
@@ -327,6 +342,25 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 		}
 		return p
 	}
+	// Notes that moved earlier in the request with relink "own": the links
+	// between them and this one still name the paths before the request.
+	batch := map[string]bool{}    // where they are now
+	before := map[string]string{} // path now → path before the request
+	origFiles := files
+	if len(ctx.Moved) > 0 {
+		origFiles = make([]string, len(files))
+		for i, p := range files {
+			o := p
+			for k := len(ctx.Moved) - 1; k >= 0; k-- {
+				if o == ctx.Moved[k].To {
+					o = ctx.Moved[k].From
+				}
+			}
+			if origFiles[i] = o; o != p {
+				batch[p], before[p] = true, o
+			}
+		}
+	}
 
 	var notes []string
 	for p := range in.Notes {
@@ -359,23 +393,64 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 		cache[kind] = ix
 		return ix
 	}
-	oldKindIx := func(k string) *LinkIndex { return kindIx(k, false) }
 	newKindIx := func(k string) *LinkIndex { return kindIx(k, true) }
+	views := []moveView{{ix: oldIx, kind: func(k string) *LinkIndex { return kindIx(k, false) }, mapPath: mapPath}}
+	ownViews := views
+	canvasFrom := map[string]string{from: to} // canvas file nodes of the moved note
+	if len(batch) > 0 && !batch[from] {
+		// The moved note's text was written before the request: read its links
+		// against the paths of that time first.
+		now := map[string]string{}
+		for p, o := range before {
+			now[o] = p
+			if o != from {
+				canvasFrom[o] = p
+			}
+		}
+		origKind := map[string]*LinkIndex{}
+		ownViews = append([]moveView{{
+			ix: NewLinkIndex(origFiles),
+			kind: func(k string) *LinkIndex {
+				ix, ok := origKind[k]
+				if !ok {
+					ps := kindPaths(in, ctx, k)
+					for i, p := range ps {
+						if o, ok := before[p]; ok {
+							ps[i] = o
+						}
+					}
+					ix = NewLinkIndex(ps)
+					origKind[k] = ix
+				}
+				return ix
+			},
+			mapPath: func(p string) string {
+				if n, ok := now[p]; ok {
+					p = n
+				}
+				return mapPath(p)
+			},
+		}}, views...)
+	}
 
 	var steps []rawStep
-	rewritten := []rewriteCount{}
+	rewritten, left := []rewriteCount{}, []rewriteCount{}
 	for _, np := range notes {
 		n := in.Notes[np]
+		vs, nodes := views, map[string]string{from: to}
+		if np == from {
+			vs, nodes = ownViews, canvasFrom
+		}
 		var es []Edit
 		var mp *MetaPatch
 		var cur map[string]any
 		refs := 0
 		if strings.HasSuffix(strings.ToLower(np), ".canvas") {
-			es = canvasFileRewrites(n.Text, from, to)
+			es = canvasFileRewrites(n.Text, nodes)
 		} else if isMarkdownNote(np) {
-			es = moveRewrites(n.Text, bodyStart(n.Text, ctx), np, mapPath(np), from, oldIx, newIx, mapPath)
+			es = moveRewrites(n.Text, bodyStart(n.Text, ctx), np, mapPath(np), from, vs, newIx)
 			cur = noteMeta(n, ctx)
-			if chs := moveRefRewrites(cur, np, mapPath(np), from, mapPath, oldKindIx, newKindIx); len(chs) > 0 {
+			if chs := moveRefRewrites(cur, np, mapPath(np), from, vs, newKindIx); len(chs) > 0 {
 				fe, p := planRefChanges(n.Text, ctx.inline(), cur, chs)
 				es = append(fe, es...)
 				mp, refs = p, len(chs)
@@ -384,20 +459,39 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 		if mp == nil {
 			cur = nil
 		}
+		c := len(es) // inline: frontmatter values are hunks too
+		if mp != nil {
+			c += refs // external: one meta value each
+		}
+		if own && np != from && !batch[np] {
+			if c > 0 {
+				left = append(left, rewriteCount{Note: np, Count: c})
+			}
+			continue
+		}
 		if np == from {
 			steps = append(steps, rawStep{note: from, moveTo: to, kind: kindOfPath(from, n.Text), text: n.Text, edits: es, meta: mp, cur: cur})
 		} else if len(es) > 0 || mp != nil {
 			steps = append(steps, rawStep{note: np, text: n.Text, edits: es, meta: mp, cur: cur})
 		}
-		c := len(es) // inline: frontmatter values are hunks too
-		if mp != nil {
-			c += refs // external: one meta value each
-		}
 		if c > 0 {
 			rewritten = append(rewritten, rewriteCount{Note: mapPath(np), Count: c})
 		}
 	}
-	return steps, map[string]any{"from": from, "to": to, "rewritten": rewritten}, nil
+	res := map[string]any{"from": from, "to": to, "rewritten": rewritten}
+	if own {
+		res["left"] = left
+	}
+	return steps, res, nil
+}
+
+// moveView is one state of the book a note's links are read against: its
+// paths, and where each of them ends up. The first view that resolves a
+// link wins.
+type moveView struct {
+	ix      *LinkIndex
+	kind    func(kind string) *LinkIndex
+	mapPath func(string) string
 }
 
 // moveRewrites keeps every link of one note pointing where it pointed
@@ -405,7 +499,7 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 // recomputed relative path (label, fragment and title kept); wikilinks
 // and embeds that would now resolve elsewhere get the shortest
 // unambiguous path (embeds: the full path), fragment and alias kept.
-func moveRewrites(text string, start int, oldPath, newPath, moved string, oldIx, newIx *LinkIndex, mapPath func(string) string) []Edit {
+func moveRewrites(text string, start int, oldPath, newPath, moved string, views []moveView, newIx *LinkIndex) []Edit {
 	var es []Edit
 	for _, l := range ScanLinks(text, start) {
 		if l.Wiki {
@@ -413,11 +507,18 @@ func moveRewrites(text string, start int, oldPath, newPath, moved string, oldIx,
 				continue
 			}
 			exts := []string(nil)
-			before, _, ok := oldIx.Resolve(oldPath, l.Target, exts)
+			var want string
+			ok := false
+			for _, v := range views {
+				var before string
+				if before, _, ok = v.ix.Resolve(oldPath, l.Target, exts); ok {
+					want = v.mapPath(before)
+					break
+				}
+			}
 			if !ok {
 				continue
 			}
-			want := mapPath(before)
 			if after, _, ok := newIx.Resolve(newPath, l.Target, exts); ok && after == want {
 				continue
 			}
@@ -438,11 +539,17 @@ func moveRewrites(text string, start int, oldPath, newPath, moved string, oldIx,
 		if !isInternalDest(l.Dest) {
 			continue
 		}
-		before, ok := oldIx.ResolveMarkdown(oldPath, l.Dest)
+		var before, want string
+		ok := false
+		for _, v := range views {
+			if before, ok = v.ix.ResolveMarkdown(oldPath, l.Dest); ok {
+				want = v.mapPath(before)
+				break
+			}
+		}
 		if !ok || (oldPath != moved && before != moved) {
 			continue
 		}
-		want := mapPath(before)
 		p, rawFrag, hasFrag := mdDestParts(l.Dest)
 		var np string
 		if strings.HasPrefix(strings.TrimSpace(unescapeMD(p)), "/") {
@@ -460,7 +567,7 @@ func moveRewrites(text string, start int, oldPath, newPath, moved string, oldIx,
 			}
 			d = "<" + strings.NewReplacer(`\`, `\\`, "<", `\<`, ">", `\>`).Replace(d) + ">"
 		case encoded:
-			d = encodeDestPath(np)
+			d = notScheme(encodeDestPath(np))
 			if hasFrag {
 				d += "#" + rawFrag
 			}
@@ -486,7 +593,7 @@ func encodeDestPath(p string) string {
 	var b strings.Builder
 	for i := 0; i < len(p); i++ {
 		c := p[i]
-		if c <= 0x20 || c >= 0x7f || strings.IndexByte("()%<>#?\\", c) >= 0 {
+		if c <= 0x20 || c >= 0x7f || strings.IndexByte("()%<>#?\\`", c) >= 0 {
 			b.WriteString("%")
 			b.WriteByte("0123456789ABCDEF"[c>>4])
 			b.WriteByte("0123456789ABCDEF"[c&15])
@@ -497,10 +604,10 @@ func encodeDestPath(p string) string {
 	return b.String()
 }
 
-// canvasFileRewrites points a canvas's file nodes at the moved note: each
-// `"file": "<from>"` string becomes `"<to>"` (JSON Canvas paths are
-// book-root relative).
-func canvasFileRewrites(text, from, to string) []Edit {
+// canvasFileRewrites points a canvas's file nodes at the moved notes: each
+// `"file": "<from>"` string becomes `"<nodes[from]>"` (JSON Canvas paths
+// are book-root relative).
+func canvasFileRewrites(text string, nodes map[string]string) []Edit {
 	var es []Edit
 	for i := 0; ; {
 		k := strings.Index(text[i:], `"file"`)
@@ -534,8 +641,8 @@ func canvasFileRewrites(text, from, to string) []Edit {
 			break
 		}
 		var s string
-		if json.Unmarshal([]byte(text[j:e+1]), &s) == nil && s == from {
-			if ed, ok := diffEdit(text, j, e+1, jsQuote(to)); ok {
+		if json.Unmarshal([]byte(text[j:e+1]), &s) == nil && nodes[s] != "" {
+			if ed, ok := diffEdit(text, j, e+1, jsQuote(nodes[s])); ok {
 				es = append(es, ed)
 			}
 		}

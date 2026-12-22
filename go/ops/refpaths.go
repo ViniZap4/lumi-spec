@@ -346,10 +346,10 @@ func kindPaths(in *MultiIn, ctx *Ctx, kind string) []string {
 // where they pointed across a move (SPEC-OPS §7.8): a value that
 // resolved at stage 1 to the moved note (or, in the moved note itself,
 // to anything) and would not resolve to the same note after becomes the
-// canonical new path. oldIx/newIx give the kind-scoped indexes before and
-// after the move.
-func moveRefRewrites(meta map[string]any, oldPath, newPath, moved string, mapPath func(string) string,
-	oldIx, newIx func(kind string) *LinkIndex) []refChange {
+// canonical new path. views and newIx give the kind-scoped indexes before
+// and after the move.
+func moveRefRewrites(meta map[string]any, oldPath, newPath, moved string, views []moveView,
+	newIx func(kind string) *LinkIndex) []refChange {
 	var out []refChange
 	for _, k := range refKeys {
 		vals, list := refValues(meta[k])
@@ -361,11 +361,18 @@ func moveRefRewrites(meta map[string]any, oldPath, newPath, moved string, mapPat
 			if raw == "" {
 				continue
 			}
-			before, amb, ok := refStage1(oldIx(kind), oldPath, raw)
-			if !ok || amb || (oldPath != moved && before != moved) {
+			var before, want string
+			found := false
+			for _, v := range views {
+				p, amb, ok := refStage1(v.kind(kind), oldPath, raw)
+				if ok && !amb {
+					before, want, found = p, v.mapPath(p), true
+					break
+				}
+			}
+			if !found || (oldPath != moved && before != moved) {
 				continue
 			}
-			want := mapPath(before)
 			if after, amb2, ok2 := refStage1(newIx(kind), newPath, raw); ok2 && !amb2 && after == want {
 				continue
 			}

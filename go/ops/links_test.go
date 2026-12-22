@@ -95,7 +95,7 @@ func TestLinkAmbiguityAndForms(t *testing.T) {
 // Every destination lumi writes must resolve back to the file it names,
 // whatever the name holds (LUMI-337).
 func TestMarkdownDestRoundTrip(t *testing.T) {
-	names := []string{"x.png", "a b (1).png", "Pôr do sol.png", "a#b.png", "o que?.png", "a%20b.png", "a%23b.png", "100%.png", "100% de #1.png", "%zz %20.png", "C# notas/x.png", "a<b>.png"}
+	names := []string{"x.png", "a b (1).png", "Pôr do sol.png", "a#b.png", "o que?.png", "a%20b.png", "a%23b.png", "100%.png", "100% de #1.png", "%zz %20.png", "C# notas/x.png", "a<b>.png", "foto:1.png", "https:/other.example/x.png", "a`b.png", "`x` 100%.png", "c:#`.png"}
 	for _, n := range names {
 		// the decoded twin must not capture the link
 		ix := NewLinkIndex([]string{n, "a b.png", "%zz  .png"})
@@ -105,8 +105,13 @@ func TestMarkdownDestRoundTrip(t *testing.T) {
 				t.Errorf("%s from %s: %s resolves to %q", n, from, d, got)
 			}
 		}
+		// the whole link reads back, next to another one like it
+		link := MarkdownLink("n.md", n, n, "", false)
+		if ls := ScanLinks("!"+link+" e "+link+"\n", 0); len(ls) != 2 || unescapeMD(ls[0].Label) != n || !isInternalDest(ls[1].Dest) {
+			t.Errorf("%s: %s does not scan as a link: %+v", n, link, ls)
+		}
 		// there and back through note.move, in both written forms
-		for _, dest := range []string{MarkdownDest("n.md", n, "", false), encodeDestPath(n), "<" + encodeDestPath(n) + ">"} {
+		for _, dest := range []string{MarkdownDest("n.md", n, "", false), notScheme(encodeDestPath(n)), "<" + notScheme(encodeDestPath(n)) + ">"} {
 			text := "![x](" + dest + ")\n"
 			in := MultiIn{Notes: map[string]NoteIn{"n.md": {Text: text}}, Paths: []string{n, "a b.png"}}
 			out, err := RunMulti("note.move", in, []byte(`{"path":"n.md","to":"p/q/n.md"}`), Ctx{})
@@ -124,6 +129,60 @@ func TestMarkdownDestRoundTrip(t *testing.T) {
 			if got, ok := ix.ResolveMarkdown("p/q/n.md", ls[0].Dest); !ok || got != n {
 				t.Errorf("%s moved: %q resolves to %q", n, moved, got)
 			}
+		}
+	}
+}
+
+// Moving a folder with relink "own", in any order, keeps every link between
+// the moved notes, whatever the depth (SPEC-OPS §7.8).
+func TestNoteMoveOwnFolder(t *testing.T) {
+	orders := [][]string{{"a", "b", "c"}, {"c", "b", "a"}, {"b", "a", "c"}, {"a", "c", "b"}}
+	for _, dest := range []string{"New", "x/y/New"} {
+		for _, order := range orders {
+			in := MultiIn{Notes: map[string]NoteIn{
+				"Old/a.md": {Text: "[b](b.md) [c](<c.md#Fim>) ![i](../att/i.png)\n"},
+				"Old/b.md": {Text: "[a](a.md) [c](/Old/c.md) [o](../out.md)\n"},
+				"Old/c.md": {Text: "[a](./a.md) [b](../Old/b.md)\n"},
+				"out.md":   {Text: "[a](Old/a.md)\n"},
+			}, Paths: []string{"att/i.png"}}
+			ctx := Ctx{}
+			for _, s := range order {
+				args := `{"path":"Old/` + s + `.md","to":"` + dest + "/" + s + `.md","relink":"own"}`
+				out, err := RunMulti("note.move", in, []byte(args), ctx)
+				if err != nil {
+					t.Fatal(err)
+				}
+				after, aerr := ApplyMultiOutput(in.Notes, out)
+				if aerr != nil {
+					t.Fatal(aerr)
+				}
+				in.Notes = after
+				ctx.Moved = append(ctx.Moved, NoteMove{From: "Old/" + s + ".md", To: dest + "/" + s + ".md"})
+			}
+			if got := in.Notes["out.md"].Text; got != "[a](Old/a.md)\n" {
+				t.Errorf("another note changed: %q", got)
+			}
+			ix := NewLinkIndex(linkFiles(&in))
+			for note, want := range map[string][]string{
+				"a.md": {dest + "/b.md", dest + "/c.md", "att/i.png"},
+				"b.md": {dest + "/a.md", dest + "/c.md", "out.md"},
+				"c.md": {dest + "/a.md", dest + "/b.md"},
+			} {
+				text := in.Notes[dest+"/"+note].Text
+				for i, l := range ScanLinks(text, 0) {
+					if got, _ := ix.ResolveMarkdown(dest+"/"+note, l.Dest); got != want[i] {
+						t.Errorf("%s %v: %s %q resolves to %q, want %q", dest, order, note, text, got, want[i])
+					}
+				}
+			}
+		}
+	}
+}
+
+func TestFragmentTicks(t *testing.T) {
+	for f, want := range map[string]string{"Usar `go`": "Usar %60go%60", "100% `x`": "100%25 %60x%60", "a%20`b": "a%20%60b", "100%": "100%"} {
+		if got := escapeFragTicks(f); got != want {
+			t.Errorf("%q: %q, want %q", f, got, want)
 		}
 	}
 }

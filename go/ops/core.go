@@ -84,6 +84,11 @@ type Ctx struct {
 	// Project is the call's project context (SPEC-PROJECTS-V2 §3.6): the
 	// project whose view or capture line created the issue.
 	Project string `json:"project,omitempty"`
+	// Moved are the note.move calls that already ran in the same request with
+	// relink "own", in order, with their book paths (SPEC-OPS §7.8). The
+	// executor, or a client planning several moves in a row, sets it; it never
+	// comes from args.
+	Moved []NoteMove `json:"moved,omitempty"`
 	// Book is the book's name ({{book}}).
 	Book string `json:"book,omitempty"`
 	// Templates is the book setting `templates` (nil = folder "Modelos").
@@ -168,6 +173,12 @@ func (c *Ctx) today() string {
 		return w[:10]
 	}
 	return time.Now().Format("2006-01-02")
+}
+
+// NoteMove is one move of a note, as note.move's result names it.
+type NoteMove struct {
+	From string `json:"from"`
+	To   string `json:"to"`
 }
 
 // MetaPatch is a frontmatter change (per-key last-writer-wins).

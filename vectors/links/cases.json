@@ -28,6 +28,12 @@
       "attachments/foto.png",
       "Formatação/img/Gráfico 1.png"
     ],
+    "odd": [
+      "foto:1.png",
+      "https:/other.example/x.png",
+      "a`b.png",
+      "p/n.md"
+    ],
     "solo": [
       "docs/Plano.md"
     ]
@@ -248,6 +254,54 @@
       "from": "",
       "target": "foto",
       "expect": null,
+      "exts": []
+    },
+    {
+      "name": "written.scheme-like-dot",
+      "files": "odd",
+      "from": "",
+      "target": "./foto:1.png",
+      "expect": "foto:1.png",
+      "exts": []
+    },
+    {
+      "name": "written.scheme-like-parent",
+      "files": "odd",
+      "from": "p/n.md",
+      "target": "../foto:1.png",
+      "expect": "foto:1.png",
+      "exts": []
+    },
+    {
+      "name": "written.scheme-like-bare",
+      "files": "odd",
+      "from": "",
+      "target": "foto:1.png",
+      "expect": null,
+      "exts": []
+    },
+    {
+      "name": "written.scheme-like-encoded-colon",
+      "files": "odd",
+      "from": "",
+      "target": "foto%3A1.png",
+      "expect": null,
+      "exts": []
+    },
+    {
+      "name": "written.scheme-like-folder",
+      "files": "odd",
+      "from": "",
+      "target": "./https:/other.example/x.png",
+      "expect": "https:/other.example/x.png",
+      "exts": []
+    },
+    {
+      "name": "written.backtick-encoded",
+      "files": "odd",
+      "from": "p/n.md",
+      "target": "../a%60b.png",
+      "expect": "a`b.png",
       "exts": []
     }
   ]

@@ -31,6 +31,8 @@
         "link_style": {"enum": ["markdown", "wiki"]},
         "daily": {"type": "object", "additionalProperties": false, "properties": {"folder": {"type": "string"}, "format": {"type": "string"}, "template": {"type": "string"}}},
         "now": {"type": "string", "description": "SPEC-TEMPLATES: wall clock YYYY-MM-DDTHH:MM[:SS] in the book's zone"},
+        "moved": {"type": "array", "description": "SPEC-OPS §7.8: the note.move calls with relink own that ran earlier in the same request", "items": {"type": "object", "required": ["from", "to"], "additionalProperties": false,
+          "properties": {"from": {"type": "string"}, "to": {"type": "string"}}}},
         "book": {"type": "string"},
         "templates": {"type": "object", "additionalProperties": false, "properties": {"folder": {"type": "string"}}},
         "rules": {"type": "array", "items": {"type": "object", "required": ["folder"], "additionalProperties": false,

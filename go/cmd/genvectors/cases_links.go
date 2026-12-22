@@ -275,6 +275,117 @@ func init() {
 			Args:  `{"path":"n.md","to":"p/n.md"}`,
 			Outs:  map[string]string{"p/n.md": "![[/attachments/x.png|300]] ![x](<../attachments/x.png>)\n"}},
 
+		{Name: "note.move/scheme-like-and-backtick-names", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"p/n.md": {Text: "![a](<../foto:1.png>) ![b](../foto:1.png) ![c](../https:/other.example/x.png)\n![d](<../a%60b.png>) ![e](../a%60b.png) ![f](<../a b:c.png>) ![web](https://other.example/x.png)\n"},
+				"r.md":   {Text: "[n](p/n.md)\n"},
+			},
+			Paths: []string{"foto:1.png", "https:/other.example/x.png", "a`b.png", "a b:c.png"},
+			Args:  `{"path":"p/n.md","to":"n.md"}`,
+			Outs: map[string]string{
+				"n.md": "![a](<./foto:1.png>) ![b](./foto:1.png) ![c](./https:/other.example/x.png)\n![d](<a%60b.png>) ![e](a%60b.png) ![f](<a b:c.png>) ![web](https://other.example/x.png)\n",
+				"r.md": "[n](n.md)\n",
+			}},
+		{Name: "links.convert/scheme-like-and-backtick-names", Op: "links.convert", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"n.md":            {Text: "[[a/Nota: um]] [[Usar `go`]] [[Plano#Rodar `go`]]\n"},
+				"mail:to/Nota.md": {Text: "[[Plano]]\n"},
+				"x.md":            {Text: "[[mail/Dia]] [[Nota|n]]\n"},
+				"a/Nota: um.md":   {Text: "n\n"},
+				"Usar `go`.md":    {Text: "g\n"},
+				"Plano.md":        {Text: "p\n"},
+			},
+			Args: `{"to":"markdown","scope":"book"}`,
+			Outs: map[string]string{
+				"n.md":            "[Nota: um](<a/Nota: um.md>) [Usar \\`go\\`](<Usar %60go%60.md>) [Rodar \\`go\\`](<Plano.md#Rodar %60go%60>)\n",
+				"mail:to/Nota.md": "[Plano](../Plano.md)\n",
+				"x.md":            "[[mail/Dia]] [n](./mail:to/Nota.md)\n",
+			}},
+
+		// ---- note.move relink: "own" (1.14.0) --------------------------------------
+		{Name: "note.move/relink-own", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"a/n.md":     {Text: "![x](<../attachments/x.png>) ![[attachments/x.png|300]] [r](../r.md) [me](n.md#Fim) [[r]]\n"},
+				"r.md":       {Text: "[n](a/n.md) [[a/n]] ![x](attachments/x.png)\n"},
+				"b.md":       {Text: "[n](<a/n.md>)\n"},
+				"free.md":    {Text: "[[n]] [r](r.md)\n"},
+				"Map.canvas": {Text: "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"a/n.md\"}],\"edges\":[]}\n"},
+			},
+			Paths: []string{"attachments/x.png"},
+			Args:  `{"path":"a/n.md","to":"b/c/n.md","relink":"own"}`,
+			Outs: map[string]string{
+				"b/c/n.md": "![x](<../../attachments/x.png>) ![[attachments/x.png|300]] [r](../../r.md) [me](n.md#Fim) [[r]]\n",
+			}},
+		{Name: "note.move/relink-all-is-the-default", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"n.md": {Text: "![x](attachments/x.png)\n"},
+				"r.md": {Text: "[n](n.md)\n"},
+			},
+			Paths: []string{"attachments/x.png"},
+			Args:  `{"path":"n.md","to":"p/n.md","relink":"all"}`,
+			Outs:  map[string]string{"p/n.md": "![x](../attachments/x.png)\n", "r.md": "[n](p/n.md)\n"}},
+		// A folder moved with "own", one call per note: Old/a.md, then
+		// Old/b.md, then the canvas. The vectors are the three calls.
+		{Name: "note.move/relink-own-request-1", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
+			Notes: map[string]ops.NoteIn{
+				"Old/a.md":       {Text: "[b](b.md) ![x](x.png)\n"},
+				"Old/b.md":       {Text: "[a](<a.md#Fim>) [[Old/a]] [out](../out.md)\n"},
+				"Old/map.canvas": {Text: "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Old/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Old/b.md\"}],\"edges\":[]}\n"},
+				"out.md":         {Text: "[a](Old/a.md) [b](Old/b.md)\n"},
+			},
+			Paths: []string{"Old/x.png"},
+			Args:  `{"path":"Old/a.md","to":"New/deep/a.md","relink":"own"}`,
+			Outs:  map[string]string{"New/deep/a.md": "[b](../../Old/b.md) ![x](../../Old/x.png)\n"}},
+		{Name: "note.move/relink-own-request-2", Op: "note.move", Change: escChange, ChangesFor: escClients,
+			Ctx: ops.Ctx{Moved: []ops.NoteMove{{From: "Old/a.md", To: "New/deep/a.md"}}},
+			Notes: map[string]ops.NoteIn{
+				"New/deep/a.md":  {Text: "[b](../../Old/b.md) ![x](../../Old/x.png)\n"},
+				"Old/b.md":       {Text: "[a](<a.md#Fim>) [[Old/a]] [out](../out.md)\n"},
+				"Old/map.canvas": {Text: "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Old/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Old/b.md\"}],\"edges\":[]}\n"},
+				"out.md":         {Text: "[a](Old/a.md) [b](Old/b.md)\n"},
+			},
+			Paths: []string{"Old/x.png"},
+			Args:  `{"path":"Old/b.md","to":"New/deep/b.md","relink":"own"}`,
+			Outs: map[string]string{
+				"New/deep/b.md": "[a](<a.md#Fim>) [[a]] [out](../../out.md)\n",
+				"New/deep/a.md": "[b](b.md) ![x](../../Old/x.png)\n",
+			}},
+		{Name: "note.move/relink-own-request-3-canvas", Op: "note.move", Change: escChange, ChangesFor: escClients,
+			Ctx: ops.Ctx{Moved: []ops.NoteMove{{From: "Old/a.md", To: "New/deep/a.md"}, {From: "Old/b.md", To: "New/deep/b.md"}}},
+			Notes: map[string]ops.NoteIn{
+				"New/deep/a.md":  {Text: "[b](b.md)\n"},
+				"New/deep/b.md":  {Text: "[a](<a.md#Fim>)\n"},
+				"Old/map.canvas": {Text: "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Old/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Old/b.md\"}],\"edges\":[]}\n"},
+			},
+			Args: `{"path":"Old/map.canvas","to":"New/deep/map.canvas","relink":"own"}`,
+			Outs: map[string]string{
+				"New/deep/map.canvas": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"New/deep/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"New/deep/b.md\"}],\"edges\":[]}\n",
+			}},
+		{Name: "note.move/relink-own-request-frontmatter", Op: "note.move", Tags: []string{"inline"}, Change: escChange, ChangesFor: escClients,
+			Ctx: ops.Ctx{Frontmatter: ops.FrontmatterInline, Moved: []ops.NoteMove{{From: "Old/a.md", To: "New/a.md"}}},
+			Notes: map[string]ops.NoteIn{
+				"New/a.md": {Text: "---\nlumi: issue\nparent: \"Old/b.md\"\n---\n"},
+				"Old/b.md": {Text: "---\nlumi: issue\nparent: \"Old/a.md\"\n---\n[a](a.md)\n"},
+				"Old/c.md": {Text: "---\nlumi: issue\nparent: \"Old/b.md\"\n---\n"},
+			},
+			Args: `{"path":"Old/b.md","to":"New/b.md","relink":"own"}`,
+			Outs: map[string]string{
+				"New/a.md": "---\nlumi: issue\nparent: \"New/b.md\"\n---\n",
+				"New/b.md": "---\nlumi: issue\nparent: \"New/a.md\"\n---\n[a](a.md)\n",
+			}},
+		{Name: "note.move/relink-unknown", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{"n.md": {Text: "n\n"}},
+			Args:  `{"path":"n.md","to":"p/n.md","relink":"none"}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.move/relink-empty", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{"n.md": {Text: "n\n"}},
+			Args:  `{"path":"n.md","to":"p/n.md","relink":""}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.move/relink-null", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{"n.md": {Text: "n\n"}},
+			Args:  `{"path":"n.md","to":"p/n.md","relink":null}`, Err: ops.ErrInvalidArgs},
+		{Name: "note.move/relink-not-a-string", Op: "note.move", Ctx: ext,
+			Notes: map[string]ops.NoteIn{"n.md": {Text: "n\n"}},
+			Args:  `{"path":"n.md","to":"p/n.md","relink":true}`, Err: ops.ErrInvalidArgs},
+
 		// ---- `%`, `#` and `?` in a name (SPEC-OPS §7.8 "Escaping") ---------------
 		{Name: "note.move/escapes-in-angle-destinations", Op: "note.move", Ctx: ext, Change: escChange, ChangesFor: escClients,
 			Notes: map[string]ops.NoteIn{
