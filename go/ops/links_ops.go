@@ -448,9 +448,9 @@ func planNoteMove(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, any, *
 		if strings.HasSuffix(strings.ToLower(np), ".canvas") {
 			es = canvasFileRewrites(n.Text, nodes)
 		} else if isMarkdownNote(np) {
-			es = moveRewrites(n.Text, bodyStart(n.Text, ctx), np, mapPath(np), from, vs, newIx)
+			es = moveRewrites(n.Text, bodyStart(n.Text, ctx), np, mapPath(np), vs, newIx, func(before, _, _ string) bool { return np == from || before == from })
 			cur = noteMeta(n, ctx)
-			if chs := moveRefRewrites(cur, np, mapPath(np), from, vs, newKindIx); len(chs) > 0 {
+			if chs := moveRefRewrites(cur, np, mapPath(np), vs, newKindIx, func(before string) bool { return np == from || before == from }); len(chs) > 0 {
 				fe, p := planRefChanges(n.Text, ctx.inline(), cur, chs)
 				es = append(fe, es...)
 				mp, refs = p, len(chs)
@@ -499,7 +499,8 @@ type moveView struct {
 // recomputed relative path (label, fragment and title kept); wikilinks
 // and embeds that would now resolve elsewhere get the shortest
 // unambiguous path (embeds: the full path), fragment and alias kept.
-func moveRewrites(text string, start int, oldPath, newPath, moved string, views []moveView, newIx *LinkIndex) []Edit {
+// follows(before, want, dest) says whether a markdown link is recomputed.
+func moveRewrites(text string, start int, oldPath, newPath string, views []moveView, newIx *LinkIndex, follows func(before, want, dest string) bool) []Edit {
 	var es []Edit
 	for _, l := range ScanLinks(text, start) {
 		if l.Wiki {
@@ -547,7 +548,7 @@ func moveRewrites(text string, start int, oldPath, newPath, moved string, views 
 				break
 			}
 		}
-		if !ok || (oldPath != moved && before != moved) {
+		if !ok || !follows(before, want, l.Dest) {
 			continue
 		}
 		p, rawFrag, hasFrag := mdDestParts(l.Dest)

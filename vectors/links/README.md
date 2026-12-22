@@ -56,6 +56,19 @@ destination is percent-decoded like step 2.
   from the linking note, `/full/path` when none does.
 - **transclusions** are always `![[<full book path without .md>#Fragment]]`.
 
+### Many moves at once (`moves.cases.json`)
+
+The link rewrites of a folder rename (SPEC-OPS §7.8). Each case is a book before the moves (`notes`,
+`paths`) and either `moves` (`[{from, to}]`) or `folder` (`{from, to}`: every note and file under `from`
+moves). `expect.notes` lists the notes that change, by their path after the moves, with the final `text`,
+the `count` of rewritten links and, in external mode, the frontmatter patch `meta`; every other note stays
+byte for byte. `expect.error` is the refusal's code. `one_by_one` says whether the same moves made one at
+a time, in the order listed, give the same texts. A client with a one-pass folder move runs the `folder`
+cases in its own frontmatter mode; the others are for a planner that takes a list of moves. Every case has
+`change: "LUMI-337"` and `changes_for: ["apple"]` until the Mac runs them; the web and the TUI have no
+planner of their own for this. Go reference: `NewMovePlan` and `Note` in `go/ops/moveplan.go`, run by
+`go/ops/moveplan_test.go`.
+
 Implementations: web `web-client/src/lib/link-resolve.ts`; Go `go/ops/links.go` (`LinkIndex.Resolve`,
 `ResolveMarkdown`, `ShortestWikiTarget`, `MarkdownLink`; NFC comparison through the generated NFD key
 `go/ops/nfd_table.go`, `scripts/gen-nfd.py`), run by `go/ops/links_test.go`.

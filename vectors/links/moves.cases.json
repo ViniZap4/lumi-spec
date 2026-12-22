@@ -1,0 +1,707 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "folder.links-in-out-and-between",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "inline"
+      },
+      "folder": {
+        "from": "Notas",
+        "to": "Arquivo/Notas 2026"
+      },
+      "notes": {
+        "Início.md": {
+          "text": "[p](<Notas/Plano.md>) ![](<Notas/img/a b.png>) [[Plano]] [fora](./Outra.md) [x](https://x.test)\n"
+        },
+        "Notas/Plano.md": {
+          "text": "---\ntitle: Plano\n---\n![](<img/a b.png>) ![](../capa.png) [o](Ata.md) [i](../Início.md)\n"
+        },
+        "Notas/Ata.md": {
+          "text": "[p](Plano.md#Fim) ![](../capa.png) [[Notas/Plano|p]]\n"
+        },
+        "Outra.md": {
+          "text": "[i](<Início.md>)\n"
+        },
+        "fora.canvas": {
+          "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Notas/Plano.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Notas/img/a b.png\"},{\"id\":\"3\",\"type\":\"file\",\"file\":\"capa.png\"}],\"edges\":[]}\n"
+        }
+      },
+      "paths": [
+        "Notas/img/a b.png",
+        "capa.png"
+      ],
+      "one_by_one": false,
+      "expect": {
+        "notes": {
+          "Início.md": {
+            "text": "[p](<Arquivo/Notas 2026/Plano.md>) ![](<Arquivo/Notas 2026/img/a b.png>) [[Plano]] [fora](./Outra.md) [x](https://x.test)\n",
+            "count": 2
+          },
+          "Arquivo/Notas 2026/Plano.md": {
+            "text": "---\ntitle: Plano\n---\n![](<img/a b.png>) ![](../../capa.png) [o](Ata.md) [i](../../Início.md)\n",
+            "count": 2
+          },
+          "Arquivo/Notas 2026/Ata.md": {
+            "text": "[p](Plano.md#Fim) ![](../../capa.png) [[Plano|p]]\n",
+            "count": 2
+          },
+          "fora.canvas": {
+            "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Arquivo/Notas 2026/Plano.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Arquivo/Notas 2026/img/a b.png\"},{\"id\":\"3\",\"type\":\"file\",\"file\":\"capa.png\"}],\"edges\":[]}\n",
+            "count": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "folder.same-depth-touches-only-what-names-it",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "inline"
+      },
+      "folder": {
+        "from": "Notas",
+        "to": "Textos"
+      },
+      "notes": {
+        "Notas/a.md": {
+          "text": "[b](sub/b.md) ![](../capa.png) ![](x.png)\n"
+        },
+        "Notas/sub/b.md": {
+          "text": "[a](../a.md) ![](../../capa.png)\n"
+        },
+        "r.md": {
+          "text": "[a](Notas/a.md) [[a]]\n"
+        },
+        "livre.md": {
+          "text": "[r](r.md)\n"
+        }
+      },
+      "paths": [
+        "capa.png",
+        "Notas/x.png"
+      ],
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "r.md": {
+            "text": "[a](Textos/a.md) [[a]]\n",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "folder.attachments-stay-behind",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "Old/n.md",
+          "to": "New/n.md"
+        },
+        {
+          "from": "Old/m.md",
+          "to": "New/m.md"
+        }
+      ],
+      "notes": {
+        "Old/n.md": {
+          "text": "![x](<x 1.png>) [m](m.md) ![[x 1.png]]\n"
+        },
+        "Old/m.md": {
+          "text": "m\n"
+        },
+        "r.md": {
+          "text": "![x](<Old/x 1.png>) [n](Old/n.md)\n"
+        }
+      },
+      "paths": [
+        "Old/x 1.png"
+      ],
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "New/n.md": {
+            "text": "![x](<../Old/x 1.png>) [m](m.md) ![[x 1.png]]\n",
+            "count": 1
+          },
+          "r.md": {
+            "text": "![x](<Old/x 1.png>) [n](New/n.md)\n",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "folder.links-that-still-read-right-stay-as-written",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "inline"
+      },
+      "folder": {
+        "from": "Old",
+        "to": "New"
+      },
+      "notes": {
+        "Old/a.md": {
+          "text": "[b](./b.md) [b](%62.md) [[./b]] [[Old/b]]\n"
+        },
+        "Old/b.md": {
+          "text": "b\n"
+        }
+      },
+      "one_by_one": false,
+      "expect": {
+        "notes": {
+          "New/a.md": {
+            "text": "[b](./b.md) [b](%62.md) [[./b]] [[b]]\n",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "folder.names-with-percent-hash-and-colon",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "inline"
+      },
+      "folder": {
+        "from": "Old",
+        "to": "C# 50%25"
+      },
+      "notes": {
+        "Old/n.md": {
+          "text": "![h](<a%23b.png>) [c](c.md)\n"
+        },
+        "Old/c.md": {
+          "text": "![h](../Old/a%23b.png)\n"
+        },
+        "r.md": {
+          "text": "![h](<Old/a%23b.png>) [n](Old/n.md) ![f](Old/foto:1.png)\n"
+        }
+      },
+      "paths": [
+        "Old/a#b.png",
+        "Old/foto:1.png"
+      ],
+      "one_by_one": false,
+      "expect": {
+        "notes": {
+          "C# 50%25/c.md": {
+            "text": "![h](a%23b.png)\n",
+            "count": 1
+          },
+          "r.md": {
+            "text": "![h](<C%23 50%2525/a%23b.png>) [n](<C%23 50%2525/n.md>) ![f](<C%23 50%2525/foto:1.png>)\n",
+            "count": 3
+          }
+        }
+      }
+    },
+    {
+      "name": "folder.frontmatter-references-inline",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "inline"
+      },
+      "folder": {
+        "from": "Old",
+        "to": "New/deep"
+      },
+      "notes": {
+        "Old/a.md": {
+          "text": "---\nlumi: issue\nparent: \"Old/b.md\"\n---\n"
+        },
+        "Old/b.md": {
+          "text": "---\nlumi: issue\n---\n"
+        },
+        "c.md": {
+          "text": "---\nlumi: issue\nparent: \"Old/a.md\"\n---\n[b](Old/b.md)\n"
+        }
+      },
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "New/deep/a.md": {
+            "text": "---\nlumi: issue\nparent: \"New/deep/b.md\"\n---\n",
+            "count": 1
+          },
+          "c.md": {
+            "text": "---\nlumi: issue\nparent: \"New/deep/a.md\"\n---\n[b](New/deep/b.md)\n",
+            "count": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "folder.frontmatter-references-external",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "external",
+        "projects": {
+          "model": 2
+        }
+      },
+      "moves": [
+        {
+          "from": "Old/P.md",
+          "to": "New/P.md"
+        },
+        {
+          "from": "Old/j.md",
+          "to": "New/j.md"
+        }
+      ],
+      "notes": {
+        "Old/P.md": {
+          "text": "p\n",
+          "meta": {
+            "lumi": "project"
+          }
+        },
+        "i.md": {
+          "text": "i\n",
+          "meta": {
+            "lumi": "issue",
+            "projects": [
+              "Old/P.md",
+              "Q.md"
+            ],
+            "parent": "Old/j.md"
+          }
+        },
+        "Old/j.md": {
+          "text": "[i](../i.md)\n",
+          "meta": {
+            "lumi": "issue"
+          }
+        },
+        "Q.md": {
+          "text": "q\n",
+          "meta": {
+            "lumi": "project"
+          }
+        }
+      },
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "i.md": {
+            "text": "i\n",
+            "count": 2,
+            "meta": {
+              "set": {
+                "projects": [
+                  "New/P.md",
+                  "Q.md"
+                ],
+                "parent": "New/j.md"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "moves.project-renamed-keeps-its-old-name",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "ctx": {
+        "frontmatter": "external",
+        "projects": {
+          "model": 2
+        }
+      },
+      "moves": [
+        {
+          "from": "P.md",
+          "to": "Web.md"
+        }
+      ],
+      "notes": {
+        "P.md": {
+          "text": "p\n",
+          "meta": {
+            "lumi": "project"
+          }
+        },
+        "r.md": {
+          "text": "[p](P.md)\n"
+        }
+      },
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "Web.md": {
+            "text": "p\n",
+            "count": 0,
+            "meta": {
+              "set": {
+                "aliases": [
+                  "P"
+                ]
+              }
+            }
+          },
+          "r.md": {
+            "text": "[p](Web.md)\n",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "moves.folder-takes-its-siblings-old-name",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "A/n.md",
+          "to": "B/n.md"
+        },
+        {
+          "from": "B/n.md",
+          "to": "C/n.md"
+        }
+      ],
+      "notes": {
+        "A/n.md": {
+          "text": "[m](../B/n.md) ![x](../x.png)\n"
+        },
+        "B/n.md": {
+          "text": "[m](../A/n.md) [[B/n]]\n"
+        },
+        "r.md": {
+          "text": "[a](A/n.md) [b](B/n.md) [[A/n]] [[B/n]]\n"
+        }
+      },
+      "paths": [
+        "x.png"
+      ],
+      "one_by_one": false,
+      "expect": {
+        "notes": {
+          "B/n.md": {
+            "text": "[m](../C/n.md) ![x](../x.png)\n",
+            "count": 1
+          },
+          "C/n.md": {
+            "text": "[m](../B/n.md) [[n]]\n",
+            "count": 2
+          },
+          "r.md": {
+            "text": "[a](B/n.md) [b](C/n.md) [[B/n]] [[C/n]]\n",
+            "count": 4
+          }
+        }
+      }
+    },
+    {
+      "name": "moves.sibling-first-gives-the-same",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "B/n.md",
+          "to": "C/n.md"
+        },
+        {
+          "from": "A/n.md",
+          "to": "B/n.md"
+        }
+      ],
+      "notes": {
+        "A/n.md": {
+          "text": "[m](../B/n.md) ![x](../x.png)\n"
+        },
+        "B/n.md": {
+          "text": "[m](../A/n.md)\n"
+        },
+        "r.md": {
+          "text": "[a](A/n.md) [b](B/n.md)\n"
+        }
+      },
+      "paths": [
+        "x.png"
+      ],
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "B/n.md": {
+            "text": "[m](../C/n.md) ![x](../x.png)\n",
+            "count": 1
+          },
+          "C/n.md": {
+            "text": "[m](../B/n.md)\n",
+            "count": 1
+          },
+          "r.md": {
+            "text": "[a](B/n.md) [b](C/n.md)\n",
+            "count": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "moves.names-swapped",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "a.md",
+          "to": "b.md"
+        },
+        {
+          "from": "b.md",
+          "to": "a.md"
+        }
+      ],
+      "notes": {
+        "a.md": {
+          "text": "[b](b.md) [[b]]\n"
+        },
+        "b.md": {
+          "text": "[a](a.md)\n"
+        },
+        "r.md": {
+          "text": "[a](a.md) [[b]] [b](<b.md#Fim>)\n"
+        },
+        "m.canvas": {
+          "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"b.md\"}],\"edges\":[]}\n"
+        }
+      },
+      "one_by_one": false,
+      "expect": {
+        "notes": {
+          "b.md": {
+            "text": "[b](a.md) [[a]]\n",
+            "count": 2
+          },
+          "a.md": {
+            "text": "[a](b.md)\n",
+            "count": 1
+          },
+          "r.md": {
+            "text": "[a](b.md) [[a]] [b](<a.md#Fim>)\n",
+            "count": 3
+          },
+          "m.canvas": {
+            "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"b.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"a.md\"}],\"edges\":[]}\n",
+            "count": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "moves.another-note-takes-the-name-a-link-reads",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "rascunho/x.md",
+          "to": "Plano.md"
+        }
+      ],
+      "notes": {
+        "docs/Plano.md": {
+          "text": "p\n"
+        },
+        "rascunho/x.md": {
+          "text": "x\n"
+        },
+        "r.md": {
+          "text": "[[Plano]]\n"
+        }
+      },
+      "one_by_one": true,
+      "expect": {
+        "notes": {
+          "r.md": {
+            "text": "[[docs/Plano]]\n",
+            "count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "error.place-taken",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "a.md",
+          "to": "b.md"
+        }
+      ],
+      "notes": {
+        "a.md": {
+          "text": "a\n"
+        },
+        "b.md": {
+          "text": "b\n"
+        }
+      },
+      "expect": {
+        "error": "conflict"
+      }
+    },
+    {
+      "name": "error.place-taken-by-a-file",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "a.md",
+          "to": "b.md"
+        }
+      ],
+      "notes": {
+        "a.md": {
+          "text": "a\n"
+        }
+      },
+      "paths": [
+        "b.md"
+      ],
+      "expect": {
+        "error": "conflict"
+      }
+    },
+    {
+      "name": "error.two-to-one-place",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "a.md",
+          "to": "c.md"
+        },
+        {
+          "from": "b.md",
+          "to": "c.md"
+        }
+      ],
+      "notes": {
+        "a.md": {
+          "text": "a\n"
+        },
+        "b.md": {
+          "text": "b\n"
+        }
+      },
+      "expect": {
+        "error": "conflict"
+      }
+    },
+    {
+      "name": "error.moved-twice",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "a.md",
+          "to": "b.md"
+        },
+        {
+          "from": "a.md",
+          "to": "c.md"
+        }
+      ],
+      "notes": {
+        "a.md": {
+          "text": "a\n"
+        }
+      },
+      "expect": {
+        "error": "invalid_args"
+      }
+    },
+    {
+      "name": "error.a-chain-names-the-path-before",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "a.md",
+          "to": "b.md"
+        },
+        {
+          "from": "b.md",
+          "to": "c.md"
+        }
+      ],
+      "notes": {
+        "a.md": {
+          "text": "a\n"
+        }
+      },
+      "expect": {
+        "error": "not_found"
+      }
+    },
+    {
+      "name": "error.kind-change",
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple"
+      ],
+      "moves": [
+        {
+          "from": "a.md",
+          "to": "a.canvas"
+        }
+      ],
+      "notes": {
+        "a.md": {
+          "text": "a\n"
+        }
+      },
+      "expect": {
+        "error": "invalid_args"
+      }
+    }
+  ]
+}
