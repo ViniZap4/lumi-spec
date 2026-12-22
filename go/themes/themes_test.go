@@ -131,6 +131,18 @@ func TestChooseCases(t *testing.T) {
 	}
 }
 
+func TestDetectCases(t *testing.T) {
+	var f struct {
+		Cases []struct{ Name, Text, Expect string }
+	}
+	load(t, "detect.cases.json", &f)
+	for _, c := range f.Cases {
+		if got := Detect([]byte(c.Text)); got != c.Expect {
+			t.Errorf("%s: %q, want %q", c.Name, got, c.Expect)
+		}
+	}
+}
+
 func TestImportCases(t *testing.T) {
 	var f struct {
 		Cases []struct {

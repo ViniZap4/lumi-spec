@@ -1,0 +1,75 @@
+{
+ "cases": [
+  {
+   "name": "a lumi theme with a colors block",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": "lumi-theme"
+  },
+  {
+   "name": "a comment, a BOM and CRLF before it",
+   "text": "\ufeff# Alacritty colors\r\n---\r\nlumi-theme: 1\r\nname: Pitanga\r\ncolors:\r\n  background: \"#1b1416\"\r\n  text: \"#f0e4e1\"\r\n  primary: \"#ff7a6b\"\r\n",
+   "expect": "lumi-theme"
+  },
+  {
+   "name": "the line comes after the colors block",
+   "text": "colors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\nname: X\nlumi-theme: 1\n",
+   "expect": "lumi-theme"
+  },
+  {
+   "name": "a lumi theme with a base16 key",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\nbase00: \"1b1416\"\n",
+   "expect": "lumi-theme"
+  },
+  {
+   "name": "a newer lumi theme",
+   "text": "lumi-theme: 2\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": "lumi-theme"
+  },
+  {
+   "name": "a broken lumi theme",
+   "text": "lumi-theme: 1\n[colors.primary]\n",
+   "expect": "lumi-theme"
+  },
+  {
+   "name": "named only in a comment",
+   "text": "# lumi-theme: 1\ncolors:\n  primary:\n    background: '0x131315'\n    foreground: '0xe6e4df'\n",
+   "expect": "alacritty"
+  },
+  {
+   "name": "Alacritty, TOML",
+   "text": "[colors.primary]\nbackground = '#131315'\n",
+   "expect": "alacritty"
+  },
+  {
+   "name": "Alacritty, older YAML",
+   "text": "colors:\n  primary:\n    background: '0x131315'\n",
+   "expect": "alacritty"
+  },
+  {
+   "name": "base16 or base24",
+   "text": "scheme: X\nbase00: \"131315\"\n",
+   "expect": "base16"
+  },
+  {
+   "name": "iTerm",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n</dict>\n</plist>\n",
+   "expect": "itermcolors"
+  },
+  {
+   "name": "VS Code, comment first",
+   "text": "// x\n{\"colors\": {}}\n",
+   "expect": "vscode"
+  },
+  {
+   "name": "an older terminal theme",
+   "text": "name: Meu Tema\nis_dark: true\nprimary: \"#ff9e64\"\n",
+   "expect": ""
+  },
+  {
+   "name": "a note",
+   "text": "# Oi\n\nTexto.\n",
+   "expect": ""
+  }
+ ],
+ "source": "docs/SPEC-THEMES.md §9.1"
+}

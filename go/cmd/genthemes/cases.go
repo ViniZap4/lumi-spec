@@ -250,3 +250,28 @@ var importCases = []importCase{
 	{Name: "file name without a letter", File: "日本.toml", Text: toml("\"", "#"), want: "alacritty theme"},
 	{Name: "a note", File: "nota.md", Text: "# Oi\n\nTexto.\n", want: "!import_unsupported"},
 }
+
+type detectCase struct {
+	Name   string `json:"name"`
+	Text   string `json:"text"`
+	want   string
+	Expect string `json:"expect"`
+}
+
+// Which reader a file goes to. The `lumi-theme:` line wins over everything else.
+var detectCases = []detectCase{
+	{Name: "a lumi theme with a colors block", Text: three, want: "lumi-theme"},
+	{Name: "a comment, a BOM and CRLF before it", Text: "\ufeff# Alacritty colors\r\n---\r\n" + strings.ReplaceAll(three, "\n", "\r\n"), want: "lumi-theme"},
+	{Name: "the line comes after the colors block", Text: "colors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\nname: X\nlumi-theme: 1\n", want: "lumi-theme"},
+	{Name: "a lumi theme with a base16 key", Text: three + "base00: \"1b1416\"\n", want: "lumi-theme"},
+	{Name: "a newer lumi theme", Text: strings.Replace(three, ": 1", ": 2", 1), want: "lumi-theme"},
+	{Name: "a broken lumi theme", Text: "lumi-theme: 1\n[colors.primary]\n", want: "lumi-theme"},
+	{Name: "named only in a comment", Text: "# lumi-theme: 1\ncolors:\n  primary:\n    background: '0x131315'\n    foreground: '0xe6e4df'\n", want: "alacritty"},
+	{Name: "Alacritty, TOML", Text: "[colors.primary]\nbackground = '#131315'\n", want: "alacritty"},
+	{Name: "Alacritty, older YAML", Text: "colors:\n  primary:\n    background: '0x131315'\n", want: "alacritty"},
+	{Name: "base16 or base24", Text: "scheme: X\nbase00: \"131315\"\n", want: "base16"},
+	{Name: "iTerm", Text: plist(doctype, ""), want: "itermcolors"},
+	{Name: "VS Code, comment first", Text: "// x\n{\"colors\": {}}\n", want: "vscode"},
+	{Name: "an older terminal theme", Text: "name: Meu Tema\nis_dark: true\nprimary: \"#ff9e64\"\n", want: ""},
+	{Name: "a note", Text: "# Oi\n\nTexto.\n", want: ""},
+}

@@ -151,6 +151,11 @@ func main() {
 		}
 		expect(c.Name, got, c.want)
 	}
+	for i := range detectCases {
+		c := &detectCases[i]
+		c.Expect = themes.Detect([]byte(c.Text))
+		expect(c.Name, c.Expect, c.want)
+	}
 	taken := func(id string) bool { return id == "nord" || id == "nord-2" || id == strings.Repeat("a", 40) }
 	free := []map[string]string{}
 	for _, id := range []string{"new", "nord", strings.Repeat("a", 40)} {
@@ -163,6 +168,7 @@ func main() {
 	ch := suite("§8.1 to §8.3", chooseCases)
 	ch["free_id"] = map[string]any{"taken": []string{"nord", "nord-2", strings.Repeat("a", 40)}, "cases": free}
 	write("choose.cases.json", ch)
+	write("detect.cases.json", suite("§9.1", detectCases))
 	write("import.cases.json", suite("§9", importCases))
 
 	var list []any

@@ -9,6 +9,7 @@ in [`../../themes`](../../themes). Reference: `go/themes`.
 | `resolve.cases.json` | the same, read and resolved | `theme`: slots, logo, `ink-4`, tones; `errors`, `warnings` (§4 to §6) |
 | `legacy.cases.json` | a terminal file from before the format | as `resolve` (§7) |
 | `choose.cases.json` | the person's `files`, the setting (`slot`), its value (`id`, empty when never chosen) | `choice`, and per file whether it is broken, `shadowed` or `replaces` a built-in (§8); `free_id` (§8.1) |
+| `detect.cases.json` | the `text` of any theme file | the format it is read as (`base16` covers base24); `lumi-theme` goes to the reader of §3, empty is unknown, or a terminal file from before the format (§9.1) |
 | `import.cases.json` | the `text` of another tool's file and its name | `format`, then `error` or the `themes` (`text` is the file to save, `from` where each slot came from) (§9) |
 | `builtin.json` | every built-in of the catalogue | `ink-4` and `tones` |
 | `messages.json` | the codes with their English and pt-BR text | the client's own catalogue |

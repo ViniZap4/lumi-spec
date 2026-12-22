@@ -19,6 +19,10 @@
       "schema": "choose.schema.json"
     },
     {
+      "glob": "detect.cases.json",
+      "schema": "detect.schema.json"
+    },
+    {
       "glob": "import.cases.json",
       "schema": "import.schema.json"
     },

@@ -37,12 +37,12 @@ func main() {
 			os.Exit(2)
 		}
 		stem := strings.TrimSuffix(filepath.Base(p), filepath.Ext(p))
-		format, list, fail := themes.Import(b, filepath.Base(p))
-		if fail != nil && fail.Code == "import_unsupported" && format == "" {
+		if f := themes.Detect(b); f == "lumi-theme" || f == "" { // "" may be an older terminal file (§7)
 			t, e, w := themes.Load(b, stem)
 			show(result{Path: p, Format: "lumi-theme", Errors: e, Warnings: w, Theme: t})
 			continue
 		}
+		format, list, fail := themes.Import(b, filepath.Base(p))
 		if fail != nil {
 			show(result{Path: p, Format: format, Errors: []themes.Diag{*fail}})
 			continue

@@ -26,6 +26,28 @@ type Imported struct {
 	From map[string]string `json:"from"` // slot -> where it came from
 }
 
+// Detect names the format of a theme file by its content (§9.1), "" when unknown.
+// A `lumi-theme:` line is looked for first: lumi's own files also have a `colors:`
+// block, which is all that tells the older Alacritty files. "lumi-theme" is read
+// with Load, never imported.
+func Detect(data []byte) string {
+	text := strings.TrimPrefix(string(data), "\ufeff")
+	head := strings.TrimSpace(text)
+	switch {
+	case reNew.MatchString(text):
+		return "lumi-theme"
+	case strings.HasPrefix(head, "<"):
+		return "itermcolors"
+	case strings.HasPrefix(head, "{") || strings.HasPrefix(head, "/"):
+		return "vscode"
+	case reBaseKey.MatchString(text):
+		return "base16"
+	case reTOMLColors.MatchString(text), reYAMLColors.MatchString(text):
+		return "alacritty"
+	}
+	return ""
+}
+
 // Import recognises the format by content and maps it to slots (§9). A failure is
 // one Diag; nothing named inside the source is ever opened.
 func Import(data []byte, filename string) (format string, out []Imported, fail *Diag) {
@@ -38,33 +60,28 @@ func Import(data []byte, filename string) (format string, out []Imported, fail *
 	}
 	stem := strings.TrimSuffix(path.Base(strings.ReplaceAll(filename, `\`, "/")), path.Ext(filename))
 	var err error
-	switch head := strings.TrimSpace(text); {
-	case strings.HasPrefix(head, "<"):
-		format = "itermcolors"
+	head := strings.TrimSpace(text)
+	switch format = Detect(data); format {
+	case "itermcolors":
 		out, err = importITerm(head)
-	case strings.HasPrefix(head, "{") || strings.HasPrefix(head, "/"):
-		format = "vscode"
+	case "vscode":
 		out, err = importVSCode(head)
-	case reBaseKey.MatchString(text):
-		format = "base16"
+	case "base16":
 		out, err = importBase(text)
 		if err == nil && out[0].From["overlay"] != "" {
 			format = "base24"
 		}
-	case reTOMLColors.MatchString(text):
-		format = "alacritty"
+	case "alacritty":
+		read := readNested
+		if reTOMLColors.MatchString(text) {
+			read = readTOML
+		}
 		var v map[string]string
-		if v, err = readTOML(text); err == nil {
+		if v, err = read(text); err == nil {
 			out, err = importAlacritty(v)
 		}
-	case reYAMLColors.MatchString(text):
-		format = "alacritty"
-		var v map[string]string
-		if v, err = readNested(text); err == nil {
-			out, err = importAlacritty(v)
-		}
-	default:
-		return "", nil, &Diag{Code: "import_unsupported"}
+	default: // unknown, or already a lumi theme
+		return format, nil, &Diag{Code: "import_unsupported"}
 	}
 	var inc includeError
 	switch {
