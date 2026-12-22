@@ -1,0 +1,34 @@
+{
+  "family": "themes",
+  "description": "Theme files (docs/SPEC-THEMES.md): the lumi-theme/1 reader, derived slots, contrast, tones, the older terminal files, which theme is used, import from other tools, and the messages.",
+  "rules": [
+    {
+      "glob": "parse.cases.json",
+      "schema": "text.schema.json"
+    },
+    {
+      "glob": "resolve.cases.json",
+      "schema": "text.schema.json"
+    },
+    {
+      "glob": "legacy.cases.json",
+      "schema": "text.schema.json"
+    },
+    {
+      "glob": "choose.cases.json",
+      "schema": "choose.schema.json"
+    },
+    {
+      "glob": "import.cases.json",
+      "schema": "import.schema.json"
+    },
+    {
+      "glob": "builtin.json",
+      "schema": "builtin.schema.json"
+    },
+    {
+      "glob": "messages.json",
+      "schema": "messages.schema.json"
+    }
+  ]
+}

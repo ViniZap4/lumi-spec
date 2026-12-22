@@ -1,0 +1,505 @@
+{
+ "cases": [
+  {
+   "name": "iTerm",
+   "file": "Lumi Noite.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Ansi 0 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.176471</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.172549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.172549</real>\n\t</dict>\n\t<key>Ansi 1 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.513725</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.521569</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.925490</real>\n\t</dict>\n\t<key>Ansi 2 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.603922</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.780392</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 3 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.478431</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.741176</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.878431</real>\n\t</dict>\n\t<key>Ansi 4 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.909804</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.698039</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 5 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.866667</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.654902</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.725490</real>\n\t</dict>\n\t<key>Ansi 6 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.811765</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.772549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.525490</real>\n\t</dict>\n\t<key>Ansi 7 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.788235</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.807843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.815686</real>\n\t</dict>\n\t<key>Ansi 8 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.541176</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.549020</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.552941</real>\n\t</dict>\n\t<key>Ansi 9 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.600000</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.607843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.956863</real>\n\t</dict>\n\t<key>Ansi 10 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.686275</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.647059</real>\n\t</dict>\n\t<key>Ansi 11 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.560784</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.815686</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.937255</real>\n\t</dict>\n\t<key>Ansi 12 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.952941</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.776471</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.662745</real>\n\t</dict>\n\t<key>Ansi 13 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.917647</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.737255</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.796078</real>\n\t</dict>\n\t<key>Ansi 14 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.882353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.623529</real>\n\t</dict>\n\t<key>Ansi 15 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Green Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Red Component</key>\n\t\t<real>1.000000</real>\n\t</dict>\n\t<key>Background Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.082353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.074510</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.074510</real>\n\t</dict>\n\t<key>Foreground Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n\t<key>Cursor Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n</dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: lumi-noite\nname: \"Lumi Noite\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "iTerm, light and dark in one file",
+   "file": "Dupla.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Ansi 0 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.176471</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.172549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.172549</real>\n\t</dict>\n\t<key>Ansi 1 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.513725</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.521569</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.925490</real>\n\t</dict>\n\t<key>Ansi 2 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.603922</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.780392</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 3 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.478431</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.741176</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.878431</real>\n\t</dict>\n\t<key>Ansi 4 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.909804</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.698039</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 5 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.866667</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.654902</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.725490</real>\n\t</dict>\n\t<key>Ansi 6 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.811765</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.772549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.525490</real>\n\t</dict>\n\t<key>Ansi 7 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.788235</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.807843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.815686</real>\n\t</dict>\n\t<key>Ansi 8 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.541176</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.549020</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.552941</real>\n\t</dict>\n\t<key>Ansi 9 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.600000</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.607843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.956863</real>\n\t</dict>\n\t<key>Ansi 10 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.686275</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.647059</real>\n\t</dict>\n\t<key>Ansi 11 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.560784</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.815686</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.937255</real>\n\t</dict>\n\t<key>Ansi 12 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.952941</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.776471</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.662745</real>\n\t</dict>\n\t<key>Ansi 13 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.917647</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.737255</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.796078</real>\n\t</dict>\n\t<key>Ansi 14 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.882353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.623529</real>\n\t</dict>\n\t<key>Ansi 15 Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Green Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Red Component</key>\n\t\t<real>1.000000</real>\n\t</dict>\n\t<key>Background Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.082353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.074510</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.074510</real>\n\t</dict>\n\t<key>Foreground Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n\t<key>Cursor Color (Dark)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n\t<key>Ansi 0 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.176471</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.172549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.172549</real>\n\t</dict>\n\t<key>Ansi 1 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.513725</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.521569</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.925490</real>\n\t</dict>\n\t<key>Ansi 2 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.603922</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.780392</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 3 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.478431</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.741176</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.878431</real>\n\t</dict>\n\t<key>Ansi 4 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.909804</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.698039</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 5 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.866667</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.654902</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.725490</real>\n\t</dict>\n\t<key>Ansi 6 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.811765</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.772549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.525490</real>\n\t</dict>\n\t<key>Ansi 7 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.788235</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.807843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.815686</real>\n\t</dict>\n\t<key>Ansi 8 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.541176</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.549020</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.552941</real>\n\t</dict>\n\t<key>Ansi 9 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.600000</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.607843</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.956863</real>\n\t</dict>\n\t<key>Ansi 10 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.686275</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.647059</real>\n\t</dict>\n\t<key>Ansi 11 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.560784</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.815686</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.937255</real>\n\t</dict>\n\t<key>Ansi 12 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.952941</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.776471</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.662745</real>\n\t</dict>\n\t<key>Ansi 13 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.917647</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.737255</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.796078</real>\n\t</dict>\n\t<key>Ansi 14 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.882353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.847059</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.623529</real>\n\t</dict>\n\t<key>Ansi 15 Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Green Component</key>\n\t\t<real>1.000000</real>\n\t\t<key>Red Component</key>\n\t\t<real>1.000000</real>\n\t</dict>\n\t<key>Background Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.960784</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.976471</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.980392</real>\n\t</dict>\n\t<key>Foreground Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.121569</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.113725</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.113725</real>\n\t</dict>\n\t<key>Cursor Color (Light)</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.121569</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.113725</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.113725</real>\n\t</dict>\n</dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: dupla-dark\nname: \"Dupla Dark\"\nappearance: dark\npair: dupla-light\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     },
+     {
+      "text": "lumi-theme: 1\nid: dupla-light\nname: \"Dupla Light\"\nappearance: light\npair: dupla-dark\ncolors:\n  background: \"#faf9f5\"\n  text: \"#1d1d1f\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 6",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "iTerm, Display P3 and alpha",
+   "file": "p3.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Background Color</key>\n\t<dict>\n\t\t<key>Color Space</key>\n\t\t<string>P3</string>\n\t\t<key>Alpha Component</key>\n\t\t<real>0.5</real>\n\t\t<key>Blue Component</key>\n\t\t<real>0.082353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.074510</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.074510</real>\n\t</dict>\n\t<key>Foreground Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.874510</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.894118</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.901961</real>\n\t</dict>\n\t<key>Ansi 1 Color</key>\n\t<dict>\n\t\t<key>Color Space</key>\n\t\t<string>P3</string>\n\t\t<key>Alpha Component</key>\n\t\t<real>1</real>\n\t\t<key>Blue Component</key>\n\t\t<real>0.000000</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.000000</real>\n\t\t<key>Red Component</key>\n\t\t<real>1.000000</real>\n\t</dict>\n\t<key>Selection Color</key>\n\t<dict>\n\t\t<key>Color Space</key>\n\t\t<string>sRGB</string>\n\t\t<key>Alpha Component</key>\n\t\t<real>0.2</real>\n\t\t<key>Blue Component</key>\n\t\t<real>0.909804</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.698039</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n</dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: p3\nname: \"p3\"\ncolors:\n  background: \"#131315\"\n  selected: \"#2c333f\"\n  text: \"#e6e4df\"\n  primary: \"#e6e4df\"\n  error: \"#ff0000\"\n",
+      "from": {
+       "background": "background",
+       "error": "ansi 1",
+       "primary": "foreground",
+       "selected": "selection",
+       "text": "foreground"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "iTerm, no foreground",
+   "file": "x.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Background Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.082353</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.074510</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.074510</real>\n\t</dict>\n</dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "error": {
+     "code": "import_unsupported"
+    }
+   }
+  },
+  {
+   "name": "XML entities",
+   "file": "x.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist [<!ENTITY a \"aaaa\"><!ENTITY b \"&a;&a;\">]>\n<plist version=\"1.0\">\n<dict>\n<key>&b;</key></dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "external entity",
+   "file": "x.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist [<!ENTITY a SYSTEM \"file:///etc/passwd\">]>\n<plist version=\"1.0\">\n<dict>\n<key>&a;</key></dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "XML nested 40 deep",
+   "file": "x.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n<dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict><dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict></dict>\n</plist>\n",
+   "expect": {
+    "format": "itermcolors",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "iTerm cut short",
+   "file": "x.itermcolors",
+   "text": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>Ansi 0 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.176471</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.172549</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.172549</real>\n\t</dict>\n\t<key>Ansi 1 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.513725</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.521569</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.925490</real>\n\t</dict>\n\t<key>Ansi 2 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.603922</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.780392</real>\n\t\t<key>Red Component</key>\n\t\t<real>0.560784</real>\n\t</dict>\n\t<key>Ansi 3 Color</key>\n\t<dict>\n\t\t<key>Blue Component</key>\n\t\t<real>0.478431</real>\n\t\t<key>Green Component</key>\n\t\t<real>0.741176</rea",
+   "expect": {
+    "format": "itermcolors",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "a web page",
+   "file": "x.html",
+   "text": "<html><body>404</body></html>",
+   "expect": {
+    "format": "itermcolors",
+    "error": {
+     "code": "import_unsupported"
+    }
+   }
+  },
+  {
+   "name": "Alacritty",
+   "file": "lumi_noite.toml",
+   "text": "# Lumi Noite\n[colors.primary]\nbackground = '#131315'\nforeground = '#e6e4df'\n\n[colors.cursor]\ntext = \"CellBackground\"\n\n[colors.normal]\nblack   = '#2c2c2d' # black\nred     = '#ec8583' # red\ngreen   = '#8fc79a' # green\nyellow  = '#e0bd7a' # yellow\nblue    = '#8fb2e8' # blue\nmagenta = '#b9a7dd' # magenta\ncyan    = '#86c5cf' # cyan\nwhite   = '#d0cec9' # white\n\n[colors.bright]\nblack   = '#8d8c8a' # black\nred     = '#f49b99' # red\ngreen   = '#a5d8af' # green\nyellow  = '#efd08f' # yellow\nblue    = '#a9c6f3' # blue\nmagenta = '#cbbcea' # magenta\ncyan    = '#9fd8e1' # cyan\nwhite   = '#ffffff' # white\n",
+   "expect": {
+    "format": "alacritty",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: lumi-noite\nname: \"lumi_noite\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Alacritty, 0x and dotted keys",
+   "file": "a.toml",
+   "text": "import = [\"~/outro.toml\", '''x''']\ncolors.primary = { background = \"0x131315\", foreground = \"0xE6E4DF\" }\ncolors.normal.blue = \"0x8fb2e8\"\n[window]\nopacity = 0.9\npadding = { x = 1, y = 2 }\n",
+   "expect": {
+    "format": "alacritty",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: a\nname: \"a\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  primary: \"#8fb2e8\"\n",
+      "from": {
+       "background": "background",
+       "primary": "ansi 4",
+       "text": "foreground"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Alacritty, older YAML",
+   "file": "a.yml",
+   "text": "colors:\n  # base\n  primary:\n    background: '0x131315'\n    foreground: '0xe6e4df'\n  normal:\n    blue:    '0x8fb2e8'\n    red:     '#ec8583'\n",
+   "expect": {
+    "format": "alacritty",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: a\nname: \"a\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  primary: \"#8fb2e8\"\n  error: \"#ec8583\"\n",
+      "from": {
+       "background": "background",
+       "error": "ansi 1",
+       "primary": "ansi 4",
+       "text": "foreground"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "Alacritty, YAML anchors",
+   "file": "a.yml",
+   "text": "schemes:\n  a: &a\n    primary:\n      background: '0x131315'\ncolors: *a\n",
+   "expect": {
+    "format": "alacritty",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "Alacritty, not a colour",
+   "file": "a.toml",
+   "text": "[colors.primary]\nbackground = \"black\"\nforeground = \"#e6e4df\"\n",
+   "expect": {
+    "format": "alacritty",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "Alacritty, settings without colours",
+   "file": "a.toml",
+   "text": "[colors.cursor]\ntext = \"#131315\"\n",
+   "expect": {
+    "format": "alacritty",
+    "error": {
+     "code": "import_unsupported"
+    }
+   }
+  },
+  {
+   "name": "base16, flat",
+   "file": "b.yaml",
+   "text": "scheme: \"Noite Dezesseis\"\nauthor: \"lumi (https://example.com)\"\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: noite-dezesseis\nname: \"Noite Dezesseis\"\nauthor: \"lumi (https://example.com)\"\ncolors:\n  background: \"#131315\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base0C",
+       "muted": "base04",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "base16, palette",
+   "file": "b.yaml",
+   "text": "system: \"base16\"\nname: \"Noite, dezesseis\"\nvariant: \"dark\"\npalette:\n  base00: \"#131315\" # 0\n  base01: \"#2c2c2d\" # 1\n  base02: \"#272c37\" # 2\n  base03: \"#8d8c8a\" # 3\n  base04: \"#9e9d9a\" # 4\n  base05: \"#e6e4df\" # 5\n  base06: \"#f0eee9\" # 6\n  base07: \"#ffffff\" # 7\n  base08: \"#ec8583\" # 8\n  base09: \"#e39a6b\" # 9\n  base0A: \"#e0bd7a\" # 10\n  base0B: \"#8fc79a\" # 11\n  base0C: \"#86c5cf\" # 12\n  base0D: \"#8fb2e8\" # 13\n  base0E: \"#b9a7dd\" # 14\n  base0F: \"#a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: noite-dezesseis\nname: \"Noite, dezesseis\"\nappearance: dark\ncolors:\n  background: \"#131315\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base0C",
+       "muted": "base04",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "base24",
+   "file": "b.yaml",
+   "text": "system: base24\nname: Noite 24\nvariant: dark\npalette:\n  base00: \"#131315\" # 0\n  base01: \"#2c2c2d\" # 1\n  base02: \"#272c37\" # 2\n  base03: \"#8d8c8a\" # 3\n  base04: \"#9e9d9a\" # 4\n  base05: \"#e6e4df\" # 5\n  base06: \"#f0eee9\" # 6\n  base07: \"#ffffff\" # 7\n  base08: \"#ec8583\" # 8\n  base09: \"#e39a6b\" # 9\n  base0A: \"#e0bd7a\" # 10\n  base0B: \"#8fc79a\" # 11\n  base0C: \"#86c5cf\" # 12\n  base0D: \"#8fb2e8\" # 13\n  base0E: \"#b9a7dd\" # 14\n  base0F: \"#a5795a\" # 15\n  base10: \"#101012\" # 16\n  base11: \"#0c0c0e\" # 17\n  base12: \"#f49b99\" # 18\n  base13: \"#efd08f\" # 19\n  base14: \"#a5d8af\" # 20\n  base15: \"#9fd8e1\" # 21\n  base16: \"#a9c6f3\" # 22\n  base17: \"#cbbcea\" # 23\n",
+   "expect": {
+    "format": "base24",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: noite-24\nname: \"Noite 24\"\nappearance: dark\ncolors:\n  background: \"#131315\"\n  overlay: \"#101012\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base16",
+       "muted": "base04",
+       "overlay": "base10",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "base16 with one colour missing",
+   "file": "b.yaml",
+   "text": "scheme: X\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\n",
+   "expect": {
+    "format": "base16",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "name with control characters and too long",
+   "file": "b.yaml",
+   "text": "scheme: \"a\u001b[31m\u202ebbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: a-31mbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\nname: \"a[31mbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"\ncolors:\n  background: \"#131315\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base0C",
+       "muted": "base04",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "VS Code",
+   "file": "noite-color-theme.json",
+   "text": "{\n\t// A theme for the example\n\t\"$schema\": \"vscode://schemas/color-theme\",\n\t\"name\": \"Noite // de teste\",\n\t\"type\": \"dark\",\n\t\"colors\": {\n\t\t\"editor.background\": \"#131315FF\",\n\t\t\"editor.foreground\": \"#E6E4DF\",\n\t\t\"focusBorder\": \"#596F99\",\n\t\t\"textLink.foreground\": \"#8fb2e8\", /* the lamp */\n\t\t\"list.activeSelectionBackground\": \"#8FB2E833\",\n\t\t\"editorWidget.background\": \"#101012\",\n\t\t\"panel.border\": \"#444\",\n\t\t\"terminal.ansiCyan\": \"#86c5cf\",\n\t\t\"terminal.ansiBrightBlue\": \"#839496\",\n\t\t\"terminal.ansiRed\": null,\n\t\t\"errorForeground\": \"#ec8583\",\n\t},\n\t\"tokenColors\": [{\"scope\": \"comment\", \"settings\": {\"foreground\": \"#ff0000\",},},],\n}\n",
+   "expect": {
+    "format": "vscode",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: noite-de-teste\nname: \"Noite // de teste\"\nappearance: dark\ncolors:\n  background: \"#131315\"\n  overlay: \"#101012\"\n  selected: \"#2c333f\"\n  text: \"#e6e4df\"\n  border: \"#444444\"\n  primary: \"#8fb2e8\"\n  accent: \"#86c5cf\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "terminal.ansiCyan",
+       "background": "editor.background",
+       "border": "panel.border",
+       "error": "errorForeground",
+       "info": "terminal.ansiCyan",
+       "overlay": "editorWidget.background",
+       "primary": "textLink.foreground",
+       "selected": "list.activeSelectionBackground",
+       "text": "editor.foreground"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "VS Code, colours in another file",
+   "file": "x.json",
+   "text": "{\"name\": \"Dark+\", \"include\": \"./dark_vs.json\", \"tokenColors\": []}",
+   "expect": {
+    "format": "vscode",
+    "error": {
+     "code": "import_include",
+     "value": "./dark_vs.json"
+    }
+   }
+  },
+  {
+   "name": "VS Code, no colours",
+   "file": "x.json",
+   "text": "{\"name\": \"x\"}",
+   "expect": {
+    "format": "vscode",
+    "error": {
+     "code": "import_unsupported"
+    }
+   }
+  },
+  {
+   "name": "JSON nested 40 deep",
+   "file": "x.json",
+   "text": "{\"a\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}",
+   "expect": {
+    "format": "vscode",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "JSON cut short",
+   "file": "x.json",
+   "text": "{\n\t// A theme for the example\n\t\"$schema\": \"vscode://schemas/color-theme\",\n\t\"name\": \"Noite // de teste\",\n\t\"type\": \"dark\",\n\t\"colors\": {\n\t\t\"editor.background\": \"#131315FF\",\n\t\t\"editor.foreground\": \"#E6E4D",
+   "expect": {
+    "format": "vscode",
+    "error": {
+     "code": "import_invalid"
+    }
+   }
+  },
+  {
+   "name": "path in the file name",
+   "file": "../../.config/nada.toml",
+   "text": "# Lumi Noite\n[colors.primary]\nbackground = \"#131315\"\nforeground = \"#e6e4df\"\n\n[colors.cursor]\ntext = \"CellBackground\"\n\n[colors.normal]\nblack   = \"#2c2c2d\" # black\nred     = \"#ec8583\" # red\ngreen   = \"#8fc79a\" # green\nyellow  = \"#e0bd7a\" # yellow\nblue    = \"#8fb2e8\" # blue\nmagenta = \"#b9a7dd\" # magenta\ncyan    = \"#86c5cf\" # cyan\nwhite   = \"#d0cec9\" # white\n\n[colors.bright]\nblack   = \"#8d8c8a\" # black\nred     = \"#f49b99\" # red\ngreen   = \"#a5d8af\" # green\nyellow  = \"#efd08f\" # yellow\nblue    = \"#a9c6f3\" # blue\nmagenta = \"#cbbcea\" # magenta\ncyan    = \"#9fd8e1\" # cyan\nwhite   = \"#ffffff\" # white\n",
+   "expect": {
+    "format": "alacritty",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: nada\nname: \"nada\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "file name without a letter",
+   "file": "日本.toml",
+   "text": "# Lumi Noite\n[colors.primary]\nbackground = \"#131315\"\nforeground = \"#e6e4df\"\n\n[colors.cursor]\ntext = \"CellBackground\"\n\n[colors.normal]\nblack   = \"#2c2c2d\" # black\nred     = \"#ec8583\" # red\ngreen   = \"#8fc79a\" # green\nyellow  = \"#e0bd7a\" # yellow\nblue    = \"#8fb2e8\" # blue\nmagenta = \"#b9a7dd\" # magenta\ncyan    = \"#86c5cf\" # cyan\nwhite   = \"#d0cec9\" # white\n\n[colors.bright]\nblack   = \"#8d8c8a\" # black\nred     = \"#f49b99\" # red\ngreen   = \"#a5d8af\" # green\nyellow  = \"#efd08f\" # yellow\nblue    = \"#a9c6f3\" # blue\nmagenta = \"#cbbcea\" # magenta\ncyan    = \"#9fd8e1\" # cyan\nwhite   = \"#ffffff\" # white\n",
+   "expect": {
+    "format": "alacritty",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: theme\nname: \"日本\"\ncolors:\n  background: \"#131315\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#a9c6f3\"\n",
+      "from": {
+       "accent": "ansi 6",
+       "background": "background",
+       "error": "ansi 1",
+       "info": "ansi 12",
+       "primary": "ansi 4",
+       "secondary": "ansi 5",
+       "success": "ansi 2",
+       "text": "foreground",
+       "text-dim": "ansi 8",
+       "warning": "ansi 3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a note",
+   "file": "nota.md",
+   "text": "# Oi\n\nTexto.\n",
+   "expect": {
+    "format": "",
+    "error": {
+     "code": "import_unsupported"
+    }
+   }
+  }
+ ],
+ "source": "docs/SPEC-THEMES.md §9"
+}

@@ -1,0 +1,290 @@
+{
+ "cases": [
+  {
+   "name": "never chose, dark",
+   "files": null,
+   "slot": "dark",
+   "id": "",
+   "expect": {
+    "choice": {
+     "id": "lumi-noite",
+     "from": "builtin"
+    },
+    "entries": null
+   }
+  },
+  {
+   "name": "never chose, light",
+   "files": null,
+   "slot": "light",
+   "id": "",
+   "expect": {
+    "choice": {
+     "id": "lumi-dia",
+     "from": "builtin"
+    },
+    "entries": null
+   }
+  },
+  {
+   "name": "a stored choice stays",
+   "files": null,
+   "slot": "dark",
+   "id": "tokyo-night",
+   "expect": {
+    "choice": {
+     "id": "tokyo-night",
+     "from": "builtin"
+    },
+    "entries": null
+   }
+  },
+  {
+   "name": "a file",
+   "files": [
+    {
+     "name": "a.yaml",
+     "text": "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"
+    }
+   ],
+   "slot": "dark",
+   "id": "serra",
+   "expect": {
+    "choice": {
+     "id": "serra",
+     "from": "file"
+    },
+    "entries": [
+     {
+      "file": "a.yaml",
+      "id": "serra"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a terminal theme by its name",
+   "files": [
+    {
+     "name": "x.yml",
+     "text": "name: Meu Tema\nis_dark: true\n"
+    }
+   ],
+   "slot": "dark",
+   "id": "Meu Tema",
+   "expect": {
+    "choice": {
+     "id": "Meu Tema",
+     "from": "file"
+    },
+    "entries": [
+     {
+      "file": "x.yml",
+      "id": "Meu Tema",
+      "warnings": [
+       {
+        "code": "legacy_format"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "a file wins over the built-in",
+   "files": [
+    {
+     "name": "nord.yaml",
+     "text": "lumi-theme: 1\nid: nord\nname: X\nextends: nord\n"
+    }
+   ],
+   "slot": "dark",
+   "id": "nord",
+   "expect": {
+    "choice": {
+     "id": "nord",
+     "from": "file"
+    },
+    "entries": [
+     {
+      "file": "nord.yaml",
+      "id": "nord",
+      "replaces": "nord"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a broken file leaves the built-in",
+   "files": [
+    {
+     "name": "nord.yaml",
+     "text": "lumi-theme: 1\nname: X\ncolors:\n  text: red\n"
+    }
+   ],
+   "slot": "dark",
+   "id": "nord",
+   "expect": {
+    "choice": {
+     "id": "nord",
+     "from": "builtin"
+    },
+    "entries": [
+     {
+      "file": "nord.yaml",
+      "errors": [
+       {
+        "code": "bad_color",
+        "line": 4,
+        "key": "text",
+        "value": "red"
+       },
+       {
+        "code": "missing_key",
+        "key": "colors.background"
+       },
+       {
+        "code": "missing_key",
+        "key": "colors.primary"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "the last file of an id is used",
+   "files": [
+    {
+     "name": "b.yaml",
+     "text": "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"
+    },
+    {
+     "name": "a.yaml",
+     "text": "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"
+    },
+    {
+     "name": "c.yml",
+     "text": "lumi-theme: 1\nid: outro\nname: X\nextends: nord\n"
+    }
+   ],
+   "slot": "dark",
+   "id": "serra",
+   "expect": {
+    "choice": {
+     "id": "serra",
+     "from": "file"
+    },
+    "entries": [
+     {
+      "file": "a.yaml",
+      "id": "serra",
+      "shadowed": true
+     },
+     {
+      "file": "b.yaml",
+      "id": "serra"
+     },
+     {
+      "file": "c.yml",
+      "id": "outro"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing, dark",
+   "files": null,
+   "slot": "dark",
+   "id": "sumiu",
+   "expect": {
+    "choice": {
+     "id": "lumi-noite",
+     "from": "fallback",
+     "missing": "sumiu"
+    },
+    "entries": null
+   }
+  },
+  {
+   "name": "missing in light mode never goes dark",
+   "files": null,
+   "slot": "light",
+   "id": "sumiu",
+   "expect": {
+    "choice": {
+     "id": "lumi-dia",
+     "from": "fallback",
+     "missing": "sumiu"
+    },
+    "entries": null
+   }
+  },
+  {
+   "name": "a light theme named for dark is used",
+   "files": null,
+   "slot": "dark",
+   "id": "github-light",
+   "expect": {
+    "choice": {
+     "id": "github-light",
+     "from": "builtin"
+    },
+    "entries": null
+   }
+  },
+  {
+   "name": "other files are not themes",
+   "files": [
+    {
+     "name": ".a.yaml",
+     "text": "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"
+    },
+    {
+     "name": "a.yaml~",
+     "text": "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"
+    },
+    {
+     "name": "a.txt",
+     "text": "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"
+    },
+    {
+     "name": ".yaml",
+     "text": "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"
+    }
+   ],
+   "slot": "dark",
+   "id": "serra",
+   "expect": {
+    "choice": {
+     "id": "lumi-noite",
+     "from": "fallback",
+     "missing": "serra"
+    },
+    "entries": null
+   }
+  }
+ ],
+ "free_id": {
+  "cases": [
+   {
+    "expect": "new",
+    "id": "new"
+   },
+   {
+    "expect": "nord-3",
+    "id": "nord"
+   },
+   {
+    "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
+    "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   }
+  ],
+  "taken": [
+   "nord",
+   "nord-2",
+   "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  ]
+ },
+ "source": "docs/SPEC-THEMES.md §8.1 to §8.3"
+}

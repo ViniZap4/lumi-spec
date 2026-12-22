@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/themes/builtin.schema.json",
+  "title": "derived colours of the built-in themes (SPEC-THEMES \u00a75.3, \u00a76)",
+  "type": "object",
+  "required": [
+    "source",
+    "themes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "themes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "ink-4",
+          "tones"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ink-4": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "tones": {
+            "type": "object",
+            "required": [
+              "primary",
+              "secondary",
+              "accent",
+              "success",
+              "warning",
+              "danger",
+              "info"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "primary": {
+                "type": "object",
+                "required": [
+                  "icon",
+                  "text",
+                  "soft",
+                  "strong",
+                  "on-strong",
+                  "on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "soft": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on-strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  }
+                }
+              },
+              "secondary": {
+                "type": "object",
+                "required": [
+                  "icon",
+                  "text",
+                  "soft",
+                  "strong",
+                  "on-strong",
+                  "on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "soft": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on-strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  }
+                }
+              },
+              "accent": {
+                "type": "object",
+                "required": [
+                  "icon",
+                  "text",
+                  "soft",
+                  "strong",
+                  "on-strong",
+                  "on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "soft": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on-strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  }
+                }
+              },
+              "success": {
+                "type": "object",
+                "required": [
+                  "icon",
+                  "text",
+                  "soft",
+                  "strong",
+                  "on-strong",
+                  "on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "soft": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on-strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  }
+                }
+              },
+              "warning": {
+                "type": "object",
+                "required": [
+                  "icon",
+                  "text",
+                  "soft",
+                  "strong",
+                  "on-strong",
+                  "on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "soft": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on-strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  }
+                }
+              },
+              "danger": {
+                "type": "object",
+                "required": [
+                  "icon",
+                  "text",
+                  "soft",
+                  "strong",
+                  "on-strong",
+                  "on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "soft": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on-strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  }
+                }
+              },
+              "info": {
+                "type": "object",
+                "required": [
+                  "icon",
+                  "text",
+                  "soft",
+                  "strong",
+                  "on-strong",
+                  "on"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "icon": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "soft": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on-strong": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  },
+                  "on": {
+                    "type": "string",
+                    "pattern": "^#[0-9a-f]{6}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,8 +1,8 @@
 # lumi-spec
 
 Shared, machine-readable contracts for every lumi client and the server: conformance vectors
-(CRDT protocol, book status, kanban, canvas, keymap, vim, LFM render tree, editor suggestions, transclusion, attachments in federation), the `lumi-ops/1`
-registry, and the cgo-free Go planners shared by server and TUI.
+(CRDT protocol, book status, kanban, canvas, keymap, vim, LFM render tree, editor suggestions, transclusion, attachments in federation, themes), the `lumi-ops/1`
+registry, the built-in theme catalogue, and the cgo-free Go planners shared by server and TUI.
 
 Consumed as a git submodule at `spec/` by `lumi-server`, `lumi-tui`, `lumi-web` and `lumi-apple`.
 Normative prose lives in the umbrella `docs/`; this repo holds the data that proves parity.
@@ -16,6 +16,7 @@ vectors/<family>/
   *.json               vectors / case tables
   fixtures/            raw byte fixtures the cases point at (never normalised, see .gitattributes)
   README.md            what the family proves and how a client runs it
+themes/                the built-in themes: catalog.json (the only source), its schema, credits and licence notices
 ops/
   registry.json        the lumi-ops/1 registry: args (JSON Schema), caps, flags, kinds, MCP/CLI/ex aliases (SPEC-OPS §3)
   registry.schema.json meta-schema of the registry
@@ -24,6 +25,9 @@ go/                    Go module github.com/ViniZap4/lumi-spec/go (stdlib only, 
   vectors/             validator: schemas + cross-file semantic checks
   cmd/lumi-vectors/    CLI wrapper for CI
   ops/                 reference op planners shared by the server and the TUI
+  themes/              reference of SPEC-THEMES: reader, resolver, catalogue, loading, import
+  cmd/genthemes/       writes vectors/themes from hand-written cases; refuses when the reference disagrees
+  cmd/lumi-theme/      prints what lumi makes of a theme file or of another tool's
   cmd/genvectors/      writes ops/vectors from hand-written cases; refuses when a planner disagrees
 tools/crdt-ref/run.mjs reference executor of vectors/crdt on yjs 13.6
 scripts/check-copies.sh compares the in-repo copies in the client repos with this repo
@@ -60,6 +64,7 @@ scripts/check-copies.sh compares the in-repo copies in the client repos with thi
 | [`vectors/device-flow`](vectors/device-flow) | the device code state machine, the wrong-user-code limiter and user-code normalisation (SPEC-ENTERPRISE §11) | server, TUI (`go/deviceflow`) |
 | [`vectors/events`](vectors/events) | outbound webhook signatures: Standard Webhooks HMAC-SHA256 over `id.timestamp.body`, `whsec_` secrets, rotation with two signatures, the ±300 s replay window and `webhook-id` dedupe (SPEC-EVENTS §4) | server, TUI (`go/events`) |
 | [`vectors/fedfiles`](vectors/fedfiles) | attachments in federation: a note's attachment references, the eligible set of a link with one reason per excluded file (proto, switch, mode, seal, folder levels, references, held folders), the relay protocol 4 file frames 13–19 with their caps, chunking, resume and the receiver's integrity checks (SPEC-ENTERPRISE §14.8) | server (`go/fedfiles`) |
+| [`vectors/themes`](vectors/themes) | theme files `lumi-theme/1`: reader and messages, derived slots, contrast, tones, older terminal files, which theme is used, import from iTerm, Alacritty, base16/24 and VS Code (SPEC-THEMES); the built-ins are in [`themes`](themes) | web, Apple, TUI |
 | [`ops`](ops) | the `lumi-ops/1` registry and op conformance vectors: UTF-16 edits and inverse, multi-note steps (incl. `move_to` for `note.move`), concurrency pairs, incl. multi-note pairs (`note` + `notes`: a multi op contributes its step on `note`) (SPEC-OPS) | server, TUI (`go/ops` planners), web, Apple |
 
 A family under `vectors/` is validated by `go/vectors` through its `family.json`. `ops/` has its own

@@ -1,0 +1,141 @@
+{
+  "source": "docs/SPEC-THEMES.md §3.3, §9.1",
+  "errors": [
+    {
+      "code": "too_large",
+      "en": "The file is larger than 8 KB.",
+      "pt-BR": "O arquivo passa de 8 KB."
+    },
+    {
+      "code": "not_text",
+      "en": "The file is not UTF-8 text.",
+      "pt-BR": "O arquivo não é texto UTF-8."
+    },
+    {
+      "code": "unreadable",
+      "en": "The file could not be read.",
+      "pt-BR": "Não foi possível ler o arquivo."
+    },
+    {
+      "code": "syntax",
+      "en": "Line {line}: lumi could not read this line.",
+      "pt-BR": "Linha {line}: o lumi não conseguiu ler esta linha."
+    },
+    {
+      "code": "version",
+      "en": "This theme needs a newer lumi (format {value}).",
+      "pt-BR": "Este tema precisa de um lumi mais novo (formato {value})."
+    },
+    {
+      "code": "missing_key",
+      "en": "\"{key}\" is missing.",
+      "pt-BR": "Falta \"{key}\"."
+    },
+    {
+      "code": "duplicate_key",
+      "en": "Line {line}: \"{key}\" appears twice.",
+      "pt-BR": "Linha {line}: \"{key}\" aparece duas vezes."
+    },
+    {
+      "code": "bad_color",
+      "en": "Line {line}: \"{value}\" is not a colour for {key}. Use #rrggbb.",
+      "pt-BR": "Linha {line}: \"{value}\" não é uma cor para {key}. Use #rrggbb."
+    },
+    {
+      "code": "bad_name",
+      "en": "Line {line}: the name must have 1 to 40 characters, with no control characters.",
+      "pt-BR": "Linha {line}: o nome precisa ter de 1 a 40 caracteres, sem caracteres de controle."
+    },
+    {
+      "code": "bad_id",
+      "en": "Line {line}: the id takes only a to z, 0 to 9 and \"-\", up to 40 characters.",
+      "pt-BR": "Linha {line}: o id só aceita a a z, 0 a 9 e \"-\", até 40 caracteres."
+    },
+    {
+      "code": "bad_value",
+      "en": "Line {line}: \"{value}\" does not work for {key}.",
+      "pt-BR": "Linha {line}: \"{value}\" não serve para {key}."
+    },
+    {
+      "code": "extends_unknown",
+      "en": "Line {line}: this lumi has no built-in theme \"{value}\".",
+      "pt-BR": "Linha {line}: este lumi não tem o tema \"{value}\"."
+    },
+    {
+      "code": "text_unreadable",
+      "en": "The text cannot be read on this background ({ratio}:1).",
+      "pt-BR": "Não dá para ler o texto sobre este fundo ({ratio}:1)."
+    }
+  ],
+  "warnings": [
+    {
+      "code": "contrast",
+      "en": "{key} was too faint ({ratio}:1). lumi draws {to} instead of {value}.",
+      "pt-BR": "{key} tinha pouco contraste ({ratio}:1). O lumi usa {to} no lugar de {value}."
+    },
+    {
+      "code": "surface",
+      "en": "{key} made the colours on it hard to read. lumi draws {to} instead of {value}.",
+      "pt-BR": "{key} deixava as cores sobre ele difíceis de ler. O lumi usa {to} no lugar de {value}."
+    },
+    {
+      "code": "unknown_key",
+      "en": "Line {line}: lumi does not know \"{key}\" and skipped it.",
+      "pt-BR": "Linha {line}: o lumi não conhece \"{key}\" e pulou."
+    },
+    {
+      "code": "bad_value",
+      "en": "Line {line}: \"{value}\" does not work for {key}. lumi skipped it.",
+      "pt-BR": "Linha {line}: \"{value}\" não serve para {key}. O lumi pulou."
+    },
+    {
+      "code": "bad_color",
+      "en": "Line {line}: \"{value}\" does not work for {key}. lumi skipped it.",
+      "pt-BR": "Linha {line}: \"{value}\" não serve para {key}. O lumi pulou."
+    },
+    {
+      "code": "legacy_format",
+      "en": "This file uses the older terminal format. It still works.",
+      "pt-BR": "Este arquivo usa o formato antigo do terminal. Ele continua funcionando."
+    }
+  ],
+  "notices": [
+    {
+      "code": "shadowed",
+      "en": "{file} has the same id and is used instead.",
+      "pt-BR": "{file} tem o mesmo id e é usado no lugar deste."
+    },
+    {
+      "code": "replaces",
+      "en": "Replaces lumi's {name}.",
+      "pt-BR": "Substitui o {name} do lumi."
+    },
+    {
+      "code": "missing",
+      "en": "{id} is not on this device.",
+      "pt-BR": "{id} não está neste aparelho."
+    }
+  ],
+  "import": [
+    {
+      "code": "import_too_large",
+      "en": "The file is larger than 1 MB.",
+      "pt-BR": "O arquivo passa de 1 MB."
+    },
+    {
+      "code": "import_unsupported",
+      "en": "lumi does not recognise this theme file.",
+      "pt-BR": "O lumi não reconhece este arquivo de tema."
+    },
+    {
+      "code": "import_invalid",
+      "en": "This {format} file is damaged or incomplete.",
+      "pt-BR": "Este arquivo {format} está danificado ou incompleto."
+    },
+    {
+      "code": "import_include",
+      "en": "This theme keeps its colours in another file ({value}). Import that one.",
+      "pt-BR": "Este tema guarda as cores em outro arquivo ({value}). Importe aquele."
+    }
+  ]
+}

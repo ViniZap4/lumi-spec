@@ -1,0 +1,672 @@
+{
+ "cases": [
+  {
+   "name": "smallest",
+   "stem": "pitanga",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "pitanga",
+     "name": "Pitanga",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "every key",
+   "text": "# All of it\nlumi-theme: 1\nid: serra-noite\nname: Serra à noite\nauthor: Ana\nappearance: dark\npair: serra-dia\ncolors:\n  background: \"#16201d\"\n  overlay: \"#101816\"\n  selected: \"#25352f\"\n  text: \"#dfe8e2\"\n  text-dim: \"#93a59c\"\n  muted: \"#93a59c\"\n  border: \"#3a4c45\"\n  separator: \"#25352f\"\n  primary: \"#7fc8a9\"\n  secondary: \"#c3a6e0\"\n  accent: \"#8fc7e8\"\n  success: \"#9bd27f\"\n  warning: \"#e6bf72\"\n  error: \"#f08a86\"\n  info: \"#7fb4ea\"\n  logo: [\"#7fc8a9\", \"#8fc7e8\", \"#c3a6e0\"]\ntones:\n  danger-strong: \"#d94a44\"\noptions:\n  fill-background: true\n",
+   "expect": {
+    "file": {
+     "id": "serra-noite",
+     "name": "Serra à noite",
+     "author": "Ana",
+     "appearance": "dark",
+     "pair": "serra-dia",
+     "slots": {
+      "accent": "#8fc7e8",
+      "background": "#16201d",
+      "border": "#3a4c45",
+      "error": "#f08a86",
+      "info": "#7fb4ea",
+      "muted": "#93a59c",
+      "overlay": "#101816",
+      "primary": "#7fc8a9",
+      "secondary": "#c3a6e0",
+      "selected": "#25352f",
+      "separator": "#25352f",
+      "success": "#9bd27f",
+      "text": "#dfe8e2",
+      "text-dim": "#93a59c",
+      "warning": "#e6bf72"
+     },
+     "logo": [
+      "#7fc8a9",
+      "#8fc7e8",
+      "#c3a6e0"
+     ],
+     "strong": {
+      "danger": "#d94a44"
+     },
+     "fill_background": true
+    }
+   }
+  },
+  {
+   "name": "extends needs no colours",
+   "text": "lumi-theme: 1\nname: Só o nome\nextends: dracula\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "Só o nome",
+     "extends": "dracula",
+     "slots": {}
+    }
+   }
+  },
+  {
+   "name": "BOM, CRLF, document start, trailing spaces",
+   "text": "\ufeff---\r\nlumi-theme: 1  \r\nname: Pitanga  \r\ncolors:  \r\n  background: \"#1b1416\"  \r\n  text: \"#f0e4e1\"  \r\n  primary: \"#ff7a6b\"  \r\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "Pitanga",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "bare colours are colours, not comments",
+   "text": "lumi-theme: 1\nname: T\ncolors:\n  background: #1B1416\n  text: #f0e4e1   # the ink\n  primary: '#ff7a6b' # single quotes\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "T",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "logo as a list",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n  logo:\n    - \"#ff7a6b\"\n    - #f0e4e1\n    - '#aabbcc'\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "Pitanga",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     },
+     "logo": [
+      "#ff7a6b",
+      "#f0e4e1",
+      "#aabbcc"
+     ]
+    }
+   }
+  },
+  {
+   "name": "a key after the logo list",
+   "text": "lumi-theme: 1\nname: T\ncolors:\n  logo:\n    - \"#ff7a6b\"\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "T",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     },
+     "logo": [
+      "#ff7a6b"
+     ]
+    }
+   }
+  },
+  {
+   "name": "quotes in a name",
+   "text": "lumi-theme: 1\nname: \"Um \\\"tema\\\" \\\\ só\"\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "Um \"tema\" \\ só",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "single quotes in a name",
+   "text": "lumi-theme: 1\nname: 'D''água # não é comentário'\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "D'água # não é comentário",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "a comment after a plain name",
+   "text": "lumi-theme: 1\nname: Pitanga # vermelha\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "Pitanga",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "flag emoji in a name",
+   "text": "lumi-theme: 1\nname: Bandeira 🏳\ufe0f\u200d🌈\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "Bandeira 🏳\ufe0f\u200d🌈",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "id from the file name",
+   "stem": "Meu Tema (cópia 2)",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "meu-tema-c-pia-2",
+     "name": "Pitanga",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "long file name",
+   "stem": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "file": {
+     "id": "ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-ab-a",
+     "name": "Pitanga",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "file name without a letter",
+   "stem": "日本",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_id",
+      "key": "id",
+      "value": "日本"
+     }
+    ]
+   }
+  },
+  {
+   "name": "8192 bytes",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "pad": 8192,
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "Pitanga",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    }
+   }
+  },
+  {
+   "name": "8193 bytes",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "pad": 8193,
+   "expect": {
+    "errors": [
+     {
+      "code": "too_large"
+     }
+    ]
+   }
+  },
+  {
+   "name": "NUL",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n\u0000",
+   "expect": {
+    "errors": [
+     {
+      "code": "not_text"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unknown keys are skipped",
+   "text": "lumi-theme: 1\nname: V\nhomepage: https://example.com\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n  cursor: \"#ffffff\"\nkinds:\n  bug: \"#ff0000\"\n  - x\ntones:\n  danger: \"#ff0000\"\n  hot: \"#ff0000\"\noptions:\n  hr: gradient\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "V",
+     "slots": {
+      "background": "#1b1416",
+      "primary": "#ff7a6b",
+      "text": "#f0e4e1"
+     }
+    },
+    "warnings": [
+     {
+      "code": "unknown_key",
+      "line": 3,
+      "key": "homepage"
+     },
+     {
+      "code": "unknown_key",
+      "line": 8,
+      "key": "colors.cursor"
+     },
+     {
+      "code": "unknown_key",
+      "line": 9,
+      "key": "kinds"
+     },
+     {
+      "code": "unknown_key",
+      "line": 13,
+      "key": "tones.danger"
+     },
+     {
+      "code": "unknown_key",
+      "line": 14,
+      "key": "tones.hot"
+     },
+     {
+      "code": "unknown_key",
+      "line": 16,
+      "key": "options.hr"
+     }
+    ]
+   }
+  },
+  {
+   "name": "newer version, one message",
+   "text": "lumi-theme: 2\nname: F\npalette:\n  - \"#1b1416\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "version",
+      "line": 1,
+      "key": "lumi-theme",
+      "value": "2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing text and primary",
+   "text": "lumi-theme: 1\nname: T\ncolors:\n  background: \"#1b1416\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "missing_key",
+      "key": "colors.text"
+     },
+     {
+      "code": "missing_key",
+      "key": "colors.primary"
+     }
+    ]
+   }
+  },
+  {
+   "name": "missing name",
+   "text": "lumi-theme: 1\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "missing_key",
+      "key": "name"
+     }
+    ]
+   }
+  },
+  {
+   "name": "not colours",
+   "text": "lumi-theme: 1\nname: T\ncolors:\n  background: \"#1b1416\"\n  text: tomato\n  primary: \"#f76\"\n  accent: \"url(https://example.com/x.png)\"\n  info: \"#11223344\"\n  error: \"var(--x)\"\n  border:\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_color",
+      "line": 5,
+      "key": "text",
+      "value": "tomato"
+     },
+     {
+      "code": "bad_color",
+      "line": 6,
+      "key": "primary",
+      "value": "#f76"
+     },
+     {
+      "code": "bad_color",
+      "line": 7,
+      "key": "accent",
+      "value": "url(https://example.com/x.png)"
+     },
+     {
+      "code": "bad_color",
+      "line": 8,
+      "key": "info",
+      "value": "#11223344"
+     },
+     {
+      "code": "bad_color",
+      "line": 9,
+      "key": "error",
+      "value": "var(--x)"
+     },
+     {
+      "code": "bad_color",
+      "line": 10,
+      "key": "border"
+     }
+    ]
+   }
+  },
+  {
+   "name": "closing a style",
+   "text": "lumi-theme: 1\nname: T\ncolors:\n  background: \"#1b1416;}body{display:none\"\n  text: \"#f0e4e1\"\n  primary: \"</style><script>\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_color",
+      "line": 4,
+      "key": "background",
+      "value": "#1b1416;}body{display:none"
+     },
+     {
+      "code": "bad_color",
+      "line": 6,
+      "key": "primary",
+      "value": "</style><script>"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bad logo items",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n  logo: [\"#ff7a6b\", red]\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_color",
+      "line": 7,
+      "key": "logo",
+      "value": "red"
+     }
+    ]
+   }
+  },
+  {
+   "name": "seven logo colours",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n  logo: [\"#111111\", \"#222222\", \"#333333\", \"#444444\", \"#555555\", \"#666666\", \"#777777\"]\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_value",
+      "key": "logo",
+      "value": "7"
+     }
+    ]
+   }
+  },
+  {
+   "name": "anchors, merge and duplicates",
+   "text": "lumi-theme: 1\nname: T\nbase: &a {x: 1}\ncolors:\n  <<: *a\n  background: &bg \"#1b1416\"\n  background: \"#000000\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "syntax",
+      "line": 3
+     },
+     {
+      "code": "syntax",
+      "line": 5
+     },
+     {
+      "code": "syntax",
+      "line": 6
+     },
+     {
+      "code": "duplicate_key",
+      "line": 7,
+      "key": "colors.background"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tags and block scalars",
+   "text": "lumi-theme: 1\nname: !!js/function x\nauthor: |\n  linha\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "syntax",
+      "line": 2
+     },
+     {
+      "code": "syntax",
+      "line": 3
+     },
+     {
+      "code": "syntax",
+      "line": 4
+     }
+    ]
+   }
+  },
+  {
+   "name": "tab indentation",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n\ttext: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "syntax",
+      "line": 5
+     },
+     {
+      "code": "missing_key",
+      "key": "colors.text"
+     }
+    ]
+   }
+  },
+  {
+   "name": "uneven indentation",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n    text: \"#f0e4e1\"\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "syntax",
+      "line": 5
+     },
+     {
+      "code": "missing_key",
+      "key": "colors.text"
+     }
+    ]
+   }
+  },
+  {
+   "name": "unclosed quote",
+   "text": "lumi-theme: 1\nname: Pitanga\ncolors:\n  background: \"#1b1416\"\n  text: \"#f0e4e1\n  primary: \"#ff7a6b\"\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "syntax",
+      "line": 5
+     }
+    ]
+   }
+  },
+  {
+   "name": "path as id, reversed name",
+   "text": "lumi-theme: 1\nid: ../../fora\nname: \"Nome \u202eodarig\"\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_id",
+      "line": 2,
+      "key": "id",
+      "value": "../../fora"
+     },
+     {
+      "code": "bad_name",
+      "line": 3,
+      "key": "name",
+      "value": "Nome �odarig"
+     }
+    ]
+   }
+  },
+  {
+   "name": "escape code in a name",
+   "text": "lumi-theme: 1\nname: \"a\u001b[31mb\"\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_name",
+      "line": 2,
+      "key": "name",
+      "value": "a�[31mb"
+     }
+    ]
+   }
+  },
+  {
+   "name": "41 characters in a name",
+   "text": "lumi-theme: 1\nname: ééééééééééééééééééééééééééééééééééééééééé\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_name",
+      "line": 2,
+      "key": "name",
+      "value": "ééééééééééééééééééééééééééééééééééééééé…"
+     }
+    ]
+   }
+  },
+  {
+   "name": "40 characters in a name",
+   "text": "lumi-theme: 1\nname: éééééééééééééééééééééééééééééééééééééééé\nextends: nord\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "éééééééééééééééééééééééééééééééééééééééé",
+     "extends": "nord",
+     "slots": {}
+    }
+   }
+  },
+  {
+   "name": "extends a theme lumi does not have",
+   "text": "lumi-theme: 1\nname: X\nextends: minha-base\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "extends_unknown",
+      "line": 3,
+      "key": "extends",
+      "value": "minha-base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bad appearance",
+   "text": "lumi-theme: 1\nname: X\nappearance: escuro\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_value",
+      "line": 3,
+      "key": "appearance",
+      "value": "escuro"
+     }
+    ]
+   }
+  },
+  {
+   "name": "small mistakes are skipped",
+   "text": "lumi-theme: 1\nname: X\nauthor: \"\u200b\"\npair: Outro Tema\nextends: nord\noptions:\n  fill-background: sim\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "X",
+     "extends": "nord",
+     "slots": {}
+    },
+    "warnings": [
+     {
+      "code": "bad_value",
+      "line": 3,
+      "key": "author"
+     },
+     {
+      "code": "bad_value",
+      "line": 4,
+      "key": "pair",
+      "value": "Outro Tema"
+     },
+     {
+      "code": "bad_value",
+      "line": 7,
+      "key": "fill-background",
+      "value": "sim"
+     }
+    ]
+   }
+  }
+ ],
+ "source": "docs/SPEC-THEMES.md §3"
+}

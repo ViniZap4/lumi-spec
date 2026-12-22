@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/themes/messages.schema.json",
+  "title": "theme messages (SPEC-THEMES \u00a73.3)",
+  "type": "object",
+  "required": [
+    "source",
+    "errors",
+    "warnings",
+    "notices",
+    "import"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string"
+    },
+    "errors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "en",
+          "pt-BR"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "pt-BR": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "en",
+          "pt-BR"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "pt-BR": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "en",
+          "pt-BR"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "pt-BR": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "import": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "code",
+          "en",
+          "pt-BR"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "pt-BR": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
