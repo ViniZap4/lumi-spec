@@ -44,6 +44,7 @@ var (
 	reHex     = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
 	reBare    = regexp.MustCompile(`^(#[0-9a-fA-F]{6})(?:\s+#.*)?$`)
 	reID      = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,39}$`)
+	reLegacy  = regexp.MustCompile(`^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}|[0-9]{1,3})(?:["'].*|\s+#.*)?$`)
 	reNew     = regexp.MustCompile(`(?m)^lumi-theme[ ]*:`)
 )
 
@@ -374,7 +375,7 @@ var legacyKeys = map[string]string{"primary": "primary", "secondary": "secondary
 
 // legacyColour accepts what the terminal draws today: #rrggbb, #rgb, ANSI 0–255.
 func legacyColour(v string) string {
-	if m := regexp.MustCompile(`^(#[0-9a-fA-F]{6}|#[0-9a-fA-F]{3}|[0-9]{1,3})(?:["'].*|\s+#.*)?$`).FindStringSubmatch(v); m != nil {
+	if m := reLegacy.FindStringSubmatch(v); m != nil {
 		v = strings.ToLower(m[1])
 		if len(v) == 4 && v[0] == '#' {
 			v = "#" + v[1:2] + v[1:2] + v[2:3] + v[2:3] + v[3:] + v[3:]
@@ -409,7 +410,7 @@ func xterm(n int) string {
 func parseLegacy(text string) (*File, []Diag, []Diag) {
 	f := &File{Slots: map[string]string{}, Strong: map[string]string{}, Legacy: true}
 	warns := []Diag{{Code: "legacy_format"}}
-	dark, inLogo := "", false
+	dark, inLogo, nameLine := "", false, 0
 	add := func(n int, key, v string) string {
 		c := legacyColour(v)
 		if c == "" && v != "" {
@@ -437,7 +438,7 @@ func parseLegacy(text string) (*File, []Diag, []Diag) {
 		k, v = strings.TrimSpace(k), strings.Trim(strings.TrimSpace(v), `"'`)
 		switch {
 		case k == "name":
-			f.Name, f.ID = v, v
+			f.Name, f.ID, nameLine = v, v, i+1
 		case k == "is_dark":
 			dark = v
 		case k == "fill_background":
@@ -452,6 +453,11 @@ func parseLegacy(text string) (*File, []Diag, []Diag) {
 	}
 	if f.Name == "" {
 		return nil, []Diag{{Code: "missing_key", Key: "name"}}, nil
+	}
+	// The id is this text and goes into settings files, so it may be long but not
+	// hold control, invisible or bidirectional characters.
+	if badText(f.ID, MaxBytes) {
+		return nil, []Diag{{Code: "bad_name", Line: nameLine, Key: "name", Value: clip(f.ID)}}, nil
 	}
 	f.Name = clip(f.Name)
 	if len(f.Logo) > 6 {

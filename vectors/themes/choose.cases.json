@@ -91,6 +91,37 @@
    }
   },
   {
+   "name": "a terminal theme with a control character is no theme",
+   "files": [
+    {
+     "name": "x.yml",
+     "text": "name: a\u001bb\n"
+    }
+   ],
+   "slot": "dark",
+   "id": "a\u001bb",
+   "expect": {
+    "choice": {
+     "id": "lumi-noite",
+     "from": "fallback",
+     "missing": "a\u001bb"
+    },
+    "entries": [
+     {
+      "file": "x.yml",
+      "errors": [
+       {
+        "code": "bad_name",
+        "line": 1,
+        "key": "name",
+        "value": "a�b"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
    "name": "a file wins over the built-in",
    "files": [
     {

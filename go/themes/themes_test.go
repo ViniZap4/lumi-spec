@@ -298,3 +298,33 @@ func FuzzImport(f *testing.F) {
 		}
 	})
 }
+
+// craftedLegacy is 200 terminal files at the size limit, made of the shortest lines
+// that still reach the colour reader.
+func craftedLegacy() []Source {
+	files := make([]Source, maxFiles)
+	for i := range files {
+		text := fmt.Sprintf("name: n%d\nlogo_colors:\n", i)
+		text += strings.Repeat("- x\n", (8192-len(text))/4)
+		files[i] = Source{Name: fmt.Sprintf("%03d.yaml", i), Text: text}
+	}
+	return files
+}
+
+// The person's folder is read at start: hostile files must not make it slow.
+func BenchmarkCraftedLegacyFiles(b *testing.B) {
+	files := craftedLegacy()
+	b.ReportAllocs()
+	for b.Loop() {
+		if n := len(List(files)); n != maxFiles {
+			b.Fatal(n)
+		}
+	}
+}
+
+// Compiling the pattern on each call costs dozens of allocations; matching costs a few.
+func TestLegacyColourDoesNotCompilePerCall(t *testing.T) {
+	if n := testing.AllocsPerRun(100, func() { legacyColour("#a1b2c3") }); n > 8 {
+		t.Errorf("%.0f allocations per colour", n)
+	}
+}

@@ -90,6 +90,13 @@ var legacyCases = []textCase{
 	{Name: "unreadable text is not refused", Text: "name: cinza\nis_dark: true\nbackground: \"#303030\"\ntext: \"#3a3a3a\"\nprimary: \"#ff9e64\"\n", want: "legacy_format contrast:text"},
 	{Name: "no name", Text: "primary: \"#ff9e64\"\n", want: "!missing_key:name"},
 	{Name: "empty file", Text: "", want: "!missing_key:name"},
+	{Name: "escape code in the name", Text: "is_dark: true\nname: a\x1b[31mb\n", want: "!bad_name:2:name"},
+	{Name: "carriage return in the name", Text: "name: a\rappearance.theme-mode: dark\n", want: "!bad_name:1:name"},
+	{Name: "line separator in the name", Text: "name: a\u2028b\n", want: "!bad_name:1:name"},
+	{Name: "reversed name", Text: "name: \"Nome \u202eodarig\"\n", want: "!bad_name:1:name"},
+	{Name: "zero-width space in the name", Text: "name: nord\u200b\n", want: "!bad_name:1:name"},
+	{Name: "a long name is still an id", Text: "name: " + strings.Repeat("Tema ", 12) + "longo\n", want: "legacy_format"},
+	{Name: "flag emoji in the name", Text: "name: Bandeira 🏳️\u200d🌈\n", want: "legacy_format"},
 }
 
 type chooseCase struct {
@@ -117,6 +124,7 @@ var chooseCases = []chooseCase{
 	{Name: "a stored choice stays", Slot: "dark", ID: "tokyo-night", want: "builtin tokyo-night"},
 	{Name: "a file", Slot: "dark", ID: "serra", Files: []themes.Source{src("a.yaml", "serra")}, want: "file serra a.yaml"},
 	{Name: "a terminal theme by its name", Slot: "dark", ID: "Meu Tema", Files: []themes.Source{{Name: "x.yml", Text: "name: Meu Tema\nis_dark: true\n"}}, want: "file Meu Tema x.yml"},
+	{Name: "a terminal theme with a control character is no theme", Slot: "dark", ID: "a\x1bb", Files: []themes.Source{{Name: "x.yml", Text: "name: a\x1bb\n"}}, want: "fallback lumi-noite x.yml!"},
 	{Name: "a file wins over the built-in", Slot: "dark", ID: "nord", Files: []themes.Source{src("nord.yaml", "nord")}, want: "file nord nord.yaml="},
 	{Name: "a broken file leaves the built-in", Slot: "dark", ID: "nord", Files: []themes.Source{broken}, want: "builtin nord nord.yaml!"},
 	{Name: "the last file of an id is used", Slot: "dark", ID: "serra", Files: []themes.Source{src("b.yaml", "serra"), src("a.yaml", "serra"), src("c.yml", "outro")}, want: "file serra a.yaml~ b.yaml c.yml"},
