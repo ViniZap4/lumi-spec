@@ -2,6 +2,7 @@ package themes
 
 import (
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -86,6 +87,25 @@ func badText(s string, max int) bool {
 	for _, r := range s {
 		if unicode.IsControl(r) || r == 0x2028 || r == 0x2029 || r == 0x200b || r == 0xfeff ||
 			r == 0x200e || r == 0x200f || r == 0x061c || r >= 0x202a && r <= 0x202e || r >= 0x2066 && r <= 0x2069 {
+			return true
+		}
+	}
+	return false
+}
+
+// blank is every code point that draws nothing by itself (§3.2): White_Space,
+// Default_Ignorable_Code_Point, the interlinear annotation marks and the blank
+// Braille and musical signs. A fixed list, because the Unicode tables of the
+// languages differ by version.
+var blank = [][2]rune{{0x09, 0x0d}, {0x20, 0x20}, {0x85, 0x85}, {0xa0, 0xa0}, {0xad, 0xad}, {0x34f, 0x34f}, {0x61c, 0x61c},
+	{0x115f, 0x1160}, {0x1680, 0x1680}, {0x17b4, 0x17b5}, {0x180b, 0x180f}, {0x2000, 0x200f}, {0x2028, 0x202f}, {0x205f, 0x206f},
+	{0x2800, 0x2800}, {0x3000, 0x3000}, {0x3164, 0x3164}, {0xfe00, 0xfe0f}, {0xfeff, 0xfeff}, {0xffa0, 0xffa0}, {0xfff0, 0xfffb},
+	{0x1bca0, 0x1bca3}, {0x1d159, 0x1d159}, {0x1d173, 0x1d17a}, {0xe0000, 0xe0fff}}
+
+// visible says whether s has a character a person can see.
+func visible(s string) bool {
+	for _, r := range s {
+		if !slices.ContainsFunc(blank, func(b [2]rune) bool { return r >= b[0] && r <= b[1] }) {
 			return true
 		}
 	}
@@ -270,11 +290,11 @@ func Parse(data []byte, stem string) (*File, []Diag, []Diag) {
 				fail("bad_id", n, key, v)
 			}
 		case "name":
-			if f.Name = v; badText(v, 40) {
+			if f.Name = v; badText(v, 40) || !visible(v) {
 				fail("bad_name", n, key, printable(v))
 			}
 		case "author":
-			if f.Author = v; badText(v, 80) {
+			if f.Author = v; badText(v, 80) || !visible(v) {
 				f.Author = ""
 				warns = append(warns, Diag{Code: "bad_value", Line: n, Key: key})
 			}
@@ -455,8 +475,12 @@ func parseLegacy(text string) (*File, []Diag, []Diag) {
 		return nil, []Diag{{Code: "missing_key", Key: "name"}}, nil
 	}
 	// The id is this text and goes into settings files, so it may be long but not
-	// hold control, invisible or bidirectional characters.
-	if badText(f.ID, MaxBytes) {
+	// hold control or bidirectional characters, and people must see something.
+	shown := f.ID // what is left of the name on screen, before the "…"
+	if r := []rune(shown); len(r) > 40 {
+		shown = string(r[:39])
+	}
+	if badText(f.ID, MaxBytes) || !visible(shown) {
 		return nil, []Diag{{Code: "bad_name", Line: nameLine, Key: "name", Value: clip(f.ID)}}, nil
 	}
 	f.Name = clip(f.Name)

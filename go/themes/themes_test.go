@@ -114,8 +114,8 @@ func TestChooseCases(t *testing.T) {
 			Expect         struct{ Choice, Entries json.RawMessage }
 		}
 		Free struct {
-			Taken []string
-			Cases []struct{ ID, Expect string }
+			Taken, Named []string
+			Cases        []struct{ ID, Expect string }
 		} `json:"free_id"`
 	}
 	load(t, "choose.cases.json", &f)
@@ -125,8 +125,42 @@ func TestChooseCases(t *testing.T) {
 		same(t, c.Name, Choose(e, c.Slot, c.ID), c.Expect.Choice)
 	}
 	for _, c := range f.Free.Cases {
-		if got := FreeID(c.ID, func(s string) bool { return slices.Contains(f.Free.Taken, s) }); got != c.Expect {
+		if got := FreeID(c.ID, func(s string) bool { return slices.Contains(f.Free.Taken, s) || slices.Contains(f.Free.Named, s) }); got != c.Expect {
 			t.Errorf("FreeID(%s) = %s, want %s", c.ID, got, c.Expect)
+		}
+	}
+}
+
+// A file that carries the id a setting is missing must not switch itself on.
+func TestAddedThemeNeverActivates(t *testing.T) {
+	entries := List([]Source{{Name: "a.yaml", Text: "lumi-theme: 1\nid: serra\nname: X\nextends: nord\n"}})
+	taken := Taken(entries, []string{"sumida", "tokyo-night"})
+	for id, want := range map[string]string{"sumida": "sumida-2", "serra": "serra-2", "dracula": "dracula-2", "nova": "nova"} {
+		got := FreeID(id, taken)
+		if got != want {
+			t.Errorf("%s is saved as %s, want %s", id, got, want)
+		}
+		if c := Choose(entries, "dark", "sumida"); c.ID == got {
+			t.Errorf("adding %s changed the theme in use", id)
+		}
+	}
+}
+
+// §7 with §10: an older file is never refused for its text, so it must be readable
+// and say what changed, whatever its two colours are.
+func TestLegacyTextIsAlwaysReadable(t *testing.T) {
+	r := rand.New(rand.NewSource(2))
+	for range 3000 {
+		bg := fmt.Sprintf("#%06x", r.Intn(1<<24))
+		text := Mix(fmt.Sprintf("#%06x", r.Intn(1<<24)), bg, r.Float64())
+		f := &File{ID: "x", Name: "x", Legacy: true, Slots: map[string]string{"background": bg, "text": text, "primary": "#ff9e64"}}
+		th, _, warns := Resolve(f)
+		if th == nil || Contrast(th.Slots["text"], bg) < 4.5 {
+			t.Fatalf("%s on %s is not readable", text, bg)
+		}
+		warned := slices.ContainsFunc(warns, func(d Diag) bool { return d.Code == "contrast" && d.Key == "text" })
+		if warned != (Contrast(text, bg) < 4.5) {
+			t.Errorf("%s on %s: warned %v", text, bg, warned)
 		}
 	}
 }

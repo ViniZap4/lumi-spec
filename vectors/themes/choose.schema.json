@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lumi.dev/spec/vectors/themes/choose.schema.json",
-  "title": "which theme a setting names (SPEC-THEMES \u00a78)",
+  "title": "which theme a setting names (SPEC-THEMES §8)",
   "type": "object",
   "required": [
     "source",
@@ -208,11 +208,18 @@
       "type": "object",
       "required": [
         "taken",
+        "named",
         "cases"
       ],
       "additionalProperties": false,
       "properties": {
         "taken": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "named": {
           "type": "array",
           "items": {
             "type": "string"

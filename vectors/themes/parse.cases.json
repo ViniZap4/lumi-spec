@@ -609,6 +609,119 @@
    }
   },
   {
+   "name": "a name nobody can see: word joiner",
+   "text": "lumi-theme: 1\nname: \"\u2060\"\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_name",
+      "line": 2,
+      "key": "name",
+      "value": "\u2060"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a name nobody can see: soft hyphen, fillers, blank Braille",
+   "text": "lumi-theme: 1\nname: \"\u00ad\u115f\u3164\uffa0\u2800\"\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_name",
+      "line": 2,
+      "key": "name",
+      "value": "\u00ad\u115f\u3164\uffa0\u2800"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a name nobody can see: tags",
+   "text": "lumi-theme: 1\nname: \"\udb40\udc61\udb40\udc7f\"\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_name",
+      "line": 2,
+      "key": "name",
+      "value": "\udb40\udc61\udb40\udc7f"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a name nobody can see: joiner and variation selectors",
+   "text": "lumi-theme: 1\nname: \"\u200d\ufe0f\udb40\udd00\"\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_name",
+      "line": 2,
+      "key": "name",
+      "value": "\u200d\ufe0f\udb40\udd00"
+     }
+    ]
+   }
+  },
+  {
+   "name": "a name nobody can see: spaces",
+   "text": "lumi-theme: 1\nname: \"  \u3000\"\nextends: nord\n",
+   "expect": {
+    "errors": [
+     {
+      "code": "bad_name",
+      "line": 2,
+      "key": "name",
+      "value": "  \u3000"
+     }
+    ]
+   }
+  },
+  {
+   "name": "one visible character is enough",
+   "text": "lumi-theme: 1\nname: \"\u2060x\"\nextends: nord\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "\u2060x",
+     "extends": "nord",
+     "slots": {}
+    }
+   }
+  },
+  {
+   "name": "a flag made of tags is visible",
+   "text": "lumi-theme: 1\nname: \"🏴\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f\"\nextends: nord\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "🏴\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f",
+     "extends": "nord",
+     "slots": {}
+    }
+   }
+  },
+  {
+   "name": "an author nobody can see is skipped",
+   "text": "lumi-theme: 1\nname: X\nauthor: \"\u2060\"\nextends: nord\n",
+   "expect": {
+    "file": {
+     "id": "case",
+     "name": "X",
+     "extends": "nord",
+     "slots": {}
+    },
+    "warnings": [
+     {
+      "code": "bad_value",
+      "line": 3,
+      "key": "author"
+     }
+    ]
+   }
+  },
+  {
    "name": "extends a theme lumi does not have",
    "text": "lumi-theme: 1\nname: X\nextends: minha-base\n",
    "expect": {

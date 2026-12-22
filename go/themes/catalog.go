@@ -184,7 +184,7 @@ func CheckCatalog(c *Catalog) (problems []string) {
 			}
 			names[x] = true
 		}
-		if badText(t.Name.PtBR, 40) || badText(t.Name.En, 40) {
+		if badText(t.Name.PtBR, 40) || badText(t.Name.En, 40) || !visible(t.Name.PtBR) || !visible(t.Name.En) {
 			bad(t.ID, "name must have 1 to 40 characters, no control characters")
 		}
 		if t.Pair != nil {

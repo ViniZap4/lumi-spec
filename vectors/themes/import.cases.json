@@ -371,6 +371,90 @@
    }
   },
   {
+   "name": "a name nobody can see counts as missing",
+   "file": "Noite clara.yaml",
+   "text": "scheme: \"\u2060\u3164\"\nauthor: \"\u2800\"\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: noite-clara\nname: \"Noite clara\"\ncolors:\n  background: \"#131315\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base0C",
+       "muted": "base04",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "a name whose visible part is cut off",
+   "file": "b.yaml",
+   "text": "scheme: \"\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060\u2060x\"\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: b\nname: \"b\"\ncolors:\n  background: \"#131315\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base0C",
+       "muted": "base04",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "neither the name nor the file name can be seen",
+   "file": "\u2800.yaml",
+   "text": "scheme: \"\u2060\"\nbase00: \"131315\" # 0\nbase01: \"2c2c2d\" # 1\nbase02: \"272c37\" # 2\nbase03: \"8d8c8a\" # 3\nbase04: \"9e9d9a\" # 4\nbase05: \"e6e4df\" # 5\nbase06: \"f0eee9\" # 6\nbase07: \"ffffff\" # 7\nbase08: \"ec8583\" # 8\nbase09: \"e39a6b\" # 9\nbase0A: \"e0bd7a\" # 10\nbase0B: \"8fc79a\" # 11\nbase0C: \"86c5cf\" # 12\nbase0D: \"8fb2e8\" # 13\nbase0E: \"b9a7dd\" # 14\nbase0F: \"a5795a\" # 15\n",
+   "expect": {
+    "format": "base16",
+    "themes": [
+     {
+      "text": "lumi-theme: 1\nid: theme\nname: \"Theme\"\ncolors:\n  background: \"#131315\"\n  selected: \"#272c37\"\n  text: \"#e6e4df\"\n  text-dim: \"#8d8c8a\"\n  muted: \"#9e9d9a\"\n  separator: \"#2c2c2d\"\n  primary: \"#8fb2e8\"\n  secondary: \"#b9a7dd\"\n  accent: \"#86c5cf\"\n  success: \"#8fc79a\"\n  warning: \"#e0bd7a\"\n  error: \"#ec8583\"\n  info: \"#86c5cf\"\n",
+      "from": {
+       "accent": "base0C",
+       "background": "base00",
+       "error": "base08",
+       "info": "base0C",
+       "muted": "base04",
+       "primary": "base0D",
+       "secondary": "base0E",
+       "selected": "base02",
+       "separator": "base01",
+       "success": "base0B",
+       "text": "base05",
+       "text-dim": "base03",
+       "warning": "base0A"
+      }
+     }
+    ]
+   }
+  },
+  {
    "name": "VS Code",
    "file": "noite-color-theme.json",
    "text": "{\n\t// A theme for the example\n\t\"$schema\": \"vscode://schemas/color-theme\",\n\t\"name\": \"Noite // de teste\",\n\t\"type\": \"dark\",\n\t\"colors\": {\n\t\t\"editor.background\": \"#131315FF\",\n\t\t\"editor.foreground\": \"#E6E4DF\",\n\t\t\"focusBorder\": \"#596F99\",\n\t\t\"textLink.foreground\": \"#8fb2e8\", /* the lamp */\n\t\t\"list.activeSelectionBackground\": \"#8FB2E833\",\n\t\t\"editorWidget.background\": \"#101012\",\n\t\t\"panel.border\": \"#444\",\n\t\t\"terminal.ansiCyan\": \"#86c5cf\",\n\t\t\"terminal.ansiBrightBlue\": \"#839496\",\n\t\t\"terminal.ansiRed\": null,\n\t\t\"errorForeground\": \"#ec8583\",\n\t},\n\t\"tokenColors\": [{\"scope\": \"comment\", \"settings\": {\"foreground\": \"#ff0000\",},},],\n}\n",

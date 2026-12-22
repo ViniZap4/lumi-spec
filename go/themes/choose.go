@@ -1,6 +1,7 @@
 package themes
 
 import (
+	"slices"
 	"sort"
 	"strconv"
 )
@@ -92,6 +93,16 @@ func Choose(entries []Entry, slot, id string) Choice {
 		return Choice{ID: b.ID, From: "builtin"}
 	}
 	return Choice{ID: def, From: "fallback", Missing: id}
+}
+
+// Taken says which ids a theme being added may not get (§8.1): a built-in's or its
+// alias, one of the person's files, and one that a setting names, even when no theme
+// here has it. Otherwise a file could switch itself on by carrying a missing id.
+func Taken(entries []Entry, named []string) func(string) bool {
+	return func(id string) bool {
+		return Builtin(id) != nil || slices.Contains(named, id) ||
+			slices.ContainsFunc(entries, func(e Entry) bool { return e.ID == id })
+	}
 }
 
 // FreeID is the id a new theme is saved under: adding never replaces (§8.1).

@@ -1,6 +1,7 @@
 package themes
 
 import (
+	"cmp"
 	"encoding/json"
 	"encoding/xml"
 	"errors"
@@ -94,20 +95,15 @@ func Import(data []byte, filename string) (format string, out []Imported, fail *
 	}
 	for i := range out {
 		f := out[i].File
-		if f.Name == "" {
-			f.Name = stem
-		}
 		suffix := ""
 		if len(out) == 2 {
 			suffix = map[string]string{"dark": " Dark", "light": " Light"}[f.Appearance]
 		}
-		f.Name = cleanName(f.Name, 40-len(suffix)) + suffix
+		f.Name = cmp.Or(cleanName(f.Name, 40-len(suffix)), cleanName(stem, 40-len(suffix)), "Theme") + suffix
 		if f.ID = Slug(f.Name); f.ID == "" {
 			f.ID = "theme"
 		}
-		if f.Author = cleanName(f.Author, 80); f.Author == "Theme" {
-			f.Author = ""
-		}
+		f.Author = cleanName(f.Author, 80)
 	}
 	if len(out) == 2 {
 		out[0].File.Pair, out[1].File.Pair = out[1].File.ID, out[0].File.ID
@@ -130,7 +126,8 @@ type includeError string
 
 func (e includeError) Error() string { return "include " + string(e) }
 
-// cleanName removes what a name may not hold and cuts it; "Theme" when nothing is left.
+// cleanName removes what a name may not hold and cuts it; "" when nothing
+// a person can see is left, which counts as no name.
 func cleanName(s string, limit int) string {
 	s = strings.Map(func(r rune) rune {
 		if badText(string(r), 1) {
@@ -142,8 +139,8 @@ func cleanName(s string, limit int) string {
 	if len(r) > limit {
 		r = r[:limit]
 	}
-	if s = strings.TrimSpace(string(r)); s == "" {
-		return "Theme"
+	if s = strings.TrimSpace(string(r)); !visible(s) {
+		return ""
 	}
 	return s
 }

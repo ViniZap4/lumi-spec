@@ -309,7 +309,20 @@
    {
     "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-2",
     "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+   },
+   {
+    "expect": "sumida-3",
+    "id": "sumida"
+   },
+   {
+    "expect": "sumida-3",
+    "id": "sumida-3"
    }
+  ],
+  "named": [
+   "sumida",
+   "sumida-2",
+   "tokyo-night"
   ],
   "taken": [
    "nord",

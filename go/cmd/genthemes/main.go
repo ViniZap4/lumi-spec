@@ -12,7 +12,9 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
+	"unicode/utf16"
 	"unicode/utf8"
 
 	"github.com/ViniZap4/lumi-spec/go/themes"
@@ -23,7 +25,7 @@ const dir = "../vectors/themes"
 var bad int
 
 // invisible characters are written as escapes, so the files show what they hold.
-var invisible = regexp.MustCompile(`[\x{200b}-\x{200f}\x{202a}-\x{202e}\x{2066}-\x{2069}\x{feff}\x{fe0f}]`)
+var invisible = regexp.MustCompile(`[\x{ad}\x{115f}\x{200b}-\x{200f}\x{202a}-\x{202e}\x{2060}-\x{206f}\x{2800}\x{3000}\x{3164}\x{fe00}-\x{fe0f}\x{feff}\x{ffa0}\x{e0000}-\x{e0fff}]`)
 
 func write(name string, v any) {
 	var b bytes.Buffer
@@ -38,6 +40,9 @@ func write(name string, v any) {
 	}
 	if err := os.WriteFile(filepath.Join(dir, name), invisible.ReplaceAllFunc(b.Bytes(), func(r []byte) []byte {
 		c, _ := utf8.DecodeRune(r)
+		if hi, lo := utf16.EncodeRune(c); hi != utf8.RuneError {
+			return fmt.Appendf(nil, `\u%04x\u%04x`, hi, lo)
+		}
 		return fmt.Appendf(nil, `\u%04x`, c)
 	}), 0o644); err != nil {
 		panic(err)
@@ -156,9 +161,11 @@ func main() {
 		c.Expect = themes.Detect([]byte(c.Text))
 		expect(c.Name, c.Expect, c.want)
 	}
-	taken := func(id string) bool { return id == "nord" || id == "nord-2" || id == strings.Repeat("a", 40) }
+	have := []string{"nord", "nord-2", strings.Repeat("a", 40)}
+	named := []string{"sumida", "sumida-2", "tokyo-night"} // what the settings name, on this device or not
+	taken := func(id string) bool { return slices.Contains(have, id) || slices.Contains(named, id) }
 	free := []map[string]string{}
-	for _, id := range []string{"new", "nord", strings.Repeat("a", 40)} {
+	for _, id := range []string{"new", "nord", strings.Repeat("a", 40), "sumida", "sumida-3"} {
 		free = append(free, map[string]string{"id": id, "expect": themes.FreeID(id, taken)})
 	}
 
@@ -166,7 +173,7 @@ func main() {
 	write("resolve.cases.json", suite("§4 to §6", resolveCases))
 	write("legacy.cases.json", suite("§7", legacyCases))
 	ch := suite("§8.1 to §8.3", chooseCases)
-	ch["free_id"] = map[string]any{"taken": []string{"nord", "nord-2", strings.Repeat("a", 40)}, "cases": free}
+	ch["free_id"] = map[string]any{"taken": have, "named": named, "cases": free}
 	write("choose.cases.json", ch)
 	write("detect.cases.json", suite("§9.1", detectCases))
 	write("import.cases.json", suite("§9", importCases))

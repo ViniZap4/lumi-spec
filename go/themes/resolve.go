@@ -70,6 +70,12 @@ func Resolve(f *File) (*Theme, []Diag, []Diag) {
 	if !f.Legacy && (Contrast(s["text"], bg) < 2 || Contrast(text, bg) < 4.5) {
 		return nil, []Diag{{Code: "text_unreadable", Key: "text", Ratio: round2(Contrast(s["text"], bg)), Floor: 4.5}}, nil
 	}
+	if Contrast(text, bg) < 4.5 {
+		// An older file is never refused for this. Black or white always reaches the
+		// floor, so the theme takes the other polarity (§7).
+		dark = !dark
+		text = pull(s["text"], map[bool]string{true: "#ffffff", false: "#000000"}[dark], 4.5, bg)
+	}
 	fixed("text", text, 4.5, bg)
 	// 2. derive what is missing
 	p := s["primary"]
