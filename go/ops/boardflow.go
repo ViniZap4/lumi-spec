@@ -633,7 +633,7 @@ func planBoardFlowMeta(text string, ctx *Ctx, plan *Plan, f *BoardFlow) {
 	eol := eolOf(text)
 	if !b.ok {
 		if f != nil {
-			plan.Edits = append(plan.Edits, Edit{0, 0, "---" + eol + f.YAML(eol) + "---" + eol})
+			plan.Edits = append(plan.Edits, Edit{b.start, b.start, "---" + eol + f.YAML(eol) + "---" + eol + eol})
 		}
 		return
 	}

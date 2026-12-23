@@ -488,6 +488,112 @@
           }
         ]
       }
+    },
+    {
+      "id": "table-row-without-pipe",
+      "desc": "a line without a pipe right after a row is one more row",
+      "md": "| a | b |\n|---|---|\n| 1 | 2 |\nsem pipe",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none",
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ],
+              [
+                {
+                  "t": "text",
+                  "v": "b"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ],
+                [
+                  {
+                    "t": "text",
+                    "v": "2"
+                  }
+                ]
+              ],
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "sem pipe"
+                  }
+                ],
+                []
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "table-ended-by-quote",
+      "desc": "another block ends the table",
+      "md": "| a |\n|---|\n| 1 |\n> q",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "table",
+            "align": [
+              "none"
+            ],
+            "head": [
+              [
+                {
+                  "t": "text",
+                  "v": "a"
+                }
+              ]
+            ],
+            "rows": [
+              [
+                [
+                  {
+                    "t": "text",
+                    "v": "1"
+                  }
+                ]
+              ]
+            ]
+          },
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "q"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

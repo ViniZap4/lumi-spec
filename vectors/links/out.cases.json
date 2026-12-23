@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "files": [
+    "x.md",
+    "a/nota.md",
+    "b/nota.md",
+    "b/sub/x.md",
+    "livro/x.md",
+    "img/foto.png"
+  ],
+  "default_exts": [
+    ".md",
+    ".canvas"
+  ],
+  "cases": [
+    {
+      "name": "markdown.climbs-out",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "../../../b/nota.md",
+      "expect": null
+    },
+    {
+      "name": "markdown.climbs-out-same-name",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "../../livro/x.md",
+      "expect": null,
+      "note": "Even when `livro` is the folder of this book, and `livro/x.md` is in it."
+    },
+    {
+      "name": "markdown.climbs-and-returns",
+      "kind": "markdown",
+      "from": "x.md",
+      "target": "../a/nota.md",
+      "expect": null
+    },
+    {
+      "name": "markdown.climbs-in-the-middle",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "../../a/../x.md",
+      "expect": null
+    },
+    {
+      "name": "markdown.climbs-from-the-root",
+      "kind": "markdown",
+      "from": "x.md",
+      "target": "../b/nota.md",
+      "expect": null
+    },
+    {
+      "name": "markdown.rooted-climbs",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "/../x.md",
+      "expect": null
+    },
+    {
+      "name": "markdown.percent-climbs",
+      "kind": "markdown",
+      "from": "x.md",
+      "target": "%2E%2E/b/nota.md",
+      "expect": null
+    },
+    {
+      "name": "markdown.percent-slash-climbs",
+      "kind": "markdown",
+      "from": "x.md",
+      "target": "..%2Fb%2Fnota.md",
+      "expect": null
+    },
+    {
+      "name": "markdown.angle-climbs",
+      "kind": "markdown",
+      "from": "x.md",
+      "target": "<../b/nota.md#Um título>",
+      "expect": null
+    },
+    {
+      "name": "markdown.backslash",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "..\\..\\x.md",
+      "expect": null,
+      "note": "The escape goes first: `\\.` is a dot, so this names `....\\x.md`, no file of the book."
+    },
+    {
+      "name": "markdown.backslash-escaped",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "..\\\\..\\\\x.md",
+      "expect": null,
+      "note": "After the escapes it is `..\\..\\x.md`, which climbs out."
+    },
+    {
+      "name": "markdown.backslash-inside",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "..\\\\b\\\\nota.md",
+      "expect": "b/nota.md"
+    },
+    {
+      "name": "markdown.parent-inside",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "../b/nota.md",
+      "expect": "b/nota.md"
+    },
+    {
+      "name": "markdown.parent-twice-inside",
+      "kind": "markdown",
+      "from": "b/sub/x.md",
+      "target": "../../a/nota.md",
+      "expect": "a/nota.md"
+    },
+    {
+      "name": "markdown.parent-to-the-root",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "../x.md",
+      "expect": "x.md"
+    },
+    {
+      "name": "markdown.parent-in-the-middle",
+      "kind": "markdown",
+      "from": "a/nota.md",
+      "target": "../b/sub/../nota.md",
+      "expect": "b/nota.md"
+    },
+    {
+      "name": "wiki.climbs-out",
+      "kind": "wiki",
+      "from": "a/nota.md",
+      "target": "../../b/nota",
+      "expect": null
+    },
+    {
+      "name": "wiki.climbs-out-not-by-name",
+      "kind": "wiki",
+      "from": "x.md",
+      "target": "../nota",
+      "expect": null,
+      "note": "It is not searched by name either."
+    },
+    {
+      "name": "wiki.climbs-with-alias",
+      "kind": "wiki",
+      "from": "x.md",
+      "target": "../b/nota#Fim|a nota",
+      "expect": null
+    },
+    {
+      "name": "wiki.backslash-climbs",
+      "kind": "wiki",
+      "from": "x.md",
+      "target": "..\\b\\nota",
+      "expect": null
+    },
+    {
+      "name": "wiki.backslash-inside",
+      "kind": "wiki",
+      "from": "a/nota.md",
+      "target": "..\\b\\nota",
+      "expect": "b/nota.md"
+    },
+    {
+      "name": "wiki.percent-climbs",
+      "kind": "wiki",
+      "from": "x.md",
+      "target": "%2e%2e/b/nota",
+      "expect": null
+    },
+    {
+      "name": "wiki.parent-inside",
+      "kind": "wiki",
+      "from": "a/nota.md",
+      "target": "../b/nota",
+      "expect": "b/nota.md"
+    },
+    {
+      "name": "embed.climbs-out",
+      "kind": "embed",
+      "from": "x.md",
+      "target": "../img/foto.png",
+      "expect": null
+    },
+    {
+      "name": "embed.climbs-out-not-by-name",
+      "kind": "embed",
+      "from": "a/nota.md",
+      "target": "../../foto.png",
+      "expect": null
+    },
+    {
+      "name": "embed.parent-inside",
+      "kind": "embed",
+      "from": "a/nota.md",
+      "target": "../img/foto.png",
+      "expect": "img/foto.png"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/notefile/write.schema.json",
+  "title": "What a write leaves in the file (NF10 to NF13)",
+  "description": "`now` is the time of the save, in the form `updated_at` is written.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "now",
+    "cases"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "now": {
+      "type": "string"
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "file",
+          "change"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "file": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null: a new file."
+          },
+          "change": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "body": {
+                "type": "string",
+                "description": "The whole body, byte for byte."
+              },
+              "text": {
+                "type": "string",
+                "description": "The whole body from an editor that knows only LF."
+              },
+              "set": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "array"
+                  ],
+                  "minItems": 1,
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "description": "A key of the header and its text, or its list."
+              },
+              "import": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "keep_both": {
+                    "const": true
+                  }
+                },
+                "description": "The file is imported, and nothing in its text has to change."
+              }
+            }
+          },
+          "refused": {
+            "const": true
+          },
+          "expect": {
+            "type": "string",
+            "description": "The whole file after the change."
+          },
+          "reads": {
+            "type": "string",
+            "description": "The body that reading it again gives, when it is not `change.body`."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

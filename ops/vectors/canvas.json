@@ -482,6 +482,40 @@
     },
     {
       "args": {
+        "id": "a",
+        "set": {
+          "text": "y"
+        }
+      },
+      "ctx": {
+        "kind": "canvas"
+      },
+      "expect": {
+        "edits": [
+          {
+            "from": 47,
+            "insert": "y",
+            "to": 48
+          }
+        ],
+        "inverse": [
+          {
+            "from": 47,
+            "insert": "x",
+            "to": 48
+          }
+        ],
+        "output": "{\n\t\"nodes\":[\n\t\t{\"id\":\"a\",\"type\":\"text\",\"text\":\"y\",\"x\":0,\"y\":0,\"width\":250,\"height\":60,\"2\":true}\n\t],\n\t\"edges\":[]\n}",
+        "result": {
+          "id": "a"
+        }
+      },
+      "input": "{\n\t\"nodes\":[\n\t\t{\"id\":\"a\",\"type\":\"text\",\"text\":\"x\",\"x\":0,\"y\":0,\"width\":250,\"height\":60,\"2\":true}\n\t],\n\t\"edges\":[]\n}",
+      "name": "canvas.node.update/number-like-key",
+      "op": "canvas.node.update"
+    },
+    {
+      "args": {
         "id": "b2",
         "set": {
           "x": 420.4,

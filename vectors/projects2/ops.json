@@ -1514,6 +1514,13 @@
     },
     {
       "name": "issue.create/inline-mode-writes-the-yaml",
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "tags": [
         "inline"
       ],
@@ -1552,13 +1559,13 @@
               {
                 "from": 0,
                 "to": 0,
-                "insert": "---\nkey: LUMI-2\nlumi: issue\nprojects:\n  - \"Projetos/Web.md\"\nrank: W\nstatus: backlog\ntitle: Novo\ntype: task\n---\n# Novo\n"
+                "insert": "---\nkey: LUMI-2\nlumi: issue\nprojects:\n  - \"Projetos/Web.md\"\nrank: W\nstatus: backlog\ntitle: Novo\ntype: task\n---\n\n# Novo\n"
               }
             ],
             "inverse": [
               {
                 "from": 0,
-                "to": 118,
+                "to": 119,
                 "insert": ""
               }
             ]

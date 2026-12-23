@@ -14,7 +14,7 @@ const (
 	ErrWrongKind    = "wrong_kind"    // 422: the op does not apply to this note kind
 	ErrStaleAddress = "stale_address" // 409: the address no longer resolves; details.fresh holds a fresh read
 	ErrAmbiguous    = "ambiguous"     // 409: the address resolves to more than one target
-	ErrUnparseable  = "unparseable"   // 409: the note text cannot be parsed for this op (invalid canvas JSON)
+	ErrUnparseable  = "unparseable"   // 409: the note text cannot be parsed for this op (invalid canvas JSON, a header that may not be edited)
 	ErrNotFound     = "not_found"     // 404: a note named in a multi-note op does not exist
 	ErrConflict     = "conflict"      // 409: a create target already exists
 	ErrUnknownOp    = "unknown_op"    // 422

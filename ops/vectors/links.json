@@ -496,6 +496,238 @@
     },
     {
       "args": {
+        "note": "n.md",
+        "scope": "note",
+        "targets": [
+          {
+            "col": 25,
+            "line": 1,
+            "text": "[[Texto e citações]]"
+          }
+        ]
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "n.md": "[[Texto e citações]] [Texto e citações](<Formatação/Texto e citações.md>)\n"
+        },
+        "result": {
+          "converted": 1,
+          "notes_changed": 1,
+          "skipped": []
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 22,
+                "insert": "Texto e citações](<Formatação/Texto e citações.md>)",
+                "to": 41
+              }
+            ],
+            "inverse": [
+              {
+                "from": 22,
+                "insert": "[Texto e citações]]",
+                "to": 73
+              }
+            ],
+            "note": "n.md"
+          }
+        ]
+      },
+      "name": "links.convert/target-line-col-text",
+      "notes": {
+        "Componentes/Blocos reutilizáveis.md": {
+          "text": "# Blocos\n\nA regra. ^regra-de-ouro\n",
+          "meta": {
+            "title": "Blocos de reuso"
+          }
+        },
+        "Formatação/Texto e citações.md": {
+          "text": "# Texto e citações\n\n## Citações em bloco\n\nUm bloco. ^bloco\n",
+          "meta": {
+            "title": "Texto e citações"
+          }
+        },
+        "n.md": {
+          "text": "[[Texto e citações]] [[Texto e citações]]\n"
+        }
+      },
+      "op": "links.convert"
+    },
+    {
+      "args": {
+        "note": "n.md",
+        "scope": "note",
+        "targets": [
+          {
+            "col": 3,
+            "line": 1,
+            "text": "[[Texto e citações]]"
+          }
+        ]
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "expect": {
+        "error": {
+          "code": "stale_address",
+          "has_fresh": true
+        }
+      },
+      "name": "links.convert/target-line-col-other-text",
+      "notes": {
+        "Componentes/Blocos reutilizáveis.md": {
+          "text": "# Blocos\n\nA regra. ^regra-de-ouro\n",
+          "meta": {
+            "title": "Blocos de reuso"
+          }
+        },
+        "Formatação/Texto e citações.md": {
+          "text": "# Texto e citações\n\n## Citações em bloco\n\nUm bloco. ^bloco\n",
+          "meta": {
+            "title": "Texto e citações"
+          }
+        },
+        "n.md": {
+          "text": "[[Blocos reutilizáveis]] [[Texto e citações]]\n"
+        }
+      },
+      "op": "links.convert"
+    },
+    {
+      "args": {
+        "note": "n.md",
+        "scope": "note",
+        "targets": [
+          {
+            "col": 3,
+            "line": 1,
+            "text": "[[Texto e citações]]"
+          }
+        ]
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "expect": {
+        "error": {
+          "code": "stale_address",
+          "has_fresh": true
+        }
+      },
+      "name": "links.convert/target-line-col-no-link",
+      "notes": {
+        "Componentes/Blocos reutilizáveis.md": {
+          "text": "# Blocos\n\nA regra. ^regra-de-ouro\n",
+          "meta": {
+            "title": "Blocos de reuso"
+          }
+        },
+        "Formatação/Texto e citações.md": {
+          "text": "# Texto e citações\n\n## Citações em bloco\n\nUm bloco. ^bloco\n",
+          "meta": {
+            "title": "Texto e citações"
+          }
+        },
+        "n.md": {
+          "text": "uma linha nova\n[[Texto e citações]]\n"
+        }
+      },
+      "op": "links.convert"
+    },
+    {
+      "args": {
+        "note": "n.md",
+        "scope": "note",
+        "targets": [
+          {
+            "text": "[[Texto e citações]]"
+          },
+          {
+            "col": 25,
+            "line": 1,
+            "text": "[[Outra]]"
+          }
+        ]
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "expect": {
+        "error": {
+          "code": "stale_address",
+          "has_fresh": true
+        }
+      },
+      "name": "links.convert/one-stale-target-converts-nothing",
+      "notes": {
+        "Componentes/Blocos reutilizáveis.md": {
+          "text": "# Blocos\n\nA regra. ^regra-de-ouro\n",
+          "meta": {
+            "title": "Blocos de reuso"
+          }
+        },
+        "Formatação/Texto e citações.md": {
+          "text": "# Texto e citações\n\n## Citações em bloco\n\nUm bloco. ^bloco\n",
+          "meta": {
+            "title": "Texto e citações"
+          }
+        },
+        "n.md": {
+          "text": "[[Texto e citações]] [[Blocos reutilizáveis]]\n"
+        }
+      },
+      "op": "links.convert"
+    },
+    {
+      "args": {
+        "scope": "book",
+        "targets": [
+          {
+            "col": 3,
+            "line": 1,
+            "text": "[[Texto e citações]]"
+          }
+        ]
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "expect": {
+        "error": {
+          "code": "invalid_args"
+        }
+      },
+      "name": "links.convert/target-line-col-text-needs-a-note",
+      "op": "links.convert"
+    },
+    {
+      "args": {
         "scope": "book",
         "to": "markdown"
       },
@@ -1481,6 +1713,146 @@
       "tags": [
         "non-bmp"
       ]
+    },
+    {
+      "args": {
+        "path": "a/nota.md",
+        "to": "nota.md"
+      },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "b/x.md": "[volta](../../a/nota.md) [dentro](../nota.md)\n",
+          "nota.md": "[fora](../../../b/x.md) [mesmo](../../b/x.md) [dentro](b/x.md) [[../../b/x]] ![[../../b/x]]\n"
+        },
+        "result": {
+          "from": "a/nota.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "nota.md"
+            },
+            {
+              "count": 1,
+              "note": "b/x.md"
+            }
+          ],
+          "to": "nota.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 55,
+                "insert": "",
+                "to": 58
+              }
+            ],
+            "inverse": [
+              {
+                "from": 55,
+                "insert": "../",
+                "to": 55
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "nota.md",
+            "note": "a/nota.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 37,
+                "insert": "",
+                "to": 39
+              }
+            ],
+            "inverse": [
+              {
+                "from": 37,
+                "insert": "a/",
+                "to": 37
+              }
+            ],
+            "note": "b/x.md"
+          }
+        ]
+      },
+      "name": "note.move/climbing-links-stay",
+      "notes": {
+        "a/nota.md": {
+          "text": "[fora](../../../b/x.md) [mesmo](../../b/x.md) [dentro](../b/x.md) [[../../b/x]] ![[../../b/x]]\n"
+        },
+        "b/x.md": {
+          "text": "[volta](../../a/nota.md) [dentro](../a/nota.md)\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "note": "a/nota.md",
+        "scope": "note"
+      },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "a/nota.md": "[[../../b/x]] e [x](../b/x.md)\n"
+        },
+        "result": {
+          "converted": 1,
+          "notes_changed": 1,
+          "skipped": [
+            {
+              "line": 1,
+              "note": "a/nota.md",
+              "reason": "missing",
+              "text": "[[../../b/x]]"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 17,
+                "insert": "x](../b/x.md)",
+                "to": 26
+              }
+            ],
+            "inverse": [
+              {
+                "from": 17,
+                "insert": "[../b/x]]",
+                "to": 30
+              }
+            ],
+            "note": "a/nota.md"
+          }
+        ]
+      },
+      "name": "links.convert/climbing-links-stay",
+      "notes": {
+        "a/nota.md": {
+          "text": "[[../../b/x]] e [[../b/x]]\n"
+        },
+        "b/x.md": {
+          "text": "x\n"
+        }
+      },
+      "op": "links.convert"
     },
     {
       "args": {

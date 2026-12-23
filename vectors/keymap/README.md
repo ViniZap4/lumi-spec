@@ -1,17 +1,19 @@
 # keymap
 
-Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple and TUI.
+Proves the key allocation of [`docs/SPEC-KEYMAP.md`](../../../docs/SPEC-KEYMAP.md) (umbrella) on web, Apple, the TUI and the desktop app (Linux and Windows).
 
 - `bindings.json`: the allocation table as data, with pt-BR labels. Clients generate `?` help, the legend, the which-key popup and the palette "teclas" column from it.
-- `keymap.cases.json`: 1614 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text), `null` (unbound: the key passes through), `"refuse"` (consumed: the focused zone shakes once and shows a margin notice; never passed on) or `"noop"` (consumed silently).
+- `keymap.cases.json`: 1685 cases, `context + keys → expect.command`. `expect.command` is a command id, `"pending"` (unfinished prefix; `expect.pending` is the legend text), `null` (unbound: the key passes through), `"refuse"` (consumed: the focused zone shakes once and shows a margin notice; never passed on) or `"noop"` (consumed silently).
 - In `bindings.json` a key may be the pattern `{n}`: a number (a digit `1`–`9`, then digits, capped at 9999), as in `["g", "{n}", "<CR>"]` = `cycle.goto {n}`. Runners expand it; it never makes `g 4` a which-key prefix of its own (the legend shows `g4`).
-- In the `panel` context (and in `picker` with an empty query) a key with no row is `refuse`, not `null`: the focused zone owns its keys (SPEC-NAVEGACAO-PROJETOS §3.1).
+- In the `panel` context a key with no row does nothing (`null`), and still never reaches the zone behind: the focused zone owns its keys (SPEC-NAVEGACAO-PROJETOS §3.1). The board's own keys (`h l H L v`, `1`-`6`, `[c`, `]c`, `g a`) have rows with the command `refuse`. In `picker` with an empty query a key with no row is `refuse`.
+- A row's `command` may be `null` (no command here, whatever a wider row says), `refuse` or `noop`, as in the cases.
 
 ## Running
 
 Each client feeds `keys` to its keymap for `context` (with `state` applied and a fake clock for `<wait:N>`), maps its own action to a command id through one table in the runner, and compares with `expect`.
 
-- Cases with `clients` run only on those clients.
+- Cases with `clients` run only on those clients. Without it they run on web, Apple, the TUI and desktop, never on the admin panel.
+- **`desktop`** (`lumi-desktop`) has no old users: it skips `transitional: true` rows and cases, shows no `notice`, and is never report-only. It is never in `changes_for`, and a `change` without `changes_for` does not include it.
 - Cases with `change` run in **report-only** mode on the clients in `changes_for` (all listed clients when absent) until the work package that implements them lands; that WP switches them to gating in the same PR. Some of them already pass (a no-op stays a no-op), so a pass is not a signal to remove the marker; the marker is removed once every client gates on the case.
 - `transitional: true` cases are deleted one release after Phase 3 wave 1 ships.
 
@@ -70,3 +72,11 @@ Account switcher (docs/SPEC-KEYMAP.md §4.15; LUMI-363, 2026-12-21): 2 rows and 
 Admin page keys (docs/SPEC-KEYMAP.md §4.6; LUMI-361, 2026-12-21): 4 rows and 12 cases in the `admin.*` contexts with `clients: ["admin"]`, gated by the panel: `[` / `]` = `admin.tab.prev` / `admin.tab.next`, `a` = `admin.page.add`, `m` = `admin.page.more`. The label of `r` (`admin.row.reset`) now also names what it already did: change a role, resync a federation.
 
 Admin menu key (docs/SPEC-KEYMAP.md §4.6; 2026-12-22): 1 row and 3 cases in the `admin.*` contexts with `clients: ["admin"]`: `b` = `admin.rail.toggle`. `g b` stays `admin.goto` vaults (`km.admin.*.gb`). 1 row and 6 cases for the organization switcher: `Space o` = `admin.org.switch`, only with the new state `several_orgs: true` (two or more organizations). The row and its three cases have `change: "ENT"`, `changes_for: ["admin"]`; the three `.one_org` cases (`null`) gate already.
+
+Rows that were missing (2026-12-22): the prose or the cases had them and `bindings.json` did not. 81 rows were added (`<C-w> j/k`, `<Up>`, `g 2`-`g 9`, the canvas's other directions and colours, `.`, `ga` + `iW is ip`, `books.overview`, `folderstyle`, the panel's `refuse` rows) and five stale rows of Início were removed (`<Tab>`, `<S-Tab>`, `g S`, `b`, `x`: HOME3). No case was added. The four commands `folder.style.apply`, `.cancel`, `.clear` and `.inherit` are in rows and cases but not in `commands` yet: the web's label test wants exactly that list, so they join it together with the web's four labels. `label_en` is an optional English label on commands and rows; nothing has one yet.
+
+An unknown second key (2026-12-22): it does nothing, as `km.board.edit.dx` always said; it used to run alone. `km.explorer.gj` and `km.admin.{list,detail,audit}.gj` changed under `change: "CHORD"`, report-only until each client in `changes_for` drops the key.
+
+Desktop client (docs/SPEC-KEYMAP.md §4.17; 2026-12-22): `desktop` joined `clients` wherever the web is, except the `D-` chords and the transitional `R` of `projects2`, and Apple's `m` / `.` in `books.overview`. 13 rows and 60 cases are its own. New context `editor.insert` (the text editor in Insert or without vim): chords only, everything else is text. `km.projects2.g4j` and `km.projects2.g_3cCR3e_` keep the old meaning (the key runs alone) for web, Apple and TUI, whose runners gate them without reading `changes_for`; the `.dropped` twins hold the rule for desktop. A client that drops the key moves from the old case to the twin, and the old one goes with the last.
+
+Held keys (docs/SPEC-KEYMAP.md §3; 2026-12-22): `held.repeats` in `bindings.json` is the whole list of commands that the automatic repeat of a held key may run. It is an allow list: a command that is not there, a later one included, does not repeat. `held.changes_for` names the clients that still break it (`change: "HELD"`). No case covers it: the notation has no held key.

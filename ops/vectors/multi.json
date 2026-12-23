@@ -272,12 +272,19 @@
         "path": "diario/hoje.md",
         "text": "corpo"
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "frontmatter": "inline"
       },
       "expect": {
         "outputs": {
-          "diario/hoje.md": "---\ntags:\n  - a\ntitle: Hoje\n---\ncorpo\n"
+          "diario/hoje.md": "---\ntags:\n  - a\ntitle: Hoje\n---\n\ncorpo\n"
         },
         "result": {
           "path": "diario/hoje.md"
@@ -288,7 +295,7 @@
             "edits": [
               {
                 "from": 0,
-                "insert": "---\ntags:\n  - a\ntitle: Hoje\n---\ncorpo\n",
+                "insert": "---\ntags:\n  - a\ntitle: Hoje\n---\n\ncorpo\n",
                 "to": 0
               }
             ],
@@ -296,7 +303,7 @@
               {
                 "from": 0,
                 "insert": "",
-                "to": 38
+                "to": 39
               }
             ],
             "kind": "markdown",
@@ -403,13 +410,20 @@
         "key": "PX",
         "path": "p"
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "frontmatter": "inline"
       },
       "expect": {
         "outputs": {
           "p/backlog.md": "---\n\nkanban-plugin: board\n\n---\n\n## Ideias\n\n\n\n## Pronto\n\n\n\n## Refinar\n\n\n\n\n\n%% kanban:settings\n```\n{\"kanban-plugin\":\"board\"}\n```\n%%",
-          "p/project.md": "---\ncadence: 1w\nkey: PX\nlumi: project\nstatus: active\ntitle: p\n---\n# p\n"
+          "p/project.md": "---\ncadence: 1w\nkey: PX\nlumi: project\nstatus: active\ntitle: p\n---\n\n# p\n"
         },
         "result": {
           "backlog": "p/backlog.md",
@@ -421,7 +435,7 @@
             "edits": [
               {
                 "from": 0,
-                "insert": "---\ncadence: 1w\nkey: PX\nlumi: project\nstatus: active\ntitle: p\n---\n# p\n",
+                "insert": "---\ncadence: 1w\nkey: PX\nlumi: project\nstatus: active\ntitle: p\n---\n\n# p\n",
                 "to": 0
               }
             ],
@@ -429,7 +443,7 @@
               {
                 "from": 0,
                 "insert": "",
-                "to": 70
+                "to": 71
               }
             ],
             "kind": "markdown",

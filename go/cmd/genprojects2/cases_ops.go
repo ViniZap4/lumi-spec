@@ -115,6 +115,7 @@ func opsCases() []OC {
 		OC{Name: "issue.create/v1-board-argument", Op: "issue.create", Ctx: m2(), Notes: f, Err: ops.ErrUnsupportedModel,
 			Args: `{"title":"X","projects":["Web"],"board":"backlog"}`},
 		OC{Name: "issue.create/inline-mode-writes-the-yaml", Op: "issue.create", Ctx: inlineCtx(), Tags: []string{"inline"}, Steps: 1,
+			Change: "NOTEFILE", ChangesFor: []string{"apple", "server", "tui", "web"},
 			Notes: map[string]ops.NoteIn{
 				"Projetos/Web.md":    inl([]string{"lumi: project", "title: Web"}, "# Web\n"),
 				"Issues/LUMI-1 A.md": inl([]string{"lumi: issue", "key: LUMI-1", "title: A", "type: task", "status: backlog", "projects:", `  - "[[Web]]"`, "rank: M"}, "# A\n"),

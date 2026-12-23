@@ -1,0 +1,610 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "id-007",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: 007\n---\n\ncorpo\n",
+      "expect": {
+        "id": "007",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-010",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: 010\n---\n\ncorpo\n",
+      "expect": {
+        "id": "010",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-009",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: 009\n---\n\ncorpo\n",
+      "expect": {
+        "id": "009",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-1e3",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: 1e3\n---\n\ncorpo\n",
+      "expect": {
+        "id": "1e3",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-date",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: 2026-02-16\n---\n\ncorpo\n",
+      "expect": {
+        "id": "2026-02-16",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-true",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: true\n---\n\ncorpo\n",
+      "expect": {
+        "id": "true",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-quoted",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: \"007\"\n---\n\ncorpo\n",
+      "expect": {
+        "id": "007",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-single-quoted",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: 'nota-1'\n---\n\ncorpo\n",
+      "expect": {
+        "id": "nota-1",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-blanks",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid:    abc  \n---\n\ncorpo\n",
+      "expect": {
+        "id": "abc",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-comment",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: abc # o antigo\n---\n\ncorpo\n",
+      "expect": {
+        "id": "abc",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-underscore",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: 1_000\n---\n\ncorpo\n",
+      "expect": {
+        "id": "1_000",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-accents",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: ação\n---\n\ncorpo\n",
+      "expect": {
+        "id": "ação",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "id-empty",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid:\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-null",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: null\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-tilde",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: ~\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-list",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: [a, b]\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-map",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: {a: b}\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-bad-form",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: minha nota\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-blank-text",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: \"  \"\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-extension",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: nota.md\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-too-long",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n---\n\ncorpo\n",
+      "expect": {
+        "id": null,
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_id"
+      }
+    },
+    {
+      "id": "id-none",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: X\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "X",
+        "tags": []
+      }
+    },
+    {
+      "id": "no-header",
+      "path": "Pasta/minha-nota.md",
+      "file": "# Um título no texto\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      },
+      "note": "A heading in the body is never the title."
+    },
+    {
+      "id": "unreadable-list",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\n- id: x\n- b\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_frontmatter"
+      }
+    },
+    {
+      "id": "unreadable-yaml",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: x\ntitle: \"aberto\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_frontmatter"
+      }
+    },
+    {
+      "id": "unreadable-twice",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: x\nid: y\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [],
+        "import": "invalid_frontmatter"
+      }
+    },
+    {
+      "id": "unclosed",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: x\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      },
+      "note": "No closing fence: all of it is body, and an import takes it."
+    },
+    {
+      "id": "empty-header",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\n---\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "crlf",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\r\nid: abc\r\ntitle: Título\r\n---\r\n\r\ncorpo\r\n",
+      "expect": {
+        "id": "abc",
+        "title": "Título",
+        "tags": []
+      }
+    },
+    {
+      "id": "bom",
+      "path": "Pasta/minha-nota.md",
+      "file": "\ufeff---\nid: abc\ntitle: Título\n---\ncorpo\n",
+      "expect": {
+        "id": "abc",
+        "title": "Título",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-none",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\nid: x\n---\n\ncorpo\n",
+      "expect": {
+        "id": "x",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-from-name",
+      "path": "minha-nota_da casa.md",
+      "file": "corpo\n",
+      "expect": {
+        "id": "minha-nota-da-casa",
+        "title": "minha-nota_da casa",
+        "tags": []
+      },
+      "note": "The name as it is: no capitals, no - turned into a blank."
+    },
+    {
+      "id": "title-dots-in-name",
+      "path": "v1.2.md",
+      "file": "corpo\n",
+      "expect": {
+        "id": "v1-2",
+        "title": "v1.2",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-empty",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle:\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-blank",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: \"  \"\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-null",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: null\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-tilde",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: ~\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-null-quoted",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: \"null\"\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "null",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-number",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: 123\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "123",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-007",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: 007\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "007",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-true",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: true\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "true",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-list",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: [a, b]\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "title-trimmed",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntitle: \"  Casa  \"\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "Casa",
+        "tags": []
+      }
+    },
+    {
+      "id": "tags-block",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags:\n  - casa\n  - obra nova\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "casa",
+          "obra nova"
+        ]
+      }
+    },
+    {
+      "id": "tags-block-not-indented",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags:\n- casa\n- obra\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "casa",
+          "obra"
+        ]
+      }
+    },
+    {
+      "id": "tags-flow",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: [casa, \"obra nova\"]\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "casa",
+          "obra nova"
+        ]
+      }
+    },
+    {
+      "id": "tags-comma",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: a, b\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "tags-blank-inside",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: casa nova, b\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "casa nova",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "tags-one",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: casa\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "casa"
+        ]
+      }
+    },
+    {
+      "id": "tags-hash",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: [\"#casa\", \" #obra \", \"##x\"]\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "casa",
+          "obra",
+          "#x"
+        ]
+      },
+      "note": "One leading # only."
+    },
+    {
+      "id": "tags-number",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: 2026\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "2026"
+        ]
+      }
+    },
+    {
+      "id": "tags-number-in-list",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: [007, casa]\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "007",
+          "casa"
+        ]
+      }
+    },
+    {
+      "id": "tags-empty-items",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: \"a,, #, b,\"\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "tags-empty",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags:\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "tags-empty-list",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: []\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    },
+    {
+      "id": "tags-null",
+      "path": "Pasta/minha-nota.md",
+      "file": "---\ntags: null\n---\n\ncorpo\n",
+      "expect": {
+        "id": "pasta-minha-nota",
+        "title": "minha-nota",
+        "tags": []
+      }
+    }
+  ]
+}

@@ -529,6 +529,13 @@ func templateParts(p string, n NoteIn, ctx *Ctx) (body string, meta map[string]a
 		if b := findFrontmatter(n.Text); b.ok {
 			raw = ReadFrontmatter(n.Text)
 			body = n.Text[b.end:]
+			// The empty line after the header is the header's (NF5): the new
+			// note gets its own.
+			if rest, ok := strings.CutPrefix(body, "\r\n"); ok {
+				body = rest
+			} else {
+				body = strings.TrimPrefix(body, "\n")
+			}
 		}
 		if kind == "" && IsKanbanText(n.Text) {
 			kind = "board"

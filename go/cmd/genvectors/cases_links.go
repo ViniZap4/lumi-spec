@@ -31,6 +31,15 @@ var (
 	lkAlinMD = "Ver [Blocos de reuso](<../Componentes/Blocos reutilizáveis.md>) e [Texto e citações](<Texto e citações.md>).\n"
 )
 
+// expectChange marks the vectors of `text` beside a position and of
+// `at.expect` (registry 1.15.0).
+const expectChange = "EXPECT"
+
+// SPEC.md, "Note files" (NF2, NF14): what no shipped client does yet.
+const noteFileChange = "NOTEFILE"
+
+var noteFileClients = []string{"apple", "server", "tui", "web"}
+
 func lkNotes(extra map[string]ops.NoteIn) map[string]ops.NoteIn {
 	m := map[string]ops.NoteIn{
 		"Formatação/Texto e citações.md":      lkTexto,
@@ -77,6 +86,22 @@ func init() {
 			Paths: lkAttachments,
 			Args:  `{"scope":"note","note":"Comece aqui.md","targets":[{"line":4,"col":60}]}`,
 			Outs:  map[string]string{"Comece aqui.md": rep(lkStart, "[[Blocos reutilizáveis#^regra-de-ouro]].", "[Blocos de reuso](<Componentes/Blocos reutilizáveis.md#^regra-de-ouro>).")}},
+		// 1.15.0: a position that says which link was there
+		{Name: "links.convert/target-line-col-text", Op: "links.convert", Ctx: ext, Change: expectChange, ChangesFor: noteFileClients,
+			Notes: lkNotes(map[string]ops.NoteIn{"n.md": {Text: "[[Texto e citações]] [[Texto e citações]]\n"}}),
+			Args:  `{"scope":"note","note":"n.md","targets":[{"line":1,"col":25,"text":"[[Texto e citações]]"}]}`,
+			Outs:  map[string]string{"n.md": "[[Texto e citações]] [Texto e citações](<Formatação/Texto e citações.md>)\n"}},
+		{Name: "links.convert/target-line-col-other-text", Op: "links.convert", Ctx: ext, Change: expectChange, ChangesFor: noteFileClients,
+			Notes: lkNotes(map[string]ops.NoteIn{"n.md": {Text: "[[Blocos reutilizáveis]] [[Texto e citações]]\n"}}),
+			Args:  `{"scope":"note","note":"n.md","targets":[{"line":1,"col":3,"text":"[[Texto e citações]]"}]}`, Err: ops.ErrStaleAddress},
+		{Name: "links.convert/target-line-col-no-link", Op: "links.convert", Ctx: ext, Change: expectChange, ChangesFor: noteFileClients,
+			Notes: lkNotes(map[string]ops.NoteIn{"n.md": {Text: "uma linha nova\n[[Texto e citações]]\n"}}),
+			Args:  `{"scope":"note","note":"n.md","targets":[{"line":1,"col":3,"text":"[[Texto e citações]]"}]}`, Err: ops.ErrStaleAddress},
+		{Name: "links.convert/one-stale-target-converts-nothing", Op: "links.convert", Ctx: ext, Change: expectChange, ChangesFor: noteFileClients,
+			Notes: lkNotes(map[string]ops.NoteIn{"n.md": {Text: "[[Texto e citações]] [[Blocos reutilizáveis]]\n"}}),
+			Args:  `{"scope":"note","note":"n.md","targets":[{"text":"[[Texto e citações]]"},{"line":1,"col":25,"text":"[[Outra]]"}]}`, Err: ops.ErrStaleAddress},
+		{Name: "links.convert/target-line-col-text-needs-a-note", Op: "links.convert", Ctx: ext, Change: expectChange, ChangesFor: noteFileClients,
+			Args: `{"scope":"book","targets":[{"line":1,"col":3,"text":"[[Texto e citações]]"}]}`, Err: ops.ErrInvalidArgs},
 		{Name: "links.convert/book", Op: "links.convert", Ctx: ext,
 			Notes: lkNotes(map[string]ops.NoteIn{
 				"Comece aqui.md":                    {Text: lkStart},
@@ -189,6 +214,25 @@ func init() {
 				"d/🎉 festa.md": "😀 [[x]]\n",
 				"x.md":         "😀 [f](<d/🎉 festa.md#Fim 😀>) [[🎉 festa]]\n",
 			}},
+		// SPEC.md, "Note files", NF14: a link that climbs out of the book
+		// names nothing, so no move and no conversion rewrites it.
+		{Name: "note.move/climbing-links-stay", Op: "note.move", Ctx: ext, Change: noteFileChange, ChangesFor: noteFileClients,
+			Notes: map[string]ops.NoteIn{
+				"a/nota.md": {Text: "[fora](../../../b/x.md) [mesmo](../../b/x.md) [dentro](../b/x.md) [[../../b/x]] ![[../../b/x]]\n"},
+				"b/x.md":    {Text: "[volta](../../a/nota.md) [dentro](../a/nota.md)\n"},
+			},
+			Args: `{"path":"a/nota.md","to":"nota.md"}`,
+			Outs: map[string]string{
+				"nota.md": "[fora](../../../b/x.md) [mesmo](../../b/x.md) [dentro](b/x.md) [[../../b/x]] ![[../../b/x]]\n",
+				"b/x.md":  "[volta](../../a/nota.md) [dentro](../nota.md)\n",
+			}},
+		{Name: "links.convert/climbing-links-stay", Op: "links.convert", Ctx: ext, Change: noteFileChange, ChangesFor: noteFileClients,
+			Notes: map[string]ops.NoteIn{
+				"a/nota.md": {Text: "[[../../b/x]] e [[../b/x]]\n"},
+				"b/x.md":    {Text: "x\n"},
+			},
+			Args: `{"scope":"note","note":"a/nota.md"}`,
+			Outs: map[string]string{"a/nota.md": "[[../../b/x]] e [x](../b/x.md)\n"}},
 		{Name: "note.move/conflict", Op: "note.move", Ctx: ext,
 			Notes: map[string]ops.NoteIn{"a.md": {Text: "a\n"}}, Paths: []string{"b.md"},
 			Args: `{"path":"a.md","to":"b.md"}`, Err: ops.ErrConflict},

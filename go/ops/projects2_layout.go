@@ -1059,7 +1059,7 @@ func workingBook(in *MultiIn, ctx *Ctx, steps []rawStep) (*MultiIn, *OpError) {
 	if len(steps) == 0 {
 		return in, nil
 	}
-	ws, werr := wireSteps(in, steps)
+	ws, werr := wireSteps(in, steps, ctx.inline())
 	if werr != nil {
 		return nil, werr
 	}

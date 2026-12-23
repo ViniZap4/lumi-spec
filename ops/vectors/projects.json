@@ -177,6 +177,13 @@
         "name": "Lançamento: v1",
         "project": "web/project.md"
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "frontmatter": "inline",
         "seed": "p1",
@@ -184,7 +191,7 @@
       },
       "expect": {
         "outputs": {
-          "web/milestones/Lançamento v1.md": "---\ndue: 2027-01-10\nlumi: milestone\nstatus: aberto\ntitle: \"Lançamento: v1\"\n---\n# Lançamento: v1\n"
+          "web/milestones/Lançamento v1.md": "---\ndue: 2027-01-10\nlumi: milestone\nstatus: aberto\ntitle: \"Lançamento: v1\"\n---\n\n# Lançamento: v1\n"
         },
         "result": {
           "path": "web/milestones/Lançamento v1.md"
@@ -195,7 +202,7 @@
             "edits": [
               {
                 "from": 0,
-                "insert": "---\ndue: 2027-01-10\nlumi: milestone\nstatus: aberto\ntitle: \"Lançamento: v1\"\n---\n# Lançamento: v1\n",
+                "insert": "---\ndue: 2027-01-10\nlumi: milestone\nstatus: aberto\ntitle: \"Lançamento: v1\"\n---\n\n# Lançamento: v1\n",
                 "to": 0
               }
             ],
@@ -203,7 +210,7 @@
               {
                 "from": 0,
                 "insert": "",
-                "to": 96
+                "to": 97
               }
             ],
             "kind": "markdown",
@@ -3039,6 +3046,13 @@
         "project": "web",
         "title": "Tema escuro"
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "frontmatter": "inline",
         "seed": "p1",
@@ -3047,7 +3061,7 @@
       "expect": {
         "outputs": {
           "web/backlog.md": "---\nkanban-plugin: board\n---\n## Ideias\n\n- [ ] Algo\n- [ ] [WEB-1 Tema escuro](<notas/WEB-1 Tema escuro.md>) ^ix1li6\n\n## Pronto\n\n",
-          "web/notas/WEB-1 Tema escuro.md": "---\nest: 2\nlumi: issue\nstatus: Ideias\ntitle: Tema escuro\n---\n# Tema escuro\n"
+          "web/notas/WEB-1 Tema escuro.md": "---\nest: 2\nlumi: issue\nstatus: Ideias\ntitle: Tema escuro\n---\n\n# Tema escuro\n"
         },
         "result": {
           "board": "web/backlog.md",
@@ -3066,7 +3080,7 @@
             "edits": [
               {
                 "from": 0,
-                "insert": "---\nest: 2\nlumi: issue\nstatus: Ideias\ntitle: Tema escuro\n---\n# Tema escuro\n",
+                "insert": "---\nest: 2\nlumi: issue\nstatus: Ideias\ntitle: Tema escuro\n---\n\n# Tema escuro\n",
                 "to": 0
               }
             ],
@@ -3074,7 +3088,7 @@
               {
                 "from": 0,
                 "insert": "",
-                "to": 75
+                "to": 76
               }
             ],
             "kind": "markdown",

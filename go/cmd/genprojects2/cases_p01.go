@@ -277,6 +277,7 @@ func rulesCases() []OC {
 			Args: `{"title":"a: b","projects":["Web"]}`,
 			Meta: map[string]M{"Issues/2026/12/LUMI-101 a b.md": {"title": "a: b", "labels": L("a: b"), "tags": L("t"), "x": nil, "b": nil}}},
 		OC{Name: "rules/yaml-breaking-title-in-inline-mode", Op: "issue.create", Tags: []string{"inline"},
+			Change: "NOTEFILE", ChangesFor: []string{"apple", "server", "tui", "web"},
 			Ctx: at(now, sp, func(c *ops.Ctx) { c.Frontmatter = ops.FrontmatterInline; c.Projects.Seq = 1 }),
 			Notes: map[string]ops.NoteIn{
 				"Projetos/Web.md":   inl([]string{"lumi: project", "title: Web", "rules:", "  template: Modelos/Titulo.md"}, "# Web\n"),

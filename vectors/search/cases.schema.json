@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/search/cases.schema.json",
+  "title": "What a search finds (SPEC.md, \"Note files\", NF15)",
+  "description": "The words of `query` over title, tags, path and body.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "cases"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "notes",
+          "query",
+          "expect"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "notes": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Paths and whole files."
+          },
+          "query": {
+            "type": "string",
+            "minLength": 1
+          },
+          "expect": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Paths of the notes found, in code-point order: the order on screen is not pinned."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

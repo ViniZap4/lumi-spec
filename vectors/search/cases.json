@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "accents-composed",
+      "notes": {
+        "a.md": "Ação\n",
+        "b.md": "outra\n"
+      },
+      "query": "acao",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "accents-decomposed",
+      "notes": {
+        "a.md": "Ação\n",
+        "b.md": "outra\n"
+      },
+      "query": "acao",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "accents-in-the-query",
+      "notes": {
+        "a.md": "acao\n",
+        "b.md": "Ação\n",
+        "c.md": "Ação\n"
+      },
+      "query": "AÇÃO",
+      "expect": [
+        "a.md",
+        "b.md",
+        "c.md"
+      ]
+    },
+    {
+      "id": "decomposed-query",
+      "notes": {
+        "a.md": "Ação\n"
+      },
+      "query": "ação",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "cedilla",
+      "notes": {
+        "a.md": "açúcar\n",
+        "b.md": "acento\n"
+      },
+      "query": "acucar",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "capitals",
+      "notes": {
+        "a.md": "casa\n",
+        "b.md": "CASA\n"
+      },
+      "query": "Casa",
+      "expect": [
+        "a.md",
+        "b.md"
+      ],
+      "note": "Capitals make no difference, except in the terminal's search bar when the query has one."
+    },
+    {
+      "id": "i-with-dot",
+      "notes": {
+        "a.md": "İzmir\n"
+      },
+      "query": "izmir",
+      "expect": [
+        "a.md"
+      ],
+      "note": "It decomposes to I and U+0307."
+    },
+    {
+      "id": "words-in-any-order",
+      "notes": {
+        "a.md": "a casa ficou nova\n",
+        "b.md": "só a casa\n"
+      },
+      "query": "nova casa",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "phrase",
+      "notes": {
+        "a.md": "a casa nova\n",
+        "b.md": "nova é a casa\n"
+      },
+      "query": "\"casa nova\"",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "phrase-and-word",
+      "notes": {
+        "a.md": "a casa nova da obra\n",
+        "b.md": "a casa nova\n"
+      },
+      "query": "obra \"casa nova\"",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "phrase-with-accents",
+      "notes": {
+        "a.md": "Região Sul\n"
+      },
+      "query": "\"regiao sul\"",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "title",
+      "notes": {
+        "a.md": "---\ntitle: Orçamento\n---\nx\n",
+        "b.md": "x\n"
+      },
+      "query": "orcamento",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "title-from-the-name",
+      "notes": {
+        "reforma-geral.md": "x\n",
+        "b.md": "x\n"
+      },
+      "query": "reforma-geral",
+      "expect": [
+        "reforma-geral.md"
+      ]
+    },
+    {
+      "id": "tag",
+      "notes": {
+        "a.md": "---\ntags: [Família]\n---\nx\n",
+        "b.md": "x\n"
+      },
+      "query": "familia",
+      "expect": [
+        "a.md"
+      ]
+    },
+    {
+      "id": "path",
+      "notes": {
+        "Obras/a.md": "x\n",
+        "b.md": "x\n"
+      },
+      "query": "obras",
+      "expect": [
+        "Obras/a.md"
+      ]
+    },
+    {
+      "id": "words-in-different-places",
+      "notes": {
+        "Obras/a.md": "---\ntitle: Telhado\ntags: [casa]\n---\ntelha nova\n",
+        "b.md": "telha\n"
+      },
+      "query": "obras telhado casa nova",
+      "expect": [
+        "Obras/a.md"
+      ]
+    },
+    {
+      "id": "header-not-searched",
+      "notes": {
+        "a.md": "---\ntitle: X\ncliente: mirtes\n---\nx\n",
+        "b.md": "mirtes\n"
+      },
+      "query": "mirtes",
+      "expect": [
+        "b.md"
+      ]
+    },
+    {
+      "id": "key-names-not-searched",
+      "notes": {
+        "a.md": "---\ntitle: X\nprioridade: 1\n---\nx\n"
+      },
+      "query": "prioridade",
+      "expect": []
+    },
+    {
+      "id": "other-marks-stay",
+      "notes": {
+        "a.md": "किताब\n",
+        "b.md": "कतब\n"
+      },
+      "query": "किताब",
+      "expect": [
+        "a.md"
+      ],
+      "note": "Vowel signs are not among U+0300 to U+036F."
+    },
+    {
+      "id": "other-marks-tell-apart",
+      "notes": {
+        "a.md": "कि\n",
+        "b.md": "की\n"
+      },
+      "query": "की",
+      "expect": [
+        "b.md"
+      ]
+    },
+    {
+      "id": "crlf",
+      "notes": {
+        "a.md": "---\r\ntitle: X\r\nnota: oculta\r\n---\r\nação\r\n"
+      },
+      "query": "oculta",
+      "expect": []
+    }
+  ]
+}

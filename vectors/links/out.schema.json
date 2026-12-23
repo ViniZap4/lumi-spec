@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/links/out.schema.json",
+  "title": "Links that climb out of the book, and `..` that stays inside (SPEC.md, \"Note files\", NF14)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "files",
+    "default_exts",
+    "cases"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "default_exts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "kind",
+          "from",
+          "target",
+          "expect"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "markdown",
+              "wiki",
+              "embed"
+            ],
+            "description": "embed: an attachment, tried with no extension."
+          },
+          "from": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string",
+            "description": "As written in the note."
+          },
+          "expect": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Resolved path, or null: the link names nothing."
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

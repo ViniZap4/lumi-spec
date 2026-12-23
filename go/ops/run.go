@@ -202,6 +202,11 @@ func Run(name, text string, args json.RawMessage, ctx Ctx) (*Output, *OpError) {
 	if nerr != nil {
 		return nil, errf("internal", "planner produced bad edits: %v", nerr)
 	}
+	if ctx.inline() {
+		if err := checkHeaderEdits(ctx.Path, text, es); err != nil {
+			return nil, err
+		}
+	}
 	out := &Output{Edits: ToWire(text, es), Result: plan.Result}
 	out.Inverse = ToWire(Apply(text, es), Inverse(text, es))
 	if !plan.Meta.empty() {
@@ -230,7 +235,7 @@ func RunMulti(name string, in MultiIn, args json.RawMessage, ctx Ctx) (*MultiOut
 	if err != nil {
 		return nil, err
 	}
-	ws, werr := wireSteps(&in, steps)
+	ws, werr := wireSteps(&in, steps, ctx.inline())
 	if werr != nil {
 		return nil, werr
 	}
@@ -239,12 +244,17 @@ func RunMulti(name string, in MultiIn, args json.RawMessage, ctx Ctx) (*MultiOut
 
 // wireSteps lowers planned steps into wire form (UTF-16 edits with their
 // inverses and meta inverses) against the book `in`.
-func wireSteps(in *MultiIn, steps []rawStep) ([]Step, *OpError) {
+func wireSteps(in *MultiIn, steps []rawStep, inline bool) ([]Step, *OpError) {
 	out := []Step{}
 	for _, s := range steps {
 		es, nerr := Normalize(s.text, s.edits)
 		if nerr != nil {
 			return nil, errf("internal", "planner produced bad edits for %s: %v", s.note, nerr)
+		}
+		if inline && !s.create {
+			if err := checkHeaderEdits(s.note, s.text, es); err != nil {
+				return nil, err
+			}
 		}
 		st := Step{Note: s.note, Create: s.create, MoveTo: s.moveTo, Kind: s.kind, Edits: ToWire(s.text, es),
 			Inverse: ToWire(Apply(s.text, es), Inverse(s.text, es))}

@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "now": "2026-12-22T19:30:00-03:00",
+  "cases": [
+    {
+      "id": "header-kept",
+      "file": "---\n# meu\ntitle: \"Nota\"   # sim\n\nzeta: 1\nid: '007'\nalfa: [a,  b]\n---\n\num\n",
+      "change": {
+        "body": "dois\n"
+      },
+      "expect": "---\n# meu\ntitle: \"Nota\"   # sim\n\nzeta: 1\nid: '007'\nalfa: [a,  b]\n---\n\ndois\n",
+      "note": "Comments, order, quotes, blank lines and unknown keys stay."
+    },
+    {
+      "id": "unreadable-header-kept",
+      "file": "---\n- a\n---\nx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "---\n- a\n---\ny\n"
+    },
+    {
+      "id": "fences-kept",
+      "file": "---  \na: 1\n---\t\nx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "---  \na: 1\n---\t\ny\n"
+    },
+    {
+      "id": "no-separator-kept",
+      "file": "---\na: 1\n---\nx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "---\na: 1\n---\ny\n"
+    },
+    {
+      "id": "bom-kept",
+      "file": "\ufeff---\na: 1\n---\n\nx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "\ufeff---\na: 1\n---\n\ny\n"
+    },
+    {
+      "id": "bom-plain-kept",
+      "file": "\ufeffx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "\ufeffy\n"
+    },
+    {
+      "id": "plain-stays-plain",
+      "file": "x\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "y\n",
+      "note": "A save adds no header."
+    },
+    {
+      "id": "empty-header-kept",
+      "file": "---\n---\nx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "---\n---\ny\n"
+    },
+    {
+      "id": "no-final-newline",
+      "file": "x\n",
+      "change": {
+        "body": "y"
+      },
+      "expect": "y"
+    },
+    {
+      "id": "three-final-newlines",
+      "file": "x\n",
+      "change": {
+        "body": "x\n\n\n"
+      },
+      "expect": "x\n\n\n"
+    },
+    {
+      "id": "indented-first-line",
+      "file": "---\na: 1\n---\n\nx\n",
+      "change": {
+        "body": "    codigo\n"
+      },
+      "expect": "---\na: 1\n---\n\n    codigo\n"
+    },
+    {
+      "id": "hard-break-at-end",
+      "file": "x\n",
+      "change": {
+        "body": "x  \n"
+      },
+      "expect": "x  \n"
+    },
+    {
+      "id": "empty-body",
+      "file": "---\na: 1\n---\n\nx\n",
+      "change": {
+        "body": ""
+      },
+      "expect": "---\na: 1\n---\n\n"
+    },
+    {
+      "id": "body-starts-with-an-empty-line",
+      "file": "---\na: 1\n---\nx\n",
+      "change": {
+        "body": "\nx\n"
+      },
+      "expect": "---\na: 1\n---\n\n\nx\n",
+      "note": "The file had no separator: it gets one, or the empty line would be read as it."
+    },
+    {
+      "id": "body-after-a-fence-that-ends-the-file",
+      "file": "---\na: 1\n---",
+      "change": {
+        "body": "x\n"
+      },
+      "expect": "---\na: 1\n---\nx\n"
+    },
+    {
+      "id": "body-after-a-fence-that-ends-the-file-crlf",
+      "file": "---\r\na: 1\r\n---",
+      "change": {
+        "body": "x"
+      },
+      "expect": "---\r\na: 1\r\n---\r\nx"
+    },
+    {
+      "id": "body-that-looks-like-a-header",
+      "file": "x\n",
+      "change": {
+        "body": "---\na: 1\n---\nx\n"
+      },
+      "expect": "\n---\na: 1\n---\nx\n",
+      "reads": "\n---\na: 1\n---\nx\n"
+    },
+    {
+      "id": "body-that-looks-like-a-header-under-one",
+      "file": "---\nb: 2\n---\nx\n",
+      "change": {
+        "body": "---\na: 1\n---\nx\n"
+      },
+      "expect": "---\nb: 2\n---\n---\na: 1\n---\nx\n"
+    },
+    {
+      "id": "body-with-a-rule",
+      "file": "x\n",
+      "change": {
+        "body": "---\nx\n"
+      },
+      "expect": "---\nx\n",
+      "note": "It does not close, so it is no header."
+    },
+    {
+      "id": "u-feff-in-a-plain-file",
+      "file": "x\n",
+      "change": {
+        "body": "\ufeffx\n"
+      },
+      "expect": "\ufeffx\n",
+      "reads": "x\n",
+      "note": "The one exception of NF12: it becomes the BOM of the file."
+    },
+    {
+      "id": "u-feff-in-a-file-with-bom",
+      "file": "\ufeffx\n",
+      "change": {
+        "body": "\ufeffy\n"
+      },
+      "expect": "\ufeff\ufeffy\n"
+    },
+    {
+      "id": "u-feff-under-a-header",
+      "file": "---\na: 1\n---\nx\n",
+      "change": {
+        "body": "\ufeffx\n"
+      },
+      "expect": "---\na: 1\n---\n\ufeffx\n"
+    },
+    {
+      "id": "stamp-present",
+      "file": "---\nupdated_at: 2026-01-01T08:00:00-03:00\ntitle: X\n---\n\nx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "---\nupdated_at: 2026-12-22T19:30:00-03:00\ntitle: X\n---\n\ny\n"
+    },
+    {
+      "id": "stamp-absent",
+      "file": "---\ntitle: X\n---\n\nx\n",
+      "change": {
+        "body": "y\n"
+      },
+      "expect": "---\ntitle: X\n---\n\ny\n",
+      "note": "A save adds neither an id nor updated_at."
+    },
+    {
+      "id": "stamp-crlf",
+      "file": "---\r\nupdated_at: 2026-01-01T08:00:00-03:00\r\n---\r\nx\r\n",
+      "change": {
+        "body": "y\r\n"
+      },
+      "expect": "---\r\nupdated_at: 2026-12-22T19:30:00-03:00\r\n---\r\ny\r\n"
+    },
+    {
+      "id": "nothing-changed",
+      "file": "---\nupdated_at: 2026-01-01T08:00:00-03:00\n---\nx",
+      "change": {
+        "body": "x"
+      },
+      "expect": "---\nupdated_at: 2026-01-01T08:00:00-03:00\n---\nx"
+    },
+    {
+      "id": "lf-editor-crlf",
+      "file": "a\r\nb\r\n",
+      "change": {
+        "text": "a\nnovo\nb\n"
+      },
+      "expect": "a\r\nnovo\r\nb\r\n"
+    },
+    {
+      "id": "lf-editor-untouched",
+      "file": "a\r\nb\nc\r\n",
+      "change": {
+        "text": "a\nb\nc\n"
+      },
+      "expect": "a\r\nb\nc\r\n"
+    },
+    {
+      "id": "lf-editor-most",
+      "file": "a\r\nb\nc\r\n",
+      "change": {
+        "text": "a\nb\nnovo\nc\n"
+      },
+      "expect": "a\r\nb\nnovo\r\nc\r\n",
+      "note": "A new line ends like most of the lines of the body."
+    },
+    {
+      "id": "lf-editor-tie",
+      "file": "a\nb\r\n",
+      "change": {
+        "text": "a\nnovo\nb\n"
+      },
+      "expect": "a\nnovo\nb\r\n",
+      "note": "On a tie, like the first."
+    },
+    {
+      "id": "lf-editor-body-without-endings",
+      "file": "---\r\na: 1\r\n---\r\nx",
+      "change": {
+        "text": "novo\nx"
+      },
+      "expect": "---\r\na: 1\r\n---\r\nnovo\r\nx",
+      "note": "The body has none, so it is the header's."
+    },
+    {
+      "id": "lf-editor-header-does-not-decide",
+      "file": "---\r\na: 1\r\n---\r\na\nb\n",
+      "change": {
+        "text": "a\nnovo\nb\n"
+      },
+      "expect": "---\r\na: 1\r\n---\r\na\nnovo\nb\n"
+    },
+    {
+      "id": "lf-editor-no-endings",
+      "file": "x",
+      "change": {
+        "text": "novo\nx"
+      },
+      "expect": "novo\nx"
+    },
+    {
+      "id": "key-changed",
+      "file": "---\na: 1 # um\ntitle: X\n\nb: 2\n---\nx\n",
+      "change": {
+        "set": {
+          "title": "Y"
+        }
+      },
+      "expect": "---\na: 1 # um\ntitle: Y\n\nb: 2\n---\nx\n"
+    },
+    {
+      "id": "key-added-crlf",
+      "file": "---\r\na: 1\r\n---\r\nx\n",
+      "change": {
+        "set": {
+          "title": "Y"
+        }
+      },
+      "expect": "---\r\na: 1\r\ntitle: Y\r\n---\r\nx\n",
+      "note": "A new line of the header ends like its first."
+    },
+    {
+      "id": "key-added-mixed",
+      "file": "---\r\na: 1\n---\nx\n",
+      "change": {
+        "set": {
+          "title": "Y"
+        }
+      },
+      "expect": "---\r\na: 1\ntitle: Y\r\n---\nx\n"
+    },
+    {
+      "id": "key-added-after-bom",
+      "file": "\ufeff---\na: 1\n---\nx\n",
+      "change": {
+        "set": {
+          "title": "Y"
+        }
+      },
+      "expect": "\ufeff---\na: 1\ntitle: Y\n---\nx\n"
+    },
+    {
+      "id": "key-on-a-file-without-id",
+      "file": "---\ntitle: X\n---\n\nx\n",
+      "change": {
+        "set": {
+          "status": "aberta"
+        }
+      },
+      "expect": "---\ntitle: X\nstatus: aberta\n---\n\nx\n",
+      "note": "Only what was asked: no id, no updated_at."
+    },
+    {
+      "id": "tags-on-a-file-without-id",
+      "file": "---\ntitle: X\n---\n\nx\n",
+      "change": {
+        "set": {
+          "tags": [
+            "ata",
+            "casa"
+          ]
+        }
+      },
+      "expect": "---\ntitle: X\ntags:\n  - ata\n  - casa\n---\n\nx\n",
+      "note": "Only what was asked: no id, no updated_at."
+    },
+    {
+      "id": "title-on-a-file-without-id",
+      "file": "---\nstatus: aberta\n---\n\nx\n",
+      "change": {
+        "set": {
+          "title": "Y"
+        }
+      },
+      "expect": "---\nstatus: aberta\ntitle: Y\n---\n\nx\n"
+    },
+    {
+      "id": "tags-on-a-plain-file",
+      "file": "x\n",
+      "change": {
+        "set": {
+          "tags": [
+            "ata"
+          ]
+        }
+      },
+      "expect": "---\ntags:\n  - ata\n---\n\nx\n",
+      "note": "A header with that key alone, and the separator (NF11)."
+    },
+    {
+      "id": "tags-on-a-plain-file-with-bom",
+      "file": "\ufeffx\n",
+      "change": {
+        "set": {
+          "tags": [
+            "ata"
+          ]
+        }
+      },
+      "expect": "\ufeff---\ntags:\n  - ata\n---\n\nx\n"
+    },
+    {
+      "id": "import-plain",
+      "file": "x",
+      "change": {
+        "import": {}
+      },
+      "expect": "x",
+      "note": "An import that has nothing to change keeps the file: no id, no final line ending."
+    },
+    {
+      "id": "import-plain-keep-both",
+      "file": "x  \r\n",
+      "change": {
+        "import": {
+          "keep_both": true
+        }
+      },
+      "expect": "x  \r\n",
+      "note": "The other path is not in the file."
+    },
+    {
+      "id": "import-header-without-id-keep-both",
+      "file": "---\r\ntitle: X # a\r\n---\r\nx",
+      "change": {
+        "import": {
+          "keep_both": true
+        }
+      },
+      "expect": "---\r\ntitle: X # a\r\n---\r\nx"
+    },
+    {
+      "id": "restricted-plain",
+      "file": "x\n",
+      "change": {
+        "set": {
+          "id": "n01jf8x3c5m7q9s1t3v5w7y9z2"
+        }
+      },
+      "expect": "---\nid: n01jf8x3c5m7q9s1t3v5w7y9z2\n---\n\nx\n",
+      "note": "Into a restricted folder: a header with the opaque id alone (SPEC-ENTERPRISE §8.7)."
+    },
+    {
+      "id": "restricted-header-without-id",
+      "file": "---\ntitle: X # a\n\nupdated_at: 2026-01-01T08:00:00-03:00\n---\nx",
+      "change": {
+        "set": {
+          "id": "n01jf8x3c5m7q9s1t3v5w7y9z2"
+        }
+      },
+      "expect": "---\ntitle: X # a\n\nupdated_at: 2026-01-01T08:00:00-03:00\nid: n01jf8x3c5m7q9s1t3v5w7y9z2\n---\nx",
+      "note": "One line more; the rest keeps its bytes."
+    },
+    {
+      "id": "restricted-header-with-id",
+      "file": "---\r\n# a\r\nid: ata\r\ntitle: \"X\"\r\n---\r\n\r\nx",
+      "change": {
+        "set": {
+          "id": "n01jf8x3c5m7q9s1t3v5w7y9z2"
+        }
+      },
+      "expect": "---\r\n# a\r\nid: n01jf8x3c5m7q9s1t3v5w7y9z2\r\ntitle: \"X\"\r\n---\r\n\r\nx"
+    },
+    {
+      "id": "key-unreadable-header",
+      "file": "---\n- a\n---\nx\n",
+      "change": {
+        "set": {
+          "title": "Y"
+        }
+      },
+      "refused": true
+    },
+    {
+      "id": "id-that-yaml-reads-otherwise",
+      "file": "---\ntitle: X\n---\nx\n",
+      "change": {
+        "set": {
+          "id": "007"
+        }
+      },
+      "expect": "---\ntitle: X\nid: \"007\"\n---\nx\n"
+    },
+    {
+      "id": "id-date",
+      "file": "---\ntitle: X\n---\nx\n",
+      "change": {
+        "set": {
+          "id": "2026-02-16"
+        }
+      },
+      "expect": "---\ntitle: X\nid: \"2026-02-16\"\n---\nx\n"
+    },
+    {
+      "id": "new-one-final-newline",
+      "file": null,
+      "change": {
+        "set": {
+          "id": "nota"
+        },
+        "body": "texto"
+      },
+      "expect": "---\nid: nota\n---\n\ntexto\n",
+      "note": "A file that a program creates has an id."
+    },
+    {
+      "id": "new-header",
+      "file": null,
+      "change": {
+        "set": {
+          "id": "nota"
+        },
+        "body": "texto\n"
+      },
+      "expect": "---\nid: nota\n---\n\ntexto\n"
+    },
+    {
+      "id": "new-without-a-body",
+      "file": null,
+      "change": {
+        "set": {
+          "id": "nota"
+        },
+        "body": ""
+      },
+      "expect": "---\nid: nota\n---\n\n",
+      "note": "The separator follows the header, also without a body."
+    }
+  ]
+}

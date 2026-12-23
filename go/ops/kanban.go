@@ -79,8 +79,8 @@ func splitLinesK(text string) []kline {
 }
 
 var (
-	reFMOpen   = regexp.MustCompile(`^---[ \t]*$`)
-	reFMClose  = regexp.MustCompile(`^(?:---|\.\.\.)[ \t]*$`)
+	// reFence opens and closes a header; `...` does neither (SPEC.md NF3).
+	reFence    = regexp.MustCompile(`^---[ \t]*$`)
 	reLane     = regexp.MustCompile(`^##(?:[ \t]+(.*?))?[ \t]*$`)
 	reSettings = regexp.MustCompile(`^%%[ \t]*kanban:settings`)
 	// reIndentedText: an indented non-blank line (an orphan continuation).
@@ -127,11 +127,11 @@ func kanbanFormatOf(fm string) string {
 // IsKanbanText reports whether a whole file is a kanban board.
 func IsKanbanText(text string) bool {
 	ls := splitLinesK(text)
-	if len(ls) == 0 || !reFMOpen.MatchString(ls[0].s) {
+	if len(ls) == 0 || !reFence.MatchString(strings.TrimPrefix(ls[0].s, "\uFEFF")) {
 		return false
 	}
 	for i := 1; i < len(ls); i++ {
-		if reFMClose.MatchString(ls[i].s) {
+		if reFence.MatchString(ls[i].s) {
 			return kanbanFormatOf(text[ls[0].end:ls[i].start]) != ""
 		}
 	}
@@ -171,9 +171,9 @@ func ParseKanban(text string) *Board {
 	lines := splitLinesK(text)
 	b := &Board{Text: text, EOL: eolOf(text), Settings: [2]int{-1, -1}}
 	li := 0
-	if len(lines) > 0 && reFMOpen.MatchString(lines[0].s) {
+	if len(lines) > 0 && reFence.MatchString(strings.TrimPrefix(lines[0].s, "\uFEFF")) {
 		for j := 1; j < len(lines); j++ {
-			if reFMClose.MatchString(lines[j].s) {
+			if reFence.MatchString(lines[j].s) {
 				b.FrontEnd = lines[j].end
 				b.Format = kanbanFormatOf(text[lines[0].end:lines[j].start])
 				li = j + 1

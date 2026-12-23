@@ -110,8 +110,9 @@ func NFDKey(s string) string {
 
 // ---- paths -------------------------------------------------------------------
 
-// JoinLinkPath joins rel onto dir: `.` dropped, `..` pops (clamped at the
-// root), `\` is `/`, empty segments dropped.
+// JoinLinkPath joins rel onto dir: `.` dropped, `..` pops, `\` is `/`,
+// empty segments dropped. A path that at some point leaves the root names
+// nothing and gives "" (SPEC.md, "Note files", NF14).
 func JoinLinkPath(dir, rel string) string {
 	var parts []string
 	if dir != "" {
@@ -125,9 +126,10 @@ func JoinLinkPath(dir, rel string) string {
 		switch seg {
 		case "", ".":
 		case "..":
-			if len(parts) > 0 {
-				parts = parts[:len(parts)-1]
+			if len(parts) == 0 {
+				return ""
 			}
+			parts = parts[:len(parts)-1]
 		default:
 			parts = append(parts, seg)
 		}
@@ -257,6 +259,9 @@ func (ix *LinkIndex) Has(p string) bool {
 func (ix *LinkIndex) Resolve(from, target string, exts []string) (p string, ambiguous, ok bool) {
 	raw := LinkTargetPath(target)
 	dec, changed := decodePercent(raw)
+	if climbsOut(from, dec) {
+		return "", false, false
+	}
 	if p, amb, ok := ix.resolveOne(from, dec, exts, false); ok {
 		return p, amb, true
 	}
@@ -283,6 +288,9 @@ func (ix *LinkIndex) ResolveMarkdown(from, dest string) (string, bool) {
 		return "", false
 	}
 	dec, changed := decodePercent(t)
+	if climbsOut(from, dec) {
+		return "", false
+	}
 	if p, _, ok := ix.resolveOne(from, dec, nil, true); ok {
 		return p, true
 	}
@@ -293,7 +301,31 @@ func (ix *LinkIndex) ResolveMarkdown(from, dest string) (string, bool) {
 	return "", false
 }
 
+// climbsOut reports whether t, a decoded path written in from, has at some
+// point more `..` than folders to leave. Such a link names nothing: it is
+// not cut at the root, not searched by name, and no move rewrites it.
+func climbsOut(from, t string) bool {
+	t = strings.ReplaceAll(t, `\`, "/")
+	depth := 0
+	if !strings.HasPrefix(t, "/") {
+		depth = strings.Count(JoinLinkPath("", from), "/")
+	}
+	for _, seg := range strings.Split(t, "/") {
+		switch seg {
+		case "", ".":
+		case "..":
+			if depth--; depth < 0 {
+				return true
+			}
+		default:
+			depth++
+		}
+	}
+	return false
+}
+
 func (ix *LinkIndex) resolveOne(from, t string, exts []string, exact bool) (string, bool, bool) {
+	t = strings.ReplaceAll(t, `\`, "/")
 	if t == "" || strings.HasPrefix(t, "//") || reScheme.MatchString(t) || reCtl.MatchString(t) {
 		return "", false, false
 	}
@@ -320,7 +352,7 @@ func (ix *LinkIndex) resolveOne(from, t string, exts []string, exact bool) (stri
 		rel = NFDKey(JoinLinkPath(fromDir, t))
 	}
 	root := NFDKey(JoinLinkPath("", t))
-	if root == "" {
+	if root == "" && rel == "" {
 		return "", false, false
 	}
 	for _, ci := range []bool{false, true} {

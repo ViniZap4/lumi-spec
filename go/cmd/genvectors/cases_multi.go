@@ -44,8 +44,9 @@ func init() {
 			Args: `{"path":"diario/2026-11-26","text":"# Hoje\nNada demais","meta":{"tags":["diario"]}}`,
 			Outs: map[string]string{"diario/2026-11-26.md": "# Hoje\nNada demais\n"}},
 		{Name: "note.create/inline-meta", Op: "note.create", Ctx: inl, Tags: []string{"inline"},
+			Change: noteFileChange, ChangesFor: noteFileClients,
 			Args: `{"path":"diario/hoje.md","text":"corpo","meta":{"title":"Hoje","tags":["a"]}}`,
-			Outs: map[string]string{"diario/hoje.md": "---\ntags:\n  - a\ntitle: Hoje\n---\ncorpo\n"}},
+			Outs: map[string]string{"diario/hoje.md": "---\ntags:\n  - a\ntitle: Hoje\n---\n\ncorpo\n"}},
 		{Name: "note.create/bad-path", Op: "note.create", Ctx: ext,
 			Args: `{"path":"../fora"}`, Err: ops.ErrInvalidArgs},
 
@@ -55,9 +56,10 @@ func init() {
 				"projetos/lumi-v3/project.md": "# Lumi v3\n",
 				"projetos/lumi-v3/backlog.md": newBoardBody("Ideias", "Pronto", "Refinar")}},
 		{Name: "project.create/inline", Op: "project.create", Ctx: inl, Tags: []string{"inline"},
+			Change: noteFileChange, ChangesFor: noteFileClients,
 			Args: `{"path":"p","key":"PX","cadence":"1w"}`,
 			Outs: map[string]string{
-				"p/project.md": "---\ncadence: 1w\nkey: PX\nlumi: project\nstatus: active\ntitle: p\n---\n# p\n",
+				"p/project.md": "---\ncadence: 1w\nkey: PX\nlumi: project\nstatus: active\ntitle: p\n---\n\n# p\n",
 				"p/backlog.md": kanbanFM + newBoardBody("Ideias", "Pronto", "Refinar")}},
 		{Name: "project.create/bad-key", Op: "project.create", Ctx: ext,
 			Args: `{"path":"p","key":"lv3"}`, Err: ops.ErrInvalidArgs},

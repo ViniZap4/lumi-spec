@@ -77,17 +77,21 @@ type fmBlock struct {
 	eol        string
 }
 
+// findFrontmatter finds the header past a BOM, which belongs to neither the
+// header nor the body (SPEC.md, "Note files", NF2). Without a header start is
+// where one would go.
 func findFrontmatter(t string) fmBlock {
+	at := len(t) - len(strings.TrimPrefix(t, "\uFEFF"))
 	ls := splitLinesK(t)
-	if len(ls) == 0 || !reFMOpen.MatchString(ls[0].s) {
-		return fmBlock{eol: eolOf(t)}
+	if len(ls) == 0 || !reFence.MatchString(strings.TrimPrefix(ls[0].s, "\uFEFF")) {
+		return fmBlock{start: at, eol: eolOf(t)}
 	}
 	for j := 1; j < len(ls); j++ {
-		if reFMClose.MatchString(ls[j].s) {
-			return fmBlock{ok: true, start: 0, end: ls[j].end, bodyStart: ls[0].end, closeStart: ls[j].start, eol: eolOf(t)}
+		if reFence.MatchString(ls[j].s) {
+			return fmBlock{ok: true, start: at, end: ls[j].end, bodyStart: ls[0].end, closeStart: ls[j].start, eol: eolOf(t)}
 		}
 	}
-	return fmBlock{eol: eolOf(t)}
+	return fmBlock{start: at, eol: eolOf(t)}
 }
 
 type fmKey struct {
@@ -99,6 +103,7 @@ var reTopKey = regexp.MustCompile(`^([A-Za-z0-9_][A-Za-z0-9_.-]*|"[^"]*"|'[^']*'
 
 func fmKeys(t string, b fmBlock) []fmKey {
 	var out []fmKey
+	open := false // the lines under a key that reTopKey cannot name are not the last one's
 	ls := splitLinesK(t[:b.closeStart])
 	for _, l := range ls {
 		if l.start < b.bodyStart {
@@ -107,13 +112,73 @@ func fmKeys(t string, b fmBlock) []fmKey {
 		if m := reTopKey.FindStringSubmatch(l.s); m != nil {
 			k := strings.Trim(m[1], `"'`)
 			out = append(out, fmKey{key: k, start: l.start, end: l.end})
+			open = true
 			continue
 		}
-		if len(out) > 0 && (strings.HasPrefix(l.s, " ") || strings.HasPrefix(l.s, "\t") || strings.HasPrefix(l.s, "- ") || l.s == "-") {
-			out[len(out)-1].end = l.end
+		switch {
+		case underKey(l.s):
+			if open {
+				out[len(out)-1].end = l.end
+			}
+		case strings.TrimSpace(l.s) != "" && !strings.HasPrefix(l.s, "#"):
+			open = false
 		}
 	}
 	return out
+}
+
+func underKey(s string) bool {
+	return strings.HasPrefix(s, " ") || strings.HasPrefix(s, "\t") || strings.HasPrefix(s, "- ") || s == "-"
+}
+
+var reOtherKey = regexp.MustCompile(`^([^\s#\[\]{}&*!|>%@,-][^#]*?)[ \t]*:(?:[ \t]|$)`)
+
+// headerEditable reports whether a key of this header may be written: not
+// when it is no map that is read here line by line, or has a key twice, or a
+// new value could land beside the old one (SPEC.md, "Note files", NF6).
+func headerEditable(t string, b fmBlock) bool {
+	names := map[string]bool{}
+	for _, l := range splitLinesK(t[:b.closeStart]) {
+		if l.start < b.bodyStart || strings.TrimSpace(l.s) == "" || strings.HasPrefix(strings.TrimLeft(l.s, " \t"), "#") {
+			continue
+		}
+		if underKey(l.s) {
+			if len(names) == 0 {
+				return false
+			}
+			continue
+		}
+		name := ""
+		if m := reTopKey.FindStringSubmatch(l.s); m != nil {
+			name = strings.Trim(m[1], `"'`)
+		} else if m := reOtherKey.FindStringSubmatch(l.s); m != nil && !reTopKey.MatchString(m[1]+":") {
+			name = m[1] // `title : a` is `title` to YAML, and no key to fmKeys
+		}
+		if name == "" || names[name] {
+			return false
+		}
+		names[name] = true
+	}
+	return true
+}
+
+// checkHeaderEdits refuses edits inside a header that may not be edited; the
+// body of such a note may be.
+func checkHeaderEdits(note, t string, es []Edit) *OpError {
+	b := findFrontmatter(t)
+	if !b.ok {
+		return nil
+	}
+	for _, e := range es {
+		if e.From >= b.start && e.From < b.end && !headerEditable(t, b) {
+			err := errf(ErrUnparseable, "the header of the note cannot be read, so no key of it is changed")
+			if note != "" {
+				err.Details = map[string]any{"note": note}
+			}
+			return err
+		}
+	}
+	return nil
 }
 
 // ReadFrontmatter parses the simple YAML shapes lumi writes. Unknown
@@ -532,8 +597,8 @@ func planMetaInline(t string, p MetaPatch) []Edit {
 			s, _ := renderMetaKey(k, p.Set[k], eol)
 			sb.WriteString(s)
 		}
-		sb.WriteString("---" + eol)
-		return []Edit{{0, 0, sb.String()}}
+		sb.WriteString("---" + eol + eol) // the empty line is the header's (NF5, NF11)
+		return []Edit{{b.start, b.start, sb.String()}}
 	}
 	existing := map[string]fmKey{}
 	all := fmKeys(t, b)

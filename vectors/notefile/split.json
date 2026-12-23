@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "plain",
+      "file": "# Olá\n",
+      "bom": false,
+      "header": null,
+      "body": "# Olá\n"
+    },
+    {
+      "id": "empty-file",
+      "file": "",
+      "bom": false,
+      "header": null,
+      "body": ""
+    },
+    {
+      "id": "basic",
+      "file": "---\ntitle: X\n---\ncorpo\n",
+      "bom": false,
+      "header": "title: X\n",
+      "body": "corpo\n"
+    },
+    {
+      "id": "header-only",
+      "file": "---\nid: x\n---\n",
+      "bom": false,
+      "header": "id: x\n",
+      "body": ""
+    },
+    {
+      "id": "close-ends-the-file",
+      "file": "---\nid: x\n---",
+      "bom": false,
+      "header": "id: x\n",
+      "body": ""
+    },
+    {
+      "id": "empty-header",
+      "file": "---\n---\nx\n",
+      "bom": false,
+      "header": "",
+      "body": "x\n"
+    },
+    {
+      "id": "separator",
+      "file": "---\na: 1\n---\n\ncorpo\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "corpo\n"
+    },
+    {
+      "id": "separator-only-one",
+      "file": "---\na: 1\n---\n\n\ncorpo\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "\ncorpo\n"
+    },
+    {
+      "id": "separator-with-blanks",
+      "file": "---\na: 1\n---\n  \ncorpo\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "  \ncorpo\n",
+      "note": "A line with blanks in it is not empty."
+    },
+    {
+      "id": "body-indented",
+      "file": "---\na: 1\n---\n\n    codigo\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "    codigo\n"
+    },
+    {
+      "id": "crlf-1-key",
+      "file": "---\r\nid: abc\r\n---\r\n\r\ncorpo\r\n",
+      "bom": false,
+      "header": "id: abc\r\n",
+      "body": "corpo\r\n"
+    },
+    {
+      "id": "crlf-5-keys",
+      "file": "---\r\nid: abc\r\ntitle: Título\r\nx: 1\r\ny: 2\r\nz: 3\r\n---\r\n\r\ncorpo",
+      "bom": false,
+      "header": "id: abc\r\ntitle: Título\r\nx: 1\r\ny: 2\r\nz: 3\r\n",
+      "body": "corpo"
+    },
+    {
+      "id": "crlf-blank-line",
+      "file": "---\r\na: 1\r\n\r\nb: 2\r\n---\r\ncorpo\r\n",
+      "bom": false,
+      "header": "a: 1\r\n\r\nb: 2\r\n",
+      "body": "corpo\r\n"
+    },
+    {
+      "id": "mixed-endings",
+      "file": "---\r\na: 1\nb: 2\r\n---\n\r\ncorpo\nfim\r\n",
+      "bom": false,
+      "header": "a: 1\nb: 2\r\n",
+      "body": "corpo\nfim\r\n"
+    },
+    {
+      "id": "lone-cr",
+      "file": "---\ra: 1\r---\rx",
+      "bom": false,
+      "header": null,
+      "body": "---\ra: 1\r---\rx",
+      "note": "A lone \\r ends no line."
+    },
+    {
+      "id": "bom-header",
+      "file": "\ufeff---\na: 1\n---\n\ncorpo\n",
+      "bom": true,
+      "header": "a: 1\n",
+      "body": "corpo\n"
+    },
+    {
+      "id": "bom-crlf",
+      "file": "\ufeff---\r\na: 1\r\n---\r\ncorpo\r\n",
+      "bom": true,
+      "header": "a: 1\r\n",
+      "body": "corpo\r\n"
+    },
+    {
+      "id": "bom-plain",
+      "file": "\ufeffcorpo\n",
+      "bom": true,
+      "header": null,
+      "body": "corpo\n"
+    },
+    {
+      "id": "bom-alone",
+      "file": "\ufeff",
+      "bom": true,
+      "header": null,
+      "body": ""
+    },
+    {
+      "id": "bom-only-one",
+      "file": "\ufeff\ufeff---\na: 1\n---\nx\n",
+      "bom": true,
+      "header": null,
+      "body": "\ufeff---\na: 1\n---\nx\n",
+      "note": "A second U+FEFF is text, so the first line is not a fence."
+    },
+    {
+      "id": "body-starts-with-u-feff",
+      "file": "---\na: 1\n---\n\ufeffcorpo\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "\ufeffcorpo\n"
+    },
+    {
+      "id": "open-blanks",
+      "file": "--- \t\na: 1\n---\nx\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "x\n"
+    },
+    {
+      "id": "open-blanks-crlf",
+      "file": "--- \r\na: 1\r\n---\r\nx\r\n",
+      "bom": false,
+      "header": "a: 1\r\n",
+      "body": "x\r\n"
+    },
+    {
+      "id": "close-blanks",
+      "file": "---\na: 1\n---  \nx\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "x\n"
+    },
+    {
+      "id": "close-tab",
+      "file": "---\na: 1\n---\t\n\nx\n",
+      "bom": false,
+      "header": "a: 1\n",
+      "body": "x\n"
+    },
+    {
+      "id": "first-close-wins",
+      "file": "---\ntexto: |\n  um\n---\nb: 2\n---\nx\n",
+      "bom": false,
+      "header": "texto: |\n  um\n",
+      "body": "b: 2\n---\nx\n"
+    },
+    {
+      "id": "close-indented",
+      "file": "---\ntexto: |\n  um\n  ---\n---\nx\n",
+      "bom": false,
+      "header": "texto: |\n  um\n  ---\n",
+      "body": "x\n",
+      "note": "Blanks before the dashes make no fence."
+    },
+    {
+      "id": "open-indented",
+      "file": " ---\na: 1\n---\nx\n",
+      "bom": false,
+      "header": null,
+      "body": " ---\na: 1\n---\nx\n"
+    },
+    {
+      "id": "empty-line-first",
+      "file": "\n---\na: 1\n---\nx\n",
+      "bom": false,
+      "header": null,
+      "body": "\n---\na: 1\n---\nx\n"
+    },
+    {
+      "id": "open-with-text",
+      "file": "--- a\na: 1\n---\nx\n",
+      "bom": false,
+      "header": null,
+      "body": "--- a\na: 1\n---\nx\n"
+    },
+    {
+      "id": "four-dashes",
+      "file": "----\na: 1\n---\nx\n",
+      "bom": false,
+      "header": null,
+      "body": "----\na: 1\n---\nx\n"
+    },
+    {
+      "id": "no-break-space",
+      "file": "--- \na: 1\n---\nx\n",
+      "bom": false,
+      "header": null,
+      "body": "--- \na: 1\n---\nx\n",
+      "note": "Only spaces and tabs may follow the dashes."
+    },
+    {
+      "id": "unclosed",
+      "file": "---\na: 1\nsem fim\n",
+      "bom": false,
+      "header": null,
+      "body": "---\na: 1\nsem fim\n"
+    },
+    {
+      "id": "unclosed-one-line",
+      "file": "---",
+      "bom": false,
+      "header": null,
+      "body": "---"
+    },
+    {
+      "id": "unclosed-crlf",
+      "file": "---\r\na: 1\r\n",
+      "bom": false,
+      "header": null,
+      "body": "---\r\na: 1\r\n"
+    },
+    {
+      "id": "dots",
+      "file": "---\na: 1\n...\nx\n",
+      "bom": false,
+      "header": null,
+      "body": "---\na: 1\n...\nx\n",
+      "note": "Only `---` closes a header."
+    },
+    {
+      "id": "dots-with-blanks",
+      "file": "---\na: 1\n... \nx\n",
+      "bom": false,
+      "header": null,
+      "body": "---\na: 1\n... \nx\n"
+    },
+    {
+      "id": "dots-before-the-fence",
+      "file": "---\na: 1\n...\n---\nx\n",
+      "bom": false,
+      "header": "a: 1\n...\n",
+      "body": "x\n"
+    },
+    {
+      "id": "dots-later-rule",
+      "file": "---\na: 1\n...\nx\n---\ny\n",
+      "bom": false,
+      "header": "a: 1\n...\nx\n",
+      "body": "y\n",
+      "note": "The next `---` closes, wherever it is."
+    },
+    {
+      "id": "not-a-mapping",
+      "file": "---\n- a\n- b\n---\nx\n",
+      "bom": false,
+      "header": "- a\n- b\n",
+      "body": "x\n",
+      "note": "Closed, so it is the header even when it cannot be read (NF6)."
+    },
+    {
+      "id": "bad-yaml",
+      "file": "---\ntitle: \"aberto\n---\nx\n",
+      "bom": false,
+      "header": "title: \"aberto\n",
+      "body": "x\n"
+    }
+  ]
+}

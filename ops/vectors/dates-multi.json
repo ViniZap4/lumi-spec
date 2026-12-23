@@ -123,6 +123,13 @@
       "args": {
         "date": "2026-03-09"
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "daily": {
           "folder": "Dias",
@@ -134,7 +141,7 @@
       },
       "expect": {
         "outputs": {
-          "Dias/2026/03-09.md": "---\ndate: 2026-03-09\n---\n# 09/03\n"
+          "Dias/2026/03-09.md": "---\ndate: 2026-03-09\n---\n\n# 09/03\n"
         },
         "result": {
           "created": true,
@@ -147,7 +154,7 @@
             "edits": [
               {
                 "from": 0,
-                "insert": "---\ndate: 2026-03-09\n---\n# 09/03\n",
+                "insert": "---\ndate: 2026-03-09\n---\n\n# 09/03\n",
                 "to": 0
               }
             ],
@@ -155,7 +162,7 @@
               {
                 "from": 0,
                 "insert": "",
-                "to": 33
+                "to": 34
               }
             ],
             "kind": "markdown",

@@ -1,0 +1,10 @@
+{
+  "family": "search",
+  "description": "Text search over notes: accents, capitals, words, phrases and what is searched (SPEC.md, \"Note files\", NF15).",
+  "rules": [
+    {
+      "glob": "cases.json",
+      "schema": "cases.schema.json"
+    }
+  ]
+}

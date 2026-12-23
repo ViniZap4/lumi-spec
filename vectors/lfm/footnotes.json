@@ -552,6 +552,480 @@
           }
         ]
       }
+    },
+    {
+      "id": "fn-def-indented",
+      "desc": "an indented definition line is text, not a link definition either",
+      "md": "  [^1]: x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[^1]: x"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the line disappears: marked reads it as a link reference definition",
+        "apple": "the line disappears: cmark reads it as a link reference definition"
+      }
+    },
+    {
+      "id": "fn-def-in-quote",
+      "desc": "a definition line in a quote is text",
+      "md": "> [^1]: x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "[^1]: x"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the line disappears: marked reads it as a link reference definition",
+        "apple": "the line disappears: cmark reads it as a link reference definition"
+      }
+    },
+    {
+      "id": "fn-def-in-item",
+      "desc": "a definition line in a list item is text",
+      "md": "- [^1]: x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[^1]: x"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the line disappears: marked reads it as a link reference definition",
+        "apple": "the line disappears: cmark reads it as a link reference definition"
+      }
+    },
+    {
+      "id": "fn-def-no-space",
+      "desc": "a definition needs a space after the colon",
+      "md": "[^1]:x",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[^1]:x"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the line disappears: marked reads it as a link reference definition",
+        "apple": "the line disappears: cmark reads it as a link reference definition"
+      }
+    },
+    {
+      "id": "fn-def-in-quote-ref",
+      "desc": "away from column 0 the id is a reference when it is defined elsewhere",
+      "md": "> [^1]: x\n\n[^1]: n",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "quote",
+            "c": [
+              {
+                "t": "para",
+                "c": [
+                  {
+                    "t": "fnref",
+                    "id": "1",
+                    "n": 1
+                  },
+                  {
+                    "t": "text",
+                    "v": ": x"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the line disappears: marked reads it as a link reference definition"
+      }
+    },
+    {
+      "id": "fn-def-removed",
+      "desc": "a definition line is removed, so its neighbours are one paragraph",
+      "md": "x[^1]\n[^1]: n\ny",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              },
+              {
+                "t": "br"
+              },
+              {
+                "t": "text",
+                "v": "y"
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the definition line is blanked, not removed: two paragraphs",
+        "apple": "the definition line is blanked, not removed: two paragraphs"
+      }
+    },
+    {
+      "id": "fn-def-tight-list",
+      "desc": "a definition between two items does not make the list loose",
+      "md": "- a[^1]\n[^1]: n\n- b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "a"
+                      },
+                      {
+                        "t": "fnref",
+                        "id": "1",
+                        "n": 1
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "b"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "n"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the definition line is blanked, not removed: the list is loose",
+        "apple": "the definition line is blanked, not removed: the list is loose"
+      }
+    },
+    {
+      "id": "fn-ref-in-def",
+      "desc": "references inside definitions count, after those of the body",
+      "md": "x[^1] y[^3]\n\n[^1]: a[^2]\n[^2]: b\n[^3]: c",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              },
+              {
+                "t": "fnref",
+                "id": "1",
+                "n": 1
+              },
+              {
+                "t": "text",
+                "v": " y"
+              },
+              {
+                "t": "fnref",
+                "id": "3",
+                "n": 2
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "1",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "a"
+                  },
+                  {
+                    "t": "fnref",
+                    "id": "2",
+                    "n": 3
+                  }
+                ]
+              },
+              {
+                "id": "3",
+                "n": 2,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "c"
+                  }
+                ]
+              },
+              {
+                "id": "2",
+                "n": 3,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "b"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "a reference inside a definition stays text",
+        "apple": "a reference inside a definition stays text"
+      }
+    },
+    {
+      "id": "fn-unused-def-with-ref",
+      "desc": "a definition nobody reaches is dropped with the references in it",
+      "md": "x\n\n[^1]: a[^2]\n[^2]: b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fn-ref-in-code",
+      "desc": "an id in a code span is not a reference",
+      "md": "`[^b]` a[^a]\n\n[^a]: A\n[^b]: B",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "codespan",
+                "v": "[^b]"
+              },
+              {
+                "t": "text",
+                "v": " a"
+              },
+              {
+                "t": "fnref",
+                "id": "a",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "a",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "A"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the id in the code span is counted",
+        "apple": "the id in the code span is counted",
+        "tui": "the id in the code span is counted and drawn as a number"
+      }
+    },
+    {
+      "id": "fn-ref-escaped",
+      "desc": "an escaped id is not a reference",
+      "md": "\\[^b] a[^a]\n\n[^a]: A\n[^b]: B",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "[^b] a"
+              },
+              {
+                "t": "fnref",
+                "id": "a",
+                "n": 1
+              }
+            ]
+          },
+          {
+            "t": "footnotes",
+            "items": [
+              {
+                "id": "a",
+                "n": 1,
+                "c": [
+                  {
+                    "t": "text",
+                    "v": "A"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the escaped id is counted",
+        "apple": "the escaped id is counted",
+        "tui": "the escaped id is counted and drawn as a number"
+      }
     }
   ]
 }

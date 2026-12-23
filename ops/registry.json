@@ -1,7 +1,7 @@
 {
   "$schema": "./registry.schema.json",
   "contract": "lumi-ops/1",
-  "version": "1.14.0",
+  "version": "1.15.0",
   "spec": "docs/SPEC-OPS.md",
   "$defs": {
     "date": {
@@ -867,6 +867,11 @@
               "cursor": {
                 "type": "integer",
                 "minimum": 0
+              },
+              "expect": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{8}$",
+                "description": "1.15.0: the hash note.read gave for the text the position was read in; when the note is another text now, stale_address"
               }
             },
             "additionalProperties": false,
@@ -1151,7 +1156,7 @@
           "targets": {
             "type": "array",
             "maxItems": 200,
-            "description": "only these links: {line, col} (1-based; col in UTF-16 units, anywhere inside the link) or {text} (the link source exactly)",
+            "description": "only these links: {line, col} (1-based; col in UTF-16 units, anywhere inside the link) or {text} (the link source exactly). {line, col, text} (1.15.0, scope note): the link there must be that text, else stale_address and nothing is converted",
             "items": {
               "oneOf": [
                 {
@@ -1164,6 +1169,10 @@
                     "col": {
                       "type": "integer",
                       "minimum": 1
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
                     }
                   },
                   "required": [

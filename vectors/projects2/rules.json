@@ -3664,6 +3664,13 @@
     },
     {
       "name": "rules/yaml-breaking-title-in-inline-mode",
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "tags": [
         "inline"
       ],
@@ -3704,13 +3711,13 @@
               {
                 "from": 0,
                 "to": 0,
-                "insert": "---\ncreated_at: \"2026-12-31T23:30:00-03:00\"\nkey: LUMI-2\nlabels:\n  - \"a: b\"\nlumi: issue\nprojects:\n  - \"Projetos/Web.md\"\nrank: P\nstatus: backlog\ntags:\n  - t\ntitle: \"a: b\"\ntype: task\n---\n# a: b\n"
+                "insert": "---\ncreated_at: \"2026-12-31T23:30:00-03:00\"\nkey: LUMI-2\nlabels:\n  - \"a: b\"\nlumi: issue\nprojects:\n  - \"Projetos/Web.md\"\nrank: P\nstatus: backlog\ntags:\n  - t\ntitle: \"a: b\"\ntype: task\n---\n\n# a: b\n"
               }
             ],
             "inverse": [
               {
                 "from": 0,
-                "to": 191,
+                "to": 192,
                 "insert": ""
               }
             ]

@@ -81,6 +81,11 @@ func init() {
 		{Name: "canvas.node.update/text", Op: "canvas.node.update", Ctx: canvas, In: cv,
 			Args: `{"id":"a1","set":{"text":"Ideia boa"}}`,
 			Out:  rep(cv, `"text":"Ideia"`, `"text":"Ideia boa"`)},
+		// A key that is a whole number keeps its place too (vectors/canvas/README.md).
+		{Name: "canvas.node.update/number-like-key", Op: "canvas.node.update", Ctx: canvas,
+			In:   "{\n\t\"nodes\":[\n\t\t{\"id\":\"a\",\"type\":\"text\",\"text\":\"x\",\"x\":0,\"y\":0,\"width\":250,\"height\":60,\"2\":true}\n\t],\n\t\"edges\":[]\n}",
+			Args: `{"id":"a","set":{"text":"y"}}`,
+			Out:  "{\n\t\"nodes\":[\n\t\t{\"id\":\"a\",\"type\":\"text\",\"text\":\"y\",\"x\":0,\"y\":0,\"width\":250,\"height\":60,\"2\":true}\n\t],\n\t\"edges\":[]\n}"},
 		{Name: "canvas.node.update/move", Op: "canvas.node.update", Ctx: canvas, In: cv,
 			Args: `{"id":"b2","set":{"x":420.4,"y":-20}}`,
 			Out:  rep(cv, `"text":"Outra","x":400,"y":0`, `"text":"Outra","x":420,"y":-20`)},

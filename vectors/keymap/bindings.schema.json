@@ -17,6 +17,44 @@
     "source": {
       "type": "string"
     },
+    "held": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repeats"
+      ],
+      "description": "What the automatic repeat of a held key may run (SPEC-KEYMAP §3): an allow list. A command that is not here never runs from a repeat.",
+      "properties": {
+        "repeats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]+(\\.[a-z]+)*$"
+          },
+          "description": "Command ids: they move the cursor or the view and change nothing."
+        },
+        "change": {
+          "const": "HELD"
+        },
+        "changes_for": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "web",
+              "apple",
+              "tui",
+              "admin",
+              "desktop"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Clients that still break the rule."
+        }
+      }
+    },
     "commands": {
       "type": "array",
       "minItems": 1,
@@ -36,6 +74,11 @@
             "type": "string",
             "minLength": 1,
             "description": "pt-BR label for help, legend and palette."
+          },
+          "label_en": {
+            "type": "string",
+            "minLength": 1,
+            "description": "English label. Optional: absent until a client ships it reviewed."
           }
         }
       }
@@ -65,6 +108,7 @@
                 "explorer",
                 "editor.normal",
                 "editor.visual",
+                "editor.insert",
                 "board.read",
                 "board.edit",
                 "canvas.read",
@@ -83,6 +127,7 @@
                 "settings",
                 "reading",
                 "panel",
+                "folderstyle",
                 "prop.editor",
                 "picker",
                 "comments"
@@ -360,6 +405,10 @@
               "window.open.note",
               "file.open",
               "folder.style",
+              "folder.style.apply",
+              "folder.style.cancel",
+              "folder.style.clear",
+              "folder.style.inherit",
               "prop.edit",
               "prop.add",
               "prop.remove",
@@ -401,7 +450,8 @@
               "comment.sheet.close",
               "comment.back",
               "comment.compose.leave",
-              "panel.body.read"
+              "panel.body.read",
+              "device.approve"
             ]
           },
           "args": {
@@ -411,6 +461,11 @@
           "label": {
             "type": "string",
             "minLength": 1
+          },
+          "label_en": {
+            "type": "string",
+            "minLength": 1,
+            "description": "English label. Optional."
           },
           "group": {
             "enum": [
@@ -440,7 +495,8 @@
                 "web",
                 "apple",
                 "tui",
-                "admin"
+                "admin",
+                "desktop"
               ]
             },
             "minItems": 1,
@@ -596,7 +652,9 @@
               "LINKS",
               "LUMI-363",
               "LUMI-361",
-              "LUMI-362"
+              "LUMI-362",
+              "CT",
+              "CHORD"
             ]
           },
           "changes_for": {
@@ -606,7 +664,8 @@
                 "web",
                 "apple",
                 "tui",
-                "admin"
+                "admin",
+                "desktop"
               ]
             },
             "minItems": 1,

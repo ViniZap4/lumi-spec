@@ -214,6 +214,46 @@
           }
         ]
       }
+    },
+    {
+      "id": "fm-open-blanks",
+      "desc": "spaces and tabs after the opening fence",
+      "md": "--- \t\na: 1\n---\nx",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "a: 1",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "fm-close-blanks",
+      "desc": "spaces and tabs after the closing fence",
+      "md": "---\na: 1\n---\t \nx",
+      "tree": {
+        "t": "doc",
+        "frontmatter": "a: 1",
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "x"
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

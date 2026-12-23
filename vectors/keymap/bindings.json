@@ -1,5 +1,52 @@
 {
   "source": "docs/SPEC-KEYMAP.md §4 (normative). Same data as the tables there.",
+  "held": {
+    "repeats": [
+      "calendar.item.cycle",
+      "calendar.move",
+      "canvas.cycle",
+      "canvas.focus",
+      "canvas.pan",
+      "canvas.zoom",
+      "cursor.bottom",
+      "cursor.down",
+      "cursor.left",
+      "cursor.right",
+      "cursor.top",
+      "cursor.up",
+      "cycle.next",
+      "cycle.prev",
+      "explorer.match.next",
+      "explorer.match.prev",
+      "find.next",
+      "find.prev",
+      "heading.next",
+      "heading.prev",
+      "home.section.next",
+      "home.section.prev",
+      "hover.scroll",
+      "palette.next",
+      "palette.prev",
+      "prop.date.move",
+      "prop.suggest.next",
+      "prop.suggest.prev",
+      "proposal.hunk.next",
+      "proposal.hunk.prev",
+      "reading.paragraph",
+      "reading.section",
+      "reading.sentence",
+      "scroll.half",
+      "scroll.line",
+      "scroll.page"
+    ],
+    "change": "HELD",
+    "changes_for": [
+      "web",
+      "apple",
+      "tui",
+      "admin"
+    ]
+  },
   "commands": [
     {
       "id": "cursor.down",
@@ -1435,6 +1482,111 @@
       ],
       "keys": [
         "g",
+        "2"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 2
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "3"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 3
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "4"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 4
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "5"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 5
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "6"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 6
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "7"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 7
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
+        "8"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 8
+      },
+      "label": "ir ao livro",
+      "group": "global"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
+        "g",
         "9"
       ],
       "command": "books.goto",
@@ -1728,6 +1880,21 @@
         "preview"
       ],
       "keys": [
+        "<Up>"
+      ],
+      "command": "scroll.line",
+      "args": {
+        "n": -1
+      },
+      "label": "rolar linha",
+      "group": "reading"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
         "g",
         "g"
       ],
@@ -1881,6 +2048,26 @@
         "preview"
       ],
       "keys": [
+        "b"
+      ],
+      "command": "scroll.page",
+      "args": {
+        "n": -1
+      },
+      "label": "página",
+      "group": "reading",
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview"
+      ],
+      "keys": [
         "K"
       ],
       "command": "hover.open",
@@ -1931,7 +2118,8 @@
       "group": "reading",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -1957,7 +2145,8 @@
       "group": "reading",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -1972,7 +2161,8 @@
       "group": "reading",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -2009,7 +2199,8 @@
       "group": "reading",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -2024,7 +2215,8 @@
       "group": "reading",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -2127,7 +2319,8 @@
       "group": "reading",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -2224,6 +2417,20 @@
         "explorer"
       ],
       "keys": [
+        "<Up>"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "explorer"
+    },
+    {
+      "contexts": [
+        "explorer"
+      ],
+      "keys": [
         "<C-n>"
       ],
       "command": "cursor.down",
@@ -2234,7 +2441,8 @@
       "group": "explorer",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -2252,7 +2460,8 @@
       "group": "explorer",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -2670,7 +2879,8 @@
       "label": "menu de contexto",
       "group": "explorer",
       "clients": [
-        "web"
+        "web",
+        "desktop"
       ]
     },
     {
@@ -2697,7 +2907,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "folder": true
@@ -2924,6 +3135,48 @@
         "canvas.edit"
       ],
       "keys": [
+        "<C-w>",
+        "j"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "down"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<C-w>",
+        "k"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "up"
+      },
+      "label": "ir ao painel",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "editor.normal",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
         "<C-h>"
       ],
       "command": "pane.focus",
@@ -3096,6 +3349,60 @@
       "command": "ai.operator",
       "args": {
         "motion": "iw"
+      },
+      "label": "IA no trecho",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "a",
+        "i",
+        "W"
+      ],
+      "command": "ai.operator",
+      "args": {
+        "motion": "iW"
+      },
+      "label": "IA no trecho",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "a",
+        "i",
+        "s"
+      ],
+      "command": "ai.operator",
+      "args": {
+        "motion": "is"
+      },
+      "label": "IA no trecho",
+      "group": "editor",
+      "change": "Q7"
+    },
+    {
+      "contexts": [
+        "editor.normal"
+      ],
+      "keys": [
+        "g",
+        "a",
+        "i",
+        "p"
+      ],
+      "command": "ai.operator",
+      "args": {
+        "motion": "ip"
       },
       "label": "IA no trecho",
       "group": "editor",
@@ -3992,6 +4299,22 @@
         "board.edit"
       ],
       "keys": [
+        "."
+      ],
+      "command": "history.repeat",
+      "label": "repetir",
+      "group": "board",
+      "change": "Q7",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "board.edit"
+      ],
+      "keys": [
         "<Esc>"
       ],
       "command": "mode.reading",
@@ -4216,11 +4539,92 @@
         "canvas.edit"
       ],
       "keys": [
+        "<Down>"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover a vista",
+      "group": "canvas"
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Up>"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "up"
+      },
+      "label": "mover a vista",
+      "group": "canvas"
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "<Right>"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "right"
+      },
+      "label": "mover a vista",
+      "group": "canvas"
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
         "h"
       ],
       "command": "canvas.pan",
       "args": {
         "dir": "left"
+      },
+      "label": "mover a vista",
+      "group": "canvas",
+      "state": {
+        "selection": false
+      }
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "down"
+      },
+      "label": "mover a vista",
+      "group": "canvas",
+      "state": {
+        "selection": false
+      }
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "canvas.pan",
+      "args": {
+        "dir": "up"
       },
       "label": "mover a vista",
       "group": "canvas",
@@ -4294,6 +4698,52 @@
     },
     {
       "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "canvas.focus",
+      "args": {
+        "dir": "up"
+      },
+      "label": "ir ao nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.read",
+        "canvas.edit"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "canvas.focus",
+      "args": {
+        "dir": "right"
+      },
+      "label": "ir ao nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
         "canvas.read"
       ],
       "keys": [
@@ -4353,7 +4803,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -4371,11 +4822,78 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
       }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "J"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "down"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "K"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "up"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "right"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
     },
     {
       "contexts": [
@@ -4392,11 +4910,78 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
       }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<S-Down>"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "down"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<S-Up>"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "up"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "<S-Right>"
+      ],
+      "command": "canvas.nudge",
+      "args": {
+        "dir": "right"
+      },
+      "label": "empurrar nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
     },
     {
       "contexts": [
@@ -4414,7 +4999,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7",
       "was": {
@@ -4437,7 +5023,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7"
     },
@@ -4457,7 +5044,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7"
     },
@@ -4477,7 +5065,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7"
     },
@@ -4494,7 +5083,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
@@ -4516,7 +5106,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
@@ -4535,7 +5126,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
@@ -4553,11 +5145,58 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
       }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "c",
+        "1"
+      ],
+      "command": "canvas.node.color",
+      "args": {
+        "color": "1"
+      },
+      "label": "cor do nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "c",
+        "2"
+      ],
+      "command": "canvas.node.color",
+      "args": {
+        "color": "2"
+      },
+      "label": "cor do nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
     },
     {
       "contexts": [
@@ -4575,11 +5214,81 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
       }
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "c",
+        "4"
+      ],
+      "command": "canvas.node.color",
+      "args": {
+        "color": "4"
+      },
+      "label": "cor do nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "c",
+        "5"
+      ],
+      "command": "canvas.node.color",
+      "args": {
+        "color": "5"
+      },
+      "label": "cor do nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "c",
+        "6"
+      ],
+      "command": "canvas.node.color",
+      "args": {
+        "color": "6"
+      },
+      "label": "cor do nó",
+      "group": "canvas",
+      "state": {
+        "selection": true
+      },
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
     },
     {
       "contexts": [
@@ -4593,7 +5302,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "selection": true
@@ -4611,7 +5321,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -4626,6 +5337,27 @@
       "group": "canvas",
       "clients": [
         "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "canvas.edit"
+      ],
+      "keys": [
+        "."
+      ],
+      "command": "history.repeat",
+      "label": "repetir",
+      "group": "canvas",
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ],
+      "change": "Q7",
+      "changes_for": [
         "apple"
       ]
     },
@@ -4641,7 +5373,8 @@
       "group": "canvas",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -4729,6 +5462,17 @@
       ],
       "keys": [
         "<C-p>"
+      ],
+      "command": "palette.prev",
+      "label": "anterior",
+      "group": "overlay"
+    },
+    {
+      "contexts": [
+        "palette"
+      ],
+      "keys": [
+        "<Up>"
       ],
       "command": "palette.prev",
       "label": "anterior",
@@ -4894,7 +5638,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -4921,7 +5666,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -4945,7 +5691,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -4969,7 +5716,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -4996,7 +5744,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5023,7 +5772,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5050,7 +5800,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5077,7 +5828,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5101,7 +5853,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5128,7 +5881,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5155,7 +5909,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5182,7 +5937,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5209,7 +5965,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5236,7 +5993,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5263,7 +6021,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5290,7 +6049,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5314,7 +6074,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "table": true
@@ -5338,7 +6099,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -5355,7 +6117,8 @@
       "group": "editor",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -5465,7 +6228,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -5488,7 +6252,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -5511,7 +6276,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -5590,43 +6356,10 @@
         "home"
       ],
       "keys": [
-        "<Tab>"
-      ],
-      "command": "home.section.next",
-      "label": "próxima seção (Hoje → Recentes → Livros → Ações)",
-      "group": "home"
-    },
-    {
-      "contexts": [
-        "home"
-      ],
-      "keys": [
-        "<S-Tab>"
-      ],
-      "command": "home.section.prev",
-      "label": "seção anterior",
-      "group": "home"
-    },
-    {
-      "contexts": [
-        "home"
-      ],
-      "keys": [
         "<CR>"
       ],
       "command": "home.item.open",
       "label": "abrir",
-      "group": "home"
-    },
-    {
-      "contexts": [
-        "home"
-      ],
-      "keys": [
-        "x"
-      ],
-      "command": "task.toggle",
-      "label": "concluir",
       "group": "home"
     },
     {
@@ -5726,6 +6459,126 @@
         "home"
       ],
       "keys": [
+        "g",
+        "2"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 2
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "3"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 3
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "4"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 4
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "5"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 5
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "6"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 6
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "7"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 7
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "8"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 8
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "g",
+        "9"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 9
+      },
+      "label": "ir ao livro",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
         "r"
       ],
       "command": "explorer.refresh",
@@ -5743,6 +6596,33 @@
       ],
       "command": "palette.open",
       "label": "comandos",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home",
+        "settings"
+      ],
+      "keys": [
+        "<Space>",
+        ";"
+      ],
+      "command": "cmdline.open",
+      "label": "linha de comando",
+      "group": "home"
+    },
+    {
+      "contexts": [
+        "home",
+        "settings"
+      ],
+      "keys": [
+        "<Space>",
+        "g",
+        "h"
+      ],
+      "command": "home.open",
+      "label": "início",
       "group": "home"
     },
     {
@@ -5770,6 +6650,21 @@
       "command": "agenda.open",
       "label": "agenda",
       "group": "home"
+    },
+    {
+      "contexts": [
+        "home"
+      ],
+      "keys": [
+        "t"
+      ],
+      "command": "agenda.open",
+      "label": "agenda (tarefas de hoje)",
+      "group": "home",
+      "change": "HOME3",
+      "changes_for": [
+        "apple"
+      ]
     },
     {
       "contexts": [
@@ -5923,17 +6818,6 @@
         "home"
       ],
       "keys": [
-        "b"
-      ],
-      "command": "home.recents.book",
-      "label": "recentes por livro",
-      "group": "home"
-    },
-    {
-      "contexts": [
-        "home"
-      ],
-      "keys": [
         "f"
       ],
       "command": "hints.start",
@@ -5974,24 +6858,13 @@
       "group": "home",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
         "tui"
       ]
-    },
-    {
-      "contexts": [
-        "home"
-      ],
-      "keys": [
-        "g",
-        "S"
-      ],
-      "command": "task.status.pick",
-      "label": "status da tarefa (item de Hoje)",
-      "group": "home"
     },
     {
       "contexts": [
@@ -6049,7 +6922,8 @@
       "group": "home",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -6430,7 +7304,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6476,7 +7351,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6499,7 +7375,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6522,7 +7399,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6544,7 +7422,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6567,7 +7446,8 @@
       "group": "global",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6591,7 +7471,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6615,7 +7496,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6638,7 +7520,8 @@
       "group": "global",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6680,7 +7563,8 @@
       "group": "hints",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6702,7 +7586,8 @@
       "group": "hints",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6729,7 +7614,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6756,7 +7642,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6780,7 +7667,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6804,7 +7692,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6828,7 +7717,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6852,7 +7742,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6876,7 +7767,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6900,7 +7792,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6927,7 +7820,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6954,7 +7848,64 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "projects2",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "j"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "down"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple",
+        "tui",
+        "desktop"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "web",
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "project",
+        "projects2",
+        "calendar"
+      ],
+      "keys": [
+        "<C-w>",
+        "k"
+      ],
+      "command": "pane.focus",
+      "args": {
+        "dir": "up"
+      },
+      "label": "ir ao painel",
+      "group": "panes",
+      "clients": [
+        "web",
+        "apple",
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -6980,7 +7931,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7006,7 +7958,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7032,7 +7985,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7058,7 +8012,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7083,7 +8038,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7108,7 +8064,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7133,7 +8090,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7158,7 +8116,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7182,7 +8141,8 @@
       "group": "global",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7207,7 +8167,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7234,7 +8195,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7264,7 +8226,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7295,7 +8258,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7325,7 +8289,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7355,7 +8320,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7385,7 +8351,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7415,7 +8382,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7443,7 +8411,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7468,7 +8437,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7493,7 +8463,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7518,7 +8489,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7543,7 +8515,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7815,7 +8788,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7839,7 +8813,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7863,7 +8838,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7887,7 +8863,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7911,7 +8888,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7935,7 +8913,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7957,7 +8936,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -7979,7 +8959,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8003,7 +8984,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8027,7 +9009,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8049,7 +9032,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8070,7 +9054,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8094,7 +9079,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8118,7 +9104,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8139,7 +9126,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8160,7 +9148,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8181,7 +9170,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8202,7 +9192,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8223,7 +9214,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8247,7 +9239,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8271,7 +9264,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8292,7 +9286,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8313,7 +9308,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8334,7 +9330,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8356,7 +9353,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8377,7 +9375,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8399,7 +9398,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8420,7 +9420,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8441,7 +9442,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8462,7 +9464,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8483,7 +9486,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8505,7 +9509,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -8529,7 +9534,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "backlog"
@@ -8556,7 +9562,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "backlog"
@@ -8583,7 +9590,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "backlog"
@@ -8610,7 +9618,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "backlog"
@@ -8637,7 +9646,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "backlog"
@@ -8664,7 +9674,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "backlog"
@@ -8691,7 +9702,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "sprint"
@@ -8718,7 +9730,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "sprint"
@@ -8745,7 +9758,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "sprint"
@@ -8772,7 +9786,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "sprint"
@@ -8800,7 +9815,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -8828,7 +9844,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -8856,7 +9873,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -8884,7 +9902,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -8911,7 +9930,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -8938,7 +9958,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -8965,7 +9986,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -8993,7 +10015,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -9017,7 +10040,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "roadmap"
@@ -9041,7 +10065,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "issues"
@@ -9068,7 +10093,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "issues"
@@ -9095,7 +10121,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "issues"
@@ -9120,7 +10147,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "issues"
@@ -9144,7 +10172,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "reports"
@@ -9168,7 +10197,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "reports"
@@ -9192,7 +10222,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "state": {
         "tab": "reports"
@@ -9220,7 +10251,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9245,7 +10277,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9270,7 +10303,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9295,7 +10329,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9320,7 +10355,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9345,7 +10381,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9366,7 +10403,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9390,7 +10428,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9414,7 +10453,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9438,7 +10478,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9462,7 +10503,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9486,7 +10528,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9507,7 +10550,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9528,7 +10572,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9553,7 +10598,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9578,7 +10624,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9603,7 +10650,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9628,7 +10676,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9649,7 +10698,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "Q7",
       "changes_for": [
@@ -9696,7 +10746,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -9715,7 +10766,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -9731,7 +10783,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -9747,7 +10800,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -9763,7 +10817,50 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "u"
+      ],
+      "command": "history.undo",
+      "label": "desfazer",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple",
+        "tui",
+        "desktop"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "calendar"
+      ],
+      "keys": [
+        "."
+      ],
+      "command": "history.repeat",
+      "label": "repetir",
+      "group": "calendar",
+      "clients": [
+        "web",
+        "apple",
+        "tui",
+        "desktop"
+      ],
+      "change": "Q7",
+      "changes_for": [
+        "apple"
       ]
     },
     {
@@ -10545,6 +11642,76 @@
         "books.overview"
       ],
       "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "args": {
+        "n": 1
+      },
+      "label": "descer",
+      "group": "books",
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "books.overview"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "args": {
+        "n": 1
+      },
+      "label": "subir",
+      "group": "books",
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "books.overview"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "explorer.enter",
+      "label": "abrir",
+      "group": "books",
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "books.overview"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "explorer.back",
+      "label": "voltar / fechar",
+      "group": "books",
+      "clients": [
+        "web",
+        "apple",
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "books.overview"
+      ],
+      "keys": [
         "p"
       ],
       "command": "books.people",
@@ -10552,7 +11719,8 @@
       "group": "books",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -10566,7 +11734,8 @@
       "label": "menu de contexto",
       "group": "books",
       "clients": [
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -10580,7 +11749,8 @@
       "label": "menu de contexto",
       "group": "books",
       "clients": [
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -11019,6 +12189,44 @@
       },
       "label": "escopo",
       "group": "settings"
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<Tab>"
+      ],
+      "command": null,
+      "label": "mover o foco",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "settings"
+      ],
+      "keys": [
+        "<S-Tab>"
+      ],
+      "command": null,
+      "label": "mover o foco",
+      "group": "settings",
+      "state": {
+        "book": true
+      },
+      "change": "LUMI-362",
+      "changes_for": [
+        "apple",
+        "tui"
+      ]
     },
     {
       "contexts": [
@@ -11591,7 +12799,8 @@
       "group": "readmode",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -11702,7 +12911,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11727,7 +12937,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11750,7 +12961,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11772,7 +12984,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11797,7 +13010,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11822,7 +13036,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11844,7 +13059,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -11860,7 +13076,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11882,7 +13099,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11904,7 +13122,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11926,7 +13145,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -11951,7 +13171,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -11970,7 +13191,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -11989,7 +13211,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12008,7 +13231,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12027,7 +13251,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12046,7 +13271,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12063,7 +13289,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12086,7 +13313,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12113,7 +13341,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12140,7 +13369,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12169,7 +13399,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12196,7 +13427,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12217,7 +13449,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12238,7 +13471,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12261,7 +13495,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12284,7 +13519,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12307,7 +13543,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12328,7 +13565,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12357,7 +13595,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12384,7 +13623,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12413,7 +13653,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12440,7 +13681,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12469,7 +13711,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12497,7 +13740,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12527,7 +13771,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12553,7 +13798,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12579,7 +13825,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12605,7 +13852,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12631,7 +13879,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12657,7 +13906,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12683,7 +13933,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12709,7 +13960,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12726,7 +13978,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ]
     },
     {
@@ -12745,7 +13998,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12773,7 +14027,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12801,7 +14056,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12829,7 +14085,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12857,7 +14114,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12885,7 +14143,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12913,7 +14172,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12941,7 +14201,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12969,7 +14230,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -12994,7 +14256,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13016,7 +14279,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "QV",
       "changes_for": [
@@ -13041,7 +14305,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13064,7 +14329,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13086,7 +14352,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13111,7 +14378,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13136,7 +14404,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13161,7 +14430,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13186,7 +14456,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13211,7 +14482,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13233,7 +14505,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13255,7 +14528,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13277,7 +14551,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13300,7 +14575,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13323,7 +14599,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13345,7 +14622,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13367,7 +14645,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13392,7 +14671,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13439,7 +14719,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13468,7 +14749,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13497,7 +14779,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13522,7 +14805,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13544,7 +14828,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13566,7 +14851,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13588,7 +14874,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13617,7 +14904,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13646,7 +14934,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13675,7 +14964,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13704,7 +14994,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13732,7 +15023,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13760,7 +15052,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13788,7 +15081,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13816,7 +15110,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13852,7 +15147,8 @@
       "clients": [
         "web",
         "apple",
-        "tui"
+        "tui",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13884,7 +15180,8 @@
       "group": "nav",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -13925,7 +15222,8 @@
       "group": "nav",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "jumps": false
@@ -13948,7 +15246,8 @@
       "group": "nav",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "state": {
         "jumps": false
@@ -14111,7 +15410,8 @@
       "label": "voltar",
       "group": "nav",
       "clients": [
-        "web"
+        "web",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14142,7 +15442,8 @@
       "label": "avançar",
       "group": "nav",
       "clients": [
-        "web"
+        "web",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14259,7 +15560,8 @@
       "group": "hints",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14284,7 +15586,8 @@
       "group": "hints",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14304,7 +15607,8 @@
       "label": "dicas",
       "group": "hints",
       "clients": [
-        "web"
+        "web",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14578,7 +15882,8 @@
       "group": "panes",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -14602,7 +15907,8 @@
       "group": "panes",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14629,7 +15935,8 @@
       "group": "panes",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14659,7 +15966,8 @@
       "group": "panes",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -14687,7 +15995,8 @@
       "group": "panes",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ],
       "change": "parity",
       "changes_for": [
@@ -15128,6 +16437,24 @@
         "panel"
       ],
       "keys": [
+        "x"
+      ],
+      "command": null,
+      "label": "sem comando no corpo",
+      "group": "panes",
+      "state": {
+        "row": "body"
+      },
+      "change": "PANELREAD",
+      "changes_for": [
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
         "X"
       ],
       "command": "task.cancel",
@@ -15257,7 +16584,8 @@
         "composer": true
       },
       "clients": [
-        "web"
+        "web",
+        "desktop"
       ],
       "change": "QV",
       "changes_for": [
@@ -15396,6 +16724,23 @@
     },
     {
       "contexts": [
+        "board.read"
+      ],
+      "keys": [
+        "<C-r>"
+      ],
+      "command": "history.redo",
+      "label": "refazer",
+      "group": "board",
+      "change": "QV",
+      "changes_for": [
+        "web",
+        "apple",
+        "tui"
+      ]
+    },
+    {
+      "contexts": [
         "panel"
       ],
       "keys": [
@@ -15413,7 +16758,8 @@
       ],
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -17894,7 +19240,8 @@
       "group": "panes",
       "clients": [
         "web",
-        "apple"
+        "apple",
+        "desktop"
       ]
     },
     {
@@ -18167,7 +19514,8 @@
         "composer": true
       },
       "clients": [
-        "web"
+        "web",
+        "desktop"
       ]
     },
     {
@@ -18295,6 +19643,527 @@
       "change": "PANELREAD",
       "changes_for": [
         "tui"
+      ]
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "H"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "L"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "v"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "1"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "2"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "3"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "4"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "5"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "6"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "[",
+        "c"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "]",
+        "c"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "panel"
+      ],
+      "keys": [
+        "g",
+        "a"
+      ],
+      "command": "refuse",
+      "label": "tecla do quadro",
+      "group": "panes"
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "h"
+      ],
+      "command": "cursor.left",
+      "label": "à esquerda",
+      "group": "explorer",
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "l"
+      ],
+      "command": "cursor.right",
+      "label": "à direita",
+      "group": "explorer",
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "j"
+      ],
+      "command": "cursor.down",
+      "label": "descer",
+      "group": "explorer",
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "k"
+      ],
+      "command": "cursor.up",
+      "label": "subir",
+      "group": "explorer",
+      "change": "CT",
+      "changes_for": [
+        "apple"
+      ]
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "<CR>"
+      ],
+      "command": "folder.style.apply",
+      "label": "aplicar",
+      "group": "explorer",
+      "change": "CT"
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "<Esc>"
+      ],
+      "command": "folder.style.cancel",
+      "label": "cancelar",
+      "group": "explorer",
+      "change": "CT"
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "x"
+      ],
+      "command": "folder.style.clear",
+      "label": "sem estilo",
+      "group": "explorer",
+      "change": "CT"
+    },
+    {
+      "contexts": [
+        "folderstyle"
+      ],
+      "keys": [
+        "i"
+      ],
+      "command": "folder.style.inherit",
+      "label": "herdar da pasta acima",
+      "group": "explorer",
+      "change": "CT"
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "editor.normal",
+        "editor.visual",
+        "editor.insert",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "project",
+        "projects2",
+        "calendar",
+        "settings",
+        "books.overview",
+        "panel",
+        "comments",
+        "reading"
+      ],
+      "keys": [
+        "<C-S-p>"
+      ],
+      "command": "palette.open",
+      "label": "comandos",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "editor.normal",
+        "editor.insert",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2"
+      ],
+      "keys": [
+        "<C-S-n>"
+      ],
+      "command": "window.new",
+      "label": "nova janela",
+      "group": "panes",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "preview",
+        "explorer",
+        "editor.normal",
+        "editor.insert",
+        "board.read",
+        "board.edit",
+        "canvas.read",
+        "canvas.edit",
+        "home",
+        "projects2"
+      ],
+      "keys": [
+        "<C-S-o>"
+      ],
+      "command": "file.open",
+      "label": "abrir arquivo",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "editor.insert"
+      ],
+      "keys": [
+        "<C-S-h>"
+      ],
+      "command": "hints.start",
+      "label": "dicas",
+      "group": "hints",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-1>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 1
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-2>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 2
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-3>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 3
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-4>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 4
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-5>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 5
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-6>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 6
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-7>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 7
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-8>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 8
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
+      ]
+    },
+    {
+      "contexts": [
+        "reader",
+        "explorer"
+      ],
+      "keys": [
+        "<A-9>"
+      ],
+      "command": "books.goto",
+      "args": {
+        "n": 9
+      },
+      "label": "ir ao livro",
+      "group": "global",
+      "clients": [
+        "desktop"
       ]
     }
   ]

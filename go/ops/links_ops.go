@@ -144,6 +144,9 @@ func planLinksConvert(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, an
 		if tg.Text == nil && (tg.Line == nil || tg.Col == nil) {
 			return nil, nil, errf(ErrInvalidArgs, "a target is {line, col} or {text}")
 		}
+		if tg.pinned() && a.Scope != "note" {
+			return nil, nil, errf(ErrInvalidArgs, "a target {line, col, text} needs scope note")
+		}
 	}
 	ix := NewLinkIndex(linkFiles(in))
 	var steps []rawStep
@@ -155,8 +158,12 @@ func planLinksConvert(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, an
 			return nil, nil, errf(ErrWrongKind, "%s is not a markdown note", np)
 		}
 		text := n.Text
+		links := ScanLinks(text, bodyStart(text, ctx))
+		if err := checkPinned(np, text, links, a.Targets); err != nil {
+			return nil, nil, err
+		}
 		var es []Edit
-		for _, l := range ScanLinks(text, bodyStart(text, ctx)) {
+		for _, l := range links {
 			if len(a.Targets) > 0 && !targetMatches(text, l, a.Targets) {
 				continue
 			}
@@ -247,19 +254,50 @@ func planLinksConvert(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep, an
 
 func wikiSafeFrag(f string) bool { return !strings.ContainsAny(f, "|[]\r\n") }
 
-func targetMatches(text string, l LinkRef, ts []linkTarget) bool {
-	src := text[l.Start:l.End]
+// pinned: a position that also says which link was there (1.15.0).
+func (t linkTarget) pinned() bool { return t.Line != nil && t.Col != nil && t.Text != nil }
+
+// covers reports whether the position of t is inside the link l.
+func (t linkTarget) covers(text string, l LinkRef) bool {
+	if t.Line == nil || t.Col == nil {
+		return false
+	}
 	line, col := lineCol(text, l.Start)
-	endCol := col + Utf16Len(src)
+	return *t.Line == line && *t.Col >= col && *t.Col < col+Utf16Len(text[l.Start:l.End])
+}
+
+func targetMatches(text string, l LinkRef, ts []linkTarget) bool {
 	for _, t := range ts {
-		if t.Text != nil && *t.Text == src {
-			return true
-		}
-		if t.Line != nil && t.Col != nil && *t.Line == line && *t.Col >= col && *t.Col < endCol {
+		same := t.Text != nil && *t.Text == text[l.Start:l.End]
+		if (same && !t.pinned()) || (t.covers(text, l) && (same || t.Text == nil)) {
 			return true
 		}
 	}
 	return false
+}
+
+// checkPinned refuses the whole call when a pinned target is not the link
+// at its position: the note changed since it was read.
+func checkPinned(note, text string, links []LinkRef, ts []linkTarget) *OpError {
+	for _, t := range ts {
+		if !t.pinned() {
+			continue
+		}
+		var there any
+		found := false
+		for _, l := range links {
+			if t.covers(text, l) {
+				src := text[l.Start:l.End]
+				there, found = src, found || src == *t.Text
+			}
+		}
+		if !found {
+			e := errf(ErrStaleAddress, "the link at %d:%d of %s is not the one given", *t.Line, *t.Col, note)
+			e.Details = map[string]any{"fresh": map[string]any{"note": note, "line": *t.Line, "col": *t.Col, "text": there, "hash": Hash(text)}}
+			return e
+		}
+	}
+	return nil
 }
 
 // ---- note.move -------------------------------------------------------------------

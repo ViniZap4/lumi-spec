@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lumi.dev/spec/vectors/notefile/split.schema.json",
+  "title": "Note file split (SPEC.md, \"Note files\", NF1 to NF5)",
+  "description": "`file` is the whole file; `body` is always its end.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "cases"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "file",
+          "bom",
+          "header",
+          "body"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "file": {
+            "type": "string"
+          },
+          "bom": {
+            "type": "boolean"
+          },
+          "header": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The lines between the fences, with their endings; null when there is no header."
+          },
+          "body": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

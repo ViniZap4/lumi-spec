@@ -3,7 +3,7 @@
 Normative prose: umbrella `docs/SPEC-LFM.md`. This folder holds the data.
 
 - `<suite>.json`: one file per area (breaks, callouts, tasks, mark, footnotes, tables, wikilinks, tags, headings,
-  code, reserved, inline, blocks, embeds, embeds-size, refs, task-status, unicode, normalise, frontmatter, edge, comments). 413 cases in 22 suites.
+  code, reserved, inline, blocks, embeds, embeds-size, refs, task-status, unicode, normalise, frontmatter, edge, comments). 434 cases in 22 suites.
 - `"lfm"` in a file is the dialect version its cases need: `1.0`, `1.1` for `embeds` and `embeds-size` (embed
   size/alignment `![[x.png|400|center]]` and the `video`/`audio`/`pdf` kinds, SPEC-LFM §3.14), or `1.2` for `refs`
   (block ids `^id` hidden and carried as `"id"` on the block, nested `#A#B`, same-note `[[#h]]`, SPEC-LFM §3.16). The three

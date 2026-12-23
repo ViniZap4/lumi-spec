@@ -824,6 +824,13 @@
         "path": "Bordo/Hoje",
         "template": "Diário de bordo"
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "book": "Pessoal",
         "frontmatter": "inline",
@@ -833,7 +840,7 @@
       },
       "expect": {
         "outputs": {
-          "Bordo/Hoje.md": "---\naliases:\n  - bordo\ntitle: \"Hoje — qui, 3 dez\"\n---\n# Hoje\nquinta-feira\n"
+          "Bordo/Hoje.md": "---\naliases:\n  - bordo\ntitle: \"Hoje — qui, 3 dez\"\n---\n\n# Hoje\nquinta-feira\n"
         },
         "result": {
           "path": "Bordo/Hoje.md",
@@ -845,7 +852,7 @@
             "edits": [
               {
                 "from": 0,
-                "insert": "---\naliases:\n  - bordo\ntitle: \"Hoje — qui, 3 dez\"\n---\n# Hoje\nquinta-feira\n",
+                "insert": "---\naliases:\n  - bordo\ntitle: \"Hoje — qui, 3 dez\"\n---\n\n# Hoje\nquinta-feira\n",
                 "to": 0
               }
             ],
@@ -853,7 +860,7 @@
               {
                 "from": 0,
                 "insert": "",
-                "to": 74
+                "to": 75
               }
             ],
             "kind": "markdown",
@@ -865,6 +872,59 @@
       "notes": {
         "Modelos/Diário de bordo.md": {
           "text": "---\nid: x\ntitle: \"{{title}} — {{date:ddd, D MMM}}\"\naliases: [bordo]\n---\n# {{title}}\n{{date:dddd}}\n"
+        }
+      },
+      "op": "note.create",
+      "tags": [
+        "inline"
+      ]
+    },
+    {
+      "args": {
+        "path": "Hoje",
+        "template": "Ata"
+      },
+      "ctx": {
+        "book": "Pessoal",
+        "frontmatter": "inline",
+        "now": "2026-12-03T14:05:09",
+        "seed": "t1",
+        "today": "2026-12-03"
+      },
+      "expect": {
+        "outputs": {
+          "Hoje.md": "---\ntags:\n  - ata\n---\n\n# Hoje\n"
+        },
+        "result": {
+          "path": "Hoje.md",
+          "template": "Modelos/Ata.md"
+        },
+        "steps": [
+          {
+            "create": true,
+            "edits": [
+              {
+                "from": 0,
+                "insert": "---\ntags:\n  - ata\n---\n\n# Hoje\n",
+                "to": 0
+              }
+            ],
+            "inverse": [
+              {
+                "from": 0,
+                "insert": "",
+                "to": 30
+              }
+            ],
+            "kind": "markdown",
+            "note": "Hoje.md"
+          }
+        ]
+      },
+      "name": "note.create/inline-template-with-separator",
+      "notes": {
+        "Modelos/Ata.md": {
+          "text": "---\ntags: [ata]\n---\n\n# {{title}}\n"
         }
       },
       "op": "note.create",
@@ -1826,6 +1886,13 @@
           "n": 0
         }
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "book": "Pessoal",
         "frontmatter": "inline",
@@ -1843,7 +1910,7 @@
       "expect": {
         "outputs": {
           "Notas/Lista.md": "---\ntitle: Lista\n---\n- [ ] [Projeto novo](<../Projetos/2026-12-03 Projeto novo.md>) #ideia ^rryi7u\n",
-          "Projetos/2026-12-03 Projeto novo.md": "---\ntags:\n  - p\n  - ideia\ntitle: Projeto novo\n---\n[Lista](../Notas/Lista.md#^rryi7u) | Projeto novo\n\ncom tab\n"
+          "Projetos/2026-12-03 Projeto novo.md": "---\ntags:\n  - p\n  - ideia\ntitle: Projeto novo\n---\n\n[Lista](../Notas/Lista.md#^rryi7u) | Projeto novo\n\ncom tab\n"
         },
         "result": {
           "link": "[Projeto novo](<../Projetos/2026-12-03 Projeto novo.md>)",
@@ -1861,7 +1928,7 @@
             "edits": [
               {
                 "from": 0,
-                "insert": "---\ntags:\n  - p\n  - ideia\ntitle: Projeto novo\n---\n[Lista](../Notas/Lista.md#^rryi7u) | Projeto novo\n\ncom tab\n",
+                "insert": "---\ntags:\n  - p\n  - ideia\ntitle: Projeto novo\n---\n\n[Lista](../Notas/Lista.md#^rryi7u) | Projeto novo\n\ncom tab\n",
                 "to": 0
               }
             ],
@@ -1869,7 +1936,7 @@
               {
                 "from": 0,
                 "insert": "",
-                "to": 109
+                "to": 110
               }
             ],
             "kind": "markdown",
@@ -2676,6 +2743,13 @@
         },
         "template": "Topo"
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "book": "Pessoal",
         "frontmatter": "inline",
@@ -2693,7 +2767,7 @@
         "edits": [
           {
             "from": 0,
-            "insert": "---\ntags:\n  - a\n---\nTopo\n",
+            "insert": "---\ntags:\n  - a\n---\n\nTopo\n",
             "to": 0
           }
         ],
@@ -2701,14 +2775,14 @@
           {
             "from": 0,
             "insert": "",
-            "to": 25
+            "to": 26
           }
         ],
-        "output": "---\ntags:\n  - a\n---\nTopo\ncorpo\n",
+        "output": "---\ntags:\n  - a\n---\n\nTopo\ncorpo\n",
         "result": {
-          "from": 20,
+          "from": 21,
           "template": "Modelos/Topo.md",
-          "to": 25
+          "to": 26
         }
       },
       "input": "corpo\n",
@@ -2796,6 +2870,138 @@
       "input": "# Reunião\r\n",
       "name": "template.insert/crlf-note",
       "op": "template.insert"
+    },
+    {
+      "args": {
+        "at": {
+          "cursor": 4,
+          "expect": "d03c31cb"
+        },
+        "template": "C"
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "ctx": {
+        "book": "Pessoal",
+        "kind": "markdown",
+        "now": "2026-12-03T14:05:09",
+        "path": "Notas/x.md",
+        "seed": "t1",
+        "template": {
+          "path": "Modelos/C.md",
+          "text": "[{{cursor}}]"
+        },
+        "today": "2026-12-03"
+      },
+      "expect": {
+        "edits": [
+          {
+            "from": 4,
+            "insert": "[]",
+            "to": 4
+          }
+        ],
+        "inverse": [
+          {
+            "from": 4,
+            "insert": "",
+            "to": 6
+          }
+        ],
+        "output": "Olá []mundo\n",
+        "result": {
+          "cursor": 5,
+          "from": 4,
+          "template": "Modelos/C.md",
+          "to": 6
+        }
+      },
+      "input": "Olá mundo\n",
+      "name": "template.insert/at-cursor-expect",
+      "op": "template.insert"
+    },
+    {
+      "args": {
+        "at": {
+          "cursor": 4,
+          "expect": "d03c31cb"
+        },
+        "template": "C"
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "ctx": {
+        "book": "Pessoal",
+        "kind": "markdown",
+        "now": "2026-12-03T14:05:09",
+        "path": "Notas/x.md",
+        "seed": "t1",
+        "template": {
+          "path": "Modelos/C.md",
+          "text": "[{{cursor}}]"
+        },
+        "today": "2026-12-03"
+      },
+      "expect": {
+        "error": {
+          "code": "stale_address",
+          "has_fresh": true
+        }
+      },
+      "input": "Olá, mundo\n",
+      "name": "template.insert/at-cursor-expect-stale",
+      "op": "template.insert"
+    },
+    {
+      "args": {
+        "at": {
+          "expect": "00000000",
+          "line": 4
+        },
+        "template": "Modelos/Linha.md"
+      },
+      "change": "EXPECT",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "ctx": {
+        "book": "Pessoal",
+        "frontmatter": "inline",
+        "kind": "markdown",
+        "now": "2026-12-03T14:05:09",
+        "path": "Diário.md",
+        "seed": "t1",
+        "template": {
+          "path": "Modelos/Linha.md",
+          "text": "---\ntags: [x]\n---\nInserido {{title}}\n"
+        },
+        "today": "2026-12-03"
+      },
+      "expect": {
+        "error": {
+          "code": "stale_address",
+          "has_fresh": true
+        }
+      },
+      "input": "---\ntitle: Outro\n---\n# Hoje\n",
+      "name": "template.insert/at-line-expect-stale-inline",
+      "op": "template.insert",
+      "tags": [
+        "inline"
+      ]
     },
     {
       "args": {

@@ -20,6 +20,10 @@ type OC struct {
 	Notes map[string]ops.NoteIn
 	Paths []string
 	Tags  []string
+	// Change marks a vector that shipped clients do not pass yet; the
+	// clients in ChangesFor run it report-only (SPEC-OPS §8.1).
+	Change     string
+	ChangesFor []string
 	// Err is the expected error code ("" = success).
 	Err string
 	// Meta is, per touched note, the frontmatter keys expected after the
@@ -51,6 +55,8 @@ type vecErr struct {
 
 type opVector struct {
 	Name   string                `json:"name"`
+	Change string                `json:"change,omitempty"`
+	For    []string              `json:"changes_for,omitempty"`
 	Tags   []string              `json:"tags,omitempty"`
 	Op     string                `json:"op"`
 	Ctx    any                   `json:"ctx,omitempty"`
@@ -143,7 +149,7 @@ func runCase(c OC) opVector {
 			fail("%s: bad args: %v", c.Name, err)
 		}
 	}
-	v := opVector{Name: c.Name, Tags: c.Tags, Op: c.Op, Args: args, Paths: c.Paths}
+	v := opVector{Name: c.Name, Change: c.Change, For: c.ChangesFor, Tags: c.Tags, Op: c.Op, Args: args, Paths: c.Paths}
 	v.Base, v.Notes, v.Remove = delta(c.Notes)
 	if raw := norm(c.Ctx); raw != nil {
 		if m, ok := raw.(map[string]any); ok && len(m) > 0 {

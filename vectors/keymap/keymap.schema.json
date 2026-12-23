@@ -65,6 +65,7 @@
               "explorer",
               "editor.normal",
               "editor.visual",
+              "editor.insert",
               "board.read",
               "board.edit",
               "canvas.read",
@@ -303,6 +304,9 @@
                   "ai.ask",
                   "ai.summarize",
                   "ai.cards",
+                  "ai.document",
+                  "ai.canvas",
+                  "ai.review",
                   "pane.split",
                   "pane.close",
                   "pane.only",
@@ -543,7 +547,8 @@
                   "comment.sheet.close",
                   "comment.back",
                   "comment.compose.leave",
-                  "panel.body.read"
+                  "panel.body.read",
+                  "device.approve"
                 ]
               },
               "args": {
@@ -567,7 +572,8 @@
                 "web",
                 "apple",
                 "tui",
-                "admin"
+                "admin",
+                "desktop"
               ]
             },
             "minItems": 1,
@@ -589,7 +595,8 @@
               "LINKS",
               "LUMI-363",
               "LUMI-361",
-              "LUMI-362"
+              "LUMI-362",
+              "CHORD"
             ]
           },
           "changes_for": {
@@ -599,7 +606,8 @@
                 "web",
                 "apple",
                 "tui",
-                "admin"
+                "admin",
+                "desktop"
               ]
             },
             "minItems": 1,

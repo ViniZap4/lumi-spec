@@ -1049,6 +1049,50 @@
         ],
         "frontmatter": null
       }
+    },
+    {
+      "id": "es-double-backslash",
+      "desc": "two backslashes before the pipe do not split either",
+      "md": "![[a.png|x\\\\|400]]",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "image",
+            "src": "a.png",
+            "alt": "x\\|400"
+          }
+        ]
+      },
+      "div": {
+        "web": "counts the backslashes, so 400 is a size",
+        "apple": "counts the backslashes, so 400 is a size",
+        "tui": "counts the backslashes, so 400 is a size"
+      }
+    },
+    {
+      "id": "es-md-double-backslash",
+      "desc": "the same in a written description",
+      "md": "![x\\\\|400](a.png)",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "image",
+            "src": "a.png",
+            "alt": "x\\|400"
+          }
+        ]
+      },
+      "div": {
+        "web": "counts the backslashes, so 400 is a size",
+        "apple": "counts the backslashes, so 400 is a size",
+        "tui": "counts the backslashes, so 400 is a size"
+      }
     }
   ]
 }

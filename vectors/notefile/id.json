@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "folder",
+      "path": "Pasta/Minha nota-ação.md",
+      "expect": "pasta-minha-nota-a-o"
+    },
+    {
+      "id": "decomposed",
+      "path": "Pasta/Minha nota-ação.md",
+      "expect": "pasta-minha-nota-ac-a-o",
+      "note": "The path as the file system gives it: decomposed accents are characters outside a-z0-9 too."
+    },
+    {
+      "id": "underscore",
+      "path": "minha_nota.md",
+      "expect": "minha-nota"
+    },
+    {
+      "id": "digits",
+      "path": "2026/12-22.md",
+      "expect": "2026-12-22"
+    },
+    {
+      "id": "dots",
+      "path": "v1.2.md",
+      "expect": "v1-2"
+    },
+    {
+      "id": "runs",
+      "path": "a -- b__c.md",
+      "expect": "a-b-c"
+    },
+    {
+      "id": "ends",
+      "path": "(rascunho).md",
+      "expect": "rascunho"
+    },
+    {
+      "id": "only-symbols",
+      "path": "✨/🎉.md",
+      "expect": "untitled"
+    },
+    {
+      "id": "only-letters-outside",
+      "path": "日本語.md",
+      "expect": "untitled"
+    },
+    {
+      "id": "i-with-dot",
+      "path": "İzmir.md",
+      "expect": "izmir",
+      "note": "U+0130 is one character and becomes i, in every language."
+    },
+    {
+      "id": "i-with-dot-inside",
+      "path": "aİb.md",
+      "expect": "aib"
+    },
+    {
+      "id": "dotless-i",
+      "path": "ılık.md",
+      "expect": "l-k",
+      "note": "U+0131 is no i."
+    },
+    {
+      "id": "kelvin",
+      "path": "273K.md",
+      "expect": "273k",
+      "note": "U+212A is k in lower case."
+    },
+    {
+      "id": "eighty",
+      "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+      "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "eighty-one",
+      "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.md",
+      "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "cut-at-a-dash",
+      "path": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b.md",
+      "expect": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "id": "same-1",
+      "path": "a/b c.md",
+      "expect": "a-b-c"
+    },
+    {
+      "id": "same-2",
+      "path": "a b/c.md",
+      "expect": "a-b-c",
+      "note": "Two files may have the same id: a client never tells two notes apart by it alone."
+    }
+  ]
+}

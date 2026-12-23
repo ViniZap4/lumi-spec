@@ -589,6 +589,39 @@
           }
         ]
       }
+    },
+    {
+      "id": "bid-embed-note",
+      "desc": "a marker at the end of a note embed's line is hidden; the tree does not show it",
+      "md": "![[nota]] ^id",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "note",
+            "target": "nota"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bid-embed-image",
+      "desc": "a marker at the end of an image embed's line is hidden; the tree does not show it",
+      "md": "![x](a.png) ^id",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "embed",
+            "kind": "image",
+            "src": "a.png",
+            "alt": "x"
+          }
+        ]
+      }
     }
   ]
 }

@@ -1024,6 +1024,38 @@
           }
         ]
       }
+    },
+    {
+      "id": "ts-outside-bmp",
+      "desc": "a character outside the BMP is not a status",
+      "md": "- [🚀] a",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "list",
+            "ordered": false,
+            "tight": true,
+            "items": [
+              {
+                "t": "item",
+                "c": [
+                  {
+                    "t": "para",
+                    "c": [
+                      {
+                        "t": "text",
+                        "v": "[🚀] a"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
     }
   ]
 }

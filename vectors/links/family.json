@@ -7,6 +7,10 @@
       "schema": "cases.schema.json"
     },
     {
+      "glob": "out.cases.json",
+      "schema": "out.schema.json"
+    },
+    {
       "glob": "moves.cases.json",
       "schema": "moves.schema.json"
     }

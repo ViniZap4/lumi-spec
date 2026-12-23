@@ -620,6 +620,13 @@
           "due": "2026-12-05"
         }
       },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
       "ctx": {
         "frontmatter": "inline",
         "kind": "markdown"
@@ -628,7 +635,7 @@
         "edits": [
           {
             "from": 0,
-            "insert": "---\ncapacity: 8\ndue: 2026-12-05\n---\n",
+            "insert": "---\ncapacity: 8\ndue: 2026-12-05\n---\n\n",
             "to": 0
           }
         ],
@@ -636,10 +643,10 @@
           {
             "from": 0,
             "insert": "",
-            "to": 36
+            "to": 37
           }
         ],
-        "output": "---\ncapacity: 8\ndue: 2026-12-05\n---\n# Título\n",
+        "output": "---\ncapacity: 8\ndue: 2026-12-05\n---\n\n# Título\n",
         "result": {
           "keys": 2
         }
@@ -647,6 +654,202 @@
       "input": "# Título\n",
       "name": "note.meta.set/inline-creates-block",
       "op": "note.meta.set",
+      "tags": [
+        "inline"
+      ]
+    },
+    {
+      "args": {
+        "set": {
+          "status": "active"
+        }
+      },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "ctx": {
+        "frontmatter": "inline",
+        "kind": "markdown"
+      },
+      "expect": {
+        "edits": [
+          {
+            "from": 17,
+            "insert": "status: active\n",
+            "to": 17
+          }
+        ],
+        "inverse": [
+          {
+            "from": 17,
+            "insert": "",
+            "to": 32
+          }
+        ],
+        "output": "﻿---\ntitle: Nota\nstatus: active\n---\n\ncorpo\n",
+        "result": {
+          "keys": 1
+        }
+      },
+      "input": "﻿---\ntitle: Nota\n---\n\ncorpo\n",
+      "name": "note.meta.set/inline-after-bom",
+      "op": "note.meta.set",
+      "tags": [
+        "inline"
+      ]
+    },
+    {
+      "args": {
+        "set": {
+          "due": "2026-12-05"
+        }
+      },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "ctx": {
+        "frontmatter": "inline",
+        "kind": "markdown"
+      },
+      "expect": {
+        "edits": [
+          {
+            "from": 1,
+            "insert": "---\ndue: 2026-12-05\n---\n\n",
+            "to": 1
+          }
+        ],
+        "inverse": [
+          {
+            "from": 1,
+            "insert": "",
+            "to": 26
+          }
+        ],
+        "output": "﻿---\ndue: 2026-12-05\n---\n\n# Título\n",
+        "result": {
+          "keys": 1
+        }
+      },
+      "input": "﻿# Título\n",
+      "name": "note.meta.set/inline-creates-block-after-bom",
+      "op": "note.meta.set",
+      "tags": [
+        "inline"
+      ]
+    },
+    {
+      "args": {
+        "set": {
+          "status": "active"
+        }
+      },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "ctx": {
+        "frontmatter": "inline",
+        "kind": "markdown"
+      },
+      "expect": {
+        "edits": [
+          {
+            "from": 0,
+            "insert": "---\nstatus: active\n---\n\n",
+            "to": 0
+          }
+        ],
+        "inverse": [
+          {
+            "from": 0,
+            "insert": "",
+            "to": 24
+          }
+        ],
+        "output": "---\nstatus: active\n---\n\n---\ntitle: Nota\n...\ncorpo\n",
+        "result": {
+          "keys": 1
+        }
+      },
+      "input": "---\ntitle: Nota\n...\ncorpo\n",
+      "name": "note.meta.set/inline-dots-close-nothing",
+      "op": "note.meta.set",
+      "tags": [
+        "inline"
+      ]
+    },
+    {
+      "args": {
+        "set": {
+          "status": "active"
+        }
+      },
+      "change": "NOTEFILE",
+      "changes_for": [
+        "apple",
+        "server",
+        "tui",
+        "web"
+      ],
+      "ctx": {
+        "frontmatter": "inline",
+        "kind": "markdown"
+      },
+      "expect": {
+        "error": {
+          "code": "unparseable"
+        }
+      },
+      "input": "---\nstatus: a\nstatus: b\n---\n\ncorpo\n",
+      "name": "note.meta.set/inline-key-twice",
+      "op": "note.meta.set",
+      "tags": [
+        "inline"
+      ]
+    },
+    {
+      "args": {
+        "text": "fim"
+      },
+      "ctx": {
+        "frontmatter": "inline",
+        "kind": "markdown"
+      },
+      "expect": {
+        "edits": [
+          {
+            "from": 35,
+            "insert": "\nfim\n",
+            "to": 35
+          }
+        ],
+        "inverse": [
+          {
+            "from": 35,
+            "insert": "",
+            "to": 40
+          }
+        ],
+        "output": "---\nstatus: a\nstatus: b\n---\n\ncorpo\n\nfim\n",
+        "result": {
+          "line": 8
+        }
+      },
+      "input": "---\nstatus: a\nstatus: b\n---\n\ncorpo\n",
+      "name": "note.append/inline-key-twice",
+      "op": "note.append",
       "tags": [
         "inline"
       ]

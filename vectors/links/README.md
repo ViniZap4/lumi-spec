@@ -19,7 +19,8 @@ segment has none (default `default_exts`; attachments use `[]`), `expect` the re
 3. **Names:** with an extension on the last segment (`[A-Za-z0-9]{1,8}`), try the name as written,
    then name + each ext; without one, name + each ext in order (`nota` → `nota.md`, `nota.canvas`).
 4. **Compare** on NFC (macOS file systems hand out NFD names) after joining segments (`.` dropped,
-   `..` pops, clamped at the root, `\` is `/`).
+   `..` pops, `\` is `/`). A path that at some point has more `..` than folders to leave climbs out of
+   the book and names nothing (below).
 5. **Stages**, each first case-sensitive then case-insensitive (both passes of stages 1–2 before 3):
    1. relative to the linking file's folder;
    2. from the book root (`/x` is rooted: only this stage);
@@ -40,6 +41,18 @@ A markdown destination `[t](rel/x.md#frag)` / `[t](<a b.md#H>)` resolves relativ
 note's folder only (a leading `/` = the book root): steps 1–4 above, stage 1 only (stage 2 for `/x`),
 never the suffix search. The fragment is cut first (`#`, `?`); backslash escapes are removed and the
 destination is percent-decoded like step 2.
+
+### Links that climb out of the book (`out.cases.json`)
+
+A wikilink, an embed or a markdown link that climbs above the root names **nothing**: `null`, never cut at
+the root, never searched by name, even when the path would come back into the book (SPEC.md, "Note files",
+NF14). The check runs on the decoded path only: when that one climbs, the target as written is not tried. A
+markdown link loses its backslash escapes first; a `\` that is left counts as `/`. No move and no
+conversion rewrites such a link (`note.move/climbing-links-stay`, `links.convert/climbing-links-stay` in
+`ops/vectors/links.json`). Each case gives the `kind` of link and one book, `files`; `embed` is an
+attachment, tried without extensions. The file is apart from `cases.json` because the shipped resolvers
+still cut at the root: a client reads it when it follows the rule. Go reference: `climbsOut` and
+`JoinLinkPath` in `go/ops/links.go`, run by `TestLinksOutOfTheBook`.
 
 ### Generation (what lumi writes)
 

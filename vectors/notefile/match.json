@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "exact",
+      "record": "abc",
+      "files": {
+        "a.md": "abc",
+        "b.md": "abd"
+      },
+      "expect": "a.md"
+    },
+    {
+      "id": "by-value",
+      "record": "7",
+      "files": {
+        "a.md": "007",
+        "b.md": "8"
+      },
+      "expect": "a.md"
+    },
+    {
+      "id": "by-value-octal",
+      "record": "8",
+      "files": {
+        "a.md": "010",
+        "b.md": "9"
+      },
+      "expect": "a.md",
+      "note": "An older server read 010 as 8."
+    },
+    {
+      "id": "exact-before-value",
+      "record": "7",
+      "files": {
+        "a.md": "007",
+        "b.md": "7"
+      },
+      "expect": "b.md"
+    },
+    {
+      "id": "exact-before-value-007",
+      "record": "007",
+      "files": {
+        "a.md": "007",
+        "b.md": "7"
+      },
+      "expect": "a.md"
+    },
+    {
+      "id": "two-fit",
+      "record": "7",
+      "files": {
+        "a.md": "007",
+        "b.md": "07"
+      },
+      "expect": null,
+      "note": "With several the value ties none of them."
+    },
+    {
+      "id": "no-value",
+      "record": "abc",
+      "files": {
+        "a.md": "ABC",
+        "b.md": "ab"
+      },
+      "expect": null
+    },
+    {
+      "id": "none",
+      "record": "7",
+      "files": {
+        "a.md": "70",
+        "b.md": "x7"
+      },
+      "expect": null
+    }
+  ]
+}

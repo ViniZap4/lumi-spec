@@ -769,6 +769,29 @@
           }
         ]
       }
+    },
+    {
+      "id": "inl-script-unclosed",
+      "desc": "an unclosed inline script loses only its tag",
+      "md": "a <script>b",
+      "tree": {
+        "t": "doc",
+        "frontmatter": null,
+        "c": [
+          {
+            "t": "para",
+            "c": [
+              {
+                "t": "text",
+                "v": "a b"
+              }
+            ]
+          }
+        ]
+      },
+      "div": {
+        "web": "the rest of the paragraph goes with the tag"
+      }
     }
   ]
 }

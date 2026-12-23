@@ -166,8 +166,9 @@ func planTemplateInsert(text string, raw json.RawMessage, ctx *Ctx) (*Plan, *OpE
 	var a struct {
 		Template string `json:"template"`
 		At       *struct {
-			Line   *int `json:"line"`
-			Cursor *int `json:"cursor"`
+			Line   *int    `json:"line"`
+			Cursor *int    `json:"cursor"`
+			Expect *string `json:"expect"`
 		} `json:"at"`
 	}
 	if err := decodeArgs(raw, &a); err != nil {
@@ -203,6 +204,16 @@ func planTemplateInsert(text string, raw json.RawMessage, ctx *Ctx) (*Plan, *OpE
 			cb += strings.Count(rendered[:cb], "\n")
 		}
 		rendered = strings.ReplaceAll(rendered, "\n", eol)
+	}
+	if a.At != nil && a.At.Expect != nil {
+		if a.At.Line == nil && a.At.Cursor == nil {
+			return nil, errf(ErrInvalidArgs, "at.expect needs line or cursor")
+		}
+		if h := Hash(text); h != *a.At.Expect {
+			e := errf(ErrStaleAddress, "the note changed since it was read")
+			e.Details = map[string]any{"fresh": map[string]any{"hash": h, "length": Utf16Len(text)}}
+			return nil, e
+		}
 	}
 	fmEnd := 0
 	if ctx.inline() {

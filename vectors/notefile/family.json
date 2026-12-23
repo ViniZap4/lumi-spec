@@ -1,0 +1,26 @@
+{
+  "family": "notefile",
+  "description": "Note files: the split into header and body, id, title and tags, the id from a path, and the exact bytes a write leaves (SPEC.md, \"Note files\", NF1 to NF13).",
+  "rules": [
+    {
+      "glob": "split.json",
+      "schema": "split.schema.json"
+    },
+    {
+      "glob": "meta.json",
+      "schema": "meta.schema.json"
+    },
+    {
+      "glob": "id.json",
+      "schema": "id.schema.json"
+    },
+    {
+      "glob": "match.json",
+      "schema": "match.schema.json"
+    },
+    {
+      "glob": "write.json",
+      "schema": "write.schema.json"
+    }
+  ]
+}

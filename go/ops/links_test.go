@@ -244,3 +244,41 @@ func FuzzLinksConvert(f *testing.F) {
 		}
 	})
 }
+
+// TestLinksOutOfTheBook runs vectors/links/out.cases.json (SPEC.md, "Note
+// files", NF14).
+func TestLinksOutOfTheBook(t *testing.T) {
+	b, err := os.ReadFile(filepath.Join("..", "..", "vectors", "links", "out.cases.json"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	var doc struct {
+		Files       []string `json:"files"`
+		DefaultExts []string `json:"default_exts"`
+		Cases       []struct {
+			Name, Kind, From, Target string
+			Expect                   *string
+		} `json:"cases"`
+	}
+	if err := json.Unmarshal(b, &doc); err != nil {
+		t.Fatal(err)
+	}
+	ix := NewLinkIndex(doc.Files)
+	for _, c := range doc.Cases {
+		var got string
+		var ok bool
+		switch c.Kind {
+		case "markdown":
+			got, ok = ix.ResolveMarkdown(c.From, c.Target)
+		case "wiki":
+			got, _, ok = ix.Resolve(c.From, c.Target, doc.DefaultExts)
+		case "embed":
+			got, _, ok = ix.Resolve(c.From, c.Target, []string{})
+		default:
+			t.Fatalf("%s: kind %q", c.Name, c.Kind)
+		}
+		if ok != (c.Expect != nil) || ok && got != *c.Expect {
+			t.Errorf("%s: got %q %v", c.Name, got, ok)
+		}
+	}
+}
