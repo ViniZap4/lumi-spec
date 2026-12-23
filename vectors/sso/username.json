@@ -1,6 +1,6 @@
 {
   "$schema": "./username.schema.json",
-  "source": "docs/SPEC-ENTERPRISE.md §10.3 (username derivation for JIT: candidates username claim, email local part, name, 'user'; lower-case, diacritics dropped, runs outside [a-z0-9._-] become '-', trimmed, 32 bytes; reserved names; suffixes -2 to -50); Go reference go/sso DeriveUsername",
+  "source": "docs/SPEC-ENTERPRISE.md §10.3 (username derivation for JIT: candidates username claim, email local part, name, 'user'; of an address only the part before the first '@', and of an Entra guest name (#EXT#) the part before the last '_'; lower-case, diacritics dropped, runs outside [a-z0-9._-] become '-', trimmed, 32 bytes; reserved names; suffixes -2 to -50); Go reference go/sso DeriveUsername",
   "reserved": [
     "admin",
     "root",
@@ -14,13 +14,13 @@
   ],
   "cases": [
     {
-      "name": "the username claim, '@' becomes '-'",
+      "name": "the username claim is an address: the part before '@'",
       "claims": {
         "username_claim": "Maria.Souza@empresa.com.br",
         "email": "maria@empresa.com.br"
       },
       "expect": {
-        "username": "maria.souza-empresa.com.br"
+        "username": "maria.souza"
       }
     },
     {
@@ -228,6 +228,144 @@
         "ana-48",
         "ana-49",
         "ana-50"
+      ]
+    },
+    {
+      "name": "Entra: the username claim is the UPN; the domain is not shown",
+      "claims": {
+        "username_claim": "ana@example.com",
+        "name": "Ana Lima"
+      },
+      "expect": {
+        "username": "ana"
+      }
+    },
+    {
+      "name": "the same local part in another domain gets -2",
+      "claims": {
+        "username_claim": "ana@example.org"
+      },
+      "expect": {
+        "username": "ana-2"
+      },
+      "taken": [
+        "ana"
+      ]
+    },
+    {
+      "name": "an address whose local part is reserved gets -2",
+      "claims": {
+        "username_claim": "admin@example.com"
+      },
+      "expect": {
+        "username": "admin-2"
+      }
+    },
+    {
+      "name": "'@' first: nothing before it, next candidate",
+      "claims": {
+        "username_claim": "@ana",
+        "email": "bia@example.com"
+      },
+      "expect": {
+        "username": "bia"
+      }
+    },
+    {
+      "name": "'@' first in every address: the name",
+      "claims": {
+        "username_claim": "@example.com",
+        "email": "@example.com",
+        "name": "Ana Lima"
+      },
+      "expect": {
+        "username": "ana-lima"
+      }
+    },
+    {
+      "name": "one character before '@' is too short: skipped",
+      "claims": {
+        "username_claim": "a@example.com",
+        "name": "Ana Lima"
+      },
+      "expect": {
+        "username": "ana-lima"
+      }
+    },
+    {
+      "name": "more than one '@': only the part before the first",
+      "claims": {
+        "username_claim": "ana@example.com@tenant.example"
+      },
+      "expect": {
+        "username": "ana"
+      }
+    },
+    {
+      "name": "the email too: only the part before the first '@'",
+      "claims": {
+        "email": "ana@example.com@tenant.example"
+      },
+      "expect": {
+        "username": "ana"
+      }
+    },
+    {
+      "name": "a name that is an address gives only its local part",
+      "claims": {
+        "name": "ana@example.com"
+      },
+      "expect": {
+        "username": "ana"
+      }
+    },
+    {
+      "name": "Entra guest: neither the home domain nor the tenant is shown",
+      "claims": {
+        "username_claim": "ana_example.com#EXT#@tenant.example"
+      },
+      "expect": {
+        "username": "ana"
+      }
+    },
+    {
+      "name": "Entra guest: '_' in the local part stays",
+      "claims": {
+        "username_claim": "ana_lima_example.com#EXT#@tenant.example"
+      },
+      "expect": {
+        "username": "ana_lima"
+      }
+    },
+    {
+      "name": "Entra guest: '#EXT#' in any case",
+      "claims": {
+        "username_claim": "ana_example.com#ext#@tenant.example"
+      },
+      "expect": {
+        "username": "ana"
+      }
+    },
+    {
+      "name": "Entra guest: nothing left, next candidate",
+      "claims": {
+        "username_claim": "_example.com#EXT#@tenant.example",
+        "name": "Ana Lima"
+      },
+      "expect": {
+        "username": "ana-lima"
+      }
+    },
+    {
+      "name": "a guest and a member with the same local part",
+      "claims": {
+        "username_claim": "ana_example.org#EXT#@tenant.example"
+      },
+      "expect": {
+        "username": "ana-2"
+      },
+      "taken": [
+        "ana"
       ]
     }
   ]
