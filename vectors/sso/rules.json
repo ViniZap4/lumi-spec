@@ -1,0 +1,1556 @@
+{
+  "$schema": "./rules.schema.json",
+  "source": "docs/SPEC-ENTERPRISE.md 10.1 step 4, 10.7 (who gets an account when no account holds the identity: domain rules, requests, blocks); Go reference go/sso Admit, ValidateRules",
+  "providers": {
+    "plain": {
+      "slug": "plain",
+      "kind": "oidc",
+      "issuer": "https://idp.example.org/realms/a",
+      "client_id": "lumi"
+    },
+    "jit": {
+      "slug": "jit",
+      "kind": "oidc",
+      "issuer": "https://idp.example.org/realms/a",
+      "client_id": "lumi",
+      "jit": true,
+      "allowed_email_domains": [
+        "example.com"
+      ]
+    },
+    "closed-list": {
+      "slug": "closed-list",
+      "kind": "oidc",
+      "issuer": "https://idp.example.org/realms/a",
+      "client_id": "lumi",
+      "allowed_email_domains": [
+        "example.org"
+      ]
+    },
+    "entra": {
+      "slug": "entra",
+      "kind": "oidc",
+      "issuer": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+      "client_id": "lumi",
+      "vendor": "entra",
+      "allowed_tenants": [
+        "11111111-1111-4111-8111-111111111111"
+      ]
+    },
+    "entra-no-tenants": {
+      "slug": "entra-no-tenants",
+      "kind": "oidc",
+      "issuer": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+      "client_id": "lumi",
+      "vendor": "entra"
+    },
+    "google": {
+      "slug": "google",
+      "kind": "oidc",
+      "issuer": "https://accounts.google.com",
+      "client_id": "lumi",
+      "vendor": "google"
+    },
+    "github": {
+      "slug": "github",
+      "kind": "github",
+      "issuer": "https://github.com",
+      "client_id": "lumi"
+    }
+  },
+  "rule_sets": {
+    "none": {},
+    "mixed": {
+      "items": [
+        {
+          "domain": "example.com",
+          "action": "create",
+          "groups": [
+            "team"
+          ]
+        },
+        {
+          "domain": "partner.example",
+          "action": "ask"
+        },
+        {
+          "domain": "rival.example",
+          "action": "block"
+        }
+      ]
+    },
+    "mixed-closed": {
+      "unmatched": "block",
+      "items": [
+        {
+          "domain": "example.com",
+          "action": "create",
+          "groups": [
+            "team"
+          ]
+        },
+        {
+          "domain": "partner.example",
+          "action": "ask"
+        },
+        {
+          "domain": "rival.example",
+          "action": "block"
+        }
+      ]
+    },
+    "child-first": {
+      "items": [
+        {
+          "domain": "contractors.example.com",
+          "action": "block"
+        },
+        {
+          "domain": "example.com",
+          "action": "create"
+        }
+      ]
+    },
+    "idn": {
+      "items": [
+        {
+          "domain": "xn--mnchen-3ya.example",
+          "action": "create"
+        }
+      ]
+    },
+    "idn-typed": {
+      "items": [
+        {
+          "domain": "m\u00fcnchen.Example",
+          "action": "create"
+        }
+      ]
+    },
+    "capitals": {
+      "items": [
+        {
+          "domain": "EXAMPLE.com",
+          "action": "create",
+          "groups": [
+            "team",
+            "design"
+          ]
+        }
+      ]
+    },
+    "bank": {
+      "items": [
+        {
+          "domain": "bank.example",
+          "action": "create"
+        }
+      ]
+    },
+    "gmail": {
+      "items": [
+        {
+          "domain": "gmail.com",
+          "action": "create"
+        }
+      ]
+    }
+  },
+  "cases": [
+    {
+      "name": "no rules, JIT creates as today",
+      "provider": "jit",
+      "rules": "none",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "no rules, JIT with a domain outside the list: a request",
+      "provider": "jit",
+      "rules": "none",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.org",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "example.org",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "no rules, JIT with an unverified email: a request",
+      "provider": "jit",
+      "rules": "none",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": false
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "no rules, JIT off: a request",
+      "provider": "plain",
+      "rules": "none",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "no rules, JIT off, requests off: refused as before",
+      "provider": "plain",
+      "rules": "none",
+      "access_requests": false,
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "no rules, a blocked person is refused though JIT would create",
+      "provider": "jit",
+      "rules": "none",
+      "blocked": true,
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "the rule creates, with its groups, though JIT is off",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "the rule creates with requests off",
+      "provider": "plain",
+      "rules": "mixed",
+      "access_requests": false,
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "the rule asks",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@partner.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "partner.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "the rule asks and requests are off: nothing is recorded",
+      "provider": "plain",
+      "rules": "mixed",
+      "access_requests": false,
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@partner.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "partner.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "the rule blocks",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@rival.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "rival.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "a blocked person is refused though the rule creates",
+      "provider": "plain",
+      "rules": "mixed",
+      "blocked": true,
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "rules replace JIT: its allowed domain, unmatched, asks",
+      "provider": "jit",
+      "rules": "bank",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "allowed_email_domains does not limit a rule",
+      "provider": "closed-list",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "no rule matches: ask is the default",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@other.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "other.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "no rule matches: block",
+      "provider": "plain",
+      "rules": "mixed-closed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@other.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "other.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "no domain: unmatched asks",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "no domain: unmatched blocks",
+      "provider": "plain",
+      "rules": "mixed-closed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1"
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "a sub-domain is another domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@mail.example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "mail.example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "a sub-domain has its own rule",
+      "provider": "plain",
+      "rules": "child-first",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@contractors.example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "contractors.example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "a rule for a sub-domain leaves the parent alone",
+      "provider": "plain",
+      "rules": "child-first",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "look-alike: the domain as a prefix",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com.attacker.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "example.com.attacker.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "look-alike: the domain as a suffix without a dot",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@notexample.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "notexample.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "look-alike: a digit for a letter",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@examp1e.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "examp1e.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "look-alike: a Cyrillic a is another domain, shown in ASCII",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@ex\u0430mple.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "xn--exmple-4nf.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "look-alike: full-width letters are no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@\uff45xample.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "look-alike: the Kelvin sign is not a k",
+      "provider": "plain",
+      "rules": "bank",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@ban\u212a.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "look-alike: an ideographic full stop is no dot",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example\u3002com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "a zero-width space makes it no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example\u200b.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "two @: no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "\"ana@attacker.example\"@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "a list of addresses: no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@attacker.example,eva@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "a final dot: no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com.",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "a trailing space: no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com ",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "nothing before the @: no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "capitals in the address",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "Ana@Example.COM",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "capitals in the rule, two groups",
+      "provider": "plain",
+      "rules": "capitals",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team",
+          "design"
+        ]
+      }
+    },
+    {
+      "name": "an international domain, rule in ASCII",
+      "provider": "plain",
+      "rules": "idn",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@m\u00fcnchen.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "xn--mnchen-3ya.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "an international domain, rule typed with its letters",
+      "provider": "plain",
+      "rules": "idn-typed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@xn--mnchen-3ya.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "xn--mnchen-3ya.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "an international domain with a non-ASCII capital does not survive the round trip",
+      "provider": "plain",
+      "rules": "idn",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@M\u00dcNCHEN.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "the same letters without the accent are another domain",
+      "provider": "plain",
+      "rules": "idn",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@munchen.example",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "munchen.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "an unverified email gives no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": false
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "an email without email_verified gives no domain",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "email_verified as text is not verified",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": "true"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "preferred_username counts only on Entra",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "preferred_username": "ana@example.com"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "xms_edov counts only on Entra",
+      "provider": "plain",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://idp.example.org/realms/a",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "xms_edov": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra: the username, with allowed tenants",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": false,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "Entra: the username, without allowed tenants, gives no domain",
+      "provider": "entra-no-tenants",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra: a verified email wins over the username",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "email": "ana@partner.example",
+        "xms_edov": true,
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "partner.example",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra: a verified email needs no tenants",
+      "provider": "entra-no-tenants",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "xms_edov": true,
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "Entra: an unverified email is not read; the username is",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@partner.example",
+        "email": "ana@example.com",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "partner.example",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra: idp equal to iss and acct 0 is a member",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "idp": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "acct": 0,
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": false,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "Entra guest: #EXT# in the username",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana_example.com#EXT#@example.com",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra guest: #ext# in small letters",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana_example.com#ext#@example.com",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra guest: the home address as username, idp of another tenant",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "idp": "https://sts.windows.net/22222222-2222-4222-8222-222222222222/",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra guest: a personal account, idp live.com",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "idp": "live.com",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra guest: acct 1",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "acct": 1,
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra guest: #EXT# only in upn",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "upn": "ana_example.com#EXT#@tenant.example",
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra guest with unmatched block is refused",
+      "provider": "entra",
+      "rules": "mixed-closed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "acct": 1,
+        "tid": "11111111-1111-4111-8111-111111111111"
+      },
+      "expect": {
+        "outcome": "refused",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Entra: a tenant that is not allowed gives no domain",
+      "provider": "entra",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://login.microsoftonline.com/11111111-1111-4111-8111-111111111111/v2.0",
+        "sub": "s1",
+        "preferred_username": "ana@example.com",
+        "tid": "22222222-2222-4222-8222-222222222222"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Google: a company domain with the same hd",
+      "provider": "google",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://accounts.google.com",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true,
+        "hd": "example.com"
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "Google: a personal account with a company address (no hd) gives no domain",
+      "provider": "google",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://accounts.google.com",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Google: an hd of another domain gives no domain",
+      "provider": "google",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://accounts.google.com",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true,
+        "hd": "attacker.example"
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    },
+    {
+      "name": "Google: gmail.com needs no hd",
+      "provider": "google",
+      "rules": "gmail",
+      "claims": {
+        "iss": "https://accounts.google.com",
+        "sub": "s1",
+        "email": "ana@gmail.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "gmail.com",
+        "verified": true,
+        "groups": []
+      }
+    },
+    {
+      "name": "GitHub: the verified primary email",
+      "provider": "github",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://github.com",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": true
+      },
+      "expect": {
+        "outcome": "create",
+        "domain": "example.com",
+        "verified": true,
+        "groups": [
+          "team"
+        ]
+      }
+    },
+    {
+      "name": "GitHub: an unverified primary email",
+      "provider": "github",
+      "rules": "mixed",
+      "claims": {
+        "iss": "https://github.com",
+        "sub": "s1",
+        "email": "ana@example.com",
+        "email_verified": false
+      },
+      "expect": {
+        "outcome": "request",
+        "domain": "",
+        "verified": false,
+        "groups": []
+      }
+    }
+  ],
+  "save": [
+    {
+      "name": "no rules",
+      "rules": {},
+      "expect": "ok"
+    },
+    {
+      "name": "one of each",
+      "rules": {
+        "items": [
+          {
+            "domain": "example.com",
+            "action": "create",
+            "groups": [
+              "team"
+            ]
+          },
+          {
+            "domain": "partner.example",
+            "action": "ask"
+          },
+          {
+            "domain": "rival.example",
+            "action": "block"
+          }
+        ]
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "unmatched block alone",
+      "rules": {
+        "unmatched": "block",
+        "items": []
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "an international domain with its letters",
+      "rules": {
+        "items": [
+          {
+            "domain": "m\u00fcnchen.example",
+            "action": "create"
+          }
+        ]
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "a sub-domain beside its parent",
+      "rules": {
+        "items": [
+          {
+            "domain": "example.com",
+            "action": "create"
+          },
+          {
+            "domain": "mail.example.com",
+            "action": "block"
+          }
+        ]
+      },
+      "expect": "ok"
+    },
+    {
+      "name": "unknown unmatched",
+      "rules": {
+        "unmatched": "create",
+        "items": []
+      },
+      "expect": "rule_action_invalid"
+    },
+    {
+      "name": "unknown action",
+      "rules": {
+        "items": [
+          {
+            "domain": "example.com",
+            "action": "allow"
+          }
+        ]
+      },
+      "expect": "rule_action_invalid"
+    },
+    {
+      "name": "groups on ask",
+      "rules": {
+        "items": [
+          {
+            "domain": "example.com",
+            "action": "ask",
+            "groups": [
+              "team"
+            ]
+          }
+        ]
+      },
+      "expect": "rule_groups_need_create"
+    },
+    {
+      "name": "domain: empty",
+      "rules": {
+        "items": [
+          {
+            "domain": "",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: one label",
+      "rules": {
+        "items": [
+          {
+            "domain": "localhost",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: a wildcard",
+      "rules": {
+        "items": [
+          {
+            "domain": "*.example.com",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: an address",
+      "rules": {
+        "items": [
+          {
+            "domain": "ana@example.com",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: a leading dot",
+      "rules": {
+        "items": [
+          {
+            "domain": ".example.com",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: a final dot",
+      "rules": {
+        "items": [
+          {
+            "domain": "example.com.",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: a URL",
+      "rules": {
+        "items": [
+          {
+            "domain": "https://example.com",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: full-width letters",
+      "rules": {
+        "items": [
+          {
+            "domain": "\uff45xample.com",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "domain: a label ending in a hyphen",
+      "rules": {
+        "items": [
+          {
+            "domain": "example-.com",
+            "action": "ask"
+          }
+        ]
+      },
+      "expect": "rule_domain_invalid"
+    },
+    {
+      "name": "the same domain twice",
+      "rules": {
+        "items": [
+          {
+            "domain": "example.com",
+            "action": "create"
+          },
+          {
+            "domain": "example.com",
+            "action": "block"
+          }
+        ]
+      },
+      "expect": "rule_domain_duplicate"
+    },
+    {
+      "name": "the same domain in other capitals",
+      "rules": {
+        "items": [
+          {
+            "domain": "example.com",
+            "action": "create"
+          },
+          {
+            "domain": "Example.COM",
+            "action": "block"
+          }
+        ]
+      },
+      "expect": "rule_domain_duplicate"
+    },
+    {
+      "name": "the same international domain in both forms",
+      "rules": {
+        "items": [
+          {
+            "domain": "m\u00fcnchen.example",
+            "action": "create"
+          },
+          {
+            "domain": "xn--mnchen-3ya.example",
+            "action": "block"
+          }
+        ]
+      },
+      "expect": "rule_domain_duplicate"
+    }
+  ]
+}

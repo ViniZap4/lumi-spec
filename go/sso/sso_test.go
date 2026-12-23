@@ -154,3 +154,53 @@ func TestConfigVectors(t *testing.T) {
 		}
 	}
 }
+
+// TestRulesVectors runs vectors/sso/rules.json: the domain rules, access
+// requests and blocks of §10.7, and the save-time check of the rules.
+func TestRulesVectors(t *testing.T) {
+	var doc struct {
+		Providers map[string]Provider `json:"providers"`
+		RuleSets  map[string]Rules    `json:"rule_sets"`
+		Cases     []struct {
+			Name     string         `json:"name"`
+			Provider string         `json:"provider"`
+			Rules    string         `json:"rules"`
+			Record   *bool          `json:"access_requests"`
+			Blocked  bool           `json:"blocked"`
+			Claims   map[string]any `json:"claims"`
+			Expect   Admission      `json:"expect"`
+		} `json:"cases"`
+		Save []struct {
+			Name   string `json:"name"`
+			Rules  Rules  `json:"rules"`
+			Expect string `json:"expect"`
+		} `json:"save"`
+	}
+	load(t, "rules.json", &doc)
+	if len(doc.Cases) == 0 || len(doc.Save) == 0 {
+		t.Fatal("no cases")
+	}
+	for _, c := range doc.Cases {
+		p, ok := doc.Providers[c.Provider]
+		rs, ok2 := doc.RuleSets[c.Rules]
+		if !ok || !ok2 {
+			t.Fatalf("%s: unknown provider or rule set", c.Name)
+		}
+		if got := Admit(p, rs, c.Record == nil || *c.Record, c.Blocked, c.Claims); !reflect.DeepEqual(got, c.Expect) {
+			t.Errorf("%s: got %+v, want %+v", c.Name, got, c.Expect)
+		}
+	}
+	for _, c := range doc.Save {
+		got := ValidateRules(c.Rules)
+		if got == "" {
+			got = "ok"
+		}
+		if got != c.Expect {
+			t.Errorf("save, %s: got %s, want %s", c.Name, got, c.Expect)
+		}
+	}
+	many := Rules{Items: make([]Rule, MaxRules+1)}
+	if got := ValidateRules(many); got != "too_many_rules" {
+		t.Errorf("%d rules: got %q", len(many.Items), got)
+	}
+}

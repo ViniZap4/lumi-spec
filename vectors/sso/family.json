@@ -11,6 +11,10 @@
       "schema": "linking.schema.json"
     },
     {
+      "glob": "rules.json",
+      "schema": "rules.schema.json"
+    },
+    {
       "glob": "config.json",
       "schema": "config.schema.json"
     },
