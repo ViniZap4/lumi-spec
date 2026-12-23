@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lumi.dev/spec/vectors/books-servers/cases.schema.json",
   "title": "lumi batch import (docs/SPEC-LIVROS-SERVIDORES.md §2.4, §2.7)",
-  "description": "Each case runs against a fresh empty book with the clock fixed at `now`. `setup` entries are imported first (on_conflict keep_both). Every step sends `request` to POST /api/vaults/:vault/import as an Editor and compares the 200 response: expect.results lists entries in request order and pins only the fields it names (\"<set>\" matches any non-null string, null matches an absent value); expect.files maps book-relative paths to their exact text after the step; expect.absent lists paths that must not exist; expect.rows pins the created_at/updated_at of the note at a path. A request entry may carry content_repeat {unit, times} instead of content.",
+  "description": "Each case runs against a fresh empty book with the clock fixed at `now`. `setup` entries are imported first (on_conflict keep_both). Every step sends `request` to POST /api/vaults/:vault/import as an Editor and compares the 200 response: expect.results lists entries in request order and pins only the fields it names (\"<set>\" matches any non-null string, \"<opaque>\" an opaque note id as the README describes it, null matches an absent value); expect.files maps book-relative paths to their exact text after the step; expect.absent lists paths that must not exist; expect.rows pins the created_at/updated_at of the note at a path. A request entry may carry content_repeat {unit, times} instead of content.",
   "type": "object",
   "additionalProperties": false,
   "required": ["source", "cases"],

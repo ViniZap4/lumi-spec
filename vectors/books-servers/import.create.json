@@ -71,7 +71,7 @@
       ]
     },
     {
-      "name": "canvas id is its book-relative path",
+      "name": "a canvas in a folder gets an opaque id, never its path; only one at the root may have its exact file name as id",
       "now": "2026-12-06T12:00:00Z",
       "steps": [
         {
@@ -91,7 +91,7 @@
               {
                 "key": "k1",
                 "status": "created",
-                "note_id": "boards/Plan.canvas",
+                "note_id": "<opaque>",
                 "path": "boards/Plan.canvas",
                 "epoch": "<set>"
               }
