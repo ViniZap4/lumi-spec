@@ -18,29 +18,46 @@ func planNoteMoveAliased(in *MultiIn, raw json.RawMessage, ctx *Ctx) ([]rawStep,
 		}
 		n := in.Notes[st.note]
 		meta := noteMeta(n, ctx)
-		switch k, _ := meta["lumi"].(string); k {
-		case "project", "cycle", "release":
-		default:
+		aliases := movedAliases(meta, st.note, st.moveTo)
+		if aliases == nil {
 			continue
 		}
-		oldStem, newStem := linkStem(st.note), linkStem(st.moveTo)
-		aliases := stringList(meta["aliases"])
-		if oldStem == newStem || containsFoldStr(aliases, oldStem) {
-			continue
-		}
-		pt := newPatch(meta)
-		pt.put("aliases", anyList(append(aliases, oldStem)))
-		plan := &Plan{}
-		withMeta(n.Text, noteCtx(ctx, st.note, n), plan, pt.meta())
-		st.edits = append(st.edits, plan.Edits...)
-		if plan.Meta != nil {
-			if st.meta != nil { // the moved note's own reference rewrites
-				for k, v := range st.meta.Set {
-					plan.Meta.Set[k] = v
-				}
-			}
-			st.meta, st.cur = plan.Meta, meta
+		es, mp := aliasPatch(noteCtx(ctx, st.note, n), n.Text, meta, aliases, st.meta)
+		st.edits = append(st.edits, es...)
+		if mp != nil {
+			st.meta, st.cur = mp, meta
 		}
 	}
 	return steps, res, nil
+}
+
+// movedAliases is the new `aliases` of a project, cycle or release note
+// whose file stem changes; nil when nothing is added.
+func movedAliases(meta map[string]any, from, to string) []any {
+	switch k, _ := meta["lumi"].(string); k {
+	case "project", "cycle", "release":
+	default:
+		return nil
+	}
+	oldStem, newStem := linkStem(from), linkStem(to)
+	aliases := stringList(meta["aliases"])
+	if oldStem == newStem || containsFoldStr(aliases, oldStem) {
+		return nil
+	}
+	return anyList(append(aliases, oldStem))
+}
+
+// aliasPatch lowers the aliases write: inline edits, or a meta patch that
+// also carries the note's own reference rewrites (refs).
+func aliasPatch(ctx *Ctx, text string, meta map[string]any, aliases []any, refs *MetaPatch) ([]Edit, *MetaPatch) {
+	pt := newPatch(meta)
+	pt.put("aliases", aliases)
+	plan := &Plan{}
+	withMeta(text, ctx, plan, pt.meta())
+	if plan.Meta != nil && refs != nil {
+		for k, v := range refs.Set {
+			plan.Meta.Set[k] = v
+		}
+	}
+	return plan.Edits, plan.Meta
 }

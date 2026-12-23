@@ -5,6 +5,10 @@
     {
       "glob": "cases.json",
       "schema": "cases.schema.json"
+    },
+    {
+      "glob": "moves.cases.json",
+      "schema": "moves.schema.json"
     }
   ]
 }

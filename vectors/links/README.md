@@ -45,11 +45,29 @@ destination is percent-decoded like step 2.
 
 - **markdown** (default `link_format`): `[Label](<relative/path.md#Fragment>)`: path relative to the
   linking note's folder (`../` allowed), `.md` kept, `<…>` only when the destination holds a space or a
-  parenthesis (then `<`, `>` and `\` are backslash-escaped), nothing percent-encoded. Label: the alias,
+  parenthesis (then `<`, `>` and `\` are backslash-escaped), nothing percent-encoded, with one
+  exception: a path holding `#`, `?`, `|`, a backtick or `%XX` gets every `%`, `#`, `?`, `|` and backtick
+  as `%25`, `%23`, `%3F`, `%7C`, `%60`, inside `<…>` too, or it would not resolve back (`a#b.png` → `a%23b.png`; SPEC-OPS
+  §7.8). A relative path whose first segment reads as a URL scheme starts with `./` (`./foto:1.png`);
+  the `written.*` cases hold the readers to both. In a label, `\`, `[`, `]` and the backtick are
+  backslash-escaped. Label: the alias,
   else the heading text for heading links, else the note title (frontmatter `title`, else the stem).
 - **wiki**: the shortest path suffix (without `.md`) that resolves back to the file without ambiguity
   from the linking note, `/full/path` when none does.
 - **transclusions** are always `![[<full book path without .md>#Fragment]]`.
+
+### Many moves at once (`moves.cases.json`)
+
+The link rewrites of a folder rename (SPEC-OPS §7.8). Each case is a book before the moves (`notes`,
+`paths`) and either `moves` (`[{from, to}]`) or `folder` (`{from, to}`: every note and file under `from`
+moves). `expect.notes` lists the notes that change, by their path after the moves, with the final `text`,
+the `count` of rewritten links, the links `left` because nothing can write them and, in external mode, the frontmatter patch `meta`; every other note stays
+byte for byte. `expect.error` is the refusal's code. `one_by_one` says whether the same moves made one at
+a time, in the order listed, give the same texts. A client with a one-pass folder move runs the `folder`
+cases in its own frontmatter mode; the others are for a planner that takes a list of moves. Every case has
+`change: "LUMI-337"` and `changes_for: ["apple"]` until the Mac runs them; the web and the TUI have no
+planner of their own for this. Go reference: `NewMovePlan` and `Note` in `go/ops/moveplan.go`, run by
+`go/ops/moveplan_test.go`.
 
 Implementations: web `web-client/src/lib/link-resolve.ts`; Go `go/ops/links.go` (`LinkIndex.Resolve`,
 `ResolveMarkdown`, `ShortestWikiTarget`, `MarkdownLink`; NFC comparison through the generated NFD key

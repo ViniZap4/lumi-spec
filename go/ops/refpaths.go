@@ -325,6 +325,29 @@ func refValueLine(text, key string, idx int) int {
 	return line
 }
 
+// allKindPaths is kindPaths of every reference kind, in one pass (a kind
+// without notes is there with an empty list).
+func allKindPaths(in *MultiIn, ctx *Ctx) map[string][]string {
+	out := map[string][]string{}
+	for _, k := range refKeyKind {
+		out[k] = nil
+	}
+	tf := ctx.templatesFolder()
+	for p, n := range in.Notes {
+		if !strings.HasSuffix(p, ".md") || p == tf || strings.HasPrefix(p, tf+"/") {
+			continue
+		}
+		k, _ := noteMeta(n, ctx)["lumi"].(string)
+		if _, ok := out[k]; ok {
+			out[k] = append(out[k], p)
+		}
+	}
+	for _, ps := range out {
+		sort.Strings(ps)
+	}
+	return out
+}
+
 // kindPaths are the `lumi: <kind>` notes of the book (templates excluded,
 // as loadBook does), sorted.
 func kindPaths(in *MultiIn, ctx *Ctx, kind string) []string {
@@ -344,12 +367,12 @@ func kindPaths(in *MultiIn, ctx *Ctx, kind string) []string {
 
 // moveRefRewrites keeps the frontmatter references of one note pointing
 // where they pointed across a move (SPEC-OPS §7.8): a value that
-// resolved at stage 1 to the moved note (or, in the moved note itself,
-// to anything) and would not resolve to the same note after becomes the
-// canonical new path. oldIx/newIx give the kind-scoped indexes before and
-// after the move.
-func moveRefRewrites(meta map[string]any, oldPath, newPath, moved string, mapPath func(string) string,
-	oldIx, newIx func(kind string) *LinkIndex) []refChange {
+// resolved at stage 1 to a note follows accepts (note.move: the moved
+// note or, in the moved note itself, anything) and would not resolve to the same note after becomes the
+// canonical new path. views and newIx give the kind-scoped indexes before
+// and after the move.
+func moveRefRewrites(meta map[string]any, oldPath, newPath string, views []moveView,
+	newIx func(kind string) *LinkIndex, follows func(before string) bool) []refChange {
 	var out []refChange
 	for _, k := range refKeys {
 		vals, list := refValues(meta[k])
@@ -361,11 +384,18 @@ func moveRefRewrites(meta map[string]any, oldPath, newPath, moved string, mapPat
 			if raw == "" {
 				continue
 			}
-			before, amb, ok := refStage1(oldIx(kind), oldPath, raw)
-			if !ok || amb || (oldPath != moved && before != moved) {
+			var before, want string
+			found := false
+			for _, v := range views {
+				p, amb, ok := refStage1(v.kind(kind), oldPath, raw)
+				if ok && !amb {
+					before, want, found = p, v.mapPath(p), true
+					break
+				}
+			}
+			if !found || !follows(before) {
 				continue
 			}
-			want := mapPath(before)
 			if after, amb2, ok2 := refStage1(newIx(kind), newPath, raw); ok2 && !amb2 && after == want {
 				continue
 			}

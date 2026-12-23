@@ -457,6 +457,20 @@ func (ix *LinkIndex) ShortestWikiTarget(from, target string) (string, bool) {
 	return "/" + name, true
 }
 
+// safeWikiSuffix is the shortest suffix of target that a wikilink can hold
+// and that resolves to it without ambiguity, for a path that has no full
+// form (`![[x]]` for `C#/x.md`).
+func (ix *LinkIndex) safeWikiSuffix(from, target string) (string, bool) {
+	segs := strings.Split(linkName(target), "/")
+	for k := len(segs) - 1; k >= 0 && wikiSafe(segs[k]); k-- {
+		cand := strings.Join(segs[k:], "/")
+		if p, amb, ok := ix.Resolve(from, cand, nil); ok && !amb && p == target {
+			return cand, true
+		}
+	}
+	return "", false
+}
+
 // FullWikiTarget is the book-root path of target without `.md`, the form
 // transclusions are written in (`![[Formatação/Texto e citações#H]]`);
 // rooted with `/` only when the plain path would resolve elsewhere.
@@ -494,13 +508,53 @@ func RelLinkPath(from, target string) string {
 // MarkdownDest is the destination of a markdown link to target written in
 // from: the relative path plus `#frag` when frag is set, wrapped in `<…>`
 // when it holds a space or a parenthesis (escaping `<`, `>` and `\`),
-// otherwise bare. `.md` is kept; nothing is percent-encoded.
+// otherwise bare. `.md` is kept; only the characters of escapeDestPath are
+// percent-encoded.
 func MarkdownDest(from, target, frag string, hasFrag bool) string {
-	d := RelLinkPath(from, target)
+	d := escapeDestPath(RelLinkPath(from, target), false)
 	if hasFrag {
-		d += "#" + frag
+		d += "#" + escapeFragTicks(frag)
 	}
 	return wrapDest(d)
+}
+
+// escapeFragTicks writes a backtick of a fragment as `%60` (a heading may
+// hold code). `%` is escaped with it unless the fragment is encoded already,
+// so that decoding gives the heading back.
+func escapeFragTicks(f string) string {
+	if !strings.Contains(f, "`") {
+		return f
+	}
+	if _, encoded := decodePercent(f); !encoded {
+		f = strings.ReplaceAll(f, "%", "%25")
+	}
+	return strings.ReplaceAll(f, "`", "%60")
+}
+
+// notScheme puts `./` before a relative path whose first segment reads as a
+// URL scheme (`foto:1.png`, `https:/x.png`). `%3A` would not do: readers
+// look for a scheme after decoding too.
+func notScheme(p string) string {
+	if reScheme.MatchString(p) {
+		return "./" + p
+	}
+	return p
+}
+
+// escapeDestPath makes a path safe to write as a destination that is
+// otherwise not encoded (SPEC-OPS §7.8 "Escaping"): a `#` or `?` would cut
+// the path, a `%XX` would be decoded, and a backtick can pair with another one
+// of the paragraph into a code span (a backslash does not stop that), and a
+// `|` would end a table cell. So when
+// the path holds one of them, or the destination it replaces was encoded,
+// every `%`, `#`, `?`, backtick and `|` becomes `%25`, `%23`, `%3F`, `%60`,
+// `%7C`.
+// Anything else is left as it is (`100%.png` too). See notScheme for `./`.
+func escapeDestPath(p string, wasEncoded bool) string {
+	if !wasEncoded && !strings.ContainsAny(p, "#?`|") && !reEscape.MatchString(p) {
+		return notScheme(p)
+	}
+	return notScheme(strings.NewReplacer("%", "%25", "#", "%23", "?", "%3F", "`", "%60", "|", "%7C").Replace(p))
 }
 
 func wrapDest(d string) string {
@@ -511,9 +565,10 @@ func wrapDest(d string) string {
 	return strings.ReplaceAll(d, `\`, `\\`)
 }
 
-// MarkdownLabel escapes a label for `[label](…)`.
+// MarkdownLabel escapes a label for `[label](…)`; a backtick too, or it
+// could open a code span that swallows the `](`.
 func MarkdownLabel(s string) string {
-	return strings.NewReplacer(`\`, `\\`, "[", `\[`, "]", `\]`, "\r", " ", "\n", " ").Replace(s)
+	return strings.NewReplacer(`\`, `\\`, "[", `\[`, "]", `\]`, "`", "\\`", "\r", " ", "\n", " ").Replace(s)
 }
 
 // MarkdownLink is `[label](dest)` for target written in from.

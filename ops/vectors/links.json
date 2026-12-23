@@ -1536,6 +1536,1960 @@
     },
     {
       "args": {
+        "path": "Diário.md",
+        "to": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+      },
+      "expect": {
+        "outputs": {
+          "Projetos/2026/Viagem à praia (verão)/Diário.md": "![x.png](<../../../attachments/x.png>)\n![Pôr do sol|400](<../../../attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](../../../attachments/x.png) ![parens](<../../../attachments/foto(2).png>)\n![encoded](../../../attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![rooted](</attachments/x.png>) ![percent](<../../../attachments/100%.png>)\n![[attachments/x.png|300]] ![[Pôr do sol (1).png]]\n![external](https://example.com/attachments/x.png) ![missing](<attachments/nada.png>)\n`![code](<attachments/x.png>)`\n"
+        },
+        "result": {
+          "from": "Diário.md",
+          "rewritten": [
+            {
+              "count": 6,
+              "note": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+            }
+          ],
+          "to": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 10,
+                "insert": "../../../",
+                "to": 10
+              },
+              {
+                "from": 49,
+                "insert": "../../../",
+                "to": 49
+              },
+              {
+                "from": 103,
+                "insert": "../../../",
+                "to": 103
+              },
+              {
+                "from": 132,
+                "insert": "<../../../attachments/foto(2).png>",
+                "to": 155
+              },
+              {
+                "from": 168,
+                "insert": "../../../",
+                "to": 168
+              },
+              {
+                "from": 259,
+                "insert": "../../../",
+                "to": 259
+              }
+            ],
+            "inverse": [
+              {
+                "from": 10,
+                "insert": "",
+                "to": 19
+              },
+              {
+                "from": 58,
+                "insert": "",
+                "to": 67
+              },
+              {
+                "from": 121,
+                "insert": "",
+                "to": 130
+              },
+              {
+                "from": 159,
+                "insert": "attachments/foto(2).png",
+                "to": 193
+              },
+              {
+                "from": 206,
+                "insert": "",
+                "to": 215
+              },
+              {
+                "from": 306,
+                "insert": "",
+                "to": 315
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "Projetos/2026/Viagem à praia (verão)/Diário.md",
+            "note": "Diário.md"
+          }
+        ]
+      },
+      "name": "note.move/images-root-to-deep-folder",
+      "notes": {
+        "Diário.md": {
+          "text": "![x.png](<attachments/x.png>)\n![Pôr do sol|400](<attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](attachments/x.png) ![parens](attachments/foto(2).png)\n![encoded](attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![rooted](</attachments/x.png>) ![percent](<attachments/100%.png>)\n![[attachments/x.png|300]] ![[Pôr do sol (1).png]]\n![external](https://example.com/attachments/x.png) ![missing](<attachments/nada.png>)\n`![code](<attachments/x.png>)`\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "attachments/Pôr do sol (1).png",
+        "attachments/foto(2).png",
+        "attachments/100%.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "Projetos/2026/Viagem à praia (verão)/Diário.md",
+        "to": "Diário.md"
+      },
+      "expect": {
+        "outputs": {
+          "Diário.md": "![x.png](<attachments/x.png>)\n![Pôr do sol|400](<attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](attachments/x.png)\n![encoded](attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![beside](<Projetos/2026/Viagem à praia (verão)/mapa.png>) ![[attachments/x.png|300]]\n"
+        },
+        "result": {
+          "from": "Projetos/2026/Viagem à praia (verão)/Diário.md",
+          "rewritten": [
+            {
+              "count": 5,
+              "note": "Diário.md"
+            }
+          ],
+          "to": "Diário.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 10,
+                "insert": "",
+                "to": 19
+              },
+              {
+                "from": 58,
+                "insert": "",
+                "to": 67
+              },
+              {
+                "from": 121,
+                "insert": "",
+                "to": 130
+              },
+              {
+                "from": 160,
+                "insert": "",
+                "to": 169
+              },
+              {
+                "from": 227,
+                "insert": "Projetos/2026/Viagem à praia (verão)/",
+                "to": 227
+              }
+            ],
+            "inverse": [
+              {
+                "from": 10,
+                "insert": "../../../",
+                "to": 10
+              },
+              {
+                "from": 49,
+                "insert": "../../../",
+                "to": 49
+              },
+              {
+                "from": 103,
+                "insert": "../../../",
+                "to": 103
+              },
+              {
+                "from": 133,
+                "insert": "../../../",
+                "to": 133
+              },
+              {
+                "from": 191,
+                "insert": "",
+                "to": 228
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "Diário.md",
+            "note": "Projetos/2026/Viagem à praia (verão)/Diário.md"
+          }
+        ]
+      },
+      "name": "note.move/images-deep-folder-to-root",
+      "notes": {
+        "Projetos/2026/Viagem à praia (verão)/Diário.md": {
+          "text": "![x.png](<../../../attachments/x.png>)\n![Pôr do sol|400](<../../../attachments/Pôr do sol (1).png> \"Praia\") fim\n![plain](../../../attachments/x.png)\n![encoded](../../../attachments/P%C3%B4r%20do%20sol%20%281%29.png)\n![beside](<mapa.png>) ![[attachments/x.png|300]]\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "attachments/Pôr do sol (1).png",
+        "Projetos/2026/Viagem à praia (verão)/mapa.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "a/um.md",
+        "to": "a/b/um.md"
+      },
+      "expect": {
+        "outputs": {
+          "a/b/um.md": "![x.png](<../../attachments/x.png>)\n"
+        },
+        "result": {
+          "from": "a/um.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "a/b/um.md"
+            }
+          ],
+          "to": "a/b/um.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 13,
+                "insert": "../",
+                "to": 13
+              }
+            ],
+            "inverse": [
+              {
+                "from": 13,
+                "insert": "",
+                "to": 16
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "a/b/um.md",
+            "note": "a/um.md"
+          }
+        ]
+      },
+      "name": "note.move/image-shared-by-two-notes",
+      "notes": {
+        "a/dois.md": {
+          "text": "![x.png](<../attachments/x.png>) ![[attachments/x.png]]\n"
+        },
+        "a/um.md": {
+          "text": "![x.png](<../attachments/x.png>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "a/um.md",
+        "to": "a/uma nota.md"
+      },
+      "expect": {
+        "outputs": {
+          "a/uma nota.md": "![x.png](<../attachments/x.png>) ![y](y.png)\n"
+        },
+        "result": {
+          "from": "a/um.md",
+          "rewritten": [],
+          "to": "a/uma nota.md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "a/uma nota.md",
+            "note": "a/um.md"
+          }
+        ]
+      },
+      "name": "note.move/images-rename-in-place",
+      "notes": {
+        "a/um.md": {
+          "text": "![x.png](<../attachments/x.png>) ![y](y.png)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "a/y.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "Pasta/n.md",
+        "to": "Nova pasta/n.md"
+      },
+      "expect": {
+        "outputs": {
+          "Nova pasta/n.md": "![x](<../attachments/x.png>) ![y](<../Pasta/img/y 1.png>)\n"
+        },
+        "result": {
+          "from": "Pasta/n.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "Nova pasta/n.md"
+            }
+          ],
+          "to": "Nova pasta/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 35,
+                "insert": "../Pasta/",
+                "to": 35
+              }
+            ],
+            "inverse": [
+              {
+                "from": 35,
+                "insert": "",
+                "to": 44
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "Nova pasta/n.md",
+            "note": "Pasta/n.md"
+          }
+        ]
+      },
+      "name": "note.move/images-of-a-renamed-folder",
+      "notes": {
+        "Pasta/n.md": {
+          "text": "![x](<../attachments/x.png>) ![y](<img/y 1.png>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "Pasta/img/y 1.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "to": "p/n.md"
+      },
+      "expect": {
+        "outputs": {
+          "p/n.md": "![[/attachments/x.png|300]] ![x](<../attachments/x.png>)\n"
+        },
+        "result": {
+          "from": "n.md",
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "p/n.md"
+            }
+          ],
+          "to": "p/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 3,
+                "insert": "/",
+                "to": 3
+              },
+              {
+                "from": 33,
+                "insert": "../",
+                "to": 33
+              }
+            ],
+            "inverse": [
+              {
+                "from": 3,
+                "insert": "",
+                "to": 4
+              },
+              {
+                "from": 34,
+                "insert": "",
+                "to": 37
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "p/n.md",
+            "note": "n.md"
+          }
+        ]
+      },
+      "name": "note.move/image-embed-shadowed-in-new-folder",
+      "notes": {
+        "n.md": {
+          "text": "![[attachments/x.png|300]] ![x](<attachments/x.png>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png",
+        "p/attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "p/n.md",
+        "to": "n.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "n.md": "![a](<./foto:1.png>) ![b](./foto:1.png) ![c](./https:/other.example/x.png)\n![d](<a%60b.png>) ![e](a%60b.png) ![f](<a b:c.png>) ![web](https://other.example/x.png)\n",
+          "r.md": "[n](n.md)\n"
+        },
+        "result": {
+          "from": "p/n.md",
+          "rewritten": [
+            {
+              "count": 6,
+              "note": "n.md"
+            },
+            {
+              "count": 1,
+              "note": "r.md"
+            }
+          ],
+          "to": "n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 7,
+                "insert": "",
+                "to": 8
+              },
+              {
+                "from": 28,
+                "insert": "",
+                "to": 29
+              },
+              {
+                "from": 48,
+                "insert": "",
+                "to": 49
+              },
+              {
+                "from": 84,
+                "insert": "",
+                "to": 87
+              },
+              {
+                "from": 104,
+                "insert": "",
+                "to": 107
+              },
+              {
+                "from": 124,
+                "insert": "",
+                "to": 127
+              }
+            ],
+            "inverse": [
+              {
+                "from": 7,
+                "insert": ".",
+                "to": 7
+              },
+              {
+                "from": 27,
+                "insert": ".",
+                "to": 27
+              },
+              {
+                "from": 46,
+                "insert": ".",
+                "to": 46
+              },
+              {
+                "from": 81,
+                "insert": "../",
+                "to": 81
+              },
+              {
+                "from": 98,
+                "insert": "../",
+                "to": 98
+              },
+              {
+                "from": 115,
+                "insert": "../",
+                "to": 115
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "n.md",
+            "note": "p/n.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 4,
+                "insert": "",
+                "to": 6
+              }
+            ],
+            "inverse": [
+              {
+                "from": 4,
+                "insert": "p/",
+                "to": 4
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/scheme-like-and-backtick-names",
+      "notes": {
+        "p/n.md": {
+          "text": "![a](<../foto:1.png>) ![b](../foto:1.png) ![c](../https:/other.example/x.png)\n![d](<../a%60b.png>) ![e](../a%60b.png) ![f](<../a b:c.png>) ![web](https://other.example/x.png)\n"
+        },
+        "r.md": {
+          "text": "[n](p/n.md)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "foto:1.png",
+        "https:/other.example/x.png",
+        "a`b.png",
+        "a b:c.png"
+      ]
+    },
+    {
+      "args": {
+        "scope": "book",
+        "to": "markdown"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "mail:to/Nota.md": "[Plano](../Plano.md)\n",
+          "n.md": "[Nota: um](<a/Nota: um.md>) [Usar \\`go\\`](<Usar %60go%60.md>) [Rodar \\`go\\`](<Plano.md#Rodar %60go%60>)\n",
+          "x.md": "[[mail/Dia]] [n](./mail:to/Nota.md)\n"
+        },
+        "result": {
+          "converted": 5,
+          "notes_changed": 3,
+          "skipped": [
+            {
+              "line": 1,
+              "note": "x.md",
+              "reason": "missing",
+              "text": "[[mail/Dia]]"
+            }
+          ]
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Plano](../Plano.md)",
+                "to": 9
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[Plano]]",
+                "to": 20
+              }
+            ],
+            "note": "mail:to/Nota.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Nota: um](<a/Nota: um.md>)",
+                "to": 14
+              },
+              {
+                "from": 16,
+                "insert": "Usar \\`go\\`](<Usar %60go%60.md>)",
+                "to": 28
+              },
+              {
+                "from": 30,
+                "insert": "Rodar \\`go\\`](<Plano.md#Rodar %60go%60>)",
+                "to": 49
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[a/Nota: um]]",
+                "to": 27
+              },
+              {
+                "from": 29,
+                "insert": "[Usar `go`]]",
+                "to": 61
+              },
+              {
+                "from": 63,
+                "insert": "[Plano#Rodar `go`]]",
+                "to": 103
+              }
+            ],
+            "note": "n.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 14,
+                "insert": "n](./mail:to/Nota.md)",
+                "to": 23
+              }
+            ],
+            "inverse": [
+              {
+                "from": 14,
+                "insert": "[Nota|n]]",
+                "to": 35
+              }
+            ],
+            "note": "x.md"
+          }
+        ]
+      },
+      "name": "links.convert/scheme-like-and-backtick-names",
+      "notes": {
+        "Plano.md": {
+          "text": "p\n"
+        },
+        "Usar `go`.md": {
+          "text": "g\n"
+        },
+        "a/Nota: um.md": {
+          "text": "n\n"
+        },
+        "mail:to/Nota.md": {
+          "text": "[[Plano]]\n"
+        },
+        "n.md": {
+          "text": "[[a/Nota: um]] [[Usar `go`]] [[Plano#Rodar `go`]]\n"
+        },
+        "x.md": {
+          "text": "[[mail/Dia]] [[Nota|n]]\n"
+        }
+      },
+      "op": "links.convert"
+    },
+    {
+      "args": {
+        "path": "Old/x.md",
+        "to": "C#/x.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "C#/x.md": "[Old/x](x.md#Fim)\n",
+          "r.md": "[Old/x](C%23/x.md) [o *x*](C%23/x.md) [uso](<C%23/x.md#Usar %60go%60>) [Old/x](C%23/x.md#^id) [[x]]\n![[x#Fim|50%]]\n| a |\n|---|\n| [o x](C%23/x.md) |\n"
+        },
+        "result": {
+          "from": "Old/x.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "C#/x.md"
+            },
+            {
+              "count": 6,
+              "note": "r.md"
+            }
+          ],
+          "to": "C#/x.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Old/x](x.md#Fim)",
+                "to": 13
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[Old/x#Fim]]",
+                "to": 17
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "C#/x.md",
+            "note": "Old/x.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Old/x](C%23/x.md)",
+                "to": 9
+              },
+              {
+                "from": 11,
+                "insert": "o *x*](C%23/x.md)",
+                "to": 25
+              },
+              {
+                "from": 27,
+                "insert": "uso](<C%23/x.md#Usar %60go%60>)",
+                "to": 49
+              },
+              {
+                "from": 51,
+                "insert": "Old/x](C%23/x.md#^id)",
+                "to": 63
+              },
+              {
+                "from": 73,
+                "insert": "",
+                "to": 77
+              },
+              {
+                "from": 104,
+                "insert": "o x](C%23/x.md)",
+                "to": 117
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[Old/x]]",
+                "to": 18
+              },
+              {
+                "from": 20,
+                "insert": "[Old/x|o *x*]]",
+                "to": 37
+              },
+              {
+                "from": 39,
+                "insert": "[Old/x#Usar `go`|uso]]",
+                "to": 70
+              },
+              {
+                "from": 72,
+                "insert": "[Old/x#^id]]",
+                "to": 93
+              },
+              {
+                "from": 103,
+                "insert": "Old/",
+                "to": 103
+              },
+              {
+                "from": 130,
+                "insert": "[Old/x\\|o x]]",
+                "to": 145
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/wikilinks-become-markdown",
+      "notes": {
+        "Old/x.md": {
+          "text": "[[Old/x#Fim]]\n"
+        },
+        "r.md": {
+          "text": "[[Old/x]] [[Old/x|o *x*]] [[Old/x#Usar `go`|uso]] [[Old/x#^id]] [[x]]\n![[Old/x#Fim|50%]]\n| a |\n|---|\n| [[Old/x\\|o x]] |\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "x.md",
+        "to": "x [1].md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "r.md": "![[x#Fim|50%]] [x](<x [1].md>) ![[x]]\n",
+          "x [1].md": "![[x]]\n"
+        },
+        "result": {
+          "from": "x.md",
+          "left": [
+            {
+              "count": 1,
+              "note": "x [1].md"
+            },
+            {
+              "count": 2,
+              "note": "r.md"
+            },
+            {
+              "count": 1,
+              "note": "s.md"
+            }
+          ],
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "r.md"
+            }
+          ],
+          "to": "x [1].md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "x [1].md",
+            "note": "x.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 16,
+                "insert": "x](<x [1].md>)",
+                "to": 20
+              }
+            ],
+            "inverse": [
+              {
+                "from": 16,
+                "insert": "[x]]",
+                "to": 30
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/transclusion-left-when-nothing-can-name-it",
+      "notes": {
+        "r.md": {
+          "text": "![[x#Fim|50%]] [[x]] ![[x]]\n"
+        },
+        "s.md": {
+          "text": "![[x]]\n"
+        },
+        "x.md": {
+          "text": "![[x]]\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "Old/x.md",
+        "to": "New/x.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "New/x.md": "x\n",
+          "r.md": "| a |\n|---|\n| [[x\\|o x]] [[x#Fim\\|f]] |\n"
+        },
+        "result": {
+          "from": "Old/x.md",
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "r.md"
+            }
+          ],
+          "to": "New/x.md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "New/x.md",
+            "note": "Old/x.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 16,
+                "insert": "",
+                "to": 20
+              },
+              {
+                "from": 31,
+                "insert": "",
+                "to": 35
+              }
+            ],
+            "inverse": [
+              {
+                "from": 16,
+                "insert": "Old/",
+                "to": 16
+              },
+              {
+                "from": 27,
+                "insert": "Old/",
+                "to": 27
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/wikilink-in-a-table-cell",
+      "notes": {
+        "Old/x.md": {
+          "text": "x\n"
+        },
+        "r.md": {
+          "text": "| a |\n|---|\n| [[Old/x\\|o x]] [[Old/x#Fim\\|f]] |\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "z/a.md",
+        "to": "Nota.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "Nota.md": "a\n",
+          "r.md": "[n](nota.md) [m](mapa) [n2](nota.md)\n"
+        },
+        "result": {
+          "from": "z/a.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "r.md"
+            }
+          ],
+          "to": "Nota.md"
+        },
+        "steps": [
+          {
+            "edits": [],
+            "inverse": [],
+            "kind": "markdown",
+            "move_to": "Nota.md",
+            "note": "z/a.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 4,
+                "insert": "n",
+                "to": 5
+              }
+            ],
+            "inverse": [
+              {
+                "from": 4,
+                "insert": "N",
+                "to": 5
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/takes-the-name-a-markdown-link-reads",
+      "notes": {
+        "mapa.canvas": {
+          "text": "{\"nodes\":[],\"edges\":[]}\n"
+        },
+        "nota.md": {
+          "text": "n\n"
+        },
+        "r.md": {
+          "text": "[n](Nota.md) [m](mapa) [n2](nota.md)\n"
+        },
+        "z/a.md": {
+          "text": "a\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "a/n.md",
+        "relink": "own",
+        "to": "b/c/n.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "b/c/n.md": "![x](<../../attachments/x.png>) ![[attachments/x.png|300]] [r](../../r.md) [me](n.md#Fim) [[r]]\n"
+        },
+        "result": {
+          "from": "a/n.md",
+          "left": [
+            {
+              "count": 1,
+              "note": "Map.canvas"
+            },
+            {
+              "count": 1,
+              "note": "b.md"
+            },
+            {
+              "count": 2,
+              "note": "r.md"
+            }
+          ],
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "b/c/n.md"
+            }
+          ],
+          "to": "b/c/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 9,
+                "insert": "../",
+                "to": 9
+              },
+              {
+                "from": 63,
+                "insert": "../",
+                "to": 63
+              }
+            ],
+            "inverse": [
+              {
+                "from": 9,
+                "insert": "",
+                "to": 12
+              },
+              {
+                "from": 66,
+                "insert": "",
+                "to": 69
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "b/c/n.md",
+            "note": "a/n.md"
+          }
+        ]
+      },
+      "name": "note.move/relink-own",
+      "notes": {
+        "Map.canvas": {
+          "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"a/n.md\"}],\"edges\":[]}\n"
+        },
+        "a/n.md": {
+          "text": "![x](<../attachments/x.png>) ![[attachments/x.png|300]] [r](../r.md) [me](n.md#Fim) [[r]]\n"
+        },
+        "b.md": {
+          "text": "[n](<a/n.md>)\n"
+        },
+        "free.md": {
+          "text": "[[n]] [r](r.md)\n"
+        },
+        "r.md": {
+          "text": "[n](a/n.md) [[a/n]] ![x](attachments/x.png)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "relink": "all",
+        "to": "p/n.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "p/n.md": "![x](../attachments/x.png)\n",
+          "r.md": "[n](p/n.md)\n"
+        },
+        "result": {
+          "from": "n.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "p/n.md"
+            },
+            {
+              "count": 1,
+              "note": "r.md"
+            }
+          ],
+          "to": "p/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 5,
+                "insert": "../",
+                "to": 5
+              }
+            ],
+            "inverse": [
+              {
+                "from": 5,
+                "insert": "",
+                "to": 8
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "p/n.md",
+            "note": "n.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 4,
+                "insert": "p/",
+                "to": 4
+              }
+            ],
+            "inverse": [
+              {
+                "from": 4,
+                "insert": "",
+                "to": 6
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/relink-all-is-the-default",
+      "notes": {
+        "n.md": {
+          "text": "![x](attachments/x.png)\n"
+        },
+        "r.md": {
+          "text": "[n](n.md)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "Old/a.md",
+        "relink": "own",
+        "to": "New/deep/a.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "New/deep/a.md": "[b](../../Old/b.md) ![x](../../Old/x.png)\n"
+        },
+        "result": {
+          "from": "Old/a.md",
+          "left": [
+            {
+              "count": 2,
+              "note": "Old/b.md"
+            },
+            {
+              "count": 1,
+              "note": "Old/map.canvas"
+            },
+            {
+              "count": 1,
+              "note": "out.md"
+            }
+          ],
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "New/deep/a.md"
+            }
+          ],
+          "to": "New/deep/a.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 4,
+                "insert": "../../Old/",
+                "to": 4
+              },
+              {
+                "from": 15,
+                "insert": "../../Old/",
+                "to": 15
+              }
+            ],
+            "inverse": [
+              {
+                "from": 4,
+                "insert": "",
+                "to": 14
+              },
+              {
+                "from": 25,
+                "insert": "",
+                "to": 35
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "New/deep/a.md",
+            "note": "Old/a.md"
+          }
+        ]
+      },
+      "name": "note.move/relink-own-request-1",
+      "notes": {
+        "Old/a.md": {
+          "text": "[b](b.md) ![x](x.png)\n"
+        },
+        "Old/b.md": {
+          "text": "[a](<a.md#Fim>) [[Old/a]] [out](../out.md)\n"
+        },
+        "Old/map.canvas": {
+          "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Old/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Old/b.md\"}],\"edges\":[]}\n"
+        },
+        "out.md": {
+          "text": "[a](Old/a.md) [b](Old/b.md)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "Old/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "Old/b.md",
+        "relink": "own",
+        "to": "New/deep/b.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "ctx": {
+        "moved": [
+          {
+            "from": "Old/a.md",
+            "to": "New/deep/a.md"
+          }
+        ]
+      },
+      "expect": {
+        "outputs": {
+          "New/deep/a.md": "[b](b.md) ![x](../../Old/x.png)\n",
+          "New/deep/b.md": "[a](<a.md#Fim>) [[a]] [out](../../out.md)\n"
+        },
+        "result": {
+          "from": "Old/b.md",
+          "left": [
+            {
+              "count": 1,
+              "note": "Old/map.canvas"
+            },
+            {
+              "count": 1,
+              "note": "out.md"
+            }
+          ],
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "New/deep/b.md"
+            },
+            {
+              "count": 1,
+              "note": "New/deep/a.md"
+            }
+          ],
+          "to": "New/deep/b.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 18,
+                "insert": "",
+                "to": 22
+              },
+              {
+                "from": 35,
+                "insert": "../",
+                "to": 35
+              }
+            ],
+            "inverse": [
+              {
+                "from": 18,
+                "insert": "Old/",
+                "to": 18
+              },
+              {
+                "from": 31,
+                "insert": "",
+                "to": 34
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "New/deep/b.md",
+            "note": "Old/b.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 4,
+                "insert": "",
+                "to": 14
+              }
+            ],
+            "inverse": [
+              {
+                "from": 4,
+                "insert": "../../Old/",
+                "to": 4
+              }
+            ],
+            "note": "New/deep/a.md"
+          }
+        ]
+      },
+      "name": "note.move/relink-own-request-2",
+      "notes": {
+        "New/deep/a.md": {
+          "text": "[b](../../Old/b.md) ![x](../../Old/x.png)\n"
+        },
+        "Old/b.md": {
+          "text": "[a](<a.md#Fim>) [[Old/a]] [out](../out.md)\n"
+        },
+        "Old/map.canvas": {
+          "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Old/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Old/b.md\"}],\"edges\":[]}\n"
+        },
+        "out.md": {
+          "text": "[a](Old/a.md) [b](Old/b.md)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "Old/x.png"
+      ]
+    },
+    {
+      "args": {
+        "path": "Old/map.canvas",
+        "relink": "own",
+        "to": "New/deep/map.canvas"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "ctx": {
+        "moved": [
+          {
+            "from": "Old/a.md",
+            "to": "New/deep/a.md"
+          },
+          {
+            "from": "Old/b.md",
+            "to": "New/deep/b.md"
+          }
+        ]
+      },
+      "expect": {
+        "outputs": {
+          "New/deep/map.canvas": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"New/deep/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"New/deep/b.md\"}],\"edges\":[]}\n"
+        },
+        "result": {
+          "from": "Old/map.canvas",
+          "left": [],
+          "rewritten": [
+            {
+              "count": 2,
+              "note": "New/deep/map.canvas"
+            }
+          ],
+          "to": "New/deep/map.canvas"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 42,
+                "insert": "New/deep",
+                "to": 45
+              },
+              {
+                "from": 85,
+                "insert": "New/deep",
+                "to": 88
+              }
+            ],
+            "inverse": [
+              {
+                "from": 42,
+                "insert": "Old",
+                "to": 50
+              },
+              {
+                "from": 90,
+                "insert": "Old",
+                "to": 98
+              }
+            ],
+            "kind": "canvas",
+            "move_to": "New/deep/map.canvas",
+            "note": "Old/map.canvas"
+          }
+        ]
+      },
+      "name": "note.move/relink-own-request-3-canvas",
+      "notes": {
+        "New/deep/a.md": {
+          "text": "[b](b.md)\n"
+        },
+        "New/deep/b.md": {
+          "text": "[a](<a.md#Fim>)\n"
+        },
+        "Old/map.canvas": {
+          "text": "{\"nodes\":[{\"id\":\"1\",\"type\":\"file\",\"file\":\"Old/a.md\"},{\"id\":\"2\",\"type\":\"file\",\"file\":\"Old/b.md\"}],\"edges\":[]}\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "Old/b.md",
+        "relink": "own",
+        "to": "New/b.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "ctx": {
+        "frontmatter": "inline",
+        "moved": [
+          {
+            "from": "Old/a.md",
+            "to": "New/a.md"
+          }
+        ]
+      },
+      "expect": {
+        "outputs": {
+          "New/a.md": "---\nlumi: issue\nparent: \"New/b.md\"\n---\n",
+          "New/b.md": "---\nlumi: issue\nparent: \"New/a.md\"\n---\n[a](a.md)\n"
+        },
+        "result": {
+          "from": "Old/b.md",
+          "left": [
+            {
+              "count": 1,
+              "note": "Old/c.md"
+            }
+          ],
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "New/b.md"
+            },
+            {
+              "count": 1,
+              "note": "New/a.md"
+            }
+          ],
+          "to": "New/b.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 25,
+                "insert": "New",
+                "to": 28
+              }
+            ],
+            "inverse": [
+              {
+                "from": 25,
+                "insert": "Old",
+                "to": 28
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "New/b.md",
+            "note": "Old/b.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 25,
+                "insert": "New",
+                "to": 28
+              }
+            ],
+            "inverse": [
+              {
+                "from": 25,
+                "insert": "Old",
+                "to": 28
+              }
+            ],
+            "note": "New/a.md"
+          }
+        ]
+      },
+      "name": "note.move/relink-own-request-frontmatter",
+      "notes": {
+        "New/a.md": {
+          "text": "---\nlumi: issue\nparent: \"Old/b.md\"\n---\n"
+        },
+        "Old/b.md": {
+          "text": "---\nlumi: issue\nparent: \"Old/a.md\"\n---\n[a](a.md)\n"
+        },
+        "Old/c.md": {
+          "text": "---\nlumi: issue\nparent: \"Old/b.md\"\n---\n"
+        }
+      },
+      "op": "note.move",
+      "tags": [
+        "inline"
+      ]
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "relink": "none",
+        "to": "p/n.md"
+      },
+      "expect": {
+        "error": {
+          "code": "invalid_args"
+        }
+      },
+      "name": "note.move/relink-unknown",
+      "notes": {
+        "n.md": {
+          "text": "n\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "relink": "",
+        "to": "p/n.md"
+      },
+      "expect": {
+        "error": {
+          "code": "invalid_args"
+        }
+      },
+      "name": "note.move/relink-empty",
+      "notes": {
+        "n.md": {
+          "text": "n\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "relink": null,
+        "to": "p/n.md"
+      },
+      "expect": {
+        "error": {
+          "code": "invalid_args"
+        }
+      },
+      "name": "note.move/relink-null",
+      "notes": {
+        "n.md": {
+          "text": "n\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "relink": true,
+        "to": "p/n.md"
+      },
+      "expect": {
+        "error": {
+          "code": "invalid_args"
+        }
+      },
+      "name": "note.move/relink-not-a-string",
+      "notes": {
+        "n.md": {
+          "text": "n\n"
+        }
+      },
+      "op": "note.move"
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "to": "p/n.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "p/n.md": "![hash](<../attachments/a%23b.png>) ![query](<../attachments/o que%3F.png>)\n![literal %20](<../attachments/a%2520b.png>) ![percent](<../attachments/100%25.png>)\n![space](<../attachments/a b.png>)\n[note](<../attachments/C%23 notas.md#Fim%20do%20dia>)\n"
+        },
+        "result": {
+          "from": "n.md",
+          "rewritten": [
+            {
+              "count": 6,
+              "note": "p/n.md"
+            }
+          ],
+          "to": "p/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 9,
+                "insert": "../",
+                "to": 9
+              },
+              {
+                "from": 43,
+                "insert": "../",
+                "to": 43
+              },
+              {
+                "from": 86,
+                "insert": "../",
+                "to": 86
+              },
+              {
+                "from": 124,
+                "insert": "../",
+                "to": 124
+              },
+              {
+                "from": 159,
+                "insert": "../attachments/a ",
+                "to": 175
+              },
+              {
+                "from": 191,
+                "insert": "../",
+                "to": 191
+              }
+            ],
+            "inverse": [
+              {
+                "from": 9,
+                "insert": "",
+                "to": 12
+              },
+              {
+                "from": 46,
+                "insert": "",
+                "to": 49
+              },
+              {
+                "from": 92,
+                "insert": "",
+                "to": 95
+              },
+              {
+                "from": 133,
+                "insert": "",
+                "to": 136
+              },
+              {
+                "from": 171,
+                "insert": "attachments/a%20",
+                "to": 188
+              },
+              {
+                "from": 204,
+                "insert": "",
+                "to": 207
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "p/n.md",
+            "note": "n.md"
+          }
+        ]
+      },
+      "name": "note.move/escapes-in-angle-destinations",
+      "notes": {
+        "n.md": {
+          "text": "![hash](<attachments/a%23b.png>) ![query](<attachments/o que%3F.png>)\n![literal %20](<attachments/a%2520b.png>) ![percent](<attachments/100%25.png>)\n![space](<attachments/a%20b.png>)\n[note](<attachments/C%23 notas.md#Fim%20do%20dia>)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/a#b.png",
+        "attachments/o que?.png",
+        "attachments/a%20b.png",
+        "attachments/a b.png",
+        "attachments/100%.png",
+        "attachments/C# notas.md"
+      ]
+    },
+    {
+      "args": {
+        "path": "n.md",
+        "to": "C#/n.md"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "C#/n.md": "![x](<../attachments/x.png>)\n",
+          "r.md": "[plain](C%23/n.md) [angle](<C%23/n.md#Fim>) [encoded](C%23/n.md)\n"
+        },
+        "result": {
+          "from": "n.md",
+          "rewritten": [
+            {
+              "count": 1,
+              "note": "C#/n.md"
+            },
+            {
+              "count": 3,
+              "note": "r.md"
+            }
+          ],
+          "to": "C#/n.md"
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 6,
+                "insert": "../",
+                "to": 6
+              }
+            ],
+            "inverse": [
+              {
+                "from": 6,
+                "insert": "",
+                "to": 9
+              }
+            ],
+            "kind": "markdown",
+            "move_to": "C#/n.md",
+            "note": "n.md"
+          },
+          {
+            "edits": [
+              {
+                "from": 8,
+                "insert": "C%23/",
+                "to": 8
+              },
+              {
+                "from": 23,
+                "insert": "C%23/",
+                "to": 23
+              },
+              {
+                "from": 44,
+                "insert": "C%23/n",
+                "to": 47
+              }
+            ],
+            "inverse": [
+              {
+                "from": 8,
+                "insert": "",
+                "to": 13
+              },
+              {
+                "from": 28,
+                "insert": "",
+                "to": 33
+              },
+              {
+                "from": 54,
+                "insert": "%6E",
+                "to": 60
+              }
+            ],
+            "note": "r.md"
+          }
+        ]
+      },
+      "name": "note.move/escapes-into-folder-with-hash",
+      "notes": {
+        "n.md": {
+          "text": "![x](<attachments/x.png>)\n"
+        },
+        "r.md": {
+          "text": "[plain](n.md) [angle](<n.md#Fim>) [encoded](%6E.md)\n"
+        }
+      },
+      "op": "note.move",
+      "paths": [
+        "attachments/x.png"
+      ]
+    },
+    {
+      "args": {
+        "note": "n.md",
+        "scope": "note",
+        "to": "markdown"
+      },
+      "change": "LUMI-337",
+      "changes_for": [
+        "apple",
+        "web"
+      ],
+      "expect": {
+        "outputs": {
+          "n.md": "[Reunião](C%23/Reunião.md) [Meta 100%](<Meta 100%.md>) [Fim](a%2520b/Plano.md#Fim)\n"
+        },
+        "result": {
+          "converted": 3,
+          "notes_changed": 1,
+          "skipped": []
+        },
+        "steps": [
+          {
+            "edits": [
+              {
+                "from": 1,
+                "insert": "Reunião](C%23/Reunião.md)",
+                "to": 11
+              },
+              {
+                "from": 13,
+                "insert": "Meta 100%](<Meta 100%.md>)",
+                "to": 27
+              },
+              {
+                "from": 29,
+                "insert": "Fim](a%2520b/Plano.md#Fim)",
+                "to": 41
+              }
+            ],
+            "inverse": [
+              {
+                "from": 1,
+                "insert": "[Reunião]]",
+                "to": 26
+              },
+              {
+                "from": 28,
+                "insert": "[Meta 100%25]]",
+                "to": 54
+              },
+              {
+                "from": 56,
+                "insert": "[Plano#Fim]]",
+                "to": 82
+              }
+            ],
+            "note": "n.md"
+          }
+        ]
+      },
+      "name": "links.convert/escapes-in-generated-path",
+      "notes": {
+        "C#/Reunião.md": {
+          "text": "r\n"
+        },
+        "Meta 100%.md": {
+          "text": "m\n"
+        },
+        "a%20b/Plano.md": {
+          "text": "p\n"
+        },
+        "n.md": {
+          "text": "[[Reunião]] [[Meta 100%25]] [[Plano#Fim]]\n"
+        }
+      },
+      "op": "links.convert"
+    },
+    {
+      "args": {
         "path": "mapas/ideias.canvas"
       },
       "expect": {
