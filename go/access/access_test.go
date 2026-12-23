@@ -138,6 +138,8 @@ func TestTenancyVectors(t *testing.T) {
 			got = s.Subject(q.Book, q.Subject)
 		case "org_grant":
 			got = s.OrgGrantApplies(q.Org, q.User)
+		case "grant_access":
+			got = s.GrantAccess(q.Book, q.User)
 		case "caller_org":
 			got = s.CallerOrg(q.User)
 		case "create_org":

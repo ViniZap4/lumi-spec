@@ -3,8 +3,8 @@
   "source": "docs/SPEC-ENTERPRISE.md §22 (several organizations on one server); Go reference go/access Server",
   "worlds": {
     "none": {"orgs": {}, "groups": {}, "books": {}, "trusts": {}},
-    "one": {"orgs": {"a": {"ana": "owner", "bia": "member", "gil": "guest"}}, "groups": {"a-eng": {"org": "a", "slug": "eng", "members": ["bia"]}}, "books": {"std": {"kind": "standard", "owner": "bia"}, "loose": {"kind": "standard", "owner": "solo"}}, "trusts": {}},
-    "two": {"orgs": {"a": {"ana": "owner", "bia": "member", "gil": "guest", "duo": "member"}, "b": {"caio": "owner", "davi": "member", "duo": "admin"}}, "groups": {"a-eng": {"org": "a", "slug": "eng", "members": ["bia"]}, "b-eng": {"org": "b", "slug": "eng", "members": ["davi"]}}, "books": {"a-time": {"kind": "group", "org": "a", "owner": "ana"}, "b-manual": {"kind": "org", "org": "b", "owner": "caio"}, "bia-std": {"kind": "standard", "owner": "bia"}, "bia-pes": {"kind": "personal", "owner": "bia"}, "duo-std": {"kind": "standard", "owner": "duo"}, "solo-std": {"kind": "standard", "owner": "solo"}}, "trusts": {"https://peer.example": "b"}}
+    "one": {"orgs": {"a": {"ana": "owner", "bia": "member", "gil": "guest"}}, "groups": {"a-eng": {"org": "a", "slug": "eng", "members": ["bia"]}}, "books": {"std": {"kind": "standard", "owner": "bia"}, "loose": {"kind": "standard", "owner": "solo", "grants": ["org:a"]}}, "trusts": {}},
+    "two": {"orgs": {"a": {"ana": "owner", "bia": "member", "gil": "guest", "duo": "member"}, "b": {"caio": "owner", "davi": "member", "duo": "admin"}}, "groups": {"a-eng": {"org": "a", "slug": "eng", "members": ["bia"]}, "b-eng": {"org": "b", "slug": "eng", "members": ["davi"]}}, "books": {"a-time": {"kind": "group", "org": "a", "owner": "ana"}, "b-manual": {"kind": "org", "org": "b", "owner": "caio"}, "bia-std": {"kind": "standard", "owner": "bia"}, "bia-pes": {"kind": "personal", "owner": "bia"}, "duo-std": {"kind": "standard", "owner": "duo"}, "solo-std": {"kind": "standard", "owner": "solo"}, "ana-group-left": {"kind": "standard", "owner": "ana", "grants": ["group:b-eng", "group:a-eng"]}, "ana-org-left": {"kind": "standard", "owner": "ana", "grants": ["org:b", "org:a"]}}, "trusts": {"https://peer.example": "b"}}
   },
   "cases": [
     {"name": "a group book takes a group of its organization", "world": "two", "query": {"op": "subject", "book": "a-time", "subject": "group:a-eng"}, "expect": "ok"},
@@ -22,6 +22,11 @@
     {"name": "an org grant never reaches guests", "world": "two", "query": {"op": "org_grant", "org": "a", "user": "gil"}, "expect": false},
     {"name": "an org grant reaches a person in both", "world": "two", "query": {"op": "org_grant", "org": "b", "user": "duo"}, "expect": true},
     {"name": "an org grant never reaches a person in none", "world": "two", "query": {"op": "org_grant", "org": "a", "user": "solo"}, "expect": false},
+    {"name": "a group grant left by the owner's former organization gives nothing", "world": "two", "query": {"op": "grant_access", "book": "ana-group-left", "user": "davi"}, "expect": false},
+    {"name": "the group grant of the owner's organization beside it still counts", "world": "two", "query": {"op": "grant_access", "book": "ana-group-left", "user": "bia"}, "expect": true},
+    {"name": "an org grant left by the owner's former organization gives nothing", "world": "two", "query": {"op": "grant_access", "book": "ana-org-left", "user": "davi"}, "expect": false},
+    {"name": "the org grant of the owner's organization beside it still counts", "world": "two", "query": {"op": "grant_access", "book": "ana-org-left", "user": "bia"}, "expect": true},
+    {"name": "with one organization a grant counts as before, whoever owns the book", "world": "one", "query": {"op": "grant_access", "book": "loose", "user": "bia"}, "expect": true},
     {"name": "the singular route is the caller's organization", "world": "two", "query": {"op": "caller_org", "user": "davi"}, "expect": "b"},
     {"name": "a caller in none gets 404", "world": "two", "query": {"op": "caller_org", "user": "solo"}, "expect": "not_found"},
     {"name": "a caller in two must name one", "world": "two", "query": {"op": "caller_org", "user": "duo"}, "expect": "org_ambiguous"},

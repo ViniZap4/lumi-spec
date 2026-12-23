@@ -91,6 +91,14 @@
                 },
                 "owner": {
                   "type": "string"
+                },
+                "grants": {
+                  "description": "subjects granted a role that reads, leftovers included",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^(org|group):."
+                  }
                 }
               }
             }
@@ -138,6 +146,7 @@
                 "enum": [
                   "subject",
                   "org_grant",
+                  "grant_access",
                   "caller_org",
                   "create_org",
                   "admin_sees",

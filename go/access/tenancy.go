@@ -16,6 +16,8 @@ type TenantBook struct {
 	Kind  string `json:"kind"`
 	Org   string `json:"org,omitempty"`
 	Owner string `json:"owner"`
+	// Grants are subjects ("org:<id>" or "group:<id>") that hold a role that reads.
+	Grants []string `json:"grants,omitempty"`
 }
 
 // Server is every organization a server holds.
@@ -69,6 +71,25 @@ func (s *Server) OrgGrantApplies(org, user string) bool {
 	switch s.Orgs[org][user] {
 	case "owner", "admin", "member":
 		return true
+	}
+	return false
+}
+
+// GrantAccess tells whether the grants on a book let user read it. With several
+// organizations a grant counts only while Subject would take it: one left by the
+// former organization of the owner gives nothing (rules 3 and 4).
+func (s *Server) GrantAccess(book, user string) bool {
+	for _, subject := range s.Books[book].Grants {
+		if len(s.Orgs) > 1 && s.Subject(book, subject) != "ok" {
+			continue
+		}
+		if org, ok := strings.CutPrefix(subject, "org:"); ok {
+			if s.OrgGrantApplies(org, user) {
+				return true
+			}
+		} else if contains(s.Groups[strings.TrimPrefix(subject, "group:")].Members, user) {
+			return true
+		}
 	}
 	return false
 }
